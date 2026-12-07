@@ -153,6 +153,7 @@ textarea{min-height:90px}
     <p class="ta" id="sub"></p>
     <div class="next" id="next"></div>
     <p style="margin-top:14px"><button class="btn fill install" id="inst"></button></p>
+    <details class="card" id="howInst" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600" id="howT"></summary><ol id="howL" style="margin:10px 0 0;padding-inline-start:20px"></ol><p class="note" id="instMsg"></p></details>
    </div>
    <svg viewBox="0 0 600 380" role="img" aria-label="Church at dawn">
     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky1)"/></linearGradient>
@@ -407,6 +408,10 @@ const T = {
  map:['Open in Google Maps','கூகுள் வரைபடத்தில் திற'],
  sample:['sample','மாதிரி'],cnote:['Details tagged "sample" are placeholders until the church confirms them.','"மாதிரி" என குறிக்கப்பட்டவை சபை உறுதிப்படுத்தும் வரை தற்காலிக விவரங்கள்.'],
  install:['Install app on this phone','இந்த போனில் செயலியை நிறுவு'],
+ howT:['How to put this app on your phone','இந்த செயலியை போனில் வைப்பது எப்படி'],
+ how:[['Android (Chrome): tap the ⋮ menu at the top right, then "Install app" or "Add to Home screen", then "Install".','iPhone: open this page in Safari, tap the Share button (square with an arrow), then "Add to Home Screen", then "Add".','Xiaomi, Redmi, Vivo, Oppo, Realme: if nothing appears on the home screen, open Settings → Apps → Chrome → Permissions and turn on "Home screen shortcuts". Then try again.','After installing, look for "CSI Devakottai" in your app list. Some phones put it there instead of the home screen.'],
+  ['Android (Chrome): மேலே வலதுபுறம் உள்ள ⋮ மெனுவைத் தொட்டு, "Install app" அல்லது "Add to Home screen", பின் "Install" தொடவும்.','iPhone: இந்தப் பக்கத்தை Safari-ல் திறந்து, Share பொத்தானை (அம்புக்குறியுடன் சதுரம்) தொட்டு, "Add to Home Screen", பின் "Add" தொடவும்.','Xiaomi, Redmi, Vivo, Oppo, Realme: முகப்புத் திரையில் வரவில்லை என்றால், Settings → Apps → Chrome → Permissions-ல் "Home screen shortcuts"-ஐ இயக்கி மீண்டும் முயற்சிக்கவும்.','நிறுவிய பின், செயலிகள் பட்டியலில் "CSI Devakottai" என்று தேடுங்கள்.']],
+ installed:['Installed! Look for "CSI Devakottai" on your home screen or app list.','நிறுவப்பட்டது! முகப்புத் திரையில் அல்லது செயலிகள் பட்டியலில் "CSI Devakottai" பாருங்கள்.'],
  wishes:['Birthday and anniversary wishes','பிறந்தநாள், திருமணநாள் வாழ்த்துகள்'],bday:['Birthday','பிறந்தநாள்'],anniv:['Wedding anniversary','திருமணநாள்'],wish:['Send wishes','வாழ்த்து அனுப்பு'],inDays:['in %d days','%d நாட்களில்'],noWish:['No birthdays this week.','இந்த வாரம் பிறந்தநாள் இல்லை.'],
  wishMsg:['Happy %t, %n! May God bless you abundantly. – CSI Church, Devakottai','%n அவர்களுக்கு இனிய %t வாழ்த்துகள்! தேவன் உங்களை நிறைவாக ஆசீர்வதிப்பாராக. – சி.எஸ்.ஐ. ஆலயம், தேவகோட்டை'],
  prh:['Prayer requests','ஜெப விண்ணப்பங்கள்'],prf:['Share a prayer request','ஜெப விண்ணப்பம் பகிர'],prName:['Your name (optional)','உங்கள் பெயர் (விருப்பம்)'],prText:['What should we pray for?','எதற்காக ஜெபிக்க வேண்டும்?'],prSend:['Post request','பதிவிடு'],praying:['Praying','ஜெபிக்கிறேன்'],prN:['%d praying','%d பேர் ஜெபிக்கிறார்கள்'],anon:['A member','ஒரு சபை அங்கத்தினர்'],
@@ -551,7 +556,8 @@ function render(){
  $('wishCard').innerHTML = `<h3>${t('wishes')}</h3>` + (ws.length ? ws.map(w=>{ const ty=w.type==='a'?t('anniv'):t('bday');
   return `<div class="wish"><div><b>${esc(w.name)}</b>${tag(w)}<br><span class="d">${ty} · ${w.in===0?t('todayW'):w.in===1?t('tomorrow'):fill(t('inDays'),{d:w.in})}</span></div><a class="btn sm" target="_blank" rel="noopener" href="${wa(fill(t('wishMsg'),{n:w.name,t:L?ty:ty.toLowerCase()}))}">${t('wish')}</a></div>`}).join('') : `<p class="d" style="margin:0">${t('noWish')}</p>`);
  $('homeTiles').innerHTML = tiles(['prayer','kids','vbs','gallery']);
- $('inst').textContent = t('install');
+ $('inst').textContent = t('install'); $('howT').textContent = t('howT'); $('howL').innerHTML = T.how[L].map(x=>`<li>${esc(x)}</li>`).join('');
+ $('howInst').hidden = !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
  $('tTimes').textContent = t('times');
  $('times').innerHTML = CHURCH.services.map(s=>`<li><span class="t">${fmtTime(s.t)}</span><span>${esc(pick(s))}${tag(s)}<br><span class="d">${T.days[L][s.d]}</span></span></li>`).join('');
  const tv = verseAt(0);
@@ -784,6 +790,7 @@ $('aCh').onsubmit = e=>{ e.preventDefault(); readSvc(); const v=id=>$(id).value.
  if(LIVE){ $('aMsg').textContent=t('saving'); Promise.all([post({action:'save',key:ADMINKEY,path:'church',value:U.church}),post({action:'save',key:ADMINKEY,path:'services',value:U.services})]).then(rs=>$('aMsg').textContent=rs.every(r=>r.ok)?t('savedAll'):t('saveErr')); } };
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 let deferred=null;
+addEventListener('appinstalled',()=>{ $('inst').classList.remove('on'); $('howInst').open=true; $('instMsg').textContent=t('installed'); });
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').classList.add('on')});
 $('inst').onclick = async ()=>{ if(!deferred) return; deferred.prompt(); try{await deferred.userChoice}catch(e){} deferred=null; $('inst').classList.remove('on'); };
 try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
