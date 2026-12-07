@@ -342,7 +342,7 @@ textarea{min-height:90px}
 
  <section id="admin" hidden>
   <h2 id="tAdmin"></h2>
-  <div class="card" id="lockCard" style="margin-top:0"><form id="pinForm" class="row" style="display:flex;margin:0"><label style="flex:1 1 180px"><span id="lPin"></span><input id="pin" type="password" inputmode="numeric"></label><button class="btn fill" id="pinGo"></button></form><p class="note" id="pinNote"></p></div>
+  <div class="card" id="lockCard" style="margin-top:0"><form id="pinForm" class="row" style="display:flex;margin:0"><label style="flex:1 1 180px"><span id="lPin"></span><input id="pin" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></label><button class="btn fill" id="pinGo"></button></form><p class="note" id="pinNote"></p></div>
   <div id="adminBody" hidden>
    <p class="banner" id="adminHow"></p>
    <div class="card"><h3 id="tACh"></h3><form id="aCh">
@@ -760,7 +760,7 @@ function render(){
  $('tHelp').textContent = t('helph'); $('helpIntro').textContent = t('helpI'); $('helpNote').textContent = t('helpN');
  $('prompts').innerHTML = PROMPTS.map((p,i)=>`<div class="card"><h3>${esc(p[L])}</h3><div class="prompt">${esc(p[2])}</div><div class="acts"><button class="btn sm fill" data-prompt="${i}">${t('copy')}</button><a class="btn sm" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a class="btn sm" href="https://claude.ai" target="_blank" rel="noopener">Claude</a><a class="btn sm" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></div></div>`).join('');
  // admin
- $('tAdmin').textContent = t('adh'); $('lPin').textContent = t('pin'); $('pinGo').textContent = t('pinGo'); $('pinNote').textContent = t(LIVE?'pinLive':'pinN'); $('lPin').textContent = t(LIVE?'pwd':'pin'); $('aReset').hidden = LIVE; $('adminHow').textContent = t('adminHow');
+ $('tAdmin').textContent = t('adh'); $('lPin').textContent = t('pin'); $('pinGo').textContent = t('pinGo'); $('pinNote').textContent = t(LIVE?'pinLive':'pinN'); $('lPin').textContent = t(LIVE?'pwd':'pin'); $('aReset').hidden = LIVE; $('pin').inputMode = LIVE ? 'text' : 'numeric'; $('adminHow').textContent = t('adminHow');
  $('lockCard').hidden = admin; $('adminBody').hidden = !admin;
  $('tPend').textContent = t('pend'); $('tMan').textContent = t('man'); $('manN').textContent = t('manN');
  if(admin){ drawPend(); drawSec(); }
