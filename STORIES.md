@@ -1,0 +1,38 @@
+# User stories – CSI Church, Devakottai app
+
+Rules for every story: it costs ₹0, works in Tamil and English, and anything members see is managed from More → Admin.
+Status: ✅ done · 🚧 in progress · ⏳ later
+
+## Look and feel
+- ✅ As a member, I want playful, easy-to-read Tamil and English headings (Baloo Thambi 2), so the app feels warm and friendly.
+- ✅ As a member, I want to tap a photo, event or story and see it full screen, then swipe to the next one, so I can enjoy church moments properly.
+- ⏳ As a member, I want festival themes for Christmas and Easter, so the app feels like the season.
+- ✅ As a member who prefers less motion, I want animations to switch off when my phone asks for reduced motion.
+
+## Kids
+- ✅ As a child, I want to earn stars for right quiz answers and for learning the memory verse, so I keep coming back.
+- ✅ As a child, I want badges (Little Lamb, Bright Star, Bible Explorer, Faithful Friend) when I collect enough stars.
+- ✅ As a child, I want a friendly lamb mascot that cheers me on, and confetti when I do well in the quiz.
+- ⏳ As a child, I want colouring pages of Bible stories that I can colour on the phone.
+- ⏳ As a choir child, I want to record myself singing ("My song") to practise.
+
+## Elders
+- ✅ As an elderly member, I want a simple mode with big text and only four big buttons (Today's verse, Prayer, Events, Call church).
+- ✅ As an elderly member, I want one tap to call the church or presbyter.
+- ✅ As an elderly member, I want verses and notices read aloud in Tamil.
+- ⏳ As an elderly member, I want to record a prayer request by voice instead of typing.
+
+## Women's Fellowship
+- ✅ As a fellowship member, I want our own page with meeting times, our about text and who does which role.
+- ✅ As a fellowship leader, I want to update meetings and roles myself from Admin.
+- ✅ As a fellowship member, I want our own photo album.
+
+## Drama corner (kids and adults, festival dramas)
+- ✅ As a drama organiser, I want to post each drama with date, cast list, practice times and a script link (Google Drive).
+- ✅ As a cast member, I want to see practice dates and open the script on my phone.
+- ✅ As a family, I want a drama photo album and a link to the drama video.
+
+## Everyone
+- ✅ As a member, I want "This week at church" stories at the top of Home, which I can tap through full screen.
+- ✅ As a member, I want to react 🙏 or ❤ to photos, stories and notices, so I can encourage others without typing.
+- ✅ As an admin, I want to post and edit stories from Admin.
