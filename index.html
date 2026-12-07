@@ -156,6 +156,25 @@ textarea{min-height:90px}
 @keyframes fall{to{transform:translateY(105vh) rotate(560deg)}}
 @media(prefers-reduced-motion:no-preference){.hop{animation:hop .6s ease}@keyframes hop{40%{transform:translateY(-14px)}}}
 @media(prefers-reduced-motion:reduce){.conf{display:none}}
+.fest{border-radius:18px;padding:14px 18px;display:flex;gap:14px;align-items:center;margin-bottom:18px;color:#fff}
+.fest svg{width:76px;height:76px;flex:none}
+.fest h3{font-size:22px}.fest p{margin:2px 0 0;opacity:.92}
+.fest-christmas{background:#14532d}.fest-easter{background:#5b3f8c}.fest-harvest{background:#b4410c}
+.th-christmas .top{background-image:radial-gradient(#ffffff38 1.5px,transparent 2px);background-size:24px 24px}
+@media(prefers-reduced-motion:no-preference){.tw{animation:tw 2.4s ease-in-out infinite}.tw:nth-child(2n){animation-delay:1.2s}@keyframes tw{50%{opacity:.25}}}
+.colwrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-top:10px}
+.colwrap svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.colwrap [data-r]{cursor:pointer;stroke:#2b2b2b;stroke-width:2.5;stroke-linejoin:round}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pal button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.pal button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.rec{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.recdot{width:14px;height:14px;border-radius:50%;background:#b3261e;display:none}
+.recording .recdot{display:inline-block}
+@media(prefers-reduced-motion:no-preference){.recording .recdot{animation:tw 1s infinite}}
+.songs audio{width:100%;margin-top:6px}
+.mic{display:inline-flex;align-items:center;gap:6px}
+.mic.on{background:#b3261e;border-color:#b3261e;color:#fff}
 @media(max-width:700px){
  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--red);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9;gap:0}
  .tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;border-radius:10px;flex:1;text-align:center;min-height:52px;justify-content:center}
@@ -181,6 +200,7 @@ textarea{min-height:90px}
  <nav class="tabs" id="tabs"></nav>
 </header>
 <main>
+ <div class="fest" id="fest" hidden></div>
  <div class="banner" id="prev"></div>
 
  <section id="home">
@@ -228,7 +248,7 @@ textarea{min-height:90px}
  <section id="prayer" hidden>
   <h2 id="tPrayer"></h2>
   <div class="grid2">
-   <div class="card"><h3 id="tPrForm"></h3><form id="prForm"><label><span id="lPrName"></span><input id="prName" autocomplete="name"></label><label><span id="lPrText"></span><textarea id="prText" required></textarea></label><button class="btn fill" id="prSend"></button></form></div>
+   <div class="card"><h3 id="tPrForm"></h3><form id="prForm"><label><span id="lPrName"></span><input id="prName" autocomplete="name"></label><label><span id="lPrText"></span><textarea id="prText" required></textarea></label><div class="acts" style="margin:0"><button type="button" class="btn sm mic" id="micBtn" hidden></button><span class="d" id="micMsg" style="align-self:center"></span></div><button class="btn fill" id="prSend"></button></form></div>
    <div class="card" id="prList"></div>
   </div>
  </section>
@@ -243,6 +263,7 @@ textarea{min-height:90px}
   </div>
   <div class="card"><h3 id="tQuiz"></h3><div id="quiz"></div><form id="qForm" class="row" style="display:flex"><input id="qName" style="flex:1 1 180px;width:auto"><button class="btn fill" id="qSave"></button></form><p class="note" id="qMsg"></p></div>
   <div class="card"><h3 id="tLb"></h3><ul class="lb" id="lb"></ul></div>
+  <div class="card"><h3 id="tCol"></h3><div class="chips" id="colPick"></div><div class="colwrap" id="colArt"></div><div class="pal" id="pal"></div><div class="acts"><button class="btn sm" id="colClear"></button></div></div>
   <div class="tiles" id="kidTiles"></div>
  </section>
 
@@ -266,6 +287,7 @@ textarea{min-height:90px}
    <div class="card" style="margin:0"><h3 id="tPerf"></h3><div id="perf"></div></div>
   </div>
   <div class="card"><h3 id="tVid"></h3><div id="vids"></div></div>
+  <div class="card"><h3 id="tRec"></h3><p class="d" id="recD" style="margin:0 0 10px"></p><div class="rec" id="recBox"><button class="btn fill" id="recBtn"></button><span class="recdot"></span><b id="recTime">0:00</b></div><p class="note" id="recMsg"></p><div class="songs" id="mySongs"></div></div>
  </section>
 
  <section id="women" hidden><h2 id="tWomen"></h2><p id="wAbout" style="margin-top:-4px"></p>
@@ -429,6 +451,7 @@ const CHURCH = {
   ['What is the first book of the Bible?','வேதாகமத்தின் முதல் புத்தகம் எது?',[['Genesis','ஆதியாகமம்'],['Exodus','யாத்திராகமம்'],['Matthew','மத்தேயு']],0]
  ],
  leaderboard:[['Class 5 team',5],['Jebin',4],['Shalini',4],['Class 3 team',3]],
+ festival:{mode:'auto',msg:{en:'',ta:''}},
  stories:[
   {sample:true,id:'s1',art:4,en:'Carol practice',ta:'கேரல் பயிற்சி',ten:'The choir practises every Saturday at 5 PM for the carol service on 20 December. Everyone is welcome to join.',tta:'டிசம்பர் 20 கேரல் ஆராதனைக்காக ஒவ்வொரு சனிக்கிழமையும் மாலை 5 மணிக்கு பாடகர் குழு பயிற்சி செய்கிறது. அனைவரும் சேரலாம்.'},
   {sample:true,id:'s2',art:1,en:'Sunday School',ta:'ஞாயிறு பள்ளி',ten:'This week the children learned the story of the wise men following the star.',tta:'இந்த வாரம் பிள்ளைகள் நட்சத்திரத்தைப் பின்தொடர்ந்த ஞானிகளின் கதையைக் கற்றுக்கொண்டார்கள்.'},
@@ -510,6 +533,12 @@ const T = {
  callCh:['Call church','ஆலயத்தை அழை'],memGot:['I learned it! +2 stars','கற்றுக்கொண்டேன்! +2 நட்சத்திரம்'],memDone:['Learned this week','இந்த வாரம் கற்றது'],myStars:['My stars','என் நட்சத்திரங்கள்'],
  lamb0:["Hi! I'm Joy the lamb. Answer the quiz and learn the memory verse to earn stars!",'வணக்கம்! நான் ஜாய் ஆட்டுக்குட்டி. வினாடி வினாவுக்கு பதில் சொல்லி, வசனம் கற்று நட்சத்திரங்கள் பெறுங்கள்!'],
  lambN:['Great job! %d more stars for the %n badge.','அருமை! %n பதக்கத்திற்கு இன்னும் %d நட்சத்திரங்கள்.'],lambAll:['Wow! You have every badge. Jesus loves you!','ஆஹா! எல்லா பதக்கங்களும் கிடைத்துவிட்டன. இயேசு உங்களை நேசிக்கிறார்!'],
+ f_christmas:['Merry Christmas! Emmanuel, God is with us.','கிறிஸ்துமஸ் நல்வாழ்த்துகள்! இம்மானுவேல், தேவன் நம்மோடிருக்கிறார்.'],f_easter:['He is risen! Happy Easter.','அவர் உயிர்த்தெழுந்தார்! ஈஸ்டர் நல்வாழ்த்துகள்.'],f_harvest:['Happy Pongal! We thank God for the harvest.','பொங்கல் நல்வாழ்த்துகள்! அறுவடைக்காக தேவனுக்கு நன்றி.'],
+ fv_christmas:['Luke 2:11','லூக்கா 2:11'],fv_easter:['Matthew 28:6','மத்தேயு 28:6'],fv_harvest:['Psalm 65:11','சங்கீதம் 65:11'],
+ col:['Colouring corner','வண்ணம் தீட்டும் பகுதி'],colClear:['Start again','மீண்டும் தொடங்கு'],c_ark:["Noah's ark",'நோவாவின் பேழை'],c_manger:['Baby Jesus','குழந்தை இயேசு'],c_fish:['Jonah and the big fish','யோனாவும் பெரிய மீனும்'],
+ rec:['My song – practice recorder','என் பாடல் – பயிற்சிப் பதிவு'],recD:['Record yourself singing, listen back and practise. Recordings stay on this phone only.','நீங்கள் பாடுவதைப் பதிவு செய்து கேட்டுப் பயிற்சி செய்யுங்கள். பதிவுகள் இந்த போனில் மட்டும்.'],recStart:['Start recording','பதிவைத் தொடங்கு'],recStop:['Stop','நிறுத்து'],recNo:['Recording is not available here. Open the app in Chrome or Safari and allow the microphone.','இங்கு பதிவு செய்ய முடியாது. Chrome அல்லது Safari-ல் திறந்து மைக்கை அனுமதிக்கவும்.'],recDel:['Delete','நீக்கு'],recSave:['Save to phone','போனில் சேமி'],
+ mic:['Speak instead of typing','தட்டச்சுக்குப் பதில் பேசுங்கள்'],micOn:['Listening… tap to stop','கேட்கிறது… நிறுத்த தொடவும்'],micErr:['Could not hear. Check microphone permission.','கேட்க முடியவில்லை. மைக் அனுமதியைச் சரிபார்க்கவும்.'],
+ fm_auto:['Automatic by date','தேதிப்படி தானாக'],fm_none:['No theme','தீம் இல்லை'],fm_christmas:['Christmas','கிறிஸ்துமஸ்'],fm_easter:['Easter','ஈஸ்டர்'],fm_harvest:['Pongal / harvest','பொங்கல் / அறுவடை'],
  pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
  aReg:['VBS registrations (admins only)','VBS பதிவுகள் (நிர்வாகிகளுக்கு மட்டும்)'],noReg:['None yet.','இதுவரை இல்லை.'],reset:['Clear my preview data','முன்னோட்டத் தரவை அழி'],saved:['Saved. Check the app.','சேமிக்கப்பட்டது.'],full:['Phone storage is full; try a smaller photo.','சேமிப்பு நிரம்பியது; சிறிய படம் முயற்சிக்கவும்.'],
  days:[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி']],
@@ -775,6 +804,7 @@ const SEC = [
  {id:'vbs',path:'vbs',single:true,l:['VBS dates and theme','VBS தேதி, கருப்பொருள்'],f:[F('start','date','Start date','தொடக்கத் தேதி'),F('end','date','End date','இறுதித் தேதி'),F('from','time','Daily start','தினசரி தொடக்கம்'),F('to','time','Daily end','தினசரி முடிவு'),...P('theme.en','theme.ta','Theme','கருப்பொருள்'),...P('song.en','song.ta','Theme song','கருப்பொருள் பாடல்','area')]},
  {id:'vbsgroups',path:'vbs.groups',l:['VBS age groups','VBS வயதுப் பிரிவுகள்'],f:[...P(0,1,'Group','பிரிவு'),F(2,'text','Ages, e.g. 4-6','வயது, எ.கா. 4-6')]},
  {id:'vbssched',path:'vbs.schedule',l:['VBS daily schedule','VBS தினசரி அட்டவணை'],f:[F(0,'time','Time','நேரம்'),...P(1,2,'Activity','செயல்பாடு')]},
+ {id:'festival',path:'festival',single:true,l:['Festival theme','பண்டிகை தீம்'],f:[F('mode','sel','Theme','தீம்',()=>['auto','none','christmas','easter','harvest'].map(k=>[k,t('fm_'+k)])),...P('msg.en','msg.ta','Greeting (leave empty for the usual one)','வாழ்த்து (வழக்கமானதற்கு காலியாக விடவும்)')]},
  {id:'stories',path:'stories',l:['Stories (top of Home)','கதைகள் (முகப்பு)'],f:[F('src','img','Photo','படம்'),...P('en','ta','Title','தலைப்பு'),...P('ten','tta','Story','கதை','area')]},
  {id:'women',path:'women',single:true,l:["Women's Fellowship: about",'பெண்கள் ஐக்கியம்: பற்றி'],f:P('about.en','about.ta','About','பற்றி','area')},
  {id:'wmeet',path:'women.meetings',l:["Women's Fellowship: meetings",'பெண்கள் ஐக்கியம்: கூட்டங்கள்'],f:[F('d','day','Day','நாள்'),F('t','time','Time','நேரம்'),...P('en','ta','Meeting','கூட்டம்')]},
@@ -869,8 +899,51 @@ function renderExtras(){
   <p>${esc(L?(x.dta||x.den||''):(x.den||''))}</p><div class="grid2" style="gap:12px"><div><b>${t('cast')}</b><p style="white-space:pre-line;margin:4px 0 0">${esc(x.cast||'')}</p></div><div><b>${t('practice')}</b><p style="margin:4px 0 0">${esc(x.practice||'')}</p></div></div>
   <div class="acts">${x.script?`<a class="btn sm fill" href="${esc(x.script)}" target="_blank" rel="noopener">${t('script')}</a>`:''}${x.video?`<a class="btn sm" href="${esc(x.video)}" target="_blank" rel="noopener">${t('watch')}</a>`:''}<span class="rx">${rxHTML('dr-'+x.id)}</span></div></div>`; }).join('');
  $('dGal').innerHTML = photoHTML(allPhotos().filter(p=>p.alb==='drama'),'drama');
+ // festival
+ const fe=festNow(), FM=(CHURCH.festival||{}).msg||{};
+ document.documentElement.classList.remove('th-christmas','th-easter','th-harvest'); if(fe) document.documentElement.classList.add('th-'+fe);
+ $('fest').hidden=!fe; $('fest').className='fest'+(fe?' fest-'+fe:'');
+ if(fe) $('fest').innerHTML = `${FEST_ART[fe]}<div><h3>${esc((L?FM.ta:FM.en)||FM.en||t('f_'+fe))}</h3><p>${t('fv_'+fe)}</p></div>`;
+ // colouring, recorder, mic
+ $('tCol').textContent=t('col'); $('colClear').textContent=t('colClear'); drawColour();
+ $('tRec').textContent=t('rec'); $('recD').textContent=t('recD'); if(!mediaRec) $('recBtn').textContent=t('recStart');
+ $('micBtn').hidden=!SR; if(!recog) $('micBtn').textContent='🎤 '+t('mic');
  if(!$('lbox').hidden && LB) drawLB();
 }
+function easter(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }
+function festNow(){ const F=CHURCH.festival||{}, mode=F.mode||'auto'; if(mode!=='auto') return mode==='none'?'':mode;
+ const n=midnight(), y=n.getFullYear(), m=n.getMonth()+1, d=n.getDate();
+ if((m===12) || (m===1 && d<=6)) return 'christmas';
+ if(m===1 && d>=13 && d<=17) return 'harvest';
+ const e=easter(y), diff=Math.round((n-e)/864e5); if(diff>=-7 && diff<=7) return 'easter';
+ return ''; }
+const FEST_ART = {
+ christmas:`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 8l4 10h10l-8 6 3 10-9-6-9 6 3-10-8-6h10z" fill="#f2a516"/><path d="M40 30l18 30H22z" fill="#2f9e55"/><path d="M40 40l22 30H18z" fill="#25834a"/><rect x="36" y="70" width="8" height="8" fill="#7a4a2a"/><circle class="tw" cx="34" cy="52" r="2.5" fill="#ffd166"/><circle class="tw" cx="47" cy="60" r="2.5" fill="#ff6b6b"/><circle class="tw" cx="40" cy="45" r="2" fill="#fff"/></svg>`,
+ easter:`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="52" r="24" fill="#ffd166"/><path d="M0 62h80v18H0z" fill="#7bb662"/><rect x="36" y="14" width="8" height="46" fill="#fff"/><rect x="26" y="24" width="28" height="8" fill="#fff"/><path d="M14 62c0-8 6-12 10-12-2 5 0 9-4 12zM66 62c0-8-6-12-10-12 2 5 0 9 4 12z" fill="#fff"/></svg>`,
+ harvest:`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="62" cy="16" r="10" fill="#ffd166"/><g stroke="#7bb662" stroke-width="4"><path d="M10 78V20"/><path d="M18 78V14"/></g><path d="M22 50h40l-4 24H26z" fill="#c97b2a"/><ellipse cx="42" cy="50" rx="21" ry="5" fill="#e09a45"/><path d="M30 46q4-10 12-4 8-8 12 4z" fill="#fff"/><g fill="#f2a516"><circle cx="34" cy="62" r="2"/><circle cx="42" cy="64" r="2"/><circle cx="50" cy="62" r="2"/></g></svg>`};
+const COLS = ['#e63946','#f4a261','#ffd166','#7bb662','#2a9d8f','#4dabf7','#1d3f8a','#9b5de5','#f6a5c0','#8d5524','#555555','#ffffff'];
+const PICS = {
+ ark:['<rect data-r="0" width="300" height="240"/>','<circle data-r="1" cx="255" cy="42" r="22"/>','<path data-r="2" d="M30 128A90 90 0 0 1 210 128H196A76 76 0 0 0 44 128Z"/>','<path data-r="3" d="M44 128A76 76 0 0 1 196 128H182A62 62 0 0 0 58 128Z"/>','<path data-r="4" d="M58 128A62 62 0 0 1 182 128H168A48 48 0 0 0 72 128Z"/>','<path data-r="5" d="M40 150H260L235 200H65Z"/>','<rect data-r="6" x="95" y="105" width="110" height="45"/>','<path data-r="7" d="M85 107L150 75L215 107Z"/>','<rect data-r="8" x="108" y="116" width="22" height="18"/>','<rect data-r="9" x="170" y="116" width="22" height="18"/>','<rect data-r="10" x="140" y="125" width="20" height="25"/>','<path data-r="11" d="M0 195Q37 180 75 195T150 195T225 195T300 195V240H0Z"/>','<path data-r="12" d="M236 92q10-10 22-4q-8 2-10 8q10 2 14 10q-14-2-26-14z"/>'],
+ manger:['<rect data-r="0" width="300" height="240"/>','<path data-r="1" d="M150 14L159 40H186L164 56L172 82L150 66L128 82L136 56L114 40H141Z"/>','<path data-r="2" d="M50 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>','<path data-r="3" d="M250 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>','<path data-r="4" d="M0 205Q150 188 300 205V240H0Z"/>','<rect data-r="5" x="75" y="124" width="150" height="80"/>','<path data-r="6" d="M58 124L150 84L242 124L232 134L150 98L68 134Z"/>','<path data-r="7" d="M108 178H192L180 204H120Z"/>','<ellipse data-r="8" cx="152" cy="170" rx="24" ry="11"/>','<circle data-r="9" cx="126" cy="166" r="9"/>'],
+ fish:['<rect data-r="0" width="300" height="240"/>','<circle data-r="1" cx="48" cy="46" r="20"/>','<path data-r="2" d="M0 108Q75 92 150 108T300 108V240H0Z"/>','<path data-r="3" d="M232 150L282 118L272 160L286 198L232 172Z"/>','<path data-r="4" d="M48 160Q58 112 150 114Q228 118 240 160Q230 206 140 206Q68 206 48 160Z"/>','<path data-r="5" d="M70 176Q140 200 222 172Q204 200 140 202Q90 202 70 176Z"/>','<circle data-r="6" cx="96" cy="146" r="7"/>','<path data-r="7" d="M150 113Q140 80 120 74Q145 84 150 95Q155 84 180 74Q160 80 150 113Z"/>','<path data-r="8" d="M190 222q12-10 24 0q-12 10-24 0zM214 222l9-7v14z"/>']
+};
+let colPic='ark', colCol=COLS[0];
+function drawColour(){
+ const fills = (U.colour||{})[colPic]||{};
+ $('colPick').innerHTML = Object.keys(PICS).map(k=>`<button class="chip" data-cpic="${k}" aria-pressed="${k===colPic}">${t('c_'+k)}</button>`).join('');
+ $('colArt').innerHTML = `<svg viewBox="0 0 300 240" role="img" aria-label="${esc(t('c_'+colPic))}">${PICS[colPic].map(x=>x.replace(/data-r="(\d+)"/,(m,i)=>`${m} fill="${fills[i]||'#ffffff'}"`)).join('')}</svg>`;
+ $('pal').innerHTML = COLS.map(c=>`<button data-ccol="${c}" aria-pressed="${c===colCol}" style="background:${c}" aria-label="${c}"></button>`).join('');
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog=null;
+/* "My song" recorder: keeps up to 10 recordings in this phone's storage (IndexedDB). */
+const songDB = () => new Promise((res,rej)=>{ try{ const r=indexedDB.open('csi-songs',1); r.onupgradeneeded=()=>r.result.createObjectStore('s',{keyPath:'id'}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } });
+const songTx = async (mode,fn) => { const db=await songDB(); return new Promise((res,rej)=>{ const tx=db.transaction('s',mode), st=tx.objectStore('s'), out=fn(st); tx.oncomplete=()=>res(out&&out.result); tx.onerror=()=>rej(tx.error); }); };
+let mediaRec=null, recT0=0, recTimer=null, songURLs=[];
+async function drawSongs(){ let list=[]; try{ list=(await songTx('readonly',st=>st.getAll()))||[]; }catch(e){}
+ songURLs.forEach(u=>URL.revokeObjectURL(u)); songURLs=[];
+ $('mySongs').innerHTML = list.sort((a,b)=>b.id-a.id).map(x=>{ const u=URL.createObjectURL(x.blob); songURLs.push(u); const d=new Date(x.id);
+  return `<div class="pr"><b>${fmtDate(d)}, ${fmtTime(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))}</b><audio controls src="${u}"></audio><div class="acts" style="margin-top:6px"><a class="btn sm" href="${u}" download="my-song-${x.id}.${x.ext}">${t('recSave')}</a><button class="btn sm" data-sdel="${x.id}">${t('recDel')}</button></div></div>`; }).join(''); }
 let LB = null;
 function drawLB(){ const list=LISTS[LB.name]||[]; $('lbTrack').innerHTML = list.map(s=>`<div class="slide">${s.media}<h3>${esc(s.title)}</h3>${s.text?`<p>${esc(s.text)}</p>`:''}${s.rx?`<div class="rx">${rxHTML(s.rx)}</div>`:''}</div>`).join(''); const many=list.length>1; $('lbP').hidden=!many; $('lbN').hidden=!many; }
 function openLB(name,i){ LB={name}; drawLB(); $('lbox').hidden=false; document.body.style.overflow='hidden'; const tr=$('lbTrack'); requestAnimationFrame(()=>{ tr.scrollLeft = i*tr.clientWidth; }); $('lbX').focus(); }
@@ -883,6 +956,32 @@ function show(){
 const setL = x => { L=x; save('lang',x?'ta':'en'); render(); };
 $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
 $('lbX').onclick = closeLB;
+$('colArt').addEventListener('click',e=>{ const r=e.target.closest('[data-r]'); if(!r) return; U.colour=U.colour||{}; (U.colour[colPic]=U.colour[colPic]||{})[r.dataset.r]=colCol; r.setAttribute('fill',colCol); persist(); });
+$('colClear').onclick = ()=>{ if(U.colour) delete U.colour[colPic]; persist(); drawColour(); };
+$('recBtn').onclick = async ()=>{
+ if(mediaRec){ mediaRec.stop(); return; }
+ if(!navigator.mediaDevices||!window.MediaRecorder){ $('recMsg').textContent=t('recNo'); return; }
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true}), chunks=[];
+  mediaRec=new MediaRecorder(stream); mediaRec.ondataavailable=e=>chunks.push(e.data);
+  mediaRec.onstop=async ()=>{ stream.getTracks().forEach(x=>x.stop()); clearInterval(recTimer); $('recBox').classList.remove('recording');
+   const type=mediaRec.mimeType||'audio/webm', blob=new Blob(chunks,{type}), ext=/mp4|aac/.test(type)?'m4a':'webm'; mediaRec=null; $('recBtn').textContent=t('recStart');
+   try{ await songTx('readwrite',st=>st.put({id:Date.now(),blob,ext})); const all=(await songTx('readonly',st=>st.getAll()))||[]; all.sort((a,b)=>a.id-b.id).slice(0,Math.max(0,all.length-10)).forEach(x=>songTx('readwrite',st=>st.delete(x.id))); }catch(e){}
+   drawSongs(); };
+  mediaRec.start(); recT0=Date.now(); $('recBox').classList.add('recording'); $('recBtn').textContent=t('recStop'); $('recMsg').textContent='';
+  recTimer=setInterval(()=>{ const s=Math.floor((Date.now()-recT0)/1000); $('recTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); if(s>=600) mediaRec&&mediaRec.stop(); },500);
+ }catch(e){ mediaRec=null; $('recMsg').textContent=t('recNo'); }
+};
+$('micBtn').onclick = ()=>{
+ if(recog){ recog.stop(); return; }
+ recog=new SR(); recog.lang=L?'ta-IN':'en-IN'; recog.interimResults=false; recog.continuous=true;
+ const base=$('prText').value;
+ recog.onresult=e=>{ let txt=''; for(const r of e.results) txt+=r[0].transcript+' '; $('prText').value=(base?base+' ':'')+txt.trim(); };
+ recog.onerror=()=>{ $('micMsg').textContent=t('micErr'); };
+ recog.onend=()=>{ recog=null; $('micBtn').classList.remove('on'); $('micBtn').textContent='🎤 '+t('mic'); };
+ try{ recog.start(); $('micBtn').classList.add('on'); $('micBtn').textContent=t('micOn'); $('micMsg').textContent=''; }catch(e){ recog=null; $('micMsg').textContent=t('micErr'); }
+};
+drawSongs();
 $('lbP').onclick = ()=>$('lbTrack').scrollBy({left:-$('lbTrack').clientWidth,behavior:'smooth'});
 $('lbN').onclick = ()=>$('lbTrack').scrollBy({left:$('lbTrack').clientWidth,behavior:'smooth'});
 addEventListener('keydown',e=>{ if($('lbox').hidden) return; if(e.key==='Escape') closeLB(); if(e.key==='ArrowRight') $('lbN').click(); if(e.key==='ArrowLeft') $('lbP').click(); });
@@ -898,6 +997,9 @@ document.addEventListener('click', async e=>{
  const b = e.target.closest('button'); if(!b) return;
  const d = b.dataset;
  if(d.open!==undefined){ openLB(d.open,+d.i); return; }
+ if(d.cpic){ colPic=d.cpic; drawColour(); return; }
+ if(d.ccol){ colCol=d.ccol; drawColour(); return; }
+ if(d.sdel){ songTx('readwrite',st=>st.delete(+d.sdel)).then(drawSongs).catch(()=>{}); return; }
  if(d.rx){ const k=d.rx; U.rx[k]=!U.rx[k]; if(LIVE) bump('rx.'+k,U.rx[k]); persist(); document.querySelectorAll('[data-rx]').forEach(x=>{ if(x.dataset.rx===k){ x.setAttribute('aria-pressed',!!U.rx[k]); x.querySelector('span').textContent=rxN(k); } }); return; }
  if(d.sec){ sec=d.sec; editIdx=null; drawSec(); return; }
  if(d.ed!==undefined){ editIdx=+d.ed; drawSec(); return; }

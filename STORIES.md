@@ -6,21 +6,22 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 ## Look and feel
 - ✅ As a member, I want playful, easy-to-read Tamil and English headings (Baloo Thambi 2), so the app feels warm and friendly.
 - ✅ As a member, I want to tap a photo, event or story and see it full screen, then swipe to the next one, so I can enjoy church moments properly.
-- ⏳ As a member, I want festival themes for Christmas and Easter, so the app feels like the season.
+- ✅ As a member, I want festival themes for Christmas, Easter and Pongal that switch on by date, so the app feels like the season.
+- ✅ As an admin, I want to switch the festival theme on or off and write our own greeting.
 - ✅ As a member who prefers less motion, I want animations to switch off when my phone asks for reduced motion.
 
 ## Kids
 - ✅ As a child, I want to earn stars for right quiz answers and for learning the memory verse, so I keep coming back.
 - ✅ As a child, I want badges (Little Lamb, Bright Star, Bible Explorer, Faithful Friend) when I collect enough stars.
 - ✅ As a child, I want a friendly lamb mascot that cheers me on, and confetti when I do well in the quiz.
-- ⏳ As a child, I want colouring pages of Bible stories that I can colour on the phone.
-- ⏳ As a choir child, I want to record myself singing ("My song") to practise.
+- ✅ As a child, I want colouring pages of Bible stories (Noah's ark, Baby Jesus, Jonah) that I can colour on the phone, and they stay coloured.
+- ✅ As a choir member, I want to record myself singing ("My song"), listen back and save it, so I can practise.
 
 ## Elders
 - ✅ As an elderly member, I want a simple mode with big text and only four big buttons (Today's verse, Prayer, Events, Call church).
 - ✅ As an elderly member, I want one tap to call the church or presbyter.
 - ✅ As an elderly member, I want verses and notices read aloud in Tamil.
-- ⏳ As an elderly member, I want to record a prayer request by voice instead of typing.
+- ✅ As an elderly member, I want to speak my prayer request in Tamil or English and have it typed for me.
 
 ## Women's Fellowship
 - ✅ As a fellowship member, I want our own page with meeting times, our about text and who does which role.
