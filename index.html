@@ -181,6 +181,21 @@ textarea{min-height:90px}
 .eye svg{width:22px;height:22px}
 .eye[aria-pressed=true] .slash{display:none}
 .eye:focus-visible{outline:3px solid var(--gold)}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#1f7a3a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:80;box-shadow:0 8px 24px #0004;width:max-content;max-width:min(92vw,480px);display:flex;gap:10px;align-items:center;transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#b3261e}.toast.info{background:#3b3337}
+@media(min-width:701px){.toast{bottom:28px}}
+.admtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.admtiles button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-weight:600;min-height:92px;position:relative}
+.admtiles button span{font-weight:400;font-size:14px;color:var(--mute);line-height:1.35}
+.admtiles svg{width:26px;height:26px;color:var(--red2)}
+.admtiles b.n{position:absolute;top:10px;inset-inline-end:10px;background:var(--red);color:#fff;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.admback{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--red2);min-height:44px;margin-bottom:6px}
+.stepbar{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;color:var(--mute)}
+.stepbar i{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden;font-style:normal}
+.stepbar i b{display:block;height:100%;background:var(--gold)}
+.stepnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.step[hidden]{display:none!important}
 @media(max-width:700px){
  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--red);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9;gap:0}
  .tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;border-radius:10px;flex:1;text-align:center;min-height:52px;justify-content:center}
@@ -350,26 +365,23 @@ textarea{min-height:90px}
   <h2 id="tAdmin"></h2>
   <div class="card" id="lockCard" style="margin-top:0"><form id="pinForm" class="row" style="display:flex;margin:0"><label style="flex:1 1 180px"><span id="lPin"></span><span class="pwbox"><input id="pin" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button type="button" class="eye" id="pinEye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></span></label><button class="btn fill" id="pinGo"></button></form><p class="note" id="pinNote"></p></div>
   <div id="adminBody" hidden>
-   <p class="banner" id="adminHow"></p>
-   <div class="card"><h3 id="tACh"></h3><form id="aCh">
-    <div class="f2"><label>Church name (English)<input id="chNameEn" required></label><label>ஆலயப் பெயர் (தமிழ்)<input id="chNameTa"></label></div>
-    <div class="f2"><label>Place (English)<input id="chPlaceEn" required></label><label>ஊர் (தமிழ்)<input id="chPlaceTa"></label></div>
-    <div class="f2"><label>Address (English)<input id="chAddrEn"></label><label>முகவரி (தமிழ்)<input id="chAddrTa"></label></div>
-    <div class="f2"><label>Presbyter (English)<input id="chPasEn"></label><label>சபைக் குரு (தமிழ்)<input id="chPasTa"></label></div>
-    <div class="f2"><label>Diocese (English)<input id="chDioEn"></label><label>திருமண்டலம் (தமிழ்)<input id="chDioTa"></label></div>
-    <div class="f2"><label><span id="lChPh"></span><input id="chPhone" type="tel"></label><label><span id="lChEm"></span><input id="chEmail" type="email"></label></div>
-    <label><span id="lChMap"></span><input id="chMap"></label>
-    <h3 id="tASvc" style="margin-top:8px"></h3><div id="aSvc" style="display:grid;gap:10px"></div>
-    <div class="acts"><button type="button" class="btn sm" id="svcAdd"></button></div>
+   <button class="admback" id="admBack" hidden></button>
+   <div id="admMenu"><p class="banner" id="adminHow"></p><div class="admtiles" id="admTiles"></div></div>
+   <div class="card" data-pane="church" style="margin-top:0"><h3 id="tACh"></h3><form id="aCh" class="steps">
+    <div class="step f2"><label>Church name (English)<input id="chNameEn" required></label><label>ஆலயப் பெயர் (தமிழ்)<input id="chNameTa"></label><label>Place (English)<input id="chPlaceEn" required></label><label>ஊர் (தமிழ்)<input id="chPlaceTa"></label></div>
+    <div class="step f2"><label>Address (English)<input id="chAddrEn"></label><label>முகவரி (தமிழ்)<input id="chAddrTa"></label><label>Presbyter (English)<input id="chPasEn"></label><label>சபைக் குரு (தமிழ்)<input id="chPasTa"></label></div>
+    <div class="step f2"><label>Diocese (English)<input id="chDioEn"></label><label>திருமண்டலம் (தமிழ்)<input id="chDioTa"></label><label><span id="lChPh"></span><input id="chPhone" type="tel"></label><label><span id="lChEm"></span><input id="chEmail" type="email"></label><label style="grid-column:1/-1"><span id="lChMap"></span><input id="chMap"></label></div>
+    <div class="step"><h3 id="tASvc" style="margin-bottom:8px"></h3><div id="aSvc" style="display:grid;gap:10px"></div><div class="acts"><button type="button" class="btn sm" id="svcAdd"></button></div></div>
     <button class="btn fill" id="aChGo"></button></form></div>
-   <div class="card" id="sendCard"><h3 id="tSend"></h3><form id="sendForm"><label><span id="lSendT"></span><input id="sendT" maxlength="60" required></label><label><span id="lSendB"></span><textarea id="sendB" maxlength="200" required></textarea></label><label><span id="lSendL"></span><select id="sendL"></select></label><button class="btn fill" id="sendGo"></button></form><p class="note" id="sendMsg"></p></div>
-   <div class="card"><h3 id="tPend"></h3><div id="pend"></div></div>
-   <div class="card"><h3 id="tMan"></h3><p class="d" id="manN" style="margin:0 0 10px"></p><div class="chips" id="secChips"></div><div id="secBody" style="margin-top:14px"></div></div>
-   <div class="card"><h3 id="tAReg"></h3><div id="aReg"></div><div class="row"><button class="btn sm" id="aReset"></button></div></div>
-   <p class="note" id="aMsg"></p>
+   <div class="card" id="sendCard" data-pane="send" style="margin-top:0"><h3 id="tSend"></h3><form id="sendForm"><label><span id="lSendT"></span><input id="sendT" maxlength="60" required></label><label><span id="lSendB"></span><textarea id="sendB" maxlength="200" required></textarea></label><label><span id="lSendL"></span><select id="sendL"></select></label><button class="btn fill" id="sendGo"></button></form><p class="note" id="sendMsg"></p></div>
+   <div class="card" data-pane="pend" style="margin-top:0"><h3 id="tPend"></h3><div id="pend"></div></div>
+   <div class="card" data-pane="content" style="margin-top:0"><h3 id="tMan"></h3><p class="d" id="manN" style="margin:0 0 10px"></p><div class="chips" id="secChips"></div><div id="secBody" style="margin-top:14px"></div></div>
+   <div class="card" data-pane="regs" style="margin-top:0"><h3 id="tAReg"></h3><div id="aReg"></div><div class="row"><button class="btn sm" id="aReset"></button></div></div>
+   <p class="note" id="aMsg" hidden></p>
   </div>
  </section>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="lbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view"><div id="lbTrack"></div><div class="lbBar"><button class="lbBtn" id="lbX" aria-label="Close">✕</button></div><div class="lbNav"><button class="lbBtn" id="lbP" aria-label="Previous">‹</button><button class="lbBtn" id="lbN" aria-label="Next">›</button></div></div>
 <script>
 {
@@ -545,6 +557,9 @@ const T = {
  rec:['My song – practice recorder','என் பாடல் – பயிற்சிப் பதிவு'],recD:['Record yourself singing, listen back and practise. Recordings stay on this phone only.','நீங்கள் பாடுவதைப் பதிவு செய்து கேட்டுப் பயிற்சி செய்யுங்கள். பதிவுகள் இந்த போனில் மட்டும்.'],recStart:['Start recording','பதிவைத் தொடங்கு'],recStop:['Stop','நிறுத்து'],recNo:['Recording is not available here. Open the app in Chrome or Safari and allow the microphone.','இங்கு பதிவு செய்ய முடியாது. Chrome அல்லது Safari-ல் திறந்து மைக்கை அனுமதிக்கவும்.'],recDel:['Delete','நீக்கு'],recSave:['Save to phone','போனில் சேமி'],
  mic:['Speak instead of typing','தட்டச்சுக்குப் பதில் பேசுங்கள்'],micOn:['Listening… tap to stop','கேட்கிறது… நிறுத்த தொடவும்'],micErr:['Could not hear. Check microphone permission.','கேட்க முடியவில்லை. மைக் அனுமதியைச் சரிபார்க்கவும்.'],
  fm_auto:['Automatic by date','தேதிப்படி தானாக'],fm_none:['No theme','தீம் இல்லை'],fm_christmas:['Christmas','கிறிஸ்துமஸ்'],fm_easter:['Easter','ஈஸ்டர்'],fm_harvest:['Pongal / harvest','பொங்கல் / அறுவடை'],
+ admMenu:['Admin menu','நிர்வாக மெனு'],back:['Back','பின்'],next:['Next','அடுத்து'],stepOf:['Step %d of %n','படி %d / %n'],
+ a_church:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],a_send:['Send a notification','அறிவிப்பு அனுப்பு'],a_pend:['Approve prayer requests','ஜெப விண்ணப்பங்களை அனுமதி'],a_regs:['VBS registrations','VBS பதிவுகள்'],
+ g_news:['Notices and bulletin','அறிவிப்புகள், வார அறிக்கை'],g_events:['Events','நிகழ்வுகள்'],g_media:['Stories and photos','கதைகள், படங்கள்'],g_people:['Birthdays and prayers','பிறந்தநாள், ஜெபங்கள்'],g_kidsA:['Kids and VBS','சிறுவர், VBS'],g_choir:['Choir and sermons','பாடகர் குழு, பிரசங்கங்கள்'],g_womenA:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_dramaA:['Drama corner','நாடகப் பகுதி'],g_more:['Verses and festival theme','வசனங்கள், பண்டிகை தீம்'],
  pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
  aReg:['VBS registrations (admins only)','VBS பதிவுகள் (நிர்வாகிகளுக்கு மட்டும்)'],noReg:['None yet.','இதுவரை இல்லை.'],reset:['Clear my preview data','முன்னோட்டத் தரவை அழி'],saved:['Saved. Check the app.','சேமிக்கப்பட்டது.'],full:['Phone storage is full; try a smaller photo.','சேமிப்பு நிரம்பியது; சிறிய படம் முயற்சிக்கவும்.'],
  days:[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி']],
@@ -769,7 +784,7 @@ function render(){
  $('tAdmin').textContent = t('adh'); $('lPin').textContent = t('pin'); $('pinGo').textContent = t('pinGo'); $('pinNote').textContent = t(LIVE?'pinLive':'pinN'); $('lPin').textContent = t(LIVE?'pwd':'pin'); $('aReset').hidden = LIVE; $('pin').inputMode = LIVE ? 'text' : 'numeric'; $('adminHow').textContent = t('adminHow');
  $('lockCard').hidden = admin; $('adminBody').hidden = !admin;
  $('tPend').textContent = t('pend'); $('tMan').textContent = t('man'); $('manN').textContent = t('manN');
- if(admin){ drawPend(); drawSec(); }
+ if(admin){ drawAdmin(); drawPend(); drawSec(); }
  $('tACh').textContent = t('aCh'); $('tASvc').textContent = t('aSvc'); $('svcAdd').textContent = t('svcAdd'); $('aChGo').textContent = t('chSave'); $('lChPh').textContent = t('chPh'); $('lChEm').textContent = t('chEm'); $('lChMap').textContent = t('chMap');
  if(admin) drawSvc();
  $('tAReg').textContent = t('aReg'); $('aReset').textContent = t('reset');
@@ -830,15 +845,49 @@ function fieldHTML(f,j,v){
   : `<input type="${f.ty==='num'?'number':f.ty==='url'?'url':['date','time'].includes(f.ty)?f.ty:'text'}" ${n} value="${val}">`;
  return `<label${f.ty==='area'?' style="grid-column:1/-1"':''}>${esc(f.l[L])}${inp}</label>`;
 }
-const formHTML = (S,it,idx) => `<form class="edf" data-idx="${idx}" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)"><div class="f2">${S.f.map((f,j)=>fieldHTML(f,j,it?getP(it,f.k):'')).join('')}</div><div class="acts"><button class="btn fill sm">${t('saveB')}</button>${S.single?'':`<button type="button" class="btn sm" data-cancel="1">${t('cancel')}</button>`}</div></form>`;
+const formHTML = (S,it,idx) => { const groups=[]; let cur=[], w=0;
+ S.f.forEach((f,j)=>{ const sz=f.ty==='area'?2:1; if(cur.length && w+sz>4){ groups.push(cur); cur=[]; w=0; } cur.push(fieldHTML(f,j,it?getP(it,f.k):'')); w+=sz; });
+ if(cur.length) groups.push(cur);
+ return `<form class="edf steps" data-idx="${idx}" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)">${groups.map(g=>`<div class="step f2">${g.join('')}</div>`).join('')}<button class="btn fill">${t('saveB')}</button>${S.single?'':`<button type="button" class="btn" data-cancel="1">${t('cancel')}</button>`}</form>`; };
+/* Splits a form's .step blocks into Back / Next screens; the Save button shows on the last one. */
+function initSteps(form){
+ const steps=[...form.querySelectorAll(':scope > .step')], save=form.querySelector(':scope > button:not([type=button])'), cancel=form.querySelector(':scope > [data-cancel]');
+ if(steps.length<2){ const nav=document.createElement('div'); nav.className='stepnav'; if(save) nav.append(save); if(cancel) nav.append(cancel); form.append(nav); return; }
+ let i=+(form.dataset.step||0);
+ const bar=document.createElement('div'); bar.className='stepbar'; form.prepend(bar);
+ const nav=document.createElement('div'); nav.className='stepnav'; form.append(nav);
+ const bk=document.createElement('button'); bk.type='button'; bk.className='btn'; const nx=document.createElement('button'); nx.type='button'; nx.className='btn fill';
+ nav.append(bk,nx); if(save) nav.append(save); if(cancel) nav.append(cancel);
+ const show=()=>{ steps.forEach((s,k)=>s.hidden=k!==i); bar.innerHTML=`<span>${fill(t('stepOf'),{d:i+1,n:steps.length})}</span><i><b style="width:${(i+1)/steps.length*100}%"></b></i>`; bk.textContent='‹ '+t('back'); nx.textContent=t('next')+' ›'; bk.hidden=i===0; nx.hidden=i===steps.length-1; if(save) save.hidden=i!==steps.length-1; form.dataset.step=i; };
+ bk.onclick=()=>{ i=Math.max(0,i-1); show(); };
+ nx.onclick=()=>{ const bad=[...steps[i].querySelectorAll('input,select,textarea')].find(x=>!x.checkValidity()); if(bad){ bad.reportValidity(); return; } i=Math.min(steps.length-1,i+1); show(); const top=form.getBoundingClientRect().top; if(top<0) form.scrollIntoView({block:'start'}); };
+ show();
+}
+let toastT=null;
+function toast(msg,kind){ const el=$('toast'); el.className='toast '+(kind||'ok'); el.textContent=(kind==='err'?'⚠ ':kind==='info'?'':'✓ ')+msg; void el.offsetWidth; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),kind==='info'?6000:3000); }
+const amsg = (msg,kind) => { $('aMsg').textContent=msg; toast(msg,kind); };
+const AGROUPS = [['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['stories','photos'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_more',['verses','festival'],'verse']];
+let admPane='menu';
+function drawAdmin(){
+ const pendN = LIVE ? ((ADMIN&&ADMIN.pending)||[]).length : U.prayers.length, regN = LIVE ? ((ADMIN&&ADMIN.regs)||[]).length : U.regs.length;
+ const tile=(id,ic,l,n)=>`<button data-apane="${id}">${icon(ic)}${esc(l)}${n?`<b class="n">${n}</b>`:''}</button>`;
+ $('admTiles').innerHTML = tile('church','contact',t('a_church')) + tile('send','bulletin',t('a_send')) + tile('pend','prayer',t('a_pend'),pendN) + AGROUPS.map(g=>tile('g:'+g[0],g[2],t(g[0]))).join('') + tile('regs','vbs',t('a_regs'),regN);
+ const grp = admPane.startsWith('g:') ? AGROUPS.find(g=>g[0]===admPane.slice(2)) : null;
+ $('admMenu').hidden = admPane!=='menu'; $('admBack').hidden = admPane==='menu'; $('admBack').textContent='‹ '+t('admMenu');
+ document.querySelectorAll('#adminBody [data-pane]').forEach(el=>el.hidden = !(el.dataset.pane===admPane || (grp && el.dataset.pane==='content')));
+ if(grp){ $('tMan').textContent=t(grp[0]); $('manN').hidden=true; if(!grp[1].includes(sec)) sec=grp[1][0]; }
+}
 function drawSec(){
  const S = SEC.find(x=>x.id===sec);
- $('secChips').innerHTML = SEC.map(x=>`<button class="chip" data-sec="${x.id}" aria-pressed="${x.id===sec}">${x.l[L]}</button>`).join('');
- if(S.single){ $('secBody').innerHTML = formHTML(S,getP(CHURCH,S.path),'s'); return; }
+ const grp = admPane.startsWith('g:') ? AGROUPS.find(g=>g[0]===admPane.slice(2)) : null, shown = grp ? SEC.filter(x=>grp[1].includes(x.id)) : SEC;
+ $('secChips').hidden = shown.length<2;
+ $('secChips').innerHTML = shown.map(x=>`<button class="chip" data-sec="${x.id}" aria-pressed="${x.id===sec}">${x.l[L]}</button>`).join('');
+ if(S.single){ $('secBody').innerHTML = formHTML(S,getP(CHURCH,S.path),'s'); $('secBody').querySelectorAll('form.steps').forEach(initSteps); return; }
  const arr = getP(CHURCH,S.path)||[];
  const sum = it => { const img=S.f.find(f=>f.ty==='img'); return (img&&getP(it,img.k)?`<img src="${esc(getP(it,img.k))}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline-end:8px">`:'') + S.f.filter(f=>!['img','area'].includes(f.ty)).slice(0,3).map(f=>fmtVal(f,getP(it,f.k))).filter(Boolean).join(' · '); };
  $('secBody').innerHTML = `<div class="acts" style="margin:0 0 6px"><button class="btn sm fill" data-ed="-1">${t('addNew')}</button></div>` + (editIdx===-1?formHTML(S,null,-1):'') +
   (arr.length ? arr.map((it,i)=>`<div class="wish"><div>${sum(it)||esc(String(it[0]||''))}${tag(it)}</div><div class="acts" style="margin:0;flex:none"><button class="btn sm" data-ed="${i}">${t('edit')}</button><button class="btn sm" data-rm="${i}">${t('svcDel')}</button></div></div>${editIdx===i?formHTML(S,it,i):''}`).join('') : `<p class="d">${t('empty')}</p>`);
+ $('secBody').querySelectorAll('form.steps').forEach(initSteps);
 }
 function drawPend(){
  const PEND = LIVE ? (ADMIN&&ADMIN.pending)||[] : U.prayers;
@@ -849,7 +898,7 @@ function commit(path){
  for(let i=1;i<parts.length;i++){ const pp=parts.slice(0,i).join('.'), o=getP(CHURCH,pp); if(o&&o.sample){ o.sample=false; U.over[pp+'.sample']=false; } }
  U.over[path]=clone(getP(CHURCH,path));
  if(LIVE){ const keys=Object.keys(U.over).filter(k=>k===path||(k.endsWith('.sample')&&path.startsWith(k.slice(0,-7))));
-  $('aMsg').textContent=t('saving'); Promise.all(keys.map(k=>post({action:'save',key:ADMINKEY,path:k,value:U.over[k]}))).then(rs=>{ $('aMsg').textContent = rs.every(r=>r.ok)?t('savedAll'):t('saveErr')+' '+(rs.find(r=>!r.ok).error||''); }); }
+  amsg(t('saving'),'info'); Promise.all(keys.map(k=>post({action:'save',key:ADMINKEY,path:k,value:U.over[k]}))).then(rs=>{ rs.every(r=>r.ok)?amsg(t('savedAll')):amsg(t('saveErr')+' '+(rs.find(r=>!r.ok).error||''),'err'); }); }
  return persist();
 }
 const readImg = f => new Promise(res=>{ const img=new Image(), url=URL.createObjectURL(f); img.onload=()=>{ const k=Math.min(1,900/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',.75)); }; img.onerror=()=>res(''); img.src=url; });
@@ -859,7 +908,7 @@ document.addEventListener('submit', async e=>{
  const old = idx==='s' ? getP(CHURCH,S.path) : +idx>=0 ? arr[+idx] : null;
  const it = old ? clone(old) : (typeof S.f[0].k==='number' ? [] : {id:'a'+Date.now()});
  for(let j=0;j<S.f.length;j++){ const f=S.f[j], el=fm.elements['f'+j]; let v;
-  if(f.ty==='img'){ if(!el.files[0]) continue; v=await readImg(el.files[0]); if(LIVE){ $('aMsg').textContent=t('saving'); const r=await post({action:'upload',key:ADMINKEY,data:v,name:el.files[0].name}); if(!r.ok){ $('aMsg').textContent=t('saveErr')+' '+(r.error||''); return; } v=r.url; } }
+  if(f.ty==='img'){ if(!el.files[0]) continue; v=await readImg(el.files[0]); if(LIVE){ amsg(t('saving'),'info'); const r=await post({action:'upload',key:ADMINKEY,data:v,name:el.files[0].name}); if(!r.ok){ amsg(t('saveErr')+' '+(r.error||''),'err'); return; } v=r.url; } }
   else if(['num','day','seln'].includes(f.ty)) v=Number(el.value);
   else if(f.ty==='md') v=el.value.slice(5);
   else v=el.value.trim();
@@ -1003,6 +1052,7 @@ $('ntSpeak').onclick = e=>speak(e.currentTarget,[...document.querySelectorAll('#
 document.addEventListener('click', async e=>{
  const b = e.target.closest('button'); if(!b) return;
  const d = b.dataset;
+ if(d.apane){ admPane=d.apane; editIdx=null; drawAdmin(); drawSec(); scrollTo(0,0); return; }
  if(d.open!==undefined){ openLB(d.open,+d.i); return; }
  if(d.cpic){ colPic=d.cpic; drawColour(); return; }
  if(d.ccol){ colCol=d.ccol; drawColour(); return; }
@@ -1035,14 +1085,16 @@ $('pinForm').onsubmit = e=>{ e.preventDefault(); const pw=$('pin').value;
  $('pinNote').textContent=t('saving');
  fetch(API+'?key='+encodeURIComponent(pw)).then(r=>r.json()).then(d=>{ if(d.admin){ ADMINKEY=pw; save('adminKey',pw); admin=true; ADMIN=d; const pub={...d}; delete pub.pending; delete pub.regs; useServer(pub); fillChurchForm(); render(); } else $('pinNote').textContent=t('pinBad'); }).catch(()=>$('pinNote').textContent=t('saveErr')); };
 $('pin').value = ADMINKEY;
-const done = ok => { if(!LIVE) $('aMsg').textContent = ok?t('saved'):t('full'); };
+const done = ok => { if(!LIVE) amsg(ok?t('saved'):t('full'),ok?'ok':'err'); };
 $('aReset').onclick = ()=>{ Object.assign(U,EMPTY()); persist(); applyChurch(); fillChurchForm(); render(); };
 $('svcAdd').onclick = ()=>{ readSvc(); svcDraft.push({d:0,t:'08:00',en:'',ta:''}); drawSvc(); };
+$('admBack').onclick = ()=>{ admPane='menu'; editIdx=null; drawAdmin(); scrollTo(0,0); };
+initSteps($('aCh'));
 $('aCh').onsubmit = e=>{ e.preventDefault(); readSvc(); const v=id=>$(id).value.trim(), two=(a,b)=>({en:v(a),ta:v(b)||v(a)});
  U.church = {name:two('chNameEn','chNameTa'),place:two('chPlaceEn','chPlaceTa'),address:two('chAddrEn','chAddrTa'),pastor:two('chPasEn','chPasTa'),diocese:two('chDioEn','chDioTa'),phone:{v:v('chPhone')},email:{v:v('chEmail')},mapQuery:v('chMap')||(v('chNameEn')+' '+v('chPlaceEn'))};
  U.services = svcDraft.filter(s=>s.en&&s.t).sort((a,b)=>a.d-b.d||(a.t<b.t?-1:1)).map(s=>({...s,ta:s.ta||s.en}));
  const ok=persist(); applyChurch(); fillChurchForm(); render(); done(ok);
- if(LIVE){ $('aMsg').textContent=t('saving'); Promise.all([post({action:'save',key:ADMINKEY,path:'church',value:U.church}),post({action:'save',key:ADMINKEY,path:'services',value:U.services})]).then(rs=>$('aMsg').textContent=rs.every(r=>r.ok)?t('savedAll'):t('saveErr')); } };
+ if(LIVE){ amsg(t('saving'),'info'); Promise.all([post({action:'save',key:ADMINKEY,path:'church',value:U.church}),post({action:'save',key:ADMINKEY,path:'services',value:U.services})]).then(rs=>rs.every(r=>r.ok)?amsg(t('savedAll')):amsg(t('saveErr'),'err')); } };
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 let deferred=null;
 $('notiBtn').onclick = async ()=>{
@@ -1061,7 +1113,7 @@ $('notiBtn').onclick = async ()=>{
 };
 $('sendForm').onsubmit = async e=>{ e.preventDefault(); if(!LIVE){ $('sendMsg').textContent=t('sendOff'); return; }
  $('sendMsg').textContent=t('saving'); const r = await post({action:'notify',key:ADMINKEY,title:$('sendT').value.trim(),body:$('sendB').value.trim(),link:'./#'+$('sendL').value});
- $('sendMsg').textContent = r.ok ? fill(t('sendDone'),{d:r.sent}) : t('saveErr')+' '+(r.error||''); if(r.ok) e.target.reset(); };
+ $('sendMsg').textContent = r.ok ? fill(t('sendDone'),{d:r.sent}) : t('saveErr')+' '+(r.error||''); amsg($('sendMsg').textContent, r.ok?'ok':'err'); if(r.ok) e.target.reset(); };
 addEventListener('appinstalled',()=>{ $('inst').classList.remove('on'); $('howInst').open=true; $('instMsg').textContent=t('installed'); });
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').classList.add('on')});
 $('inst').onclick = async ()=>{ if(!deferred) return; deferred.prompt(); try{await deferred.userChoice}catch(e){} deferred=null; $('inst').classList.remove('on'); };
