@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSI Church Devakottai</title>
+<meta name="theme-color" content="#8a1c2b">
+<meta name="description" content="Service timings, events, prayer, kids corner, VBS and daily Bible verse for CSI Church, Devakottai.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Catamaran:wght@600;800&family=Mukta+Malar:wght@400;600&display=swap">
+<style>
+/* VOICE: warm, reverent, plain-spoken; a village parish notice board, not a brochure.
+   IDEA: the printed Sunday bulletin handed out at the church door, in two languages.
+   PICTURE: a dawn scene of a Tamil Nadu church front with bell tower, cross and palms.
+   COLOUR and TYPE: crimson field, white paper, marigold accent; Catamaran titles, Mukta Malar text (both Tamil + Latin).
+   LAYOUT: crimson header band with picture, then one calm column of cards; bottom tab bar on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#170d10);--ink:light-dark(#22161a,#f6ecee);--mute:light-dark(#6d5a5f,#bda9ae);
+ --red:#8a1c2b;--red2:light-dark(#8a1c2b,#e0566a);--gold:#f2a516;--card:light-dark(#fbf6f6,#221418);--line:light-dark(#ecdfe1,#3a252b);
+ --sky1:light-dark(#ffcf6b,#3b1d4a);--sky2:light-dark(#f08a4b,#1f1130);--wall:light-dark(#fff8f1,#e9dccf);--wall2:light-dark(#ead8c6,#b9a796);--ground:light-dark(#6b8f3a,#2e3f22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Mukta Malar","Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+.big main{zoom:1.25}
+h1,h2,h3{font-family:Catamaran,"Mukta Malar",system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,5vw,34px);font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:600}
+a{color:var(--red2)}
+.top{background:var(--red);color:#fff;padding:14px max(4vw,16px) 0}
+.bar{display:flex;align-items:center;gap:10px;max-width:980px;margin:auto}
+.bar img{width:40px;height:40px;border-radius:10px;border:2px solid #ffffff55}
+.bar b{font-family:Catamaran,sans-serif;font-size:18px;line-height:1.15;flex:1}
+.bar small{display:block;font-weight:400;opacity:.85;font-size:14px}
+.pill{display:flex;border:2px solid #fff;border-radius:99px;overflow:hidden;flex:none}
+.pill button{all:unset;cursor:pointer;padding:8px 12px;min-height:28px;font-weight:600;font-size:15px}
+.pill button[aria-pressed=true]{background:#fff;color:var(--red)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tabs{display:flex;gap:4px;max-width:980px;margin:14px auto 0}
+.tabs a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:600;display:flex;align-items:center;gap:8px;min-height:44px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--red2)}
+.tabs svg{width:20px;height:20px;flex:none}
+main{max-width:980px;margin:auto;padding:24px max(4vw,16px)}
+section[hidden],[hidden]{display:none!important}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero svg{width:100%;height:auto;border-radius:20px;display:block}
+.hero h1{font-size:clamp(34px,6vw,50px);font-weight:800;color:var(--red2)}
+.hero .ta{font-size:18px;color:var(--mute);margin:8px 0 14px}
+.next{background:var(--red);color:#fff;border-radius:16px;padding:16px 18px;margin-top:8px}
+.next small{opacity:.85}.next strong{display:block;font-family:Catamaran,sans-serif;font-size:24px;line-height:1.2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:20px}
+.card>h3{margin-bottom:8px}
+.times{list-style:none;margin:0;padding:0}
+.times li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.times li:first-child{border-top:0}
+.times .t{font-family:Catamaran,sans-serif;font-weight:800;font-size:22px;white-space:nowrap;color:var(--red2);text-align:right}
+.d{font-size:14px;color:var(--mute)}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.cal{background:var(--red);color:#fff;border-radius:12px;text-align:center;padding:6px 0;line-height:1.1;align-self:start}
+.cal b{display:block;font-family:Catamaran,sans-serif;font-size:26px}
+.cal span{font-size:13px}
+.ev.past{opacity:.5}
+.ev p{margin:4px 0 0;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.order{counter-reset:o;list-style:none;padding:0;margin:0}
+.order li{counter-increment:o;display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.order li:first-child{border-top:0}
+.order li::before{content:counter(o);font-weight:600;color:var(--gold)}
+.order em{font-style:normal;color:var(--mute);text-align:right}
+.verse{background:var(--red);color:#fff;border-radius:20px;padding:clamp(22px,5vw,44px)}
+.verse blockquote{margin:0;font-family:Catamaran,sans-serif;font-size:clamp(22px,4.4vw,32px);line-height:1.3;font-weight:600}
+.verse cite{display:block;margin-top:16px;font-style:normal;color:var(--gold);font-weight:600;font-size:18px}
+.verse .alt{margin-top:18px;opacity:.85}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--red2);background:transparent;color:var(--red2);font:600 15px "Mukta Malar",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.fill{background:var(--red);border-color:var(--red);color:#fff}
+.btn.on{background:var(--gold);border-color:var(--gold);color:#3a2300}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.verse .btn,.vbs .btn{border-color:#fff;color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.grid2>.card{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
+.tiles a{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600;min-height:96px}
+.tiles a svg{width:28px;height:28px;color:var(--red2)}
+.tiles a span{font-weight:400;font-size:14px;color:var(--mute);line-height:1.35}
+dl{margin:0}dt{font-size:14px;color:var(--mute);margin-top:12px}dt:first-child{margin-top:0}dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.map{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.map svg{display:block;width:100%;height:auto}
+.s{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 7px;border-radius:99px;background:var(--gold);color:#3a2300;vertical-align:middle;margin-inline-start:6px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.banner{background:light-dark(#fff4dc,#3a2a10);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+.install{display:none}.install.on{display:inline-flex}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px "Mukta Malar",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:90px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.pr{padding:14px 0;border-top:1px solid var(--line)}.pr:first-child{border-top:0}
+.pr p{margin:0 0 4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gal img,.gal svg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{padding:8px 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.gal figcaption a{font-size:13px;font-weight:600;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:15px;min-height:28px}
+.chip[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.q{padding:12px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0}
+.q .chips{margin-top:8px}
+.chip.ok{background:#2e7d32;color:#fff;border-color:#2e7d32}.chip.no{background:#b3261e;color:#fff;border-color:#b3261e}
+.lb{list-style:none;margin:0;padding:0}.lb li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.lb li:first-child{border-top:0}
+.cd{font-family:Catamaran,sans-serif;font-size:clamp(40px,9vw,64px);font-weight:800;color:var(--gold);line-height:1}
+.vbs{background:linear-gradient(135deg,#1f6f8b,#2a9d8f);color:#fff;border-radius:20px;padding:clamp(20px,4vw,36px)}
+.vbs h2{margin:0 0 6px}.vbs .d{color:#e6fffb}
+.cert{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:12px}
+.cert svg{display:block;width:100%;height:auto}
+.prompt{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap;margin:8px 0}
+.wish{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.wish:first-of-type{border-top:0}
+@media(max-width:700px){
+ .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--red);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9;gap:0}
+ .tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;border-radius:10px;flex:1;text-align:center;min-height:52px;justify-content:center}
+ .top{padding-bottom:14px}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero svg{order:-1}
+}
+@media(min-width:701px){body{padding-bottom:0}}
+@media(max-width:420px){.times li{grid-template-columns:5.6em minmax(0,1fr)}.times .t{font-size:19px}.bar small{display:none}.bar b{font-size:16px}.pill button{padding:8px 9px}}
+@media(prefers-reduced-motion:no-preference){.sun{animation:rise 3s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="bar">
+  <img src="icon.svg" alt="">
+  <b id="hName">CSI Church, Devakottai<small id="hDio"></small></b>
+  <div class="pill"><button id="bBig" aria-pressed="false" title="Bigger text">A+</button></div>
+  <div class="pill" role="group" aria-label="Language">
+   <button id="bEn" aria-pressed="true">EN</button><button id="bTa" aria-pressed="false" lang="ta">தமிழ்</button>
+  </div>
+ </div>
+ <nav class="tabs" id="tabs"></nav>
+</header>
+<main>
+ <div class="banner" id="prev"></div>
+
+ <section id="home">
+  <div class="hero">
+   <div>
+    <h1 id="title">CSI Church</h1>
+    <p class="ta" id="sub"></p>
+    <div class="next" id="next"></div>
+    <p style="margin-top:14px"><button class="btn fill install" id="inst"></button></p>
+   </div>
+   <svg viewBox="0 0 600 380" role="img" aria-label="Church at dawn">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky1)"/></linearGradient>
+     <linearGradient id="tw" x1="0" x2="1"><stop offset="0" stop-color="var(--wall)"/><stop offset="1" stop-color="var(--wall2)"/></linearGradient>
+     <g id="palm"><path d="M0 0 q6 -60 -4 -120" stroke="#5a3b22" stroke-width="8" fill="none"/><g fill="#3f6b2a"><path d="M-4 -120 q-40 -10 -62 20 q34 -14 62 -20z"/><path d="M-4 -120 q40 -14 64 14 q-36 -8 -64 -14z"/><path d="M-4 -120 q-20 -34 -54 -36 q30 12 54 36z"/><path d="M-4 -120 q18 -36 52 -40 q-28 14 -52 40z"/></g></g></defs>
+    <rect width="600" height="380" fill="url(#sky)"/>
+    <circle class="sun" cx="470" cy="120" r="46" fill="#ffe6a0" opacity=".9"/>
+    <path d="M0 300 Q150 270 300 292 T600 286 V380 H0z" fill="var(--ground)"/>
+    <use href="#palm" x="70" y="318"/><use href="#palm" x="545" y="322"/>
+    <ellipse cx="300" cy="330" rx="210" ry="14" fill="#00000030"/>
+    <path d="M140 200 L300 140 L460 200 V330 H140z" fill="url(#tw)"/>
+    <path d="M128 204 L300 138 L472 204" stroke="var(--red)" stroke-width="12" fill="none" stroke-linejoin="round"/>
+    <rect x="256" y="60" width="88" height="270" fill="url(#tw)"/>
+    <path d="M248 64 L300 28 L352 64z" fill="var(--red)"/>
+    <rect x="296" y="2" width="8" height="30" fill="var(--gold)"/><rect x="287" y="10" width="26" height="7" fill="var(--gold)"/>
+    <path d="M282 120 a18 18 0 0 1 36 0 v26 h-36z" fill="#3b2a24"/>
+    <path d="M276 330 V262 a24 24 0 0 1 48 0 V330z" fill="var(--red)"/>
+    <path d="M300 238 V330" stroke="#00000040" stroke-width="2"/>
+    <g fill="#5b86b5"><path d="M176 280 V246 a14 14 0 0 1 28 0 V280z"/><path d="M216 280 V246 a14 14 0 0 1 28 0 V280z"/><path d="M356 280 V246 a14 14 0 0 1 28 0 V280z"/><path d="M396 280 V246 a14 14 0 0 1 28 0 V280z"/></g>
+    <circle cx="300" cy="196" r="20" fill="#5b86b5" stroke="var(--gold)" stroke-width="4"/>
+    <g fill="var(--gold)"><circle cx="40" cy="352" r="6"/><circle cx="60" cy="358" r="5"/><circle cx="560" cy="352" r="6"/><circle cx="530" cy="360" r="5"/></g>
+   </svg>
+  </div>
+  <div class="card" id="wishCard"></div>
+  <div class="tiles" id="homeTiles"></div>
+  <div class="card"><h2 id="tTimes"></h2><ul class="times" id="times"></ul></div>
+  <div class="card"><h3 id="tToday"></h3><p id="todayV" style="margin:0"></p><div class="row"><button class="btn sm" id="todaySpeak"></button></div></div>
+ </section>
+
+ <section id="events" hidden><h2 id="tEvents"></h2><div class="card" id="evList" style="margin-top:0"></div><p class="note" id="evNote"></p></section>
+
+ <section id="prayer" hidden>
+  <h2 id="tPrayer"></h2>
+  <div class="grid2">
+   <div class="card"><h3 id="tPrForm"></h3><form id="prForm"><label><span id="lPrName"></span><input id="prName" autocomplete="name"></label><label><span id="lPrText"></span><textarea id="prText" required></textarea></label><button class="btn fill" id="prSend"></button></form></div>
+   <div class="card" id="prList"></div>
+  </div>
+ </section>
+
+ <section id="kids" hidden>
+  <h2 id="tKids"></h2>
+  <div class="vbs" id="vbsMini"></div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3 id="tMem"></h3><p id="memV" style="margin:0"></p><div class="row"><button class="btn sm" id="memSpeak"></button></div></div>
+   <div class="card"><h3 id="tSongs"></h3><ul id="songs" style="margin:0;padding-inline-start:20px"></ul></div>
+  </div>
+  <div class="card"><h3 id="tQuiz"></h3><div id="quiz"></div><form id="qForm" class="row" style="display:flex"><input id="qName" style="flex:1 1 180px;width:auto"><button class="btn fill" id="qSave"></button></form><p class="note" id="qMsg"></p></div>
+  <div class="card"><h3 id="tLb"></h3><ul class="lb" id="lb"></ul></div>
+  <div class="tiles" id="kidTiles"></div>
+ </section>
+
+ <section id="vbs" hidden>
+  <div class="vbs" id="vbsHead"></div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3 id="tVSch"></h3><ul class="times" id="vSch"></ul></div>
+   <div class="card"><h3 id="tVGrp"></h3><dl id="vGrp"></dl><h3 id="tVSong" style="margin-top:18px"></h3><p id="vSong" style="margin:0"></p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card" style="margin:0"><h3 id="tVReg"></h3><form id="vForm"><label><span id="lVChild"></span><input id="vChild" required></label><div class="f2"><label><span id="lVAge"></span><input id="vAge" type="number" min="3" max="17" required></label><label><span id="lVPhone"></span><input id="vPhone" type="tel" required></label></div><button class="btn fill" id="vSend"></button></form><p class="note" id="vMsg"></p></div>
+   <div class="card" style="margin:0"><h3 id="tCert"></h3><form id="cForm" class="row" style="display:flex;margin:0"><input id="cName" style="flex:1 1 160px;width:auto"><button class="btn" id="cMake"></button></form><div class="cert" id="cert"></div><div class="row"><button class="btn sm" id="cDl"></button></div><p class="note" id="cNote2"></p></div>
+  </div>
+  <div class="card"><h3 id="tVPh"></h3><div class="gal" id="vGal"></div></div>
+ </section>
+
+ <section id="choir" hidden>
+  <h2 id="tChoir"></h2>
+  <div class="grid2">
+   <div class="card" style="margin:0"><h3 id="tPract"></h3><ul class="times" id="pract"></ul></div>
+   <div class="card" style="margin:0"><h3 id="tPerf"></h3><div id="perf"></div></div>
+  </div>
+  <div class="card"><h3 id="tVid"></h3><div id="vids"></div></div>
+ </section>
+
+ <section id="gallery" hidden><h2 id="tGal"></h2><div class="chips" id="galF" style="margin-bottom:16px"></div><div class="gal" id="gal"></div></section>
+
+ <section id="more" hidden><h2 id="tMore"></h2><div class="tiles" id="moreTiles" style="margin-top:0"></div><p class="note" id="moreNote"></p></section>
+
+ <section id="bulletin" hidden>
+  <h2 id="tBul"></h2><p id="bulDate" class="note" style="margin-top:-6px"></p>
+  <div class="grid2">
+   <div class="card"><h3 id="tOrder"></h3><ol class="order" id="order"></ol></div>
+   <div class="card"><h3 id="tRead"></h3><dl id="readings"></dl><h3 id="tNotices" style="margin-top:20px"></h3><ul id="notices" style="padding-inline-start:20px;margin:0"></ul><div class="row"><button class="btn sm" id="ntSpeak"></button></div></div>
+  </div>
+ </section>
+
+ <section id="verse" hidden>
+  <h2 id="tVerse"></h2>
+  <div class="verse"><blockquote id="vMain"></blockquote><cite id="vRef"></cite><p class="alt" id="vAlt"></p>
+   <div class="row"><button class="btn sm" id="vPrev"></button><button class="btn sm" id="vNext"></button><button class="btn sm" id="vSpeak"></button><button class="btn sm" id="vCopy"></button><a class="btn sm" id="vWa" target="_blank" rel="noopener">WhatsApp</a></div></div>
+  <div class="card"><h3 id="tFind"></h3><p class="d" id="findNote" style="margin:0 0 10px"></p><div class="chips" id="topics"></div><div id="found"></div></div>
+  <p class="note" id="vNote"></p>
+ </section>
+
+ <section id="sermons" hidden><h2 id="tSer"></h2><div class="card" id="serList" style="margin-top:0"></div><p class="note" id="serNote"></p></section>
+
+ <section id="contact" hidden>
+  <h2 id="tContact"></h2>
+  <div class="grid2">
+   <div class="card"><dl id="cInfo"></dl></div>
+   <a class="map" id="mapLink" target="_blank" rel="noopener">
+    <svg viewBox="0 0 400 260" role="img" aria-label="Map"><rect width="400" height="260" fill="var(--card)"/>
+     <g stroke="var(--line)" stroke-width="14" fill="none"><path d="M-10 170 L410 120"/><path d="M150 -10 L230 270"/><path d="M-10 60 Q200 90 410 40"/></g>
+     <path d="M200 70 c-24 0 -40 18 -40 40 c0 30 40 70 40 70 s40 -40 40 -70 c0 -22 -16 -40 -40 -40z" fill="var(--red)"/><circle cx="200" cy="110" r="14" fill="#fff"/>
+     <rect x="0" y="210" width="400" height="50" fill="var(--red)"/><text id="mapTxt" x="200" y="242" text-anchor="middle" fill="#fff" font-size="18" font-weight="600" font-family="Mukta Malar,sans-serif"></text>
+    </svg>
+   </a>
+  </div>
+  <p class="note" id="cNote"></p>
+ </section>
+
+ <section id="helper" hidden>
+  <h2 id="tHelp"></h2><p id="helpIntro" style="margin-top:-4px"></p>
+  <div id="prompts"></div>
+  <p class="note" id="helpNote"></p>
+ </section>
+
+ <section id="admin" hidden>
+  <h2 id="tAdmin"></h2>
+  <div class="card" id="lockCard" style="margin-top:0"><form id="pinForm" class="row" style="display:flex;margin:0"><label style="flex:1 1 180px"><span id="lPin"></span><input id="pin" type="password" inputmode="numeric"></label><button class="btn fill" id="pinGo"></button></form><p class="note" id="pinNote"></p></div>
+  <div id="adminBody" hidden>
+   <p class="banner" id="adminHow"></p>
+   <div class="card"><h3 id="tACh"></h3><form id="aCh">
+    <div class="f2"><label>Church name (English)<input id="chNameEn" required></label><label>ஆலயப் பெயர் (தமிழ்)<input id="chNameTa"></label></div>
+    <div class="f2"><label>Place (English)<input id="chPlaceEn" required></label><label>ஊர் (தமிழ்)<input id="chPlaceTa"></label></div>
+    <div class="f2"><label>Address (English)<input id="chAddrEn"></label><label>முகவரி (தமிழ்)<input id="chAddrTa"></label></div>
+    <div class="f2"><label>Presbyter (English)<input id="chPasEn"></label><label>சபைக் குரு (தமிழ்)<input id="chPasTa"></label></div>
+    <div class="f2"><label>Diocese (English)<input id="chDioEn"></label><label>திருமண்டலம் (தமிழ்)<input id="chDioTa"></label></div>
+    <div class="f2"><label><span id="lChPh"></span><input id="chPhone" type="tel"></label><label><span id="lChEm"></span><input id="chEmail" type="email"></label></div>
+    <label><span id="lChMap"></span><input id="chMap"></label>
+    <h3 id="tASvc" style="margin-top:8px"></h3><div id="aSvc" style="display:grid;gap:10px"></div>
+    <div class="acts"><button type="button" class="btn sm" id="svcAdd"></button></div>
+    <button class="btn fill" id="aChGo"></button></form></div>
+   <div class="card"><h3 id="tPend"></h3><div id="pend"></div></div>
+   <div class="card"><h3 id="tMan"></h3><p class="d" id="manN" style="margin:0 0 10px"></p><div class="chips" id="secChips"></div><div id="secBody" style="margin-top:14px"></div></div>
+   <div class="card"><h3 id="tAReg"></h3><div id="aReg"></div><div class="row"><button class="btn sm" id="aReset"></button></div></div>
+   <p class="note" id="aMsg"></p>
+  </div>
+ </section>
+</main>
+<script>
+{
+/* ============ LIVE MODE ============
+   Paste the Google Apps Script web app link between the quotes (see google-sheet/SETUP.md).
+   Empty = preview mode: changes stay on one phone only. */
+const API = '';
+/* ============ EDIT CHURCH DETAILS HERE ============
+   Every item with sample:true shows a yellow "sample" tag until you replace it and delete sample:true.
+   In the live version, events, notices, birthdays, photos and sermons come from the church Google Sheet instead. */
+const CHURCH = {
+ name:{en:'CSI Church',ta:'சி.எஸ்.ஐ. ஆலயம்'},
+ place:{en:'Devakottai',ta:'தேவகோட்டை'},
+ diocese:{en:'Madurai-Ramnad Diocese, Church of South India',ta:'மதுரை-இராமநாதபுரம் திருமண்டலம், தென்னிந்தியத் திருச்சபை',sample:true},
+ address:{en:'Church Street, Devakottai, Sivaganga District, Tamil Nadu 630302',ta:'சர்ச் தெரு, தேவகோட்டை, சிவகங்கை மாவட்டம், தமிழ்நாடு 630302',sample:true},
+ pastor:{en:'Rev. (Presbyter in charge)',ta:'அருள்திரு. (சபைக் குரு)',sample:true},
+ phone:{v:'+91 00000 00000',sample:true},
+ email:{v:'csichurch.devakottai@example.com',sample:true},
+ adminPin:'1234',
+ mapQuery:'CSI Church Devakottai',
+ services:[
+  {d:0,t:'07:00',en:'Holy Communion service (Tamil)',ta:'திருவிருந்து ஆராதனை',sample:true},
+  {d:0,t:'09:00',en:'Sunday School',ta:'ஞாயிறு பள்ளி',sample:true},
+  {d:0,t:'10:30',en:'Morning Worship',ta:'காலை ஆராதனை',sample:true},
+  {d:3,t:'18:30',en:'Mid-week prayer meeting',ta:'வார நடு ஜெபக்கூட்டம்',sample:true},
+  {d:5,t:'18:30',en:"Women's fellowship",ta:'பெண்கள் ஐக்கியம்',sample:true}
+ ],
+ events:[
+  {id:'e1',date:'2026-12-20',time:'18:00',en:'Christmas carol service',ta:'கிறிஸ்துமஸ் கேரல் ஆராதனை',den:'Choir and Sunday School children sing',dta:'பாடகர் குழு மற்றும் ஞாயிறு பள்ளி பிள்ளைகள் பாடுவார்கள்',sample:true},
+  {id:'e2',date:'2026-12-24',time:'23:00',en:'Christmas Eve service',ta:'கிறிஸ்துமஸ் முன்னிரவு ஆராதனை',den:'Midnight worship and Holy Communion',dta:'நள்ளிரவு ஆராதனை, திருவிருந்து',sample:true},
+  {id:'e3',date:'2026-12-25',time:'07:00',en:'Christmas Day worship',ta:'கிறிஸ்துமஸ் பண்டிகை ஆராதனை',den:'Followed by fellowship breakfast',dta:'அதன் பின் ஐக்கிய காலை உணவு',sample:true},
+  {id:'e4',date:'2026-12-31',time:'23:00',en:'Watch-night service',ta:'ஆண்டு இறுதி இரவு ஆராதனை',den:'Thanksgiving for the year',dta:'ஆண்டின் நன்றி ஆராதனை',sample:true},
+  {id:'e5',date:'2027-01-01',time:'07:00',en:'New Year service',ta:'புத்தாண்டு ஆராதனை',den:'Promise verse for 2027',dta:'2027 வாக்குத்தத்த வசனம்',sample:true}
+ ],
+ bulletin:{
+  order:[['Call to worship','ஆராதனை அழைப்பு'],['Opening hymn','ஆரம்பப் பாடல்','No. 1'],['Prayer of confession','பாவ அறிக்கை ஜெபம்'],['Psalm','சங்கீதம்','Ps 96'],['Old Testament reading','பழைய ஏற்பாடு வாசிப்பு'],['Epistle reading','நிருப வாசிப்பு'],['Gospel reading','சுவிசேஷ வாசிப்பு'],['Sermon','பிரசங்கம்'],['Offertory','காணிக்கை'],['Intercessions','மன்றாட்டு ஜெபம்'],['Closing hymn and benediction','இறுதிப் பாடல், ஆசீர்வாதம்']],
+  readings:[['Old Testament','பழைய ஏற்பாடு','Isaiah 35:1-10'],['Epistle','நிருபம்','James 5:7-10'],['Gospel','சுவிசேஷம்','Matthew 11:2-11']],
+  notices:[['Choir practice on Saturday at 5 PM.','சனிக்கிழமை மாலை 5 மணிக்கு பாடகர் குழு பயிற்சி.'],['Christmas gift collection for the elderly home is open.','முதியோர் இல்லத்திற்கான கிறிஸ்துமஸ் பரிசு சேகரிப்பு நடைபெறுகிறது.'],['Please pray for the sick and those travelling.','நோயுற்றோருக்காகவும் பயணம் செய்வோருக்காகவும் ஜெபியுங்கள்.']],
+  sample:true
+ },
+ // Sample birthdays and anniversaries are dated around today so the preview shows them.
+ wishes:[{sample:true,name:'S. Jeyakumar',type:'b',off:0},{sample:true,name:'Mr. & Mrs. Paul Raj',type:'a',off:0},{sample:true,name:'Hepzibah R.',type:'b',off:3}],
+ prayers:[
+  {sample:true,id:'p1',name:'',en:'For all students writing public exams in March.',ta:'மார்ச் பொதுத் தேர்வு எழுதும் அனைத்து மாணவர்களுக்காக.',n:14},
+  {sample:true,id:'p2',name:'',en:'For good rain and harvest for our farmers.',ta:'நமது விவசாயிகளுக்கு நல்ல மழையும் அறுவடையும் கிடைக்க.',n:9},
+  {sample:true,id:'p3',name:'',en:'For healing of the sick in our congregation.',ta:'நம் சபையில் நோயுற்றோர் சுகமடைய.',n:21}
+ ],
+ photos:[
+  {sample:true,art:0,alb:'fest',en:'Christmas carols 2025',ta:'கிறிஸ்துமஸ் கேரல் 2025'},
+  {sample:true,art:1,alb:'kids',en:'Sunday School annual day',ta:'ஞாயிறு பள்ளி ஆண்டு விழா'},
+  {sample:true,art:2,alb:'vbs',en:'VBS 2026 craft time',ta:'VBS 2026 கைவினை நேரம்'},
+  {sample:true,art:3,alb:'fest',en:'Harvest festival',ta:'அறுவடைத் திருநாள்'},
+  {sample:true,art:4,alb:'choir',en:'Youth choir',ta:'வாலிபர் பாடகர் குழு'},
+  {sample:true,art:2,alb:'vbs',en:'VBS 2026 closing day',ta:'VBS 2026 நிறைவு நாள்'}
+ ],
+ choir:{
+  practice:[{sample:true,d:6,t:'17:00',en:'Senior choir practice',ta:'பெரியோர் பாடகர் குழு பயிற்சி'},{sample:true,d:0,t:'10:00',en:'Kids choir (after Sunday School)',ta:'சிறுவர் பாடகர் குழு (ஞாயிறு பள்ளிக்குப் பின்)'}],
+  videos:[]  // add like {en:'Carol 2025',ta:'கேரல் 2025',url:'https://youtube.com/...'}
+ },
+ sermons:[
+  {sample:true,date:'2026-11-29',en:'Advent: waiting with hope',ta:'திருவருகை: நம்பிக்கையோடு காத்திருத்தல்',by:'Presbyter',url:''},
+  {sample:true,date:'2026-11-22',en:'The good shepherd',ta:'நல்ல மேய்ப்பன்',by:'Presbyter',url:''},
+  {sample:true,date:'2026-11-15',en:'Faith that moves forward',ta:'முன்னேறும் விசுவாசம்',by:'Guest speaker',url:''}
+ ],
+ vbs:{
+  start:'2027-04-19',end:'2027-04-28',from:'08:00',to:'11:30',
+  theme:{en:'Shine for Jesus',ta:'இயேசுவுக்காக ஒளிவீசு'},
+  song:{en:'Theme song lyrics and video will be added by the VBS teachers.',ta:'கருப்பொருள் பாடல் வரிகளும் வீடியோவும் VBS ஆசிரியர்களால் சேர்க்கப்படும்.'},
+  groups:[['Beginners','ஆரம்பநிலை','4-6'],['Primary','முதல்நிலை','7-9'],['Junior','இளையோர்','10-12'],['Intermediate','இடைநிலை','13-15']],
+  schedule:[['08:00','Assembly and action songs','கூடுகை, அசைவுப் பாடல்கள்'],['08:45','Bible story','வேதாகமக் கதை'],['09:30','Snacks','சிற்றுண்டி'],['10:00','Craft','கைவினை'],['10:45','Games','விளையாட்டு'],['11:15','Memory verse and prayer','மனப்பாட வசனம், ஜெபம்']],
+  sample:true
+ },
+ songs:[['Jesus loves me','இயேசு என்னை நேசிக்கிறார்'],['This little light of mine','என் சிறிய ஒளி இது'],['Father Abraham','தகப்பன் ஆபிரகாம்']],
+ quiz:[
+  ['Who built the ark?','பேழையைக் கட்டியவர் யார்?',[['Noah','நோவா'],['Moses','மோசே'],['David','தாவீது']],0],
+  ['Where was Jesus born?','இயேசு எங்கே பிறந்தார்?',[['Nazareth','நாசரேத்'],['Bethlehem','பெத்லகேம்'],['Jerusalem','எருசலேம்']],1],
+  ['How many disciples did Jesus choose?','இயேசு எத்தனை சீஷர்களைத் தெரிந்துகொண்டார்?',[['7','7'],['10','10'],['12','12']],2],
+  ['Who defeated Goliath?','கோலியாத்தை வென்றவர் யார்?',[['Saul','சவுல்'],['David','தாவீது'],['Samson','சிம்சோன்']],1],
+  ['What is the first book of the Bible?','வேதாகமத்தின் முதல் புத்தகம் எது?',[['Genesis','ஆதியாகமம்'],['Exodus','யாத்திராகமம்'],['Matthew','மத்தேயு']],0]
+ ],
+ leaderboard:[['Class 5 team',5],['Jebin',4],['Shalini',4],['Class 3 team',3]]
+};
+/* Verses: English is the King James Version (public domain); Tamil is the Bible Society of India Tamil Bible (O.V.). Last field = topics for the verse finder. */
+const VERSES = [
+ ['John 3:16','யோவான் 3:16','For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.','தேவன், தம்முடைய ஒரேபேறான குமாரனை விசுவாசிக்கிறவன் எவனோ அவன் கெட்டுப்போகாமல் நித்தியஜீவனை அடையும்படிக்கு, அவரைத் தந்தருளி, இவ்வளவாய் உலகத்தில் அன்புகூர்ந்தார்.','love'],
+ ['Psalm 23:1','சங்கீதம் 23:1','The LORD is my shepherd; I shall not want.','கர்த்தர் என் மேய்ப்பராயிருக்கிறார்; நான் தாழ்ச்சியடையேன்.','need'],
+ ['Philippians 4:13','பிலிப்பியர் 4:13','I can do all things through Christ which strengtheneth me.','என்னைப் பெலப்படுத்துகிற கிறிஸ்துவினாலே எல்லாவற்றையுஞ்செய்ய எனக்குப் பெலனுண்டு.','strength exam'],
+ ['Matthew 11:28','மத்தேயு 11:28','Come unto me, all ye that labour and are heavy laden, and I will give you rest.','வருத்தப்பட்டுப் பாரஞ்சுமக்கிறவர்களே! நீங்கள் எல்லாரும் என்னிடத்தில் வாருங்கள்; நான் உங்களுக்கு இளைப்பாறுதல் தருவேன்.','tired sad'],
+ ['Psalm 46:1','சங்கீதம் 46:1','God is our refuge and strength, a very present help in trouble.','தேவன் நமக்கு அடைக்கலமும் பெலனுமானவர்; ஆபத்துக்காலத்தில் அநுகூலமான துணையுமானவர்.','trouble strength'],
+ ['Isaiah 41:10','ஏசாயா 41:10','Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.','நீ பயப்படாதே, நான் உன்னுடனே இருக்கிறேன்; திகையாதே, நான் உன் தேவன்; நான் உன்னைப் பலப்படுத்தி உனக்குச் சகாயம்பண்ணுவேன்; என் நீதியின் வலதுகரத்தினால் உன்னைத் தாங்குவேன்.','fear exam'],
+ ['Psalm 119:105','சங்கீதம் 119:105','Thy word is a lamp unto my feet, and a light unto my path.','உம்முடைய வசனம் என் கால்களுக்குத் தீபமும், என் பாதைக்கு வெளிச்சமுமாயிருக்கிறது.','guide'],
+ ['Romans 8:28','ரோமர் 8:28','And we know that all things work together for good to them that love God, to them who are the called according to his purpose.','அன்றியும், அவருடைய தீர்மானத்தின்படி அழைக்கப்பட்டவர்களாய் தேவனிடத்தில் அன்புகூருகிறவர்களுக்குச் சகலமும் நன்மைக்கேதுவாக நடக்கிறதென்று அறிந்திருக்கிறோம்.','hope sad'],
+ ['Joshua 1:9','யோசுவா 1:9','Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.','நான் உனக்குக் கட்டளையிடவில்லையா? பலங்கொண்டு திடமனதாயிரு; திகையாதே, கலங்காதே; நீ போகும் இடமெல்லாம் உன் தேவனாகிய கர்த்தர் உன்னோடே இருக்கிறார்.','fear travel'],
+ ['John 14:6','யோவான் 14:6','Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.','இயேசு அவனை நோக்கி: நானே வழியும் சத்தியமும் ஜீவனுமாயிருக்கிறேன்; என்னாலேயல்லாமல் ஒருவனும் பிதாவினிடத்தில் வரான்.','guide'],
+ ['Matthew 6:33','மத்தேயு 6:33','But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.','முதலாவது தேவனுடைய ராஜ்யத்தையும் அவருடைய நீதியையும் தேடுங்கள்; அப்பொழுது இவைகளெல்லாம் உங்களுக்குக் கூடக் கொடுக்கப்படும்.','need'],
+ ['Psalm 121:1-2','சங்கீதம் 121:1-2','I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth.','எனக்கு ஒத்தாசை வரும் பர்வதங்களுக்கு நேராக என் கண்களை ஏறெடுக்கிறேன். வானத்தையும் பூமியையும் உண்டாக்கின கர்த்தரிடத்திலிருந்து எனக்கு ஒத்தாசை வரும்.','trouble travel']
+];
+const TOPICS = {fear:['Afraid','பயம்'],sad:['Sad','துக்கம்'],tired:['Tired, worried','சோர்வு, கவலை'],exam:['Exams','தேர்வு'],strength:['Need strength','பெலன் வேண்டும்'],trouble:['In trouble','ஆபத்து'],guide:['Need guidance','வழிகாட்டுதல்'],need:['Needs, money','தேவைகள்'],love:["God's love",'தேவ அன்பு'],hope:['Hope','நம்பிக்கை'],travel:['Travelling','பயணம்']};
+const ALB = {all:['All','அனைத்தும்'],fest:['Festivals','பண்டிகைகள்'],kids:['Kids','பிள்ளைகள்'],vbs:['VBS','VBS'],choir:['Choir','பாடகர் குழு']};
+const T = {
+ home:['Home','முகப்பு'],events:['Events','நிகழ்வுகள்'],prayer:['Prayer','ஜெபம்'],kids:['Kids','சிறுவர்'],more:['More','மேலும்'],
+ gallery:['Photos','புகைப்படங்கள்'],bulletin:['Bulletin','வார அறிக்கை'],verse:['Verse','வசனம்'],sermons:['Sermons','பிரசங்கங்கள்'],choir:['Choir','பாடகர் குழு'],vbs:['VBS','VBS'],contact:['Contact','தொடர்பு'],admin:['Admin','நிர்வாகம்'],helper:['AI helper','AI உதவி'],
+ d_gallery:['Church programs and festivals','சபை நிகழ்ச்சிகள், பண்டிகைகள்'],d_bulletin:["This Sunday's order",'இந்த ஞாயிறு ஆராதனை முறை'],d_verse:['Daily verse and verse finder','தினசரி வசனம், வசனத் தேடல்'],d_sermons:['Listen if you missed a service','தவறவிட்ட பிரசங்கங்களைக் கேளுங்கள்'],d_choir:['Practice times and videos','பயிற்சி நேரங்கள், வீடியோக்கள்'],d_vbs:['Summer Bible school','கோடை வேதாகமப் பள்ளி'],d_contact:['Address, phone and map','முகவரி, தொலைபேசி, வரைபடம்'],d_admin:['Post events, photos, notices','நிகழ்வுகள், படங்கள், அறிவிப்புகள் பதிவு'],d_helper:['Free AI for notices and quizzes','அறிவிப்பு, வினாடி வினாவுக்கு இலவச AI'],d_prayer:['Share and pray together','பகிர்ந்து சேர்ந்து ஜெபிப்போம்'],d_kids:['Songs, quiz, memory verse','பாடல், வினாடி வினா, வசனம்'],
+ preview:['Preview: anything you add or tap is saved on this phone only. In the live app it goes to the church Google Sheet, so everyone sees it.','முன்னோட்டம்: நீங்கள் சேர்ப்பவை இந்த போனில் மட்டும் சேமிக்கப்படும். நேரடி செயலியில் சபையின் Google Sheet-க்குச் சென்று அனைவருக்கும் தெரியும்.'],
+ times:['Service timings','ஆராதனை நேரங்கள்'],today:["Today's verse",'இன்றைய வசனம்'],next:['Next service','அடுத்த ஆராதனை'],
+ evh:['Announcements and events','அறிவிப்புகள் மற்றும் நிகழ்வுகள்'],evn:['Past events are shown faded. "Add reminder" puts the event in your Google Calendar.','முடிந்த நிகழ்வுகள் மங்கலாகக் காட்டப்படும். "நினைவூட்டல்" உங்கள் Google Calendar-ல் சேர்க்கும்.'],
+ coming:["I'm coming",'நான் வருகிறேன்'],going:['coming','பேர் வருகிறார்கள்'],remind:['Add reminder','நினைவூட்டல்'],
+ bul:['Sunday bulletin','ஞாயிறு வார அறிக்கை'],order:['Order of worship','ஆராதனை முறை'],read:['Bible readings','வேத வாசிப்புகள்'],notices:['Notices','அறிவிப்புகள்'],
+ vh:['Verse of the day','இன்றைய வசனம்'],prev:['Previous','முந்தையது'],nxt:['Next','அடுத்தது'],copy:['Copy','நகலெடு'],copied:['Copied','நகலெடுக்கப்பட்டது'],listen:['Read aloud','சத்தமாக வாசி'],stop:['Stop','நிறுத்து'],
+ find:['Find a verse for how you feel','உங்கள் மனநிலைக்கு ஒரு வசனம்'],findN:['Works offline on the phone, no internet AI needed.','இணையம் இல்லாமல் போனிலேயே வேலை செய்யும்.'],
+ vn:['English: King James Version. Tamil: Bible Society of India (O.V.). A new verse appears each day.','ஆங்கிலம்: கிங் ஜேம்ஸ் பதிப்பு. தமிழ்: இந்திய வேதாகம சங்கம் (பழைய பதிப்பு). ஒவ்வொரு நாளும் புதிய வசனம்.'],
+ noTa:['Tamil voice is not installed on this phone. Add the Tamil voice under Settings > Text-to-speech.','இந்த போனில் தமிழ் குரல் இல்லை. Settings > Text-to-speech-ல் தமிழ் குரலைச் சேர்க்கவும்.'],
+ ch:['Contact and location','தொடர்பு மற்றும் இடம்'],addr:['Address','முகவரி'],pastor:['Presbyter','சபைக் குரு'],phone:['Phone','தொலைபேசி'],email:['Email','மின்னஞ்சல்'],dio:['Diocese','திருமண்டலம்'],
+ map:['Open in Google Maps','கூகுள் வரைபடத்தில் திற'],
+ sample:['sample','மாதிரி'],cnote:['Details tagged "sample" are placeholders until the church confirms them.','"மாதிரி" என குறிக்கப்பட்டவை சபை உறுதிப்படுத்தும் வரை தற்காலிக விவரங்கள்.'],
+ install:['Install app on this phone','இந்த போனில் செயலியை நிறுவு'],
+ wishes:['Birthday and anniversary wishes','பிறந்தநாள், திருமணநாள் வாழ்த்துகள்'],bday:['Birthday','பிறந்தநாள்'],anniv:['Wedding anniversary','திருமணநாள்'],wish:['Send wishes','வாழ்த்து அனுப்பு'],inDays:['in %d days','%d நாட்களில்'],noWish:['No birthdays this week.','இந்த வாரம் பிறந்தநாள் இல்லை.'],
+ wishMsg:['Happy %t, %n! May God bless you abundantly. – CSI Church, Devakottai','%n அவர்களுக்கு இனிய %t வாழ்த்துகள்! தேவன் உங்களை நிறைவாக ஆசீர்வதிப்பாராக. – சி.எஸ்.ஐ. ஆலயம், தேவகோட்டை'],
+ prh:['Prayer requests','ஜெப விண்ணப்பங்கள்'],prf:['Share a prayer request','ஜெப விண்ணப்பம் பகிர'],prName:['Your name (optional)','உங்கள் பெயர் (விருப்பம்)'],prText:['What should we pray for?','எதற்காக ஜெபிக்க வேண்டும்?'],prSend:['Post request','பதிவிடு'],praying:['Praying','ஜெபிக்கிறேன்'],prN:['%d praying','%d பேர் ஜெபிக்கிறார்கள்'],anon:['A member','ஒரு சபை அங்கத்தினர்'],
+ kh:["Kids' corner",'சிறுவர் பகுதி'],mem:['Memory verse of the week','இந்த வார மனப்பாட வசனம்'],songs:['Sunday School songs','ஞாயிறு பள்ளி பாடல்கள்'],quiz:['Weekly Bible quiz','வாராந்திர வேதாகம வினாடி வினா'],qName:['Your name','உங்கள் பெயர்'],qSave:['Save my score','மதிப்பெண் சேமி'],qScore:['You got %d of 5. Well done!','5-க்கு %d சரி. நல்லது!'],qFirst:['Answer all 5 questions first.','முதலில் 5 கேள்விகளுக்கும் பதில் அளிக்கவும்.'],lb:['Leaderboard','மதிப்பெண் பட்டியல்'],
+ vbsh:['Vacation Bible School','விடுமுறை வேதாகமப் பள்ளி'],vbsIn:['days to go','நாட்கள் உள்ளன'],vbsNow:['VBS is on now!','VBS இப்போது நடக்கிறது!'],vbsSee:['See VBS details and register','VBS விவரங்கள், பதிவு'],
+ vSch:['Daily schedule','தினசரி அட்டவணை'],vGrp:['Age groups','வயதுப் பிரிவுகள்'],years:['years','வயது'],vSong:['Theme song','கருப்பொருள் பாடல்'],vReg:['Register your child','உங்கள் பிள்ளையைப் பதிவு செய்யுங்கள்'],vChild:["Child's name",'பிள்ளையின் பெயர்'],vAge:['Age','வயது'],vPhone:["Parent's phone",'பெற்றோர் தொலைபேசி'],vSend:['Register','பதிவு செய்'],vDone:['Registered: %n. See you at VBS!','பதிவு செய்யப்பட்டது: %n. VBS-ல் சந்திப்போம்!'],
+ cert:['Certificate of participation','பங்கேற்புச் சான்றிதழ்'],cMake:['Make certificate','சான்றிதழ் உருவாக்கு'],cDl:['Download picture','படமாகப் பதிவிறக்கு'],cNote:['Download works once the app is online; in this preview, take a screenshot.','செயலி இணையத்தில் வந்த பின் பதிவிறக்கம் வேலை செய்யும்; இப்போது ஸ்கிரீன்ஷாட் எடுக்கவும்.'],vPh:['VBS photo album','VBS புகைப்படங்கள்'],
+ chh:['Choir and singers','பாடகர் குழு'],pract:['Practice times','பயிற்சி நேரங்கள்'],perf:['Next performance','அடுத்த நிகழ்ச்சி'],vid:['Videos','வீடியோக்கள்'],noVid:['No videos yet. Upload choir videos to the church YouTube channel (free) and add the links here.','இன்னும் வீடியோக்கள் இல்லை. சபையின் YouTube சேனலில் (இலவசம்) பதிவேற்றி இணைப்புகளை இங்கே சேர்க்கவும்.'],
+ galh:['Photo gallery','புகைப்படத் தொகுப்பு'],
+ morh:['More','மேலும்'],moreN:['Everything here is free: no ads, no fees.','இங்குள்ள அனைத்தும் இலவசம்: விளம்பரம் இல்லை, கட்டணம் இல்லை.'],
+ serh:['Sermons','பிரசங்கங்கள்'],serN:['Audio to be added','ஒலிப்பதிவு விரைவில்'],serNote:['Record on a phone, upload free to YouTube or Google Drive, and paste the link in the Sheet.','போனில் பதிவு செய்து YouTube அல்லது Google Drive-ல் இலவசமாகப் பதிவேற்றி, இணைப்பை Sheet-ல் சேர்க்கவும்.'],play:['Listen','கேளுங்கள்'],
+ helph:['Free AI helper','இலவச AI உதவி'],helpI:['For admins and teachers: copy a ready-made request, open a free AI app, paste it and fill in the brackets. No cost, nothing to install.','நிர்வாகிகள், ஆசிரியர்களுக்கு: தயாரான கோரிக்கையை நகலெடுத்து, இலவச AI-ல் ஒட்டி, அடைப்புக்குறிகளை நிரப்புங்கள்.'],helpN:['Always check Bible verses that AI gives against your Bible before posting.','AI தரும் வசனங்களை பதிவிடும் முன் வேதாகமத்தில் சரிபார்க்கவும்.'],
+ adh:['Admin','நிர்வாகம்'],pin:['Admin PIN','நிர்வாக PIN'],pinGo:['Open','திற'],pinN:['Preview PIN is 1234. In the live app, admins post through the church Google account instead.','முன்னோட்ட PIN 1234. நேரடி செயலியில் சபையின் Google கணக்கு மூலம் பதிவிடுவார்கள்.'],pinBad:['Wrong PIN or password','தவறான PIN அல்லது கடவுச்சொல்'],
+ adminHow:['Live version: these forms save to the church Google Sheet, and photos go to the church Google Drive. The app updates for everyone within a minute.','நேரடி செயலியில்: இவை சபையின் Google Sheet-லும், படங்கள் Google Drive-லும் சேமிக்கப்படும். ஒரு நிமிடத்தில் அனைவருக்கும் தெரியும்.'],
+ aEv:['Post an event','நிகழ்வு பதிவிடு'],aPh:['Add a photo','படம் சேர்'],aNt:['Add a notice','அறிவிப்பு சேர்'],aBd:['Add birthday or anniversary','பிறந்தநாள் / திருமணநாள் சேர்'],date:['Date','தேதி'],time:['Time','நேரம்'],det:['Details','விவரம்'],file:['Photo','படம்'],cap:['Caption','தலைப்பு'],alb:['Album','ஆல்பம்'],nm:['Name','பெயர்'],type:['Type','வகை'],add:['Add','சேர்'],
+ aCh:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],aSvc:['Service timings','ஆராதனை நேரங்கள்'],svcAdd:['Add a service','ஆராதனை சேர்'],svcDel:['Remove','நீக்கு'],chSave:['Save church details','விவரங்களைச் சேமி'],chPh:['Phone','தொலைபேசி'],chEm:['Email','மின்னஞ்சல்'],chMap:['Google Maps search words','Google Maps தேடல் சொற்கள்'],
+ saving:['Saving…','சேமிக்கிறது…'],savedAll:['Saved. Every member will see it within a minute.','சேமிக்கப்பட்டது. ஒரு நிமிடத்தில் அனைவருக்கும் தெரியும்.'],saveErr:['Could not save. Check the internet and the password.','சேமிக்க முடியவில்லை. இணையம், கடவுச்சொல்லைச் சரிபார்க்கவும்.'],pwd:['Admin password','நிர்வாகக் கடவுச்சொல்'],pinLive:['Type the admin password written in the Google Sheet script.','Google Sheet ஸ்கிரிப்டில் உள்ள நிர்வாகக் கடவுச்சொல்லை உள்ளிடவும்.'],
+ pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
+ aReg:['VBS registrations (admins only)','VBS பதிவுகள் (நிர்வாகிகளுக்கு மட்டும்)'],noReg:['None yet.','இதுவரை இல்லை.'],reset:['Clear my preview data','முன்னோட்டத் தரவை அழி'],saved:['Saved. Check the app.','சேமிக்கப்பட்டது.'],full:['Phone storage is full; try a smaller photo.','சேமிப்பு நிரம்பியது; சிறிய படம் முயற்சிக்கவும்.'],
+ days:[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி']],
+ mon:[['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['ஜன','பிப்','மார்','ஏப்','மே','ஜூன்','ஜூலை','ஆக','செப்','அக்','நவ','டிச']],
+ todayW:['Today','இன்று'],tomorrow:['Tomorrow','நாளை']
+};
+const PROMPTS = [
+ ['Translate a notice into Tamil','அறிவிப்பை தமிழில் மொழிபெயர்க்க','Translate this church notice into simple, respectful Tamil for our CSI church WhatsApp group. Keep dates, times and names unchanged. Give the Tamil first, then the English.\n\nNotice: [paste notice here]'],
+ ['Make a Bible quiz for kids','சிறுவர் வினாடி வினா உருவாக்க','Make 5 easy Bible quiz questions for children aged [8-12] on [topic, e.g. the life of Joseph]. Give each question in Tamil and English, with 3 options and the correct answer. Use the Bible Society of India Tamil names for people and places.'],
+ ['Write a birthday wish','பிறந்தநாள் வாழ்த்து எழுத','Write a short, warm birthday wish for [name], a member of CSI Church, Devakottai, in Tamil and English, with one suitable Bible verse (give the reference).'],
+ ['Write a VBS invitation','VBS அழைப்பிதழ் எழுத','Write a cheerful WhatsApp invitation for our Vacation Bible School in Tamil and English. Dates: [dates]. Time: [time]. Theme: [theme]. Ages: 4 to 15. Ask parents to register in the church app.'],
+ ['Summarise a sermon','பிரசங்கச் சுருக்கம்','Here are my notes from Sunday\'s sermon. Write a 5-line summary in Tamil and English for members who missed it, with the main Bible reference.\n\nNotes: [paste notes]']
+];
+const ICON = {home:'M3 11 12 3l9 8v10h-6v-6H9v6H3z',events:'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4',bulletin:'M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h4',verse:'M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14',contact:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+ prayer:'M12 21c-1-3-6-5-6-11a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 6-5 8-6 11z',kids:'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 22v-6l-2-4 5-2h6l5 2-2 4v6',more:'M4 6h16M4 12h16M4 18h16',gallery:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5a1.5 1.5 0 1 0 0-.1',
+ sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
+const TABS = ['home','events','kids','prayer','more'];
+const PAGES = [...TABS,'gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper'];
+const PARENT = {gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
+const save = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); return true }catch(e){ return false } };
+let L = load('lang','en')==='ta'?1:0, BIG = load('big',false), vOff = 0, topic = 'fear', alb = 'all', admin = false, quizAns = {}, certName = 'Jebin';
+const EMPTY = () => ({over:{},church:null,services:null,events:[],photos:[],notices:[],wishes:[],prayers:[],praying:{},coming:{},regs:[],scores:[]});
+const U = Object.assign(EMPTY(), load('userData',{}));
+const persist = () => save('userData',U);
+const clone = x => JSON.parse(JSON.stringify(x));
+const getP = (o,p) => String(p).split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setP = (o,p,v) => { const ks=String(p).split('.'); let a=o; ks.slice(0,-1).forEach((k,i)=>{ if(a[k]==null) a[k]=/^\d+$/.test(ks[i+1])?[]:{}; a=a[k]; }); a[ks[ks.length-1]]=v; };
+CHURCH.verses = VERSES;
+CHURCH.memory = {ref:'Psalm 119:105',refta:'சங்கீதம் 119:105',en:VERSES[6][2],ta:VERSES[6][3]};
+const PRISTINE = clone(CHURCH);
+const applyChurch = () => { for(const k in PRISTINE) CHURCH[k]=clone(PRISTINE[k]); Object.assign(CHURCH, clone(U.church||{})); if(U.services) CHURCH.services=clone(U.services); for(const [p,v] of Object.entries(U.over||{})) setP(CHURCH,p,clone(v)); };
+applyChurch();
+const LIVE = !!API;
+let SRV = LIVE ? load('srvCache',null) : null, ADMIN = null, ADMINKEY = load('adminKey','');
+const post = body => fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json()).catch(()=>({ok:false,error:'offline'}));
+const useServer = d => { if(!d) return; SRV=d; U.church=d.church; U.services=d.services; U.over=d.over||{}; applyChurch(); };
+const cntOf = k => (SRV&&SRV.counts&&SRV.counts[k])||0;
+const bump = (k,on) => { if(!SRV) return; SRV.counts=SRV.counts||{}; SRV.counts[k]=Math.max(0,cntOf(k)+(on?1:-1)); post({action:'count',id:k,delta:on?1:-1}); };
+function refresh(){ if(!LIVE) return Promise.resolve(); return fetch(API+(admin?'?key='+encodeURIComponent(ADMINKEY):'')).then(r=>r.json()).then(d=>{ if(d.ok){ if(admin) ADMIN=d; const pub={...d}; delete pub.pending; delete pub.regs; save('srvCache',pub); useServer(pub); render(); } }).catch(()=>{}); }
+if(SRV) useServer(SRV);
+let svcDraft = [];
+const t = k => T[k][L];
+const fill = (s,o) => s.replace('%d',o.d).replace('%n',o.n).replace('%t',o.t);
+const tag = o => o && o.sample ? `<span class="s">${t('sample')}</span>` : '';
+const pick = o => L ? (o.ta||o.en) : o.en;
+const pad = n => String(n).padStart(2,'0');
+const fmtTime = hm => { const [h,m]=hm.split(':').map(Number); const ap = L ? (h<12?'காலை':'மாலை') : (h<12?'AM':'PM'); const h12=((h+11)%12)+1; return L ? `${ap} ${h12}:${pad(m)}` : `${h12}:${pad(m)} ${ap}`; };
+const localDate = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const midnight = () => { const d=new Date(); d.setHours(0,0,0,0); return d; };
+const dayIndex = () => { const n=new Date(); return Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate()) - new Date(n.getFullYear(),0,1))/864e5); };
+const verseAt = o => { const A=CHURCH.verses; return A[((dayIndex()+o)%A.length+A.length)%A.length]; };
+const memV = () => { const M=CHURCH.memory; return [M.ref,M.refta||M.ref,M.en,M.ta||M.en]; };
+const vText = v => L ? v[3]+' '+v[1] : v[2]+' '+v[0];
+const wa = txt => 'https://wa.me/?text='+encodeURIComponent(txt);
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+const tiles = list => list.map(p=>`<a href="#${p}">${icon(p)}${t(p)}<span>${t('d_'+p)}</span></a>`).join('');
+const fmtDate = d => `${T.days[L][d.getDay()]}, ${d.getDate()} ${T.mon[L][d.getMonth()]}`;
+
+/* Sample picture tiles drawn in code (real photos come from the admin page / Google Drive). */
+const ART = [['#8a1c2b','#f2a516'],['#1f6f8b','#ffd166'],['#2a9d8f','#ffb703'],['#6b8f3a','#f2a516'],['#4a2a6b','#f6c1d1']];
+const art = i => { const [a,b]=ART[i%ART.length];
+ const people = [0,1,2,3,4].map(k=>`<g transform="translate(${40+k*30} ${108+(k%2)*6})"><circle r="8" cy="-14" fill="${b}"/><rect x="-9" y="-6" width="18" height="24" rx="8" fill="${b}" opacity=".85"/></g>`).join('');
+ const top = i===0?`<path d="M100 14l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="${b}"/>`:i===3?`<g stroke="${b}" stroke-width="4" fill="none">${[0,1,2,3,4,5].map(k=>`<path d="M${40+k*24} 70 q6 -24 0 -46"/>`).join('')}</g>`:i===4?`<g fill="${b}" stroke="${b}" stroke-width="3"><circle cx="70" cy="40" r="6"/><circle cx="130" cy="34" r="6"/><path d="M76 40V18l60-8v24" fill="none"/></g>`:`<circle cx="160" cy="34" r="16" fill="${b}"/>`;
+ return `<svg viewBox="0 0 200 150" role="img" aria-hidden="true"><rect width="200" height="150" fill="${a}"/>${top}<rect y="118" width="200" height="32" fill="#00000030"/>${people}</svg>`; };
+
+function nextService(){
+ const now=new Date(); let best=null;
+ for(const s of CHURCH.services){ const [h,m]=s.t.split(':').map(Number);
+  for(let add=0;add<8;add++){ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+add,h,m); if(d.getDay()===s.d && d>now){ if(!best||d<best.d) best={s,d,add}; break; } } }
+ return best;
+}
+const allEvents = () => [...CHURCH.events,...U.events].sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1);
+function allWishes(){ const today=midnight();
+ const base = CHURCH.wishes.map(w=>{ if(w.md) return w; const d=new Date(today); d.setDate(d.getDate()+w.off); return {...w,md:`${pad(d.getMonth()+1)}-${pad(d.getDate())}`}; });
+ return [...base,...U.wishes].map(w=>{ const [m,dd]=w.md.split('-').map(Number); const d=new Date(today.getFullYear(),m-1,dd); if(d<today) d.setFullYear(d.getFullYear()+1); return {...w,in:Math.round((d-today)/864e5)}; }).filter(w=>w.in<=7).sort((a,b)=>a.in-b.in); }
+function gcal(e){ const [y,m,d]=e.date.split('-'), [h,mi]=e.time.split(':').map(Number); const st=`${y}${m}${d}T${pad(h)}${pad(mi)}00`, en=`${y}${m}${d}T${pad(Math.min(h+2,23))}${pad(mi)}00`;
+ return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.en+' – CSI Church Devakottai')}&dates=${st}/${en}&ctz=Asia/Kolkata&details=${encodeURIComponent(e.den||'')}&location=${encodeURIComponent(CHURCH.mapQuery)}`; }
+const allPhotos = () => [...U.photos.slice().reverse(),...CHURCH.photos];
+const photoHTML = list => list.map(p=>`<figure>${p.src?`<img src="${esc(p.src)}" alt="${esc(pick(p))}" loading="lazy">`:art(p.art||0)}<figcaption><span>${esc(pick(p))}${tag(p)}</span><a target="_blank" rel="noopener" href="${wa(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place))}">WhatsApp</a></figcaption></figure>`).join('');
+
+let speaking = null;
+function note(btn,msg){ let n=btn.parentNode.nextElementSibling; if(!n||!n.classList.contains('say')){ n=document.createElement('p'); n.className='note say'; btn.parentNode.after(n); } n.textContent=msg; }
+function speak(btn, text){
+ const S = window.speechSynthesis; if(!S) return;
+ if(speaking===btn){ S.cancel(); speaking=null; btn.textContent=t('listen'); return; }
+ S.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang = L?'ta-IN':'en-IN'; u.rate = .9;
+ const vs=S.getVoices(), v = L ? vs.find(x=>x.lang.toLowerCase().startsWith('ta')) : (vs.find(x=>/en.IN/i.test(x.lang))||vs.find(x=>x.lang.startsWith('en')));
+ if(L && !v) note(btn,t('noTa'));
+ if(v) u.voice=v;
+ u.onend = ()=>{ speaking=null; btn.textContent=t('listen'); };
+ speaking=btn; btn.textContent=t('stop'); S.speak(u);
+}
+function certSVG(name){
+ const V=CHURCH.vbs, f='font-family="Mukta Malar,sans-serif"';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560"><rect width="800" height="560" fill="#fffdf6"/><rect x="18" y="18" width="764" height="524" fill="none" stroke="#8a1c2b" stroke-width="10"/><rect x="36" y="36" width="728" height="488" fill="none" stroke="#f2a516" stroke-width="3"/>
+ <g transform="translate(400 96)"><rect x="-6" y="-34" width="12" height="60" fill="#8a1c2b"/><rect x="-24" y="-18" width="48" height="12" fill="#8a1c2b"/></g>
+ <text x="400" y="170" text-anchor="middle" font-family="Catamaran,sans-serif" font-size="40" font-weight="800" fill="#8a1c2b">Certificate of Participation</text>
+ <text x="400" y="208" text-anchor="middle" ${f} font-size="22" fill="#6d5a5f">பங்கேற்புச் சான்றிதழ்</text>
+ <text x="400" y="262" text-anchor="middle" ${f} font-size="20" fill="#22161a">This is to certify that</text>
+ <text x="400" y="320" text-anchor="middle" font-family="Catamaran,sans-serif" font-size="46" font-weight="800" fill="#22161a">${esc(name)}</text>
+ <line x1="200" y1="336" x2="600" y2="336" stroke="#f2a516" stroke-width="3"/>
+ <text x="400" y="378" text-anchor="middle" ${f} font-size="20" fill="#22161a">took part in Vacation Bible School ${V.start.slice(0,4)} · "${esc(V.theme.en)}"</text>
+ <text x="400" y="410" text-anchor="middle" ${f} font-size="20" fill="#22161a">${esc(CHURCH.name.en)}, ${esc(CHURCH.place.en)}</text>
+ <line x1="110" y1="480" x2="310" y2="480" stroke="#22161a"/><line x1="490" y1="480" x2="690" y2="480" stroke="#22161a"/>
+ <text x="210" y="504" text-anchor="middle" ${f} font-size="16" fill="#6d5a5f">Presbyter</text><text x="590" y="504" text-anchor="middle" ${f} font-size="16" fill="#6d5a5f">VBS Director</text></svg>`; }
+
+function render(){
+ const root=document.documentElement;
+ root.lang = L?'ta':'en'; root.classList.toggle('big',BIG); $('bBig').setAttribute('aria-pressed',BIG);
+ $('bEn').setAttribute('aria-pressed',!L); $('bTa').setAttribute('aria-pressed',!!L);
+ $('hName').firstChild.nodeValue = `${pick(CHURCH.name)}, ${pick(CHURCH.place)}`;
+ $('hDio').textContent = pick(CHURCH.diocese);
+ $('tabs').innerHTML = TABS.map(p=>`<a href="#${p}">${icon(p)}${t(p)}</a>`).join('');
+ $('prev').textContent = t('preview'); $('prev').hidden = LIVE;
+ const today = midnight();
+ // home
+ $('title').textContent = `${pick(CHURCH.name)}, ${pick(CHURCH.place)}`;
+ $('sub').innerHTML = esc(L?CHURCH.name.en+', '+CHURCH.place.en:CHURCH.name.ta+', '+CHURCH.place.ta) + '<br>' + esc(pick(CHURCH.address)) + tag(CHURCH.address);
+ const n = nextService();
+ $('next').innerHTML = n ? `<small>${t('next')}</small><strong>${n.add===0?t('todayW'):n.add===1?t('tomorrow'):T.days[L][n.d.getDay()]}, ${fmtTime(n.s.t)}</strong>${esc(pick(n.s))}${tag(n.s)}` : '';
+ const ws = allWishes();
+ $('wishCard').innerHTML = `<h3>${t('wishes')}</h3>` + (ws.length ? ws.map(w=>{ const ty=w.type==='a'?t('anniv'):t('bday');
+  return `<div class="wish"><div><b>${esc(w.name)}</b>${tag(w)}<br><span class="d">${ty} · ${w.in===0?t('todayW'):w.in===1?t('tomorrow'):fill(t('inDays'),{d:w.in})}</span></div><a class="btn sm" target="_blank" rel="noopener" href="${wa(fill(t('wishMsg'),{n:w.name,t:L?ty:ty.toLowerCase()}))}">${t('wish')}</a></div>`}).join('') : `<p class="d" style="margin:0">${t('noWish')}</p>`);
+ $('homeTiles').innerHTML = tiles(['prayer','kids','vbs','gallery']);
+ $('inst').textContent = t('install');
+ $('tTimes').textContent = t('times');
+ $('times').innerHTML = CHURCH.services.map(s=>`<li><span class="t">${fmtTime(s.t)}</span><span>${esc(pick(s))}${tag(s)}<br><span class="d">${T.days[L][s.d]}</span></span></li>`).join('');
+ const tv = verseAt(0);
+ $('tToday').textContent = t('today'); $('todayV').innerHTML = `“${esc(L?tv[3]:tv[2])}” <b>${esc(L?tv[1]:tv[0])}</b>`; $('todaySpeak').textContent = t('listen');
+ // events
+ $('tEvents').textContent = t('evh'); $('evNote').textContent = t('evn');
+ $('evList').innerHTML = allEvents().map(e=>{ const d=localDate(e.date), past=d<today, mine=!!U.coming[e.id], cnt=LIVE?cntOf('ev.'+e.id):(e.sample?(e.id.charCodeAt(1)*7%40+12):0)+(mine?1:0);
+  const det = L?(e.dta||e.den||''):(e.den||'');
+  const msg = `${pick(e)} – ${fmtDate(d)}, ${fmtTime(e.time)}. ${det} (${pick(CHURCH.name)}, ${pick(CHURCH.place)})`;
+  return `<div class="ev${past?' past':''}"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3>${esc(pick(e))}${tag(e)}</h3><p>${T.days[L][d.getDay()]}, ${fmtTime(e.time)}${det?' · '+esc(det):''}</p>${past?'':`<div class="acts"><button class="btn sm${mine?' on':''}" data-coming="${esc(e.id)}" aria-pressed="${mine}">${t('coming')}</button><span class="d" style="align-self:center">${cnt} ${t('going')}</span><a class="btn sm" target="_blank" rel="noopener" href="${gcal(e)}">${t('remind')}</a><a class="btn sm" target="_blank" rel="noopener" href="${wa(msg)}">WhatsApp</a></div>`}</div></div>`}).join('');
+ // prayer
+ $('tPrayer').textContent = t('prh'); $('tPrForm').textContent = t('prf'); $('lPrName').textContent = t('prName'); $('lPrText').textContent = t('prText'); $('prSend').textContent = t('prSend');
+ $('prList').innerHTML = [...U.prayers.filter(p=>!CHURCH.prayers.some(x=>x.en===p.en)).reverse().map(p=>({...p,pending:true})),...CHURCH.prayers].map(p=>{ const on=!!U.praying[p.id], c=LIVE?cntOf('pr.'+p.id):(p.n||0)+(on?1:0);
+  return `<div class="pr"><p>${esc(L?(p.ta||p.en):p.en)}${tag(p)}${p.pending?`<span class="s">${t('pending')}</span>`:''}</p><div class="acts" style="margin-top:4px;align-items:center"><span class="d" style="flex:1">${esc(p.name||t('anon'))} · ${fill(t('prN'),{d:c})}</span><button class="btn sm${on?' on':''}" data-pray="${esc(p.id)}" aria-pressed="${on}">${t('praying')}</button></div></div>`}).join('');
+ // kids
+ $('tKids').textContent = t('kh');
+ const V=CHURCH.vbs, vs=localDate(V.start), ve=localDate(V.end), dd=Math.round((vs-today)/864e5);
+ $('vbsMini').innerHTML = `<div class="row" style="margin:0;justify-content:space-between"><div><h2>${t('vbsh')} ${vs.getFullYear()}${tag(V)}</h2><p style="margin:0;font-weight:600">${esc(pick(V.theme))}</p><p class="d" style="margin:2px 0 0">${fmtDate(vs)} – ${fmtDate(ve)}</p></div><div style="text-align:center">${today>=vs&&today<=ve?`<b>${t('vbsNow')}</b>`:dd>0?`<div class="cd">${dd}</div><span class="d">${t('vbsIn')}</span>`:''}</div></div><div class="row"><a class="btn" href="#vbs">${t('vbsSee')}</a></div>`;
+ const mv = memV();
+ $('tMem').textContent = t('mem'); $('memV').innerHTML = `“${esc(L?mv[3]:mv[2])}” <b>${esc(L?mv[1]:mv[0])}</b>`; $('memSpeak').textContent = t('listen');
+ $('tSongs').textContent = t('songs'); $('songs').innerHTML = CHURCH.songs.map(s=>`<li>${esc(s[L])}</li>`).join('');
+ $('tQuiz').textContent = t('quiz'); $('qName').placeholder = t('qName'); $('qSave').textContent = t('qSave');
+ $('quiz').innerHTML = CHURCH.quiz.map((q,i)=>`<div class="q"><b>${i+1}. ${esc(q[L])}</b><div class="chips">${q[2].map((o,j)=>{ const a=quizAns[i]; const cls = a===undefined?'':(j===q[3]?' ok':(a===j?' no':''));
+  return `<button class="chip${cls}" data-q="${i}" data-o="${j}" ${a!==undefined?'disabled':''}>${esc(o[L])}</button>`}).join('')}</div></div>`).join('');
+ $('tLb').textContent = t('lb');
+ $('lb').innerHTML = [...CHURCH.leaderboard.map(x=>({n:x[0],s:+x[1],sample:!(U.over&&U.over.leaderboard)})),...(LIVE?(SRV&&SRV.scores)||[]:U.scores)].sort((a,b)=>b.s-a.s).slice(0,10).map(x=>`<li><span>${esc(x.n)}${tag(x)}</span><b>${x.s}/5</b></li>`).join('');
+ $('kidTiles').innerHTML = tiles(['vbs','choir']);
+ // vbs
+ $('vbsHead').innerHTML = `<h2>${t('vbsh')} ${vs.getFullYear()}${tag(V)}</h2><p style="margin:0;font-size:20px;font-weight:600">${esc(pick(V.theme))}</p><p class="d" style="margin:6px 0 0">${fmtDate(vs)} – ${fmtDate(ve)} · ${fmtTime(V.from)} – ${fmtTime(V.to)}</p>`;
+ $('tVSch').textContent = t('vSch'); $('vSch').innerHTML = V.schedule.map(s=>`<li><span class="t">${fmtTime(s[0])}</span><span>${esc(L?s[2]:s[1])}</span></li>`).join('');
+ $('tVGrp').textContent = t('vGrp'); $('vGrp').innerHTML = V.groups.map(g=>`<dt>${esc(g[L])}</dt><dd>${g[2]} ${t('years')}</dd>`).join('');
+ $('tVSong').textContent = t('vSong'); $('vSong').textContent = pick(V.song);
+ $('tVReg').textContent = t('vReg'); $('lVChild').textContent = t('vChild'); $('lVAge').textContent = t('vAge'); $('lVPhone').textContent = t('vPhone'); $('vSend').textContent = t('vSend');
+ $('tCert').textContent = t('cert'); $('cName').placeholder = t('vChild'); $('cMake').textContent = t('cMake'); $('cDl').textContent = t('cDl'); $('cNote2').textContent = t('cNote');
+ $('cert').innerHTML = certSVG(certName);
+ $('tVPh').textContent = t('vPh'); $('vGal').innerHTML = photoHTML(allPhotos().filter(p=>p.alb==='vbs'));
+ // choir
+ $('tChoir').textContent = t('chh'); $('tPract').textContent = t('pract'); $('tPerf').textContent = t('perf'); $('tVid').textContent = t('vid');
+ $('pract').innerHTML = CHURCH.choir.practice.map(s=>`<li><span class="t">${fmtTime(s.t)}</span><span>${esc(pick(s))}${tag(s)}<br><span class="d">${T.days[L][s.d]}</span></span></li>`).join('');
+ const perf = allEvents().find(e=>localDate(e.date)>=today && /carol|choir|கேரல்/i.test(e.en+(e.ta||'')));
+ $('perf').innerHTML = perf ? `<p style="margin:0"><b>${esc(pick(perf))}</b>${tag(perf)}<br><span class="d">${fmtDate(localDate(perf.date))}, ${fmtTime(perf.time)}</span></p>` : '';
+ $('vids').innerHTML = CHURCH.choir.videos.length ? CHURCH.choir.videos.map(v=>`<p><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(pick(v))}</a></p>`).join('') : `<p class="d" style="margin:0">${t('noVid')}</p>`;
+ // gallery
+ $('tGal').textContent = t('galh');
+ $('galF').innerHTML = Object.keys(ALB).map(k=>`<button class="chip" data-alb="${k}" aria-pressed="${k===alb}">${ALB[k][L]}</button>`).join('');
+ $('gal').innerHTML = photoHTML(allPhotos().filter(p=>alb==='all'||p.alb===alb));
+ // more
+ $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['gallery','bulletin','verse','sermons','choir','vbs','contact','helper','admin']); $('moreNote').textContent = t('moreN');
+ // bulletin
+ const B = CHURCH.bulletin, sun = new Date(); sun.setDate(sun.getDate()+((7-sun.getDay())%7));
+ $('tBul').innerHTML = esc(t('bul')) + tag(B);
+ $('bulDate').textContent = `${T.days[L][0]}, ${sun.getDate()} ${T.mon[L][sun.getMonth()]} ${sun.getFullYear()}`;
+ $('tOrder').textContent = t('order'); $('tRead').textContent = t('read'); $('tNotices').textContent = t('notices'); $('ntSpeak').textContent = t('listen');
+ $('order').innerHTML = B.order.map(o=>`<li><span>${esc(o[L])}</span><em>${esc(o[2]||'')}</em></li>`).join('');
+ $('readings').innerHTML = B.readings.map(r=>`<dt>${esc(r[L])}</dt><dd>${esc(r[2])}</dd>`).join('');
+ $('notices').innerHTML = [...U.notices.map(x=>[x.en,x.ta||x.en]),...B.notices].map(x=>`<li>${esc(x[L])}</li>`).join('');
+ // verse
+ const v = verseAt(vOff);
+ $('tVerse').textContent = t('vh'); $('vMain').textContent = L?v[3]:v[2]; $('vRef').textContent = L?v[1]:v[0];
+ $('vAlt').textContent = (L?v[2]:v[3]) + ' (' + (L?v[0]:v[1]) + ')';
+ $('vPrev').textContent = '‹ '+t('prev'); $('vNext').textContent = t('nxt')+' ›'; $('vCopy').textContent = t('copy'); $('vSpeak').textContent = t('listen'); $('vNote').textContent = t('vn');
+ $('vWa').href = wa(`${L?v[3]:v[2]} – ${L?v[1]:v[0]}`);
+ $('tFind').textContent = t('find'); $('findNote').textContent = t('findN');
+ $('topics').innerHTML = Object.keys(TOPICS).map(k=>`<button class="chip" data-topic="${k}" aria-pressed="${k===topic}">${TOPICS[k][L]}</button>`).join('');
+ $('found').innerHTML = CHURCH.verses.filter(x=>String(x[4]||'').split(/\s+/).includes(topic)).map(x=>`<div class="q"><p style="margin:0">“${esc(L?x[3]:x[2])}”</p><b>${esc(L?x[1]:x[0])}</b></div>`).join('');
+ // sermons
+ $('tSer').textContent = t('serh'); $('serNote').textContent = t('serNote');
+ $('serList').innerHTML = CHURCH.sermons.map(s=>{ const d=localDate(s.date); return `<div class="ev"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3>${esc(pick(s))}${tag(s)}</h3><p>${esc(s.by)}</p><div class="acts">${s.url?`<a class="btn sm" href="${esc(s.url)}" target="_blank" rel="noopener">${t('play')}</a>`:`<span class="d">${t('serN')}</span>`}</div></div></div>`}).join('');
+ // contact
+ $('tContact').textContent = t('ch');
+ const ph = CHURCH.phone.v;
+ $('cInfo').innerHTML = `<dt>${t('addr')}</dt><dd>${esc(pick(CHURCH.address))}${tag(CHURCH.address)}</dd>
+  <dt>${t('pastor')}</dt><dd>${esc(pick(CHURCH.pastor))}${tag(CHURCH.pastor)}</dd>
+  <dt>${t('phone')}</dt><dd><a href="tel:${esc(ph.replace(/\s/g,''))}">${esc(ph)}</a>${tag(CHURCH.phone)}</dd>
+  <dt>${t('email')}</dt><dd><a href="mailto:${esc(CHURCH.email.v)}">${esc(CHURCH.email.v)}</a>${tag(CHURCH.email)}</dd>
+  <dt>${t('dio')}</dt><dd>${esc(pick(CHURCH.diocese))}${tag(CHURCH.diocese)}</dd>`;
+ $('mapLink').href = 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CHURCH.mapQuery);
+ $('mapTxt').textContent = t('map'); $('cNote').textContent = t('cnote');
+ // helper
+ $('tHelp').textContent = t('helph'); $('helpIntro').textContent = t('helpI'); $('helpNote').textContent = t('helpN');
+ $('prompts').innerHTML = PROMPTS.map((p,i)=>`<div class="card"><h3>${esc(p[L])}</h3><div class="prompt">${esc(p[2])}</div><div class="acts"><button class="btn sm fill" data-prompt="${i}">${t('copy')}</button><a class="btn sm" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a class="btn sm" href="https://claude.ai" target="_blank" rel="noopener">Claude</a><a class="btn sm" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></div></div>`).join('');
+ // admin
+ $('tAdmin').textContent = t('adh'); $('lPin').textContent = t('pin'); $('pinGo').textContent = t('pinGo'); $('pinNote').textContent = t(LIVE?'pinLive':'pinN'); $('lPin').textContent = t(LIVE?'pwd':'pin'); $('aReset').hidden = LIVE; $('adminHow').textContent = t('adminHow');
+ $('lockCard').hidden = admin; $('adminBody').hidden = !admin;
+ $('tPend').textContent = t('pend'); $('tMan').textContent = t('man'); $('manN').textContent = t('manN');
+ if(admin){ drawPend(); drawSec(); }
+ $('tACh').textContent = t('aCh'); $('tASvc').textContent = t('aSvc'); $('svcAdd').textContent = t('svcAdd'); $('aChGo').textContent = t('chSave'); $('lChPh').textContent = t('chPh'); $('lChEm').textContent = t('chEm'); $('lChMap').textContent = t('chMap');
+ if(admin) drawSvc();
+ $('tAReg').textContent = t('aReg'); $('aReset').textContent = t('reset');
+ const REGS = LIVE ? (ADMIN&&ADMIN.regs)||[] : U.regs;
+ $('aReg').innerHTML = REGS.length ? `<ul class="lb">${REGS.map(r=>`<li><span>${esc(r.n)} (${esc(r.a)})</span><span>${esc(r.p)}</span></li>`).join('')}</ul>` : `<p class="d" style="margin:0">${t('noReg')}</p>`;
+ show();
+}
+function fillChurchForm(){
+ const C=CHURCH, set=(id,v)=>$(id).value=v||'';
+ set('chNameEn',C.name.en); set('chNameTa',C.name.ta); set('chPlaceEn',C.place.en); set('chPlaceTa',C.place.ta);
+ set('chAddrEn',C.address.en); set('chAddrTa',C.address.ta); set('chPasEn',C.pastor.en); set('chPasTa',C.pastor.ta);
+ set('chDioEn',C.diocese.en); set('chDioTa',C.diocese.ta); set('chPhone',C.phone.v); set('chEmail',C.email.v); set('chMap',C.mapQuery);
+ svcDraft = C.services.map(x=>({...x}));
+}
+function readSvc(){ document.querySelectorAll('#aSvc [data-i]').forEach(r=>{ const i=+r.dataset.i, q=s=>r.querySelector(s).value; svcDraft[i]={d:+q('select'),t:q('[type=time]'),en:q('.sEn'),ta:q('.sTa')}; }); }
+function drawSvc(){
+ $('aSvc').innerHTML = svcDraft.map((s,i)=>`<div class="f2" data-i="${i}" style="border-top:1px solid var(--line);padding-top:10px"><select aria-label="${t('date')}">${T.days[L].map((d,k)=>`<option value="${k}"${k===s.d?' selected':''}>${d}</option>`).join('')}</select><input type="time" value="${esc(s.t)}" required><input class="sEn" value="${esc(s.en)}" placeholder="English" required><input class="sTa" value="${esc(s.ta||'')}" placeholder="தமிழ்"><button type="button" class="btn sm" data-del="${i}">${t('svcDel')}</button></div>`).join('');
+}
+const F = (k,ty,en,ta,o) => ({k,ty,l:[en,ta],o});
+const P = (k1,k2,en,ta,ty='text') => [F(k1,ty,en+' (English)',ta+' (ஆங்கிலம்)'), Object.assign(F(k2,ty,en+' (Tamil)',ta+' (தமிழ்)'),{fb:k1})];
+const DATE=F('date','date','Date','தேதி'), TIME=F('time','time','Time','நேரம்');
+const SEC = [
+ {id:'events',path:'events',l:['Events','நிகழ்வுகள்'],f:[DATE,TIME,...P('en','ta','Title','தலைப்பு'),...P('den','dta','Details','விவரம்')]},
+ {id:'notices',path:'bulletin.notices',l:['Notices','அறிவிப்புகள்'],f:P(0,1,'Notice','அறிவிப்பு')},
+ {id:'order',path:'bulletin.order',l:['Order of worship','ஆராதனை முறை'],f:[...P(0,1,'Item','பகுதி'),F(2,'text','Hymn / psalm no.','பாடல் / சங்கீத எண்')]},
+ {id:'readings',path:'bulletin.readings',l:['Bible readings','வேத வாசிப்புகள்'],f:[...P(0,1,'Reading','வாசிப்பு'),F(2,'text','Bible reference','வேத பகுதி')]},
+ {id:'wishes',path:'wishes',l:['Birthdays and anniversaries','பிறந்தநாள், திருமணநாள்'],f:[F('name','text','Name','பெயர்'),F('type','sel','Type','வகை',()=>[['b',t('bday')],['a',t('anniv')]]),F('md','md','Date','தேதி')]},
+ {id:'prayers',path:'prayers',l:['Prayer requests','ஜெப விண்ணப்பங்கள்'],f:[...P('en','ta','Prayer request','ஜெப விண்ணப்பம்','area'),F('name','text','Name (optional)','பெயர் (விருப்பம்)')]},
+ {id:'photos',path:'photos',l:['Photos','புகைப்படங்கள்'],f:[F('src','img','Photo','படம்'),...P('en','ta','Caption','தலைப்பு'),F('alb','sel','Album','ஆல்பம்',()=>Object.keys(ALB).filter(k=>k!=='all').map(k=>[k,ALB[k][L]]))]},
+ {id:'practice',path:'choir.practice',l:['Choir practice','பாடகர் பயிற்சி'],f:[F('d','day','Day','நாள்'),F('t','time','Time','நேரம்'),...P('en','ta','Practice','பயிற்சி')]},
+ {id:'videos',path:'choir.videos',l:['Choir videos','பாடகர் வீடியோக்கள்'],f:[...P('en','ta','Video title','வீடியோ தலைப்பு'),F('url','url','YouTube link','YouTube இணைப்பு')]},
+ {id:'sermons',path:'sermons',l:['Sermons','பிரசங்கங்கள்'],f:[DATE,...P('en','ta','Sermon title','பிரசங்கத் தலைப்பு'),F('by','text','Speaker','பிரசங்கியார்'),F('url','url','Audio or YouTube link','ஒலி / YouTube இணைப்பு')]},
+ {id:'songs',path:'songs',l:['Kids songs','சிறுவர் பாடல்கள்'],f:P(0,1,'Song','பாடல்')},
+ {id:'memory',path:'memory',single:true,l:['Memory verse','மனப்பாட வசனம்'],f:[...P('ref','refta','Reference','வசனக் குறிப்பு'),...P('en','ta','Verse','வசனம்','area')]},
+ {id:'quiz',path:'quiz',l:['Kids quiz','சிறுவர் வினாடி வினா'],f:[...P(0,1,'Question','கேள்வி'),...P('2.0.0','2.0.1','Answer A','விடை A'),...P('2.1.0','2.1.1','Answer B','விடை B'),...P('2.2.0','2.2.1','Answer C','விடை C'),F(3,'seln','Correct answer','சரியான விடை',()=>[[0,'A'],[1,'B'],[2,'C']])]},
+ {id:'leaderboard',path:'leaderboard',l:['Quiz leaderboard','மதிப்பெண் பட்டியல்'],f:[F(0,'text','Name or team','பெயர் / அணி'),F(1,'num','Score (out of 5)','மதிப்பெண் (5-க்கு)')]},
+ {id:'vbs',path:'vbs',single:true,l:['VBS dates and theme','VBS தேதி, கருப்பொருள்'],f:[F('start','date','Start date','தொடக்கத் தேதி'),F('end','date','End date','இறுதித் தேதி'),F('from','time','Daily start','தினசரி தொடக்கம்'),F('to','time','Daily end','தினசரி முடிவு'),...P('theme.en','theme.ta','Theme','கருப்பொருள்'),...P('song.en','song.ta','Theme song','கருப்பொருள் பாடல்','area')]},
+ {id:'vbsgroups',path:'vbs.groups',l:['VBS age groups','VBS வயதுப் பிரிவுகள்'],f:[...P(0,1,'Group','பிரிவு'),F(2,'text','Ages, e.g. 4-6','வயது, எ.கா. 4-6')]},
+ {id:'vbssched',path:'vbs.schedule',l:['VBS daily schedule','VBS தினசரி அட்டவணை'],f:[F(0,'time','Time','நேரம்'),...P(1,2,'Activity','செயல்பாடு')]},
+ {id:'verses',path:'verses',l:['Daily verses','தினசரி வசனங்கள்'],f:[...P(0,1,'Reference','குறிப்பு'),...P(2,3,'Verse','வசனம்','area'),F(4,'text','Topics: '+Object.keys(TOPICS).join(' '),'தலைப்புகள்: '+Object.keys(TOPICS).join(' '))]}
+];
+let sec = 'events', editIdx = null;
+const fmtVal = (f,v) => v==null||v==='' ? '' : f.ty==='day' ? T.days[L][v] : f.ty==='time' ? fmtTime(v) : (f.ty==='sel'||f.ty==='seln') ? ((f.o().find(o=>String(o[0])===String(v))||[])[1]||v) : esc(v);
+function fieldHTML(f,j,v){
+ const n=`name="f${j}"`, val=esc(v==null?'':v);
+ const inp = f.ty==='area' ? `<textarea ${n}>${val}</textarea>`
+  : f.ty==='day' ? `<select ${n}>${T.days[L].map((d,k)=>`<option value="${k}"${+v===k?' selected':''}>${d}</option>`).join('')}</select>`
+  : (f.ty==='sel'||f.ty==='seln') ? `<select ${n}>${f.o().map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(v)?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`
+  : f.ty==='img' ? `${v?`<img src="${esc(v)}" alt="" style="width:120px;border-radius:8px">`:''}<input type="file" accept="image/*" ${n}>`
+  : f.ty==='md' ? `<input type="date" ${n} value="${v?new Date().getFullYear()+'-'+val:''}">`
+  : `<input type="${f.ty==='num'?'number':f.ty==='url'?'url':['date','time'].includes(f.ty)?f.ty:'text'}" ${n} value="${val}">`;
+ return `<label${f.ty==='area'?' style="grid-column:1/-1"':''}>${esc(f.l[L])}${inp}</label>`;
+}
+const formHTML = (S,it,idx) => `<form class="edf" data-idx="${idx}" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)"><div class="f2">${S.f.map((f,j)=>fieldHTML(f,j,it?getP(it,f.k):'')).join('')}</div><div class="acts"><button class="btn fill sm">${t('saveB')}</button>${S.single?'':`<button type="button" class="btn sm" data-cancel="1">${t('cancel')}</button>`}</div></form>`;
+function drawSec(){
+ const S = SEC.find(x=>x.id===sec);
+ $('secChips').innerHTML = SEC.map(x=>`<button class="chip" data-sec="${x.id}" aria-pressed="${x.id===sec}">${x.l[L]}</button>`).join('');
+ if(S.single){ $('secBody').innerHTML = formHTML(S,getP(CHURCH,S.path),'s'); return; }
+ const arr = getP(CHURCH,S.path)||[];
+ const sum = it => { const img=S.f.find(f=>f.ty==='img'); return (img&&getP(it,img.k)?`<img src="${esc(getP(it,img.k))}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline-end:8px">`:'') + S.f.filter(f=>!['img','area'].includes(f.ty)).slice(0,3).map(f=>fmtVal(f,getP(it,f.k))).filter(Boolean).join(' · '); };
+ $('secBody').innerHTML = `<div class="acts" style="margin:0 0 6px"><button class="btn sm fill" data-ed="-1">${t('addNew')}</button></div>` + (editIdx===-1?formHTML(S,null,-1):'') +
+  (arr.length ? arr.map((it,i)=>`<div class="wish"><div>${sum(it)||esc(String(it[0]||''))}${tag(it)}</div><div class="acts" style="margin:0;flex:none"><button class="btn sm" data-ed="${i}">${t('edit')}</button><button class="btn sm" data-rm="${i}">${t('svcDel')}</button></div></div>${editIdx===i?formHTML(S,it,i):''}`).join('') : `<p class="d">${t('empty')}</p>`);
+}
+function drawPend(){
+ const PEND = LIVE ? (ADMIN&&ADMIN.pending)||[] : U.prayers;
+ $('pend').innerHTML = PEND.length ? PEND.map((p,i)=>`<div class="wish"><div>${esc(p.en)}<br><span class="d">${esc(p.name||t('anon'))}</span></div><div class="acts" style="margin:0;flex:none"><button class="btn sm fill" data-appr="${i}">${t('appr')}</button><button class="btn sm" data-rej="${i}">${t('svcDel')}</button></div></div>`).join('') : `<p class="d" style="margin:0">${t('noPend')}</p>`;
+}
+function commit(path){
+ const parts=path.split('.');
+ for(let i=1;i<parts.length;i++){ const pp=parts.slice(0,i).join('.'), o=getP(CHURCH,pp); if(o&&o.sample){ o.sample=false; U.over[pp+'.sample']=false; } }
+ U.over[path]=clone(getP(CHURCH,path));
+ if(LIVE){ const keys=Object.keys(U.over).filter(k=>k===path||(k.endsWith('.sample')&&path.startsWith(k.slice(0,-7))));
+  $('aMsg').textContent=t('saving'); Promise.all(keys.map(k=>post({action:'save',key:ADMINKEY,path:k,value:U.over[k]}))).then(rs=>{ $('aMsg').textContent = rs.every(r=>r.ok)?t('savedAll'):t('saveErr')+' '+(rs.find(r=>!r.ok).error||''); }); }
+ return persist();
+}
+const readImg = f => new Promise(res=>{ const img=new Image(), url=URL.createObjectURL(f); img.onload=()=>{ const k=Math.min(1,900/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',.75)); }; img.onerror=()=>res(''); img.src=url; });
+document.addEventListener('submit', async e=>{
+ const fm=e.target; if(!fm.classList.contains('edf')) return; e.preventDefault();
+ const S=SEC.find(x=>x.id===sec), idx=fm.dataset.idx, arr=getP(CHURCH,S.path)||[];
+ const old = idx==='s' ? getP(CHURCH,S.path) : +idx>=0 ? arr[+idx] : null;
+ const it = old ? clone(old) : (typeof S.f[0].k==='number' ? [] : {id:'a'+Date.now()});
+ for(let j=0;j<S.f.length;j++){ const f=S.f[j], el=fm.elements['f'+j]; let v;
+  if(f.ty==='img'){ if(!el.files[0]) continue; v=await readImg(el.files[0]); if(LIVE){ $('aMsg').textContent=t('saving'); const r=await post({action:'upload',key:ADMINKEY,data:v,name:el.files[0].name}); if(!r.ok){ $('aMsg').textContent=t('saveErr')+' '+(r.error||''); return; } v=r.url; } }
+  else if(['num','day','seln'].includes(f.ty)) v=Number(el.value);
+  else if(f.ty==='md') v=el.value.slice(5);
+  else v=el.value.trim();
+  if(v===''&&f.fb!==undefined) v=fm.elements['f'+S.f.findIndex(x=>x.k===f.fb)].value.trim();
+  setP(it,f.k,v); }
+ if(!Array.isArray(it)) delete it.sample;
+ if(idx==='s') setP(CHURCH,S.path,it); else { if(+idx>=0) arr[+idx]=it; else arr.unshift(it); setP(CHURCH,S.path,arr); }
+ const ok=commit(S.path); editIdx=null; render(); done(ok);
+});
+function show(){
+ const p = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home', tab = PARENT[p]||p;
+ PAGES.forEach(x=>$(x).hidden = x!==p);
+ document.querySelectorAll('.tabs a').forEach(a=>{ if(a.hash==='#'+tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+}
+const setL = x => { L=x; save('lang',x?'ta':'en'); render(); };
+$('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
+$('bBig').onclick = ()=>{ BIG=!BIG; save('big',BIG); render(); };
+$('vPrev').onclick = ()=>{vOff--;render()}; $('vNext').onclick = ()=>{vOff++;render()};
+$('vCopy').onclick = async ()=>{ const v=verseAt(vOff); try{ await navigator.clipboard.writeText(`${L?v[3]:v[2]} – ${L?v[1]:v[0]}`); $('vCopy').textContent=t('copied'); setTimeout(()=>$('vCopy').textContent=t('copy'),1500);}catch(e){} };
+$('vSpeak').onclick = e=>speak(e.currentTarget,vText(verseAt(vOff)));
+$('todaySpeak').onclick = e=>speak(e.currentTarget,vText(verseAt(0)));
+$('memSpeak').onclick = e=>speak(e.currentTarget,vText(memV()));
+$('ntSpeak').onclick = e=>speak(e.currentTarget,[...document.querySelectorAll('#notices li')].map(li=>li.textContent).join('. '));
+document.addEventListener('click', async e=>{
+ const b = e.target.closest('button'); if(!b) return;
+ const d = b.dataset;
+ if(d.sec){ sec=d.sec; editIdx=null; drawSec(); return; }
+ if(d.ed!==undefined){ editIdx=+d.ed; drawSec(); return; }
+ if(d.cancel){ editIdx=null; drawSec(); return; }
+ if(d.rm!==undefined){ const S=SEC.find(x=>x.id===sec), arr=getP(CHURCH,S.path); arr.splice(+d.rm,1); editIdx=null; const ok=commit(S.path); render(); done(ok); return; }
+ if(d.appr!==undefined && LIVE){ const p=ADMIN.pending[+d.appr]; post({action:'approve',key:ADMINKEY,id:p.id,current:CHURCH.prayers}).then(refresh); return; }
+ if(d.rej!==undefined && LIVE){ const p=ADMIN.pending[+d.rej]; post({action:'reject',key:ADMINKEY,id:p.id}).then(refresh); return; }
+ if(d.appr!==undefined){ const p=U.prayers.splice(+d.appr,1)[0]; CHURCH.prayers.unshift({id:p.id,name:p.name,en:p.en,ta:p.ta,n:0}); const ok=commit('prayers'); render(); done(ok); return; }
+ if(d.rej!==undefined){ U.prayers.splice(+d.rej,1); persist(); render(); return; }
+ if(d.coming){ U.coming[d.coming]=!U.coming[d.coming]; if(LIVE) bump('ev.'+d.coming,U.coming[d.coming]); persist(); render(); }
+ else if(d.pray){ U.praying[d.pray]=!U.praying[d.pray]; if(LIVE) bump('pr.'+d.pray,U.praying[d.pray]); persist(); render(); }
+ else if(d.q!==undefined && d.o!==undefined){ quizAns[+d.q]=+d.o; render(); }
+ else if(d.del!==undefined){ readSvc(); svcDraft.splice(+d.del,1); drawSvc(); }
+ else if(d.topic){ topic=d.topic; render(); }
+ else if(d.alb){ alb=d.alb; render(); }
+ else if(d.prompt!==undefined){ try{ await navigator.clipboard.writeText(PROMPTS[+d.prompt][2]); b.textContent=t('copied'); setTimeout(()=>b.textContent=t('copy'),1500);}catch(err){} }
+});
+$('prForm').onsubmit = e=>{ e.preventDefault(); const txt=$('prText').value.trim(); if(!txt) return; U.prayers.push({id:'u'+Date.now(),name:$('prName').value.trim(),en:txt,ta:txt,n:0}); if(LIVE) post({action:'pray',name:$('prName').value.trim(),text:txt}); persist(); $('prText').value=''; render(); };
+$('qForm').onsubmit = e=>{ e.preventDefault(); if(Object.keys(quizAns).length<CHURCH.quiz.length){ $('qMsg').textContent=t('qFirst'); return; }
+ const s=CHURCH.quiz.filter((q,i)=>quizAns[i]===q[3]).length, nm=$('qName').value.trim()||t('anon'); if(LIVE){ post({action:'score',n:nm,s}); if(SRV){ SRV.scores=[...(SRV.scores||[]),{n:nm,s}]; } } else U.scores.push({n:nm,s}); persist(); quizAns={}; render(); $('qMsg').textContent=fill(t('qScore'),{d:s}); };
+$('vForm').onsubmit = e=>{ e.preventDefault(); const r={n:$('vChild').value.trim(),a:$('vAge').value,p:$('vPhone').value.trim()}; if(LIVE) post({action:'vbs',...r}); else U.regs.push(r); persist(); certName=r.n; $('cName').value=r.n; e.target.reset(); render(); $('vMsg').textContent=fill(t('vDone'),{n:r.n}); };
+$('cForm').onsubmit = e=>{ e.preventDefault(); certName=$('cName').value.trim()||'Jebin'; $('cert').innerHTML=certSVG(certName); };
+$('cDl').onclick = ()=>{ try{ const img=new Image(); img.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=1600; c.height=1120; c.getContext('2d').drawImage(img,0,0,1600,1120); const a=document.createElement('a'); a.download='VBS-certificate.png'; a.href=c.toDataURL('image/png'); document.body.append(a); a.click(); a.remove(); }catch(err){} }; img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(certSVG(certName)); }catch(err){} };
+$('pinForm').onsubmit = e=>{ e.preventDefault(); const pw=$('pin').value;
+ if(!LIVE){ if(pw===CHURCH.adminPin){ admin=true; fillChurchForm(); render(); } else $('pinNote').textContent=t('pinBad'); return; }
+ $('pinNote').textContent=t('saving');
+ fetch(API+'?key='+encodeURIComponent(pw)).then(r=>r.json()).then(d=>{ if(d.admin){ ADMINKEY=pw; save('adminKey',pw); admin=true; ADMIN=d; const pub={...d}; delete pub.pending; delete pub.regs; useServer(pub); fillChurchForm(); render(); } else $('pinNote').textContent=t('pinBad'); }).catch(()=>$('pinNote').textContent=t('saveErr')); };
+$('pin').value = ADMINKEY;
+const done = ok => { if(!LIVE) $('aMsg').textContent = ok?t('saved'):t('full'); };
+$('aReset').onclick = ()=>{ Object.assign(U,EMPTY()); persist(); applyChurch(); fillChurchForm(); render(); };
+$('svcAdd').onclick = ()=>{ readSvc(); svcDraft.push({d:0,t:'08:00',en:'',ta:''}); drawSvc(); };
+$('aCh').onsubmit = e=>{ e.preventDefault(); readSvc(); const v=id=>$(id).value.trim(), two=(a,b)=>({en:v(a),ta:v(b)||v(a)});
+ U.church = {name:two('chNameEn','chNameTa'),place:two('chPlaceEn','chPlaceTa'),address:two('chAddrEn','chAddrTa'),pastor:two('chPasEn','chPasTa'),diocese:two('chDioEn','chDioTa'),phone:{v:v('chPhone')},email:{v:v('chEmail')},mapQuery:v('chMap')||(v('chNameEn')+' '+v('chPlaceEn'))};
+ U.services = svcDraft.filter(s=>s.en&&s.t).sort((a,b)=>a.d-b.d||(a.t<b.t?-1:1)).map(s=>({...s,ta:s.ta||s.en}));
+ const ok=persist(); applyChurch(); fillChurchForm(); render(); done(ok);
+ if(LIVE){ $('aMsg').textContent=t('saving'); Promise.all([post({action:'save',key:ADMINKEY,path:'church',value:U.church}),post({action:'save',key:ADMINKEY,path:'services',value:U.services})]).then(rs=>$('aMsg').textContent=rs.every(r=>r.ok)?t('savedAll'):t('saveErr')); } };
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').classList.add('on')});
+$('inst').onclick = async ()=>{ if(!deferred) return; deferred.prompt(); try{await deferred.userChoice}catch(e){} deferred=null; $('inst').classList.remove('on'); };
+try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+try{ speechSynthesis.getVoices(); }catch(e){}
+render();
+refresh();
+}
+</script>
+</body>
+</html>
