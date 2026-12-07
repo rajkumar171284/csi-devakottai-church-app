@@ -73,3 +73,57 @@ Google gives a free account 15 GB, which is thousands of phone photos.
 
 If you ever edit Code.gs, for example to change the password, click **Deploy → Manage deployments → ✏️ Edit**.
 Set Version to **New version**, then click **Deploy**. The app link stays the same.
+
+---
+
+# Part 2. Phone notifications (free, about 15 minutes)
+
+When this part is done, an admin can type a message in the app and tap **Send to all phones**.
+Every member who tapped **Turn on notifications** gets it like a WhatsApp alert.
+It uses Google's free Firebase service (the free "Spark" plan), so there's no card and no bill.
+
+Stay signed in to the **church Gmail** for all these steps.
+
+## Step 6. Make a Firebase project (3 minutes)
+
+1. Open **https://console.firebase.google.com** and click **Create a project** (or **Add project**).
+2. Name it `csi-devakottai`, then click Continue.
+3. Turn **off** Google Analytics, because it isn't needed. Click **Create project**, wait, then click **Continue**.
+
+## Step 7. Register the app and send me two things (5 minutes)
+
+1. On the project home page, click the **</>** (Web) icon under "Get started by adding Firebase to your app".
+2. App nickname: `church app`. Leave "Firebase Hosting" **unticked**. Click **Register app**.
+3. You'll see a box of code containing `const firebaseConfig = { apiKey: "...", ... }`.
+   **Copy that whole `firebaseConfig` block and send it to me.** It isn't secret.
+4. Click the ⚙️ gear at the top left → **Project settings** → **Cloud Messaging** tab.
+5. Scroll to **Web Push certificates** and click **Generate key pair**.
+   **Copy the long key that appears and send it to me.** This isn't secret either.
+
+## Step 8. Give the Google Sheet permission to send (5 minutes)
+
+This key **is secret**. Never send it to anyone or post it in WhatsApp. It only goes into the church's own script.
+
+1. In Firebase, go to ⚙️ → **Project settings** → **Service accounts** tab.
+2. Click **Generate new private key**, then **Generate key**. A small file downloads, with a name like `csi-devakottai-firebase-adminsdk-....json`.
+3. Open that file in Notepad (on a Mac, TextEdit) and copy **everything** in it.
+4. Go back to the **Apps Script** tab from Part 1. Click ⚙️ **Project Settings** in the left bar.
+5. At the bottom, under **Script Properties**, click **Add script property**.
+   - Property: `FIREBASE_KEY`
+   - Value: paste everything you copied.
+   Click **Save script properties**.
+6. Click **< >** Editor in the left bar. Make sure the latest **Code.gs** is pasted there; if I sent you a newer one, paste it again and click 💾 Save.
+7. Choose **testNotification** in the function box and click **▶ Run**. Allow access if Google asks.
+   The log at the bottom should say `"ok":true`. It sends nothing until phones have signed up.
+8. Click **Deploy → Manage deployments → ✏️ Edit**, set Version to **New version**, then click **Deploy**.
+9. Delete the downloaded key file from your computer.
+
+## How members turn it on
+
+- **Android:** open the app and tap **Turn on notifications** on the home page, then **Allow**.
+- **iPhone:** this only works on iPhones with **iOS 16.4 or newer**, and only when the app is added to the Home Screen first
+  (Safari → Share → Add to Home Screen). Open the app from the Home Screen icon, then tap **Turn on notifications**.
+
+## How admins send
+
+More → Admin → **Send a notification to all members**. Type a short title and message, choose which page opens when it's tapped, then tap **Send to all phones**.

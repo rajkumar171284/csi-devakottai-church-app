@@ -153,6 +153,7 @@ textarea{min-height:90px}
     <p class="ta" id="sub"></p>
     <div class="next" id="next"></div>
     <p style="margin-top:14px"><button class="btn fill install" id="inst"></button></p>
+    <div class="card" id="notiCard" hidden style="margin-top:12px"><b id="notiT"></b><p class="d" id="notiD" style="margin:4px 0 10px"></p><button class="btn fill" id="notiBtn"></button><p class="note" id="notiMsg" style="margin-top:8px"></p></div>
     <details class="card" id="howInst" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600" id="howT"></summary><ol id="howL" style="margin:10px 0 0;padding-inline-start:20px"></ol><p class="note" id="instMsg"></p></details>
    </div>
    <svg viewBox="0 0 600 380" role="img" aria-label="Church at dawn">
@@ -286,6 +287,7 @@ textarea{min-height:90px}
     <h3 id="tASvc" style="margin-top:8px"></h3><div id="aSvc" style="display:grid;gap:10px"></div>
     <div class="acts"><button type="button" class="btn sm" id="svcAdd"></button></div>
     <button class="btn fill" id="aChGo"></button></form></div>
+   <div class="card" id="sendCard"><h3 id="tSend"></h3><form id="sendForm"><label><span id="lSendT"></span><input id="sendT" maxlength="60" required></label><label><span id="lSendB"></span><textarea id="sendB" maxlength="200" required></textarea></label><label><span id="lSendL"></span><select id="sendL"></select></label><button class="btn fill" id="sendGo"></button></form><p class="note" id="sendMsg"></p></div>
    <div class="card"><h3 id="tPend"></h3><div id="pend"></div></div>
    <div class="card"><h3 id="tMan"></h3><p class="d" id="manN" style="margin:0 0 10px"></p><div class="chips" id="secChips"></div><div id="secBody" style="margin-top:14px"></div></div>
    <div class="card"><h3 id="tAReg"></h3><div id="aReg"></div><div class="row"><button class="btn sm" id="aReset"></button></div></div>
@@ -299,6 +301,10 @@ textarea{min-height:90px}
    Paste the Google Apps Script web app link between the quotes (see google-sheet/SETUP.md).
    Empty = preview mode: changes stay on one phone only. */
 const API = '';
+/* PHONE NOTIFICATIONS (Firebase, free): paste the values from Firebase (see google-sheet/SETUP.md, Part 2).
+   Leave apiKey empty to hide the notification button. */
+const FIREBASE = { apiKey:'', authDomain:'', projectId:'', messagingSenderId:'', appId:'' };
+const VAPID_KEY = '';
 /* ============ EDIT CHURCH DETAILS HERE ============
    Every item with sample:true shows a yellow "sample" tag until you replace it and delete sample:true.
    In the live version, events, notices, birthdays, photos and sermons come from the church Google Sheet instead. */
@@ -429,6 +435,10 @@ const T = {
  aEv:['Post an event','நிகழ்வு பதிவிடு'],aPh:['Add a photo','படம் சேர்'],aNt:['Add a notice','அறிவிப்பு சேர்'],aBd:['Add birthday or anniversary','பிறந்தநாள் / திருமணநாள் சேர்'],date:['Date','தேதி'],time:['Time','நேரம்'],det:['Details','விவரம்'],file:['Photo','படம்'],cap:['Caption','தலைப்பு'],alb:['Album','ஆல்பம்'],nm:['Name','பெயர்'],type:['Type','வகை'],add:['Add','சேர்'],
  aCh:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],aSvc:['Service timings','ஆராதனை நேரங்கள்'],svcAdd:['Add a service','ஆராதனை சேர்'],svcDel:['Remove','நீக்கு'],chSave:['Save church details','விவரங்களைச் சேமி'],chPh:['Phone','தொலைபேசி'],chEm:['Email','மின்னஞ்சல்'],chMap:['Google Maps search words','Google Maps தேடல் சொற்கள்'],
  saving:['Saving…','சேமிக்கிறது…'],savedAll:['Saved. Every member will see it within a minute.','சேமிக்கப்பட்டது. ஒரு நிமிடத்தில் அனைவருக்கும் தெரியும்.'],saveErr:['Could not save. Check the internet and the password.','சேமிக்க முடியவில்லை. இணையம், கடவுச்சொல்லைச் சரிபார்க்கவும்.'],pwd:['Admin password','நிர்வாகக் கடவுச்சொல்'],pinLive:['Type the admin password written in the Google Sheet script.','Google Sheet ஸ்கிரிப்டில் உள்ள நிர்வாகக் கடவுச்சொல்லை உள்ளிடவும்.'],
+ notiT:['Get church news on your phone','சபைச் செய்திகளை போனில் பெறுங்கள்'],notiD:['Admins send a notification for new events, notices and prayer needs. Free, no WhatsApp needed.','புதிய நிகழ்வுகள், அறிவிப்புகள், ஜெப தேவைகளுக்கு நிர்வாகிகள் அறிவிப்பு அனுப்புவார்கள். இலவசம்.'],
+ notiOn:['Turn on notifications','அறிவிப்புகளை இயக்கு'],notiDone:['Notifications are on for this phone.','இந்த போனில் அறிவிப்புகள் இயக்கப்பட்டுள்ளன.'],notiDenied:['Notifications are blocked. Allow them in your browser or phone settings for this site.','அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. உலாவி / போன் அமைப்புகளில் அனுமதிக்கவும்.'],
+ notiIos:['On iPhone, first add this app to your Home Screen (iOS 16.4 or newer), open it from there, then tap this button.','iPhone-ல் முதலில் இந்த செயலியை Home Screen-ல் சேர்த்து (iOS 16.4 அல்லது புதியது), அங்கிருந்து திறந்து இந்த பொத்தானைத் தொடவும்.'],notiErr:['Could not turn on notifications:','அறிவிப்புகளை இயக்க முடியவில்லை:'],
+ sendT:['Send a notification to all members','அனைவருக்கும் அறிவிப்பு அனுப்பு'],sendTitle:['Title','தலைப்பு'],sendBody:['Message','செய்தி'],sendLink:['Opens this page when tapped','தொட்டால் திறக்கும் பக்கம்'],sendGo:['Send to all phones','அனைத்து போன்களுக்கும் அனுப்பு'],sendDone:['Sent to %d phones.','%d போன்களுக்கு அனுப்பப்பட்டது.'],sendOff:['Notifications start working after the Google Sheet and Firebase setup (SETUP.md).','Google Sheet மற்றும் Firebase அமைப்புக்குப் பின் அறிவிப்புகள் வேலை செய்யும்.'],
  pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
  aReg:['VBS registrations (admins only)','VBS பதிவுகள் (நிர்வாகிகளுக்கு மட்டும்)'],noReg:['None yet.','இதுவரை இல்லை.'],reset:['Clear my preview data','முன்னோட்டத் தரவை அழி'],saved:['Saved. Check the app.','சேமிக்கப்பட்டது.'],full:['Phone storage is full; try a smaller photo.','சேமிப்பு நிரம்பியது; சிறிய படம் முயற்சிக்கவும்.'],
  days:[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி']],
@@ -556,7 +566,13 @@ function render(){
  $('wishCard').innerHTML = `<h3>${t('wishes')}</h3>` + (ws.length ? ws.map(w=>{ const ty=w.type==='a'?t('anniv'):t('bday');
   return `<div class="wish"><div><b>${esc(w.name)}</b>${tag(w)}<br><span class="d">${ty} · ${w.in===0?t('todayW'):w.in===1?t('tomorrow'):fill(t('inDays'),{d:w.in})}</span></div><a class="btn sm" target="_blank" rel="noopener" href="${wa(fill(t('wishMsg'),{n:w.name,t:L?ty:ty.toLowerCase()}))}">${t('wish')}</a></div>`}).join('') : `<p class="d" style="margin:0">${t('noWish')}</p>`);
  $('homeTiles').innerHTML = tiles(['prayer','kids','vbs','gallery']);
- $('inst').textContent = t('install'); $('howT').textContent = t('howT'); $('howL').innerHTML = T.how[L].map(x=>`<li>${esc(x)}</li>`).join('');
+ $('inst').textContent = t('install');
+ $('notiCard').hidden = !(LIVE && FIREBASE.apiKey && VAPID_KEY);
+ $('notiT').textContent = t('notiT'); $('notiD').textContent = t('notiD'); $('notiBtn').textContent = t('notiOn');
+ if(load('notiOn',false) && window.Notification && Notification.permission==='granted') $('notiMsg').textContent = t('notiDone');
+ $('tSend').textContent = t('sendT'); $('lSendT').textContent = t('sendTitle'); $('lSendB').textContent = t('sendBody'); $('lSendL').textContent = t('sendLink'); $('sendGo').textContent = t('sendGo');
+ const keepL=$('sendL').value; $('sendL').innerHTML = ['home','events','bulletin','prayer','kids','vbs','gallery','sermons'].map(k=>`<option value="${k}">${t(k)}</option>`).join(''); if(keepL) $('sendL').value=keepL;
+ if(!(LIVE && FIREBASE.apiKey)) $('sendMsg').textContent = t('sendOff'); $('howT').textContent = t('howT'); $('howL').innerHTML = T.how[L].map(x=>`<li>${esc(x)}</li>`).join('');
  $('howInst').hidden = !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
  $('tTimes').textContent = t('times');
  $('times').innerHTML = CHURCH.services.map(s=>`<li><span class="t">${fmtTime(s.t)}</span><span>${esc(pick(s))}${tag(s)}<br><span class="d">${T.days[L][s.d]}</span></span></li>`).join('');
@@ -790,6 +806,23 @@ $('aCh').onsubmit = e=>{ e.preventDefault(); readSvc(); const v=id=>$(id).value.
  if(LIVE){ $('aMsg').textContent=t('saving'); Promise.all([post({action:'save',key:ADMINKEY,path:'church',value:U.church}),post({action:'save',key:ADMINKEY,path:'services',value:U.services})]).then(rs=>$('aMsg').textContent=rs.every(r=>r.ok)?t('savedAll'):t('saveErr')); } };
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 let deferred=null;
+$('notiBtn').onclick = async ()=>{
+ const msg = x => $('notiMsg').textContent = x;
+ const ios = /iPhone|iPad/.test(navigator.userAgent), standalone = navigator.standalone===true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+ if(!('serviceWorker' in navigator) || !window.Notification){ msg(ios&&!standalone?t('notiIos'):t('notiErr')+' not supported'); return; }
+ if(ios && !standalone){ msg(t('notiIos')); return; }
+ try{
+  const perm = await Notification.requestPermission(); if(perm!=='granted'){ msg(t('notiDenied')); return; }
+  const V='10.12.2', {initializeApp} = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), {getMessaging,getToken} = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-messaging.js`);
+  const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+  const token = await getToken(getMessaging(initializeApp(FIREBASE)),{vapidKey:VAPID_KEY,serviceWorkerRegistration:reg});
+  const r = await post({action:'subscribe',token}); if(!r.ok) throw new Error(r.error||'server');
+  save('notiOn',true); msg(t('notiDone'));
+ }catch(err){ msg(t('notiErr')+' '+(err&&err.message||err)); }
+};
+$('sendForm').onsubmit = async e=>{ e.preventDefault(); if(!LIVE){ $('sendMsg').textContent=t('sendOff'); return; }
+ $('sendMsg').textContent=t('saving'); const r = await post({action:'notify',key:ADMINKEY,title:$('sendT').value.trim(),body:$('sendB').value.trim(),link:'./#'+$('sendL').value});
+ $('sendMsg').textContent = r.ok ? fill(t('sendDone'),{d:r.sent}) : t('saveErr')+' '+(r.error||''); if(r.ok) e.target.reset(); };
 addEventListener('appinstalled',()=>{ $('inst').classList.remove('on'); $('howInst').open=true; $('instMsg').textContent=t('installed'); });
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').classList.add('on')});
 $('inst').onclick = async ()=>{ if(!deferred) return; deferred.prompt(); try{await deferred.userChoice}catch(e){} deferred=null; $('inst').classList.remove('on'); };
