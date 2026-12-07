@@ -49,8 +49,11 @@ function doGet(e) {
   const d = getData_(), over = {};
   Object.keys(d).forEach(k => { if (k.indexOf('over.') === 0) over[k.slice(5)] = d[k]; });
   const counts = {}; rows_('counts').forEach(r => counts[r[0]] = Number(r[1]) || 0);
-  const scores = rows_('quiz_scores').map(r => ({ n: String(r[1]), s: Number(r[2]) })).sort((a, b) => b.s - a.s).slice(0, 10);
-  const res = { ok: true, church: d.church || null, services: d.services || null, over, counts, scores };
+  const allScores = rows_('quiz_scores').map(r => ({ n: String(r[1]), s: Number(r[2]), t: new Date(r[0]).getTime() || 0 }));
+  const scores = allScores.slice().sort((a, b) => b.s - a.s).slice(0, 10);
+  const cutoff = Date.now() - 15 * 864e5; // last 2 weeks, for the weekly winner and weekly leaderboard
+  const recent = allScores.filter(x => x.t >= cutoff).slice(-300);
+  const res = { ok: true, church: d.church || null, services: d.services || null, over, counts, scores, recent };
   if (p.key !== undefined) {
     res.admin = isAdmin_(p.key);
     if (res.admin) {

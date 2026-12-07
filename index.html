@@ -119,6 +119,28 @@ textarea{min-height:90px}
 .cert svg{display:block;width:100%;height:auto}
 .prompt{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap;margin:8px 0}
 .wish{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.wish:first-of-type{border-top:0}
+.hero .cover{margin:0;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:5/4;background:#1d2a3a;box-shadow:0 10px 30px #0003}
+.hero .cover img{width:100%;height:100%;object-fit:cover;object-position:center 8%;display:block}
+.hero .cover figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 12px;background:linear-gradient(transparent,#000b);color:#fff;font:700 18px/1.25 'Baloo Thambi 2',sans-serif;text-shadow:0 1px 3px #000}
+.hero .cover figcaption small{display:block;font:500 14px 'Mukta Malar',sans-serif;opacity:.9}
+.cphoto{width:100%;max-height:340px;object-fit:cover;object-position:center 8%;border-radius:20px;display:block;margin:0 0 16px}
+.evph{all:unset;cursor:pointer;display:block;margin:8px 0 4px}.evph img{width:100%;max-width:360px;max-height:200px;object-fit:cover;border-radius:12px;display:block}
+.imgf{grid-column:1/-1;display:grid;gap:8px;font-weight:600}
+.imgf .pv{width:160px;max-height:160px;object-fit:cover;border-radius:12px;display:block}
+.imgf .pick{display:inline-flex;align-items:center;gap:8px;cursor:pointer;width:max-content}
+.imgf .pick input{position:absolute;opacity:0;width:1px;height:1px}
+.imgf .rm{font-weight:400;display:flex;gap:8px;align-items:center}
+.highs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 8px 10px;margin-top:10px}
+.high{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:min(86%,420px);scroll-snap-align:start;display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;background:linear-gradient(135deg,#fff4d6,#ffe1a3);border:2px solid var(--gold);color:#3b1a00;position:relative;box-shadow:0 6px 18px #f2a51633}
+.highs .high:only-child{width:100%}
+.high .hm{flex:none;width:76px;height:76px;border-radius:16px;overflow:hidden;background:#fff;display:grid;place-items:center;font-size:40px}
+.high .hm img,.high .hm svg{width:100%;height:100%;object-fit:cover}
+.high .hb{position:absolute;top:-10px;inset-inline-start:-6px;font-size:28px;filter:drop-shadow(0 2px 2px #0003);animation:bob 2.4s ease-in-out infinite}
+.high small{display:block;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+.high strong{display:block;font:700 19px/1.2 'Baloo Thambi 2',sans-serif;margin:2px 0}
+.high span.tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.high .hb{animation:none}}
 .stories{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:20px}
 .story{all:unset;cursor:pointer;flex:none;width:96px;text-align:center;scroll-snap-align:start;font-size:13px;line-height:1.25}
 .story .ring{display:block;width:84px;height:84px;margin:0 auto 6px;border-radius:50%;padding:3px;background:conic-gradient(var(--gold),var(--red),var(--gold))}
@@ -201,7 +223,7 @@ textarea{min-height:90px}
  .tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;border-radius:10px;flex:1;text-align:center;min-height:52px;justify-content:center}
  .top{padding-bottom:14px}
  .hero{grid-template-columns:minmax(0,1fr)}
- .hero svg{order:-1}
+ .hero svg,.hero .cover{order:-1}
 }
 @media(min-width:701px){body{padding-bottom:0}}
 @media(max-width:420px){.times li{grid-template-columns:5.6em minmax(0,1fr)}.times .t{font-size:19px}.bar small{display:none}.bar b{font-size:16px}.pill button{padding:8px 9px}}
@@ -235,7 +257,8 @@ textarea{min-height:90px}
     <div class="card" id="notiCard" hidden style="margin-top:12px"><b id="notiT"></b><p class="d" id="notiD" style="margin:4px 0 10px"></p><button class="btn fill" id="notiBtn"></button><p class="note" id="notiMsg" style="margin-top:8px"></p></div>
     <details class="card" id="howInst" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600" id="howT"></summary><ol id="howL" style="margin:10px 0 0;padding-inline-start:20px"></ol><p class="note" id="instMsg"></p></details>
    </div>
-   <svg viewBox="0 0 600 380" role="img" aria-label="Church at dawn">
+   <figure class="cover" id="cover" hidden><img id="coverImg" alt=""><figcaption id="coverCap"></figcaption></figure>
+   <svg id="heroArt" viewBox="0 0 600 380" role="img" aria-label="Church at dawn">
     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky1)"/></linearGradient>
      <linearGradient id="tw" x1="0" x2="1"><stop offset="0" stop-color="var(--wall)"/><stop offset="1" stop-color="var(--wall2)"/></linearGradient>
      <g id="palm"><path d="M0 0 q6 -60 -4 -120" stroke="#5a3b22" stroke-width="8" fill="none"/><g fill="#3f6b2a"><path d="M-4 -120 q-40 -10 -62 20 q34 -14 62 -20z"/><path d="M-4 -120 q40 -14 64 14 q-36 -8 -64 -14z"/><path d="M-4 -120 q-20 -34 -54 -36 q30 12 54 36z"/><path d="M-4 -120 q18 -36 52 -40 q-28 14 -52 40z"/></g></g></defs>
@@ -257,6 +280,7 @@ textarea{min-height:90px}
     <g fill="var(--gold)"><circle cx="40" cy="352" r="6"/><circle cx="60" cy="358" r="5"/><circle cx="560" cy="352" r="6"/><circle cx="530" cy="360" r="5"/></g>
    </svg>
   </div>
+  <div class="highs" id="highs" hidden></div>
   <div class="stories" id="stories"></div>
   <div class="card" id="wishCard"></div>
   <div class="tiles" id="homeTiles"></div>
@@ -342,6 +366,7 @@ textarea{min-height:90px}
 
  <section id="contact" hidden>
   <h2 id="tContact"></h2>
+  <img class="cphoto" id="cPhoto" alt="" hidden>
   <div class="grid2">
    <div class="card"><dl id="cInfo"></dl></div>
    <a class="map" id="mapLink" target="_blank" rel="noopener">
@@ -470,6 +495,11 @@ const CHURCH = {
  ],
  leaderboard:[['Class 5 team',5],['Jebin',4],['Shalini',4],['Class 3 team',3]],
  festival:{mode:'auto',msg:{en:'',ta:''}},
+ cover:{src:'church.jpg'},
+ quizWeek:{auto:'on',reset:'off'},
+ highlights:[
+  {sample:true,id:'h1',kind:'trophy',art:2,en:'Christmas drawing contest',ta:'கிறிஸ்துமஸ் ஓவியப் போட்டி',ten:'Congratulations to Class 4 for winning the Sunday School drawing contest!',tta:'ஞாயிறு பள்ளி ஓவியப் போட்டியில் வென்ற 4-ஆம் வகுப்புக்கு வாழ்த்துகள்!',until:''}
+ ],
  stories:[
   {sample:true,id:'s1',art:4,en:'Carol practice',ta:'கேரல் பயிற்சி',ten:'The choir practises every Saturday at 5 PM for the carol service on 20 December. Everyone is welcome to join.',tta:'டிசம்பர் 20 கேரல் ஆராதனைக்காக ஒவ்வொரு சனிக்கிழமையும் மாலை 5 மணிக்கு பாடகர் குழு பயிற்சி செய்கிறது. அனைவரும் சேரலாம்.'},
   {sample:true,id:'s2',art:1,en:'Sunday School',ta:'ஞாயிறு பள்ளி',ten:'This week the children learned the story of the wise men following the star.',tta:'இந்த வாரம் பிள்ளைகள் நட்சத்திரத்தைப் பின்தொடர்ந்த ஞானிகளின் கதையைக் கற்றுக்கொண்டார்கள்.'},
@@ -559,7 +589,7 @@ const T = {
  fm_auto:['Automatic by date','தேதிப்படி தானாக'],fm_none:['No theme','தீம் இல்லை'],fm_christmas:['Christmas','கிறிஸ்துமஸ்'],fm_easter:['Easter','ஈஸ்டர்'],fm_harvest:['Pongal / harvest','பொங்கல் / அறுவடை'],
  admMenu:['Admin menu','நிர்வாக மெனு'],back:['Back','பின்'],next:['Next','அடுத்து'],stepOf:['Step %d of %n','படி %d / %n'],
  a_church:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],a_send:['Send a notification','அறிவிப்பு அனுப்பு'],a_pend:['Approve prayer requests','ஜெப விண்ணப்பங்களை அனுமதி'],a_regs:['VBS registrations','VBS பதிவுகள்'],
- g_news:['Notices and bulletin','அறிவிப்புகள், வார அறிக்கை'],g_events:['Events','நிகழ்வுகள்'],g_media:['Stories and photos','கதைகள், படங்கள்'],g_people:['Birthdays and prayers','பிறந்தநாள், ஜெபங்கள்'],g_kidsA:['Kids and VBS','சிறுவர், VBS'],g_choir:['Choir and sermons','பாடகர் குழு, பிரசங்கங்கள்'],g_womenA:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_dramaA:['Drama corner','நாடகப் பகுதி'],g_more:['Verses and festival theme','வசனங்கள், பண்டிகை தீம்'],
+ pickPh:['📷 Choose photo (gallery or camera)','📷 படம் தேர்வு (கேலரி / கேமரா)'],rmPh:['Remove this photo','இந்தப் படத்தை நீக்கு'],welcome:['Welcome','வருக'],g_high:['Highlights and winners','சிறப்புச் செய்திகள், வெற்றியாளர்கள்'],quizWin:['Quiz winner of the week','இந்த வார வினாடி வினா வெற்றியாளர்'],quizLead:['Quiz leader this week','இந்த வார வினாடி வினா முன்னணி'],quizWinTx:['%n scored %d of 5. Well done!','%n 5-க்கு %d பெற்றார். பாராட்டுகள்!'],lbWeek:['Leaderboard (this week)','மதிப்பெண் பட்டியல் (இந்த வாரம்)'],hk_trophy:['🏆 Winner','🏆 வெற்றி'],hk_crown:['👑 Champion','👑 சாம்பியன்'],hk_star:['⭐ Star','⭐ நட்சத்திரம்'],hk_medal:['🏅 Award','🏅 விருது'],hk_party:['🎉 Celebration','🎉 கொண்டாட்டம்'],onOff_on:['On','ஆம்'],onOff_off:['Off','இல்லை'],highlight:['Highlight','சிறப்பு'],g_news:['Notices and bulletin','அறிவிப்புகள், வார அறிக்கை'],g_events:['Events','நிகழ்வுகள்'],g_media:['Stories and photos','கதைகள், படங்கள்'],g_people:['Birthdays and prayers','பிறந்தநாள், ஜெபங்கள்'],g_kidsA:['Kids and VBS','சிறுவர், VBS'],g_choir:['Choir and sermons','பாடகர் குழு, பிரசங்கங்கள்'],g_womenA:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_dramaA:['Drama corner','நாடகப் பகுதி'],g_more:['Verses and festival theme','வசனங்கள், பண்டிகை தீம்'],
  pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
  aReg:['VBS registrations (admins only)','VBS பதிவுகள் (நிர்வாகிகளுக்கு மட்டும்)'],noReg:['None yet.','இதுவரை இல்லை.'],reset:['Clear my preview data','முன்னோட்டத் தரவை அழி'],saved:['Saved. Check the app.','சேமிக்கப்பட்டது.'],full:['Phone storage is full; try a smaller photo.','சேமிப்பு நிரம்பியது; சிறிய படம் முயற்சிக்கவும்.'],
  days:[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி']],
@@ -575,7 +605,7 @@ const PROMPTS = [
 ];
 const ICON = {home:'M3 11 12 3l9 8v10h-6v-6H9v6H3z',events:'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4',bulletin:'M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h4',verse:'M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14',contact:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
  prayer:'M12 21c-1-3-6-5-6-11a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 6-5 8-6 11z',kids:'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 22v-6l-2-4 5-2h6l5 2-2 4v6',more:'M4 6h16M4 12h16M4 18h16',gallery:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5a1.5 1.5 0 1 0 0-.1',
- sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
+ sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
 const PAGES = [...TABS,'women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper'];
@@ -613,6 +643,12 @@ const pad = n => String(n).padStart(2,'0');
 const fmtTime = hm => { const [h,m]=hm.split(':').map(Number); const ap = L ? (h<12?'காலை':'மாலை') : (h<12?'AM':'PM'); const h12=((h+11)%12)+1; return L ? `${ap} ${h12}:${pad(m)}` : `${h12}:${pad(m)} ${ap}`; };
 const localDate = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
 const midnight = () => { const d=new Date(); d.setHours(0,0,0,0); return d; };
+const weekStart = back => { const d=midnight(); d.setDate(d.getDate()-((d.getDay()+6)%7)-7*back); return d; };
+const memberScores = () => LIVE ? ((SRV&&(SRV.recent||SRV.scores))||[]) : (U.scores||[]);
+function quizWinner(){ if((CHURCH.quizWeek||{}).auto==='off') return null; const all=memberScores().filter(x=>x.t), a=weekStart(1).getTime(), b=weekStart(0).getTime();
+ const best = arr => arr.slice().sort((x,y)=>y.s-x.s||x.t-y.t)[0];
+ const last=best(all.filter(x=>x.t>=a&&x.t<b)); if(last) return {w:last,label:'quizWin'};
+ const now=best(all.filter(x=>x.t>=b)); return now ? {w:now,label:'quizLead'} : null; }
 const dayIndex = () => { const n=new Date(); return Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate()) - new Date(n.getFullYear(),0,1))/864e5); };
 const verseAt = o => { const A=CHURCH.verses; return A[((dayIndex()+o)%A.length+A.length)%A.length]; };
 const memV = () => { const M=CHURCH.memory; return [M.ref,M.refta||M.ref,M.en,M.ta||M.en]; };
@@ -704,11 +740,11 @@ function render(){
  $('tToday').textContent = t('today'); $('todayV').innerHTML = `“${esc(L?tv[3]:tv[2])}” <b>${esc(L?tv[1]:tv[0])}</b>`; $('todaySpeak').textContent = t('listen');
  // events
  $('tEvents').textContent = t('evh'); $('evNote').textContent = t('evn');
- let EVI=0; LISTS.events = allEvents().map(e=>{ const d=localDate(e.date); return {media:dateArt(d),title:pick(e),text:`${fmtDate(d)} ${d.getFullYear()}, ${fmtTime(e.time)}\n${L?(e.dta||e.den||''):(e.den||'')}`,rx:'ev-'+e.id}; });
+ let EVI=0; LISTS.events = allEvents().map(e=>{ const d=localDate(e.date); return {media:e.src?`<img src="${esc(e.src)}" alt="">`:dateArt(d),title:pick(e),text:`${fmtDate(d)} ${d.getFullYear()}, ${fmtTime(e.time)}\n${L?(e.dta||e.den||''):(e.den||'')}`,rx:'ev-'+e.id}; });
  $('evList').innerHTML = allEvents().map(e=>{ const d=localDate(e.date), past=d<today, mine=!!U.coming[e.id], cnt=LIVE?cntOf('ev.'+e.id):(e.sample?(e.id.charCodeAt(1)*7%40+12):0)+(mine?1:0);
   const det = L?(e.dta||e.den||''):(e.den||'');
   const msg = `${pick(e)} – ${fmtDate(d)}, ${fmtTime(e.time)}. ${det} (${pick(CHURCH.name)}, ${pick(CHURCH.place)})`;
-  return `<div class="ev${past?' past':''}"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3><button data-open="events" data-i="${EVI++}">${esc(pick(e))}</button>${tag(e)}</h3><p>${T.days[L][d.getDay()]}, ${fmtTime(e.time)}${det?' · '+esc(det):''}</p>${past?'':`<div class="acts"><button class="btn sm${mine?' on':''}" data-coming="${esc(e.id)}" aria-pressed="${mine}">${t('coming')}</button><span class="d" style="align-self:center">${cnt} ${t('going')}</span><a class="btn sm" target="_blank" rel="noopener" href="${gcal(e)}">${t('remind')}</a><a class="btn sm" target="_blank" rel="noopener" href="${wa(msg)}">WhatsApp</a></div>`}</div></div>`}).join('');
+  return `<div class="ev${past?' past':''}"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3><button data-open="events" data-i="${EVI++}">${esc(pick(e))}</button>${tag(e)}</h3>${e.src?`<button class="evph" data-open="events" data-i="${EVI-1}" aria-label="${esc(pick(e))}"><img src="${esc(e.src)}" alt="" loading="lazy"></button>`:''}<p>${T.days[L][d.getDay()]}, ${fmtTime(e.time)}${det?' · '+esc(det):''}</p>${past?'':`<div class="acts"><button class="btn sm${mine?' on':''}" data-coming="${esc(e.id)}" aria-pressed="${mine}">${t('coming')}</button><span class="d" style="align-self:center">${cnt} ${t('going')}</span><a class="btn sm" target="_blank" rel="noopener" href="${gcal(e)}">${t('remind')}</a><a class="btn sm" target="_blank" rel="noopener" href="${wa(msg)}">WhatsApp</a></div>`}</div></div>`}).join('');
  // prayer
  $('tPrayer').textContent = t('prh'); $('tPrForm').textContent = t('prf'); $('lPrName').textContent = t('prName'); $('lPrText').textContent = t('prText'); $('prSend').textContent = t('prSend');
  $('prList').innerHTML = [...U.prayers.filter(p=>!CHURCH.prayers.some(x=>x.en===p.en)).reverse().map(p=>({...p,pending:true})),...CHURCH.prayers].map(p=>{ const on=!!U.praying[p.id], c=LIVE?cntOf('pr.'+p.id):(p.n||0)+(on?1:0);
@@ -723,8 +759,9 @@ function render(){
  $('tQuiz').textContent = t('quiz'); $('qName').placeholder = t('qName'); $('qSave').textContent = t('qSave');
  $('quiz').innerHTML = CHURCH.quiz.map((q,i)=>`<div class="q"><b>${i+1}. ${esc(q[L])}</b><div class="chips">${q[2].map((o,j)=>{ const a=quizAns[i]; const cls = a===undefined?'':(j===q[3]?' ok':(a===j?' no':''));
   return `<button class="chip${cls}" data-q="${i}" data-o="${j}" ${a!==undefined?'disabled':''}>${esc(o[L])}</button>`}).join('')}</div></div>`).join('');
- $('tLb').textContent = t('lb');
- $('lb').innerHTML = [...CHURCH.leaderboard.map(x=>({n:x[0],s:+x[1],sample:!(U.over&&U.over.leaderboard)})),...(LIVE?(SRV&&SRV.scores)||[]:U.scores)].sort((a,b)=>b.s-a.s).slice(0,10).map(x=>`<li><span>${esc(x.n)}${tag(x)}</span><b>${x.s}/5</b></li>`).join('');
+ const QW=CHURCH.quizWeek||{}, wk=QW.reset==='on', wks=weekStart(0).getTime();
+ $('tLb').textContent = t(wk?'lbWeek':'lb');
+ $('lb').innerHTML = [...CHURCH.leaderboard.map(x=>({n:x[0],s:+x[1],sample:!(U.over&&U.over.leaderboard)})),...memberScores().filter(x=>!wk||!x.t||x.t>=wks)].sort((a,b)=>b.s-a.s).slice(0,10).map(x=>`<li><span>${esc(x.n)}${tag(x)}</span><b>${x.s}/5</b></li>`).join('');
  $('kidTiles').innerHTML = tiles(['vbs','choir','drama']);
  // vbs
  $('vbsHead').innerHTML = `<h2>${t('vbsh')} ${vs.getFullYear()}${tag(V)}</h2><p style="margin:0;font-size:20px;font-weight:600">${esc(pick(V.theme))}</p><p class="d" style="margin:6px 0 0">${fmtDate(vs)} – ${fmtDate(ve)} · ${fmtTime(V.from)} – ${fmtTime(V.to)}</p>`;
@@ -808,7 +845,7 @@ const F = (k,ty,en,ta,o) => ({k,ty,l:[en,ta],o});
 const P = (k1,k2,en,ta,ty='text') => [F(k1,ty,en+' (English)',ta+' (ஆங்கிலம்)'), Object.assign(F(k2,ty,en+' (Tamil)',ta+' (தமிழ்)'),{fb:k1})];
 const DATE=F('date','date','Date','தேதி'), TIME=F('time','time','Time','நேரம்');
 const SEC = [
- {id:'events',path:'events',l:['Events','நிகழ்வுகள்'],f:[DATE,TIME,...P('en','ta','Title','தலைப்பு'),...P('den','dta','Details','விவரம்')]},
+ {id:'events',path:'events',l:['Events','நிகழ்வுகள்'],f:[DATE,TIME,...P('en','ta','Title','தலைப்பு'),...P('den','dta','Details','விவரம்'),F('src','img','Poster or photo (optional)','போஸ்டர் / படம் (விருப்பம்)')]},
  {id:'notices',path:'bulletin.notices',l:['Notices','அறிவிப்புகள்'],f:P(0,1,'Notice','அறிவிப்பு')},
  {id:'order',path:'bulletin.order',l:['Order of worship','ஆராதனை முறை'],f:[...P(0,1,'Item','பகுதி'),F(2,'text','Hymn / psalm no.','பாடல் / சங்கீத எண்')]},
  {id:'readings',path:'bulletin.readings',l:['Bible readings','வேத வாசிப்புகள்'],f:[...P(0,1,'Reading','வாசிப்பு'),F(2,'text','Bible reference','வேத பகுதி')]},
@@ -826,11 +863,14 @@ const SEC = [
  {id:'vbsgroups',path:'vbs.groups',l:['VBS age groups','VBS வயதுப் பிரிவுகள்'],f:[...P(0,1,'Group','பிரிவு'),F(2,'text','Ages, e.g. 4-6','வயது, எ.கா. 4-6')]},
  {id:'vbssched',path:'vbs.schedule',l:['VBS daily schedule','VBS தினசரி அட்டவணை'],f:[F(0,'time','Time','நேரம்'),...P(1,2,'Activity','செயல்பாடு')]},
  {id:'festival',path:'festival',single:true,l:['Festival theme','பண்டிகை தீம்'],f:[F('mode','sel','Theme','தீம்',()=>['auto','none','christmas','easter','harvest'].map(k=>[k,t('fm_'+k)])),...P('msg.en','msg.ta','Greeting (leave empty for the usual one)','வாழ்த்து (வழக்கமானதற்கு காலியாக விடவும்)')]},
+ {id:'cover',path:'cover',single:true,l:['Church cover photo (Home and Contact)','ஆலய முகப்புப் படம்'],f:[F('src','img','Cover photo','முகப்புப் படம்')]},
+ {id:'highlights',path:'highlights',l:['Highlights on Home (winners, awards, news)','முகப்பில் சிறப்புச் செய்திகள்'],f:[F('kind','sel','Badge','அடையாளம்',()=>['trophy','crown','star','medal','party'].map(k=>[k,t('hk_'+k)])),F('src','img','Photo (optional)','படம் (விருப்பம்)'),...P('en','ta','Title','தலைப்பு'),...P('ten','tta','Short message','சிறு செய்தி','area'),F('until','date','Show until (leave empty to keep)','இந்தத் தேதி வரை காட்டு')]},
+ {id:'quizweek',path:'quizWeek',single:true,l:['Weekly quiz winner','வாராந்திர வினாடி வினா வெற்றியாளர்'],f:[F('auto','sel','Show quiz winner on Home automatically','வெற்றியாளரை முகப்பில் தானாகக் காட்டு',()=>['on','off'].map(k=>[k,t('onOff_'+k)])),F('reset','sel','Start a fresh leaderboard every Monday','ஒவ்வொரு திங்களும் புதிய பட்டியல்',()=>['on','off'].map(k=>[k,t('onOff_'+k)]))]},
  {id:'stories',path:'stories',l:['Stories (top of Home)','கதைகள் (முகப்பு)'],f:[F('src','img','Photo','படம்'),...P('en','ta','Title','தலைப்பு'),...P('ten','tta','Story','கதை','area')]},
  {id:'women',path:'women',single:true,l:["Women's Fellowship: about",'பெண்கள் ஐக்கியம்: பற்றி'],f:P('about.en','about.ta','About','பற்றி','area')},
  {id:'wmeet',path:'women.meetings',l:["Women's Fellowship: meetings",'பெண்கள் ஐக்கியம்: கூட்டங்கள்'],f:[F('d','day','Day','நாள்'),F('t','time','Time','நேரம்'),...P('en','ta','Meeting','கூட்டம்')]},
  {id:'wroles',path:'women.roles',l:["Women's Fellowship: roles",'பெண்கள் ஐக்கியம்: பொறுப்புகள்'],f:[...P(0,1,'Role','பொறுப்பு'),F(2,'text','Name','பெயர்')]},
- {id:'drama',path:'drama',l:['Drama corner','நாடகப் பகுதி'],f:[DATE,TIME,...P('en','ta','Drama title','நாடகத் தலைப்பு'),F('group','sel','Who performs','நடிப்பவர்கள்',()=>['kids','youth','women','adults'].map(k=>[k,t('g_'+k)])),...P('den','dta','About the drama','நாடகம் பற்றி','area'),F('cast','area','Cast (one per line)','நடிகர்கள் (வரிக்கு ஒருவர்)'),F('practice','text','Practice times','பயிற்சி நேரங்கள்'),F('script','url','Script link (Google Drive)','ஸ்கிரிப்ட் இணைப்பு (Google Drive)'),F('video','url','Video link (YouTube)','வீடியோ இணைப்பு (YouTube)')]},
+ {id:'drama',path:'drama',l:['Drama corner','நாடகப் பகுதி'],f:[DATE,TIME,F('src','img','Photo (optional)','படம் (விருப்பம்)'),...P('en','ta','Drama title','நாடகத் தலைப்பு'),F('group','sel','Who performs','நடிப்பவர்கள்',()=>['kids','youth','women','adults'].map(k=>[k,t('g_'+k)])),...P('den','dta','About the drama','நாடகம் பற்றி','area'),F('cast','area','Cast (one per line)','நடிகர்கள் (வரிக்கு ஒருவர்)'),F('practice','text','Practice times','பயிற்சி நேரங்கள்'),F('script','url','Script link (Google Drive)','ஸ்கிரிப்ட் இணைப்பு (Google Drive)'),F('video','url','Video link (YouTube)','வீடியோ இணைப்பு (YouTube)')]},
  {id:'verses',path:'verses',l:['Daily verses','தினசரி வசனங்கள்'],f:[...P(0,1,'Reference','குறிப்பு'),...P(2,3,'Verse','வசனம்','area'),F(4,'text','Topics: '+Object.keys(TOPICS).join(' '),'தலைப்புகள்: '+Object.keys(TOPICS).join(' '))]}
 ];
 let sec = 'events', editIdx = null;
@@ -840,9 +880,9 @@ function fieldHTML(f,j,v){
  const inp = f.ty==='area' ? `<textarea ${n}>${val}</textarea>`
   : f.ty==='day' ? `<select ${n}>${T.days[L].map((d,k)=>`<option value="${k}"${+v===k?' selected':''}>${d}</option>`).join('')}</select>`
   : (f.ty==='sel'||f.ty==='seln') ? `<select ${n}>${f.o().map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(v)?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`
-  : f.ty==='img' ? `${v?`<img src="${esc(v)}" alt="" style="width:120px;border-radius:8px">`:''}<input type="file" accept="image/*" ${n}>`
-  : f.ty==='md' ? `<input type="date" ${n} value="${v?new Date().getFullYear()+'-'+val:''}">`
+   : f.ty==='md' ? `<input type="date" ${n} value="${v?new Date().getFullYear()+'-'+val:''}">`
   : `<input type="${f.ty==='num'?'number':f.ty==='url'?'url':['date','time'].includes(f.ty)?f.ty:'text'}" ${n} value="${val}">`;
+ if(f.ty==='img') return `<div class="imgf">${esc(f.l[L])}<img class="pv" src="${val}" alt=""${v?'':' hidden'}><label class="btn pick"><input type="file" accept="image/*" ${n} data-pv="1">${t('pickPh')}</label>${v?`<label class="rm"><input type="checkbox" name="rm${j}"> ${t('rmPh')}</label>`:''}</div>`;
  return `<label${f.ty==='area'?' style="grid-column:1/-1"':''}>${esc(f.l[L])}${inp}</label>`;
 }
 const formHTML = (S,it,idx) => { const groups=[]; let cur=[], w=0;
@@ -866,7 +906,7 @@ function initSteps(form){
 let toastT=null;
 function toast(msg,kind){ const el=$('toast'); el.className='toast '+(kind||'ok'); el.textContent=(kind==='err'?'⚠ ':kind==='info'?'':'✓ ')+msg; void el.offsetWidth; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),kind==='info'?6000:3000); }
 const amsg = (msg,kind) => { $('aMsg').textContent=msg; toast(msg,kind); };
-const AGROUPS = [['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['stories','photos'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_more',['verses','festival'],'verse']];
+const AGROUPS = [['g_high',['highlights','quizweek'],'star'],['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['cover','stories','photos'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_more',['verses','festival'],'verse']];
 let admPane='menu';
 function drawAdmin(){
  const pendN = LIVE ? ((ADMIN&&ADMIN.pending)||[]).length : U.prayers.length, regN = LIVE ? ((ADMIN&&ADMIN.regs)||[]).length : U.regs.length;
@@ -901,14 +941,15 @@ function commit(path){
   amsg(t('saving'),'info'); Promise.all(keys.map(k=>post({action:'save',key:ADMINKEY,path:k,value:U.over[k]}))).then(rs=>{ rs.every(r=>r.ok)?amsg(t('savedAll')):amsg(t('saveErr')+' '+(rs.find(r=>!r.ok).error||''),'err'); }); }
  return persist();
 }
-const readImg = f => new Promise(res=>{ const img=new Image(), url=URL.createObjectURL(f); img.onload=()=>{ const k=Math.min(1,900/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',.75)); }; img.onerror=()=>res(''); img.src=url; });
+document.addEventListener('change',e=>{ const el=e.target; if(!el.dataset||!el.dataset.pv||!el.files[0]) return; const pv=el.closest('.imgf').querySelector('.pv'); pv.src=URL.createObjectURL(el.files[0]); pv.hidden=false; });
+const readImg = f => new Promise(res=>{ const img=new Image(), url=URL.createObjectURL(f); img.onload=()=>{ const k=Math.min(1,1200/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',.75)); }; img.onerror=()=>res(''); img.src=url; });
 document.addEventListener('submit', async e=>{
  const fm=e.target; if(!fm.classList.contains('edf')) return; e.preventDefault();
  const S=SEC.find(x=>x.id===sec), idx=fm.dataset.idx, arr=getP(CHURCH,S.path)||[];
  const old = idx==='s' ? getP(CHURCH,S.path) : +idx>=0 ? arr[+idx] : null;
  const it = old ? clone(old) : (typeof S.f[0].k==='number' ? [] : {id:'a'+Date.now()});
  for(let j=0;j<S.f.length;j++){ const f=S.f[j], el=fm.elements['f'+j]; let v;
-  if(f.ty==='img'){ if(!el.files[0]) continue; v=await readImg(el.files[0]); if(LIVE){ amsg(t('saving'),'info'); const r=await post({action:'upload',key:ADMINKEY,data:v,name:el.files[0].name}); if(!r.ok){ amsg(t('saveErr')+' '+(r.error||''),'err'); return; } v=r.url; } }
+  if(f.ty==='img'){ if(!el.files[0]){ if(fm.elements['rm'+j]&&fm.elements['rm'+j].checked) v=''; else continue; } else { v=await readImg(el.files[0]); if(LIVE){ amsg(t('saving'),'info'); const r=await post({action:'upload',key:ADMINKEY,data:v,name:el.files[0].name}); if(!r.ok){ amsg(t('saveErr')+' '+(r.error||''),'err'); return; } v=r.url; } } }
   else if(['num','day','seln'].includes(f.ty)) v=Number(el.value);
   else if(f.ty==='md') v=el.value.slice(5);
   else v=el.value.trim();
@@ -930,6 +971,15 @@ function renderExtras(){
  const phone=(CHURCH.phone&&CHURCH.phone.v||'').replace(/\s/g,'');
  $('simple').hidden = !BIG;
  $('simple').innerHTML = [['verse',t('today')],['prayer',t('prayer')],['events',t('events')]].map(([k,l])=>`<a href="#${k}">${icon(k)}${esc(l)}</a>`).join('') + `<a href="tel:${esc(phone)}">${icon('call')}${t('callCh')}<small style="font:400 15px 'Mukta Malar',sans-serif">${esc(CHURCH.phone.v)}</small></a>`;
+ const today0 = midnight(), HK={trophy:'🏆',crown:'👑',star:'⭐',medal:'🏅',party:'🎉'};
+ const hs = (CHURCH.highlights||[]).filter(h=>!h.until||localDate(h.until)>=today0).map(h=>({b:HK[h.kind]||'🏆',small:t('hk_'+(h.kind||'trophy')).replace(/^\S+\s/,''),title:pick(h),text:L?(h.tta||h.ten||''):(h.ten||''),media:h.src?`<img src="${esc(h.src)}" alt="">`:art(h.art||0),sample:h.sample,rx:'hl-'+h.id}));
+ const qw = quizWinner(); if(qw) hs.unshift({b:'👑',small:t(qw.label),title:qw.w.n,text:fill(t('quizWinTx'),{n:qw.w.n,d:qw.w.s}),media:'<span>🏆</span>',rx:'qw-'+weekStart(qw.label==='quizWin'?1:0).toISOString().slice(0,10)});
+ LISTS.highs = hs.map(h=>({media:h.media,title:h.b+' '+h.title,text:h.text,rx:h.rx}));
+ $('highs').hidden = !hs.length;
+ $('highs').innerHTML = hs.map((h,i)=>`<button class="high" data-open="highs" data-i="${i}"><span class="hb" aria-hidden="true">${h.b}</span><span class="hm">${h.media}</span><span><small>${esc(h.small)}</small><strong>${esc(h.title)}${tag(h)}</strong><span class="tx">${esc(h.text)}</span></span></button>`).join('');
+ const cv=(CHURCH.cover||{}).src||'';
+ $('cover').hidden=!cv; $('heroArt').style.display=cv?'none':''; if(cv){ if($('coverImg').getAttribute('src')!==cv) $('coverImg').src=cv; $('coverImg').alt=pick(CHURCH.name)+', '+pick(CHURCH.place); $('coverCap').innerHTML=`${esc(pick(CHURCH.name))}<small>${esc(pick(CHURCH.place))} · ${t('welcome')}</small>`; }
+ $('cPhoto').hidden=!cv; if(cv&&$('cPhoto').getAttribute('src')!==cv){ $('cPhoto').src=cv; } $('cPhoto').alt=$('coverImg').alt;
  const st = CHURCH.stories||[];
  LISTS.stories = st.map(x=>({media:x.src?`<img src="${esc(x.src)}" alt="">`:art(x.art||0),title:pick(x),text:L?(x.tta||x.ten||''):(x.ten||''),rx:'st-'+x.id}));
  $('stories').hidden = !st.length;
@@ -949,9 +999,9 @@ function renderExtras(){
  // drama
  const DR=(CHURCH.drama||[]).slice().sort((a,b)=>a.date<b.date?1:-1), today=midnight();
  $('tDrama').textContent=t('drama'); $('dIntro').textContent=t('dIntro'); $('tDPh').textContent=t('dPh');
- LISTS.dramas = DR.map(x=>({media:dateArt(localDate(x.date)),title:pick(x),text:`${t('g_'+(x.group||'adults'))}\n${L?(x.dta||x.den||''):(x.den||'')}\n\n${t('cast')}:\n${x.cast||''}`,rx:'dr-'+x.id}));
+ LISTS.dramas = DR.map(x=>({media:x.src?`<img src="${esc(x.src)}" alt="">`:dateArt(localDate(x.date)),title:pick(x),text:`${t('g_'+(x.group||'adults'))}\n${L?(x.dta||x.den||''):(x.den||'')}\n\n${t('cast')}:\n${x.cast||''}`,rx:'dr-'+x.id}));
  $('dList').innerHTML = DR.map((x,i)=>{ const d=localDate(x.date); return `<div class="card${d<today?' past':''}"><div class="ev" style="padding:0;border:0"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3><button class="phb" style="display:inline;text-decoration:underline dotted 1px;text-underline-offset:4px" data-open="dramas" data-i="${i}">${esc(pick(x))}</button>${tag(x)}</h3><p>${t('g_'+(x.group||'adults'))} · ${T.days[L][d.getDay()]}, ${fmtTime(x.time)}</p></div></div>
-  <p>${esc(L?(x.dta||x.den||''):(x.den||''))}</p><div class="grid2" style="gap:12px"><div><b>${t('cast')}</b><p style="white-space:pre-line;margin:4px 0 0">${esc(x.cast||'')}</p></div><div><b>${t('practice')}</b><p style="margin:4px 0 0">${esc(x.practice||'')}</p></div></div>
+  ${x.src?`<button class="evph" data-open="dramas" data-i="${i}" aria-label="${esc(pick(x))}"><img src="${esc(x.src)}" alt="" loading="lazy"></button>`:''}<p>${esc(L?(x.dta||x.den||''):(x.den||''))}</p><div class="grid2" style="gap:12px"><div><b>${t('cast')}</b><p style="white-space:pre-line;margin:4px 0 0">${esc(x.cast||'')}</p></div><div><b>${t('practice')}</b><p style="margin:4px 0 0">${esc(x.practice||'')}</p></div></div>
   <div class="acts">${x.script?`<a class="btn sm fill" href="${esc(x.script)}" target="_blank" rel="noopener">${t('script')}</a>`:''}${x.video?`<a class="btn sm" href="${esc(x.video)}" target="_blank" rel="noopener">${t('watch')}</a>`:''}<span class="rx">${rxHTML('dr-'+x.id)}</span></div></div>`; }).join('');
  $('dGal').innerHTML = photoHTML(allPhotos().filter(p=>p.alb==='drama'),'drama');
  // festival
@@ -1076,7 +1126,7 @@ document.addEventListener('click', async e=>{
 });
 $('prForm').onsubmit = e=>{ e.preventDefault(); const txt=$('prText').value.trim(); if(!txt) return; U.prayers.push({id:'u'+Date.now(),name:$('prName').value.trim(),en:txt,ta:txt,n:0}); if(LIVE) post({action:'pray',name:$('prName').value.trim(),text:txt}); persist(); $('prText').value=''; render(); };
 $('qForm').onsubmit = e=>{ e.preventDefault(); if(Object.keys(quizAns).length<CHURCH.quiz.length){ $('qMsg').textContent=t('qFirst'); return; }
- const s=CHURCH.quiz.filter((q,i)=>quizAns[i]===q[3]).length, nm=$('qName').value.trim()||t('anon'); if(LIVE){ post({action:'score',n:nm,s}); if(SRV){ SRV.scores=[...(SRV.scores||[]),{n:nm,s}]; } } else U.scores.push({n:nm,s}); persist(); U.stars=(U.stars||0)+s; persist(); quizAns={}; render(); $('qMsg').textContent=fill(t('qScore'),{d:s}); if(s>=4) confetti(); hop(); };
+ const s=CHURCH.quiz.filter((q,i)=>quizAns[i]===q[3]).length, nm=$('qName').value.trim()||t('anon'); if(LIVE){ post({action:'score',n:nm,s}); if(SRV){ SRV.scores=[...(SRV.scores||[]),{n:nm,s,t:Date.now()}]; if(SRV.recent) SRV.recent.push({n:nm,s,t:Date.now()}); } } else U.scores.push({n:nm,s,t:Date.now()}); persist(); U.stars=(U.stars||0)+s; persist(); quizAns={}; render(); $('qMsg').textContent=fill(t('qScore'),{d:s}); if(s>=4) confetti(); hop(); };
 $('vForm').onsubmit = e=>{ e.preventDefault(); const r={n:$('vChild').value.trim(),a:$('vAge').value,p:$('vPhone').value.trim()}; if(LIVE) post({action:'vbs',...r}); else U.regs.push(r); persist(); certName=r.n; $('cName').value=r.n; e.target.reset(); render(); $('vMsg').textContent=fill(t('vDone'),{n:r.n}); };
 $('cForm').onsubmit = e=>{ e.preventDefault(); certName=$('cName').value.trim()||'Jebin'; $('cert').innerHTML=certSVG(certName); };
 $('cDl').onclick = ()=>{ try{ const img=new Image(); img.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=1600; c.height=1120; c.getContext('2d').drawImage(img,0,0,1600,1120); const a=document.createElement('a'); a.download='VBS-certificate.png'; a.href=c.toDataURL('image/png'); document.body.append(a); a.click(); a.remove(); }catch(err){} }; img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(certSVG(certName)); }catch(err){} };
