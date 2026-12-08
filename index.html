@@ -198,6 +198,15 @@ textarea{min-height:90px}
 .mic{display:inline-flex;align-items:center;gap:6px}
 .mic.on{background:#b3261e;border-color:#b3261e;color:#fff}
 .pwbox{position:relative;display:block}
+.login{display:grid;gap:14px;max-width:460px;margin:0 auto}
+.login .lgh{margin:0;display:flex;align-items:center;gap:8px}
+.login label{display:grid;gap:6px}
+.login #pinGo{width:100%;min-height:52px;font-size:17px}
+.login #pinGo:disabled{opacity:.7;cursor:wait}
+.login .note{margin:0;text-align:center}
+.login .note.err{color:#e0566a;font-weight:600}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-inline-end:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
 .pwbox input{padding-inline-end:52px}
 .eye{all:unset;cursor:pointer;position:absolute;inset-inline-end:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;color:var(--mute);border-radius:10px}
 .eye svg{width:22px;height:22px}
@@ -388,7 +397,7 @@ textarea{min-height:90px}
 
  <section id="admin" hidden>
   <h2 id="tAdmin"></h2>
-  <div class="card" id="lockCard" style="margin-top:0"><form id="pinForm" class="row" style="display:flex;margin:0"><label style="flex:1 1 180px"><span id="lPin"></span><span class="pwbox"><input id="pin" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button type="button" class="eye" id="pinEye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></span></label><button class="btn fill" id="pinGo"></button></form><p class="note" id="pinNote"></p></div>
+  <div class="card" id="lockCard" style="margin-top:0"><form id="pinForm" class="login"><h3 class="lgh"><span aria-hidden="true">🔒</span> <span id="tLogin"></span></h3><label><span id="lPin"></span><span class="pwbox"><input id="pin" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button type="button" class="eye" id="pinEye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></span></label><button class="btn fill" id="pinGo"></button><p class="note" id="pinNote" role="status" aria-live="polite"></p></form></div>
   <div id="adminBody" hidden>
    <button class="admback" id="admBack" hidden></button>
    <div id="admMenu"><p class="banner" id="adminHow"></p><div class="admtiles" id="admTiles"></div></div>
@@ -567,7 +576,7 @@ const T = {
  morh:['More','மேலும்'],moreN:['Everything here is free: no ads, no fees.','இங்குள்ள அனைத்தும் இலவசம்: விளம்பரம் இல்லை, கட்டணம் இல்லை.'],
  serh:['Sermons','பிரசங்கங்கள்'],serN:['Audio to be added','ஒலிப்பதிவு விரைவில்'],serNote:['Record on a phone, upload free to YouTube or Google Drive, and paste the link in the Sheet.','போனில் பதிவு செய்து YouTube அல்லது Google Drive-ல் இலவசமாகப் பதிவேற்றி, இணைப்பை Sheet-ல் சேர்க்கவும்.'],play:['Listen','கேளுங்கள்'],
  helph:['Free AI helper','இலவச AI உதவி'],helpI:['For admins and teachers: copy a ready-made request, open a free AI app, paste it and fill in the brackets. No cost, nothing to install.','நிர்வாகிகள், ஆசிரியர்களுக்கு: தயாரான கோரிக்கையை நகலெடுத்து, இலவச AI-ல் ஒட்டி, அடைப்புக்குறிகளை நிரப்புங்கள்.'],helpN:['Always check Bible verses that AI gives against your Bible before posting.','AI தரும் வசனங்களை பதிவிடும் முன் வேதாகமத்தில் சரிபார்க்கவும்.'],
- adh:['Admin','நிர்வாகம்'],pin:['Admin PIN','நிர்வாக PIN'],pinGo:['Open','திற'],pinN:['Preview PIN is 1234. In the live app, admins post through the church Google account instead.','முன்னோட்ட PIN 1234. நேரடி செயலியில் சபையின் Google கணக்கு மூலம் பதிவிடுவார்கள்.'],pinBad:['Wrong PIN or password','தவறான PIN அல்லது கடவுச்சொல்'],
+ adh:['Admin','நிர்வாகம்'],pin:['Admin PIN','நிர்வாக PIN'],pinGo:['Log in','உள்நுழை'],login:['Admin login','நிர்வாக உள்நுழைவு'],checking:['Checking password…','கடவுச்சொல் சரிபார்க்கிறது…'],pwBad:['Wrong password. Please try again.','தவறான கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.'],netErr:['Could not reach the church sheet. Check your internet and try again.','ஆலய ஷீட்டை அணுக முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'],welcomeA:['Welcome, admin','வருக, நிர்வாகி'],pinN:['Preview PIN is 1234. In the live app, admins post through the church Google account instead.','முன்னோட்ட PIN 1234. நேரடி செயலியில் சபையின் Google கணக்கு மூலம் பதிவிடுவார்கள்.'],pinBad:['Wrong PIN or password','தவறான PIN அல்லது கடவுச்சொல்'],
  adminHow:['Live version: these forms save to the church Google Sheet, and photos go to the church Google Drive. The app updates for everyone within a minute.','நேரடி செயலியில்: இவை சபையின் Google Sheet-லும், படங்கள் Google Drive-லும் சேமிக்கப்படும். ஒரு நிமிடத்தில் அனைவருக்கும் தெரியும்.'],
  aEv:['Post an event','நிகழ்வு பதிவிடு'],aPh:['Add a photo','படம் சேர்'],aNt:['Add a notice','அறிவிப்பு சேர்'],aBd:['Add birthday or anniversary','பிறந்தநாள் / திருமணநாள் சேர்'],date:['Date','தேதி'],time:['Time','நேரம்'],det:['Details','விவரம்'],file:['Photo','படம்'],cap:['Caption','தலைப்பு'],alb:['Album','ஆல்பம்'],nm:['Name','பெயர்'],type:['Type','வகை'],add:['Add','சேர்'],
  aCh:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],aSvc:['Service timings','ஆராதனை நேரங்கள்'],svcAdd:['Add a service','ஆராதனை சேர்'],svcDel:['Remove','நீக்கு'],chSave:['Save church details','விவரங்களைச் சேமி'],chPh:['Phone','தொலைபேசி'],chEm:['Email','மின்னஞ்சல்'],chMap:['Google Maps search words','Google Maps தேடல் சொற்கள்'],
@@ -820,7 +829,7 @@ function render(){
  $('tHelp').textContent = t('helph'); $('helpIntro').textContent = t('helpI'); $('helpNote').textContent = t('helpN');
  $('prompts').innerHTML = PROMPTS.map((p,i)=>`<div class="card"><h3>${esc(p[L])}</h3><div class="prompt">${esc(p[2])}</div><div class="acts"><button class="btn sm fill" data-prompt="${i}">${t('copy')}</button><a class="btn sm" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a class="btn sm" href="https://claude.ai" target="_blank" rel="noopener">Claude</a><a class="btn sm" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></div></div>`).join('');
  // admin
- $('tAdmin').textContent = t('adh'); $('lPin').textContent = t('pin'); $('pinGo').textContent = t('pinGo'); $('pinNote').textContent = t(LIVE?'pinLive':'pinN'); $('lPin').textContent = t(LIVE?'pwd':'pin'); $('aReset').hidden = LIVE; $('pin').inputMode = LIVE ? 'text' : 'numeric'; $('adminHow').textContent = t('adminHow');
+ $('tAdmin').textContent = t('adh'); $('lPin').textContent = t('pin'); $('pinGo').textContent = t('pinGo'); $('tLogin').textContent = t('login'); $('pinNote').textContent = t(LIVE?'pinLive':'pinN'); $('lPin').textContent = t(LIVE?'pwd':'pin'); $('aReset').hidden = LIVE; $('pin').inputMode = LIVE ? 'text' : 'numeric'; $('adminHow').textContent = t('adminHow');
  $('lockCard').hidden = admin; $('adminBody').hidden = !admin;
  $('tPend').textContent = t('pend'); $('tMan').textContent = t('man'); $('manN').textContent = t('manN');
  if(admin){ drawAdmin(); drawPend(); drawSec(); }
@@ -1154,10 +1163,14 @@ $('qForm').onsubmit = e=>{ e.preventDefault(); if(Object.keys(quizAns).length<CH
 $('vForm').onsubmit = e=>{ e.preventDefault(); const r={n:$('vChild').value.trim(),a:$('vAge').value,p:$('vPhone').value.trim()}; if(LIVE) post({action:'vbs',...r}); else U.regs.push(r); persist(); certName=r.n; $('cName').value=r.n; e.target.reset(); render(); $('vMsg').textContent=fill(t('vDone'),{n:r.n}); };
 $('cForm').onsubmit = e=>{ e.preventDefault(); certName=$('cName').value.trim()||'Jebin'; $('cert').innerHTML=certSVG(certName); };
 $('cDl').onclick = ()=>{ try{ const img=new Image(); img.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=1600; c.height=1120; c.getContext('2d').drawImage(img,0,0,1600,1120); const a=document.createElement('a'); a.download='VBS-certificate.png'; a.href=c.toDataURL('image/png'); document.body.append(a); a.click(); a.remove(); }catch(err){} }; img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(certSVG(certName)); }catch(err){} };
+const pinMsg = (m,err) => { $('pinNote').textContent=m; $('pinNote').classList.toggle('err',!!err); };
+const pinBusy = b => { const g=$('pinGo'); g.disabled=b; g.innerHTML = b ? `<span class="spin" aria-hidden="true"></span>${esc(t('checking'))}` : esc(t('pinGo')); };
+const pinOk = () => { pinMsg(t(LIVE?'pinLive':'pinN')); toast(t('welcomeA')); };
 $('pinForm').onsubmit = e=>{ e.preventDefault(); const pw=$('pin').value;
- if(!LIVE){ if(pw===CHURCH.adminPin){ admin=true; fillChurchForm(); render(); } else $('pinNote').textContent=t('pinBad'); return; }
- $('pinNote').textContent=t('saving');
- fetch(API+'?key='+encodeURIComponent(pw)).then(r=>r.json()).then(d=>{ if(d.admin){ ADMINKEY=pw; save('adminKey',pw); admin=true; ADMIN=d; const pub={...d}; delete pub.pending; delete pub.regs; useServer(pub); fillChurchForm(); render(); } else $('pinNote').textContent=t('pinBad'); }).catch(()=>$('pinNote').textContent=t('saveErr')); };
+ if(!pw){ pinMsg(t('pwBad'),true); $('pin').focus(); return; }
+ if(!LIVE){ if(pw===CHURCH.adminPin){ admin=true; fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); } return; }
+ pinMsg(''); pinBusy(true);
+ fetch(API+'?key='+encodeURIComponent(pw)).then(r=>r.json()).then(d=>{ pinBusy(false); if(d.admin){ ADMINKEY=pw; save('adminKey',pw); admin=true; ADMIN=d; const pub={...d}; delete pub.pending; delete pub.regs; useServer(pub); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); $('pin').select(); } }).catch(()=>{ pinBusy(false); pinMsg(t('netErr'),true); toast(t('netErr'),'err'); }); };
 $('pin').value = ADMINKEY;
 const done = ok => { if(!LIVE) amsg(ok?t('saved'):t('full'),ok?'ok':'err'); };
 $('aReset').onclick = ()=>{ Object.assign(U,EMPTY()); persist(); applyChurch(); fillChurchForm(); render(); };
