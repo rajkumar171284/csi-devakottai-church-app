@@ -194,7 +194,7 @@ function chat_(b) {
   const body = {
     systemInstruction: { parts: [{ text: CHAT_RULES + '\n\nToday is ' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'EEEE, d MMMM yyyy') + '.\n\nCHURCH FACTS:\n' + clip(b.facts, 6000) }] },
     contents: msgs,
-    generationConfig: { temperature: 0.5, maxOutputTokens: 2048 }
+    generationConfig: { temperature: 0.5, maxOutputTokens: 4096 }
   };
   const models = [PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL') || 'gemini-flash-latest', 'gemini-flash-lite-latest'];
   let last = '';
@@ -206,9 +206,12 @@ function chat_(b) {
     if (code === 200) {
       const j = JSON.parse(r.getContentText()), c = j.candidates && j.candidates[0];
       const text = c && c.content && c.content.parts ? c.content.parts.map(p => p.text || '').join('').trim() : '';
-      return text ? { ok: true, text } : { ok: false, error: 'blocked' };
+      if (text) return { ok: true, text };
+      last = 'empty ' + (c ? c.finishReason : (j.promptFeedback && j.promptFeedback.blockReason) || 'none');
+      continue; // try the lighter model
     }
-    last = code === 429 ? 'limit' : 'ai ' + code;
+    last = code === 429 ? 'limit' : 'ai ' + code + ' ' + r.getContentText().slice(0, 160);
+    console.log(model + ' failed: ' + code + ' ' + r.getContentText().slice(0, 500));
     if (code === 401 || code === 403) { last = 'badkey'; break; }
   }
   return { ok: false, error: last };
