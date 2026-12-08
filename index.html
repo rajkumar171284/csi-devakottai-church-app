@@ -119,6 +119,10 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 input,select,textarea{font:16px "Mukta Malar",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
 input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--red);cursor:pointer}
 textarea{min-height:90px}
+.pfx{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.pfx:focus-within{outline:3px solid var(--gold);outline-offset:-1px}
+.pfx b{display:flex;align-items:center;padding:0 12px;background:#8a1c2b14;color:var(--red2);font-weight:700;white-space:nowrap;border-right:1px solid var(--line);user-select:none}
+.pfx input{border:0!important;border-radius:0!important;outline:none!important;box-shadow:none!important;min-width:0;flex:1;margin:0}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(140px,calc(50% - 12px)),1fr));gap:12px}
 .pr{padding:14px 0;border-top:1px solid var(--line)}.pr:first-child{border-top:0}
 .pr p{margin:0 0 4px}
@@ -418,7 +422,7 @@ textarea{min-height:90px}
    <div class="card"><h3 id="tVGrp"></h3><dl id="vGrp"></dl><h3 id="tVSong" style="margin-top:18px"></h3><p id="vSong" style="margin:0"></p></div>
   </div>
   <div class="grid2" style="margin-top:20px">
-   <div class="card" style="margin:0"><h3 id="tVReg"></h3><form id="vForm"><label><span id="lVChild"></span><input id="vChild" required></label><div class="f2"><label><span id="lVAge"></span><input id="vAge" type="number" min="3" max="17" required></label><label><span id="lVPhone"></span><input id="vPhone" type="tel" required></label></div><label class="chk"><input type="checkbox" id="vOk" required><span id="lVOk"></span></label><button class="btn fill" id="vSend"></button></form><p class="note" id="vMsg"></p></div>
+   <div class="card" style="margin:0"><h3 id="tVReg"></h3><form id="vForm"><label><span id="lVChild"></span><input id="vChild" required></label><div class="f2"><label><span id="lVAge"></span><input id="vAge" type="number" min="3" max="17" required></label><label><span id="lVPhone"></span><span class="pfx"><b>+91</b><input id="vPhone" type="tel" inputmode="numeric" pattern="[0-9 ]{10,12}" placeholder="98765 43210" maxlength="12" required></span></label></div><label class="chk"><input type="checkbox" id="vOk" required><span id="lVOk"></span></label><button class="btn fill" id="vSend"></button></form><p class="note" id="vMsg"></p></div>
    <div class="card" style="margin:0"><h3 id="tCert"></h3><form id="cForm" class="row" style="display:flex;margin:0"><input id="cName" style="flex:1 1 160px;width:auto"><button class="btn" id="cMake"></button></form><div class="cert" id="cert"></div><div class="row"><button class="btn sm" id="cDl"></button></div><p class="note" id="cNote2"></p></div>
   </div>
   <div class="card"><h3 id="tVPh"></h3><div class="gal" id="vGal"></div></div>
@@ -496,8 +500,8 @@ textarea{min-height:90px}
    <div id="admMenu"><p class="banner" id="adminHow"></p><div class="admtiles" id="admTiles"></div></div>
    <div class="card" data-pane="church" style="margin-top:0"><h3 id="tACh"></h3><form id="aCh" class="steps">
     <div class="step f2"><label>Church name (English)<input id="chNameEn" required></label><label>ஆலயப் பெயர் (தமிழ்)<input id="chNameTa"></label><label>Place (English)<input id="chPlaceEn" required></label><label>ஊர் (தமிழ்)<input id="chPlaceTa"></label></div>
-    <div class="step f2"><label>Address (English)<input id="chAddrEn"></label><label>முகவரி (தமிழ்)<input id="chAddrTa"></label><label>Presbyter (English)<input id="chPasEn"></label><label>சபைக் குரு (தமிழ்)<input id="chPasTa"></label></div>
-    <div class="step f2"><label>Diocese (English)<input id="chDioEn"></label><label>திருமண்டலம் (தமிழ்)<input id="chDioTa"></label><label><span id="lChPh"></span><input id="chPhone" type="tel"></label><label><span id="lChEm"></span><input id="chEmail" type="email"></label><label style="grid-column:1/-1"><span id="lChMap"></span><input id="chMap"></label></div>
+    <div class="step f2"><label>Address (English)<input id="chAddrEn"></label><label>முகவரி (தமிழ்)<input id="chAddrTa"></label><label>Presbyter (English)<span class="pfx"><b>Rev.</b><input id="chPasEn" placeholder="J. Samuel"></span></label><label>சபைக் குரு (தமிழ்)<span class="pfx"><b>அருள்திரு.</b><input id="chPasTa" placeholder="ஜெ. சாமுவேல்"></span></label></div>
+    <div class="step f2"><label>Diocese (English)<input id="chDioEn"></label><label>திருமண்டலம் (தமிழ்)<input id="chDioTa"></label><label><span id="lChPh"></span><span class="pfx"><b>+91</b><input id="chPhone" type="tel" inputmode="numeric" pattern="[0-9 ]{10,12}" placeholder="98765 43210" maxlength="12"></span></label><label><span id="lChEm"></span><input id="chEmail" type="email"></label><label style="grid-column:1/-1"><span id="lChMap"></span><input id="chMap"></label></div>
     <div class="step"><h3 id="tASvc" style="margin-bottom:8px"></h3><div id="aSvc" style="display:grid;gap:10px"></div><div class="acts"><button type="button" class="btn sm" id="svcAdd"></button></div></div>
     <button class="btn fill" id="aChGo"></button></form></div>
    <div class="card" id="sendCard" data-pane="send" style="margin-top:0"><h3 id="tSend"></h3><form id="sendForm"><label><span id="lSendT"></span><input id="sendT" maxlength="60" required></label><label><span id="lSendB"></span><textarea id="sendB" maxlength="200" required></textarea></label><label><span id="lSendL"></span><select id="sendL"></select></label><button class="btn fill" id="sendGo"></button></form><p class="note" id="sendMsg"></p></div>
@@ -838,7 +842,7 @@ const ICON = {privacy:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 32;
+const APPVER = 33;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy'];
 const PARENT = {privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1215,11 +1219,17 @@ function render(){
  renderExtras();
  show();
 }
+const PFX = {chPasEn:'Rev.', chPasTa:'அருள்திரு.', chPhone:'+91', vPhone:'+91'};
+const pfxStrip = (id,v) => { v=String(v||'').trim(); if(id==='chPasEn') return v.replace(/^((rev(erend)?|revd)\.?\s*)+/i,'').trim();
+ if(id==='chPasTa') return v.replace(/^((அருள்திரு|அருட்திரு|அருள்\s*திரு)\.?\s*)+/,'').trim();
+ if(PFX[id]==='+91') return v.replace(/^\s*(\+\s*91|0091|0)?[\s-]*/,'').replace(/[^\d ]/g,'').trim(); return v; };
+const pfxGet = id => { const v=pfxStrip(id,$(id).value); return v ? PFX[id]+' '+v : ''; };
+document.addEventListener('focusout',e=>{ const el=e.target; if(el&&PFX[el.id]) el.value=pfxStrip(el.id,el.value); });
 function fillChurchForm(){
  const C=CHURCH, set=(id,v)=>$(id).value=v||'';
  set('chNameEn',C.name.en); set('chNameTa',C.name.ta); set('chPlaceEn',C.place.en); set('chPlaceTa',C.place.ta);
- set('chAddrEn',C.address.en); set('chAddrTa',C.address.ta); set('chPasEn',C.pastor.en); set('chPasTa',C.pastor.ta);
- set('chDioEn',C.diocese.en); set('chDioTa',C.diocese.ta); set('chPhone',C.phone.v); set('chEmail',C.email.v); set('chMap',C.mapQuery);
+ set('chAddrEn',C.address.en); set('chAddrTa',C.address.ta); set('chPasEn',C.pastor.sample?'':pfxStrip('chPasEn',C.pastor.en)); set('chPasTa',C.pastor.sample?'':pfxStrip('chPasTa',C.pastor.ta));
+ set('chDioEn',C.diocese.en); set('chDioTa',C.diocese.ta); set('chPhone',C.phone.sample?'':pfxStrip('chPhone',C.phone.v)); set('chEmail',C.email.v); set('chMap',C.mapQuery);
  svcDraft = C.services.map(x=>({...x}));
 }
 function readSvc(){ document.querySelectorAll('#aSvc [data-i]').forEach(r=>{ const i=+r.dataset.i, q=s=>r.querySelector(s).value; svcDraft[i]={d:+q('select'),t:q('[type=time]'),en:q('.sEn'),ta:q('.sTa')}; }); }
@@ -1600,7 +1610,7 @@ document.addEventListener('click', async e=>{
 $('prForm').onsubmit = e=>{ e.preventDefault(); const txt=$('prText').value.trim(); if(!txt) return; U.prayers.push({id:'u'+Date.now(),name:$('prName').value.trim(),en:txt,ta:txt,n:0}); if(LIVE) post({action:'pray',name:$('prName').value.trim(),text:txt}); persist(); $('prText').value=''; render(); };
 $('qForm').onsubmit = e=>{ e.preventDefault(); if(Object.keys(quizAns).length<CHURCH.quiz.length){ $('qMsg').textContent=t('qFirst'); return; }
  const s=CHURCH.quiz.filter((q,i)=>quizAns[i]===q[3]).length, nm=$('qName').value.trim()||t('anon'); if(LIVE){ post({action:'score',n:nm,s}); if(SRV){ SRV.scores=[...(SRV.scores||[]),{n:nm,s,t:Date.now()}]; if(SRV.recent) SRV.recent.push({n:nm,s,t:Date.now()}); } } else U.scores.push({n:nm,s,t:Date.now()}); persist(); U.stars=(U.stars||0)+s; persist(); quizAns={}; render(); $('qMsg').textContent=fill(t('qScore'),{d:s}); if(s>=4) confetti(); hop(); };
-$('vForm').onsubmit = e=>{ e.preventDefault(); const r={n:$('vChild').value.trim(),a:$('vAge').value,p:$('vPhone').value.trim()}; if(LIVE) post({action:'vbs',...r}); else U.regs.push(r); persist(); certName=r.n; $('cName').value=r.n; e.target.reset(); render(); $('vMsg').textContent=fill(t('vDone'),{n:r.n}); };
+$('vForm').onsubmit = e=>{ e.preventDefault(); const r={n:$('vChild').value.trim(),a:$('vAge').value,p:pfxGet('vPhone')}; if(LIVE) post({action:'vbs',...r}); else U.regs.push(r); persist(); certName=r.n; $('cName').value=r.n; e.target.reset(); render(); $('vMsg').textContent=fill(t('vDone'),{n:r.n}); };
 $('cForm').onsubmit = e=>{ e.preventDefault(); certName=$('cName').value.trim()||'Jebin'; $('cert').innerHTML=certSVG(certName); };
 $('cDl').onclick = ()=>{ try{ const img=new Image(); img.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=1600; c.height=1120; c.getContext('2d').drawImage(img,0,0,1600,1120); const a=document.createElement('a'); a.download='VBS-certificate.png'; a.href=c.toDataURL('image/png'); document.body.append(a); a.click(); a.remove(); }catch(err){} }; img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(certSVG(certName)); }catch(err){} };
 const pinMsg = (m,err) => { $('pinNote').textContent=m; $('pinNote').classList.toggle('err',!!err); };
@@ -1620,7 +1630,7 @@ $('svcAdd').onclick = ()=>{ readSvc(); svcDraft.push({d:0,t:'08:00',en:'',ta:''}
 $('admBack').onclick = ()=>{ admPane='menu'; editIdx=null; drawAdmin(); scrollTo(0,0); };
 initSteps($('aCh'));
 $('aCh').onsubmit = e=>{ e.preventDefault(); readSvc(); const v=id=>$(id).value.trim(), two=(a,b)=>({en:v(a),ta:v(b)||v(a)});
- U.church = {name:two('chNameEn','chNameTa'),place:two('chPlaceEn','chPlaceTa'),address:two('chAddrEn','chAddrTa'),pastor:two('chPasEn','chPasTa'),diocese:two('chDioEn','chDioTa'),phone:{v:v('chPhone')},email:{v:v('chEmail')},mapQuery:v('chMap')||(v('chNameEn')+' '+v('chPlaceEn'))};
+ U.church = {name:two('chNameEn','chNameTa'),place:two('chPlaceEn','chPlaceTa'),address:two('chAddrEn','chAddrTa'),pastor:pfxGet('chPasEn')?{en:pfxGet('chPasEn'),ta:pfxGet('chPasTa')||pfxGet('chPasEn').replace(/^Rev\./,'அருள்திரு.')}:CHURCH.pastor,diocese:two('chDioEn','chDioTa'),phone:pfxGet('chPhone')?{v:pfxGet('chPhone')}:CHURCH.phone,email:{v:v('chEmail')},mapQuery:v('chMap')||(v('chNameEn')+' '+v('chPlaceEn'))};
  U.services = svcDraft.filter(s=>s.en&&s.t).sort((a,b)=>a.d-b.d||(a.t<b.t?-1:1)).map(s=>({...s,ta:s.ta||s.en}));
  const ok=persist(); applyChurch(); fillChurchForm(); render(); done(ok);
  if(LIVE){ amsg(t('saving'),'info'); Promise.all([post({action:'save',key:ADMINKEY,path:'church',value:U.church}),post({action:'save',key:ADMINKEY,path:'services',value:U.services})]).then(rs=>rs.every(r=>r.ok)?amsg(t('savedAll')):amsg(t('saveErr'),'err')); } };
