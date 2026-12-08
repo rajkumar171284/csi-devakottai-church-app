@@ -125,6 +125,12 @@ textarea{min-height:90px}
 .pfx input{border:0!important;border-radius:0!important;outline:none!important;box-shadow:none!important;min-width:0;flex:1;margin:0}
 .chatHead{display:flex;justify-content:space-between;align-items:center;gap:10px}.chatHead h3{margin:0}
 .chatPop,.chatPop *{overscroll-behavior:contain}
+.chatPop{background:light-dark(#fbf3e8,#2a1820)!important;border:1px solid light-dark(#e8d6c0,#5a3440)!important;box-shadow:0 18px 50px #000a,0 0 0 1px #f2a51633!important}
+.chatPop .msg.m{background:light-dark(#ffffff,#3b232b);border-color:light-dark(#ecdcc8,#5a3440)}
+.chatPop .msg.m.err{background:light-dark(#fff4df,#3d2a1c);border-color:#f2a51655}
+.chatPop .chatSug .chip{background:light-dark(#fff,#3b232b);border-color:light-dark(#ecdcc8,#5a3440)}
+.chatPop .chatIn textarea{background:light-dark(#fff,#1d1014)}
+.chatPopTop{border-bottom:3px solid var(--gold)}
 @media(max-width:700px){body.chatOpen{overflow:hidden;touch-action:none}body.chatOpen .chatPop{touch-action:pan-y}}
 .chatLog{overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;max-height:min(60vh,520px);overflow-y:auto;padding:14px 2px;scroll-behavior:smooth}
 .msg{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;font-size:16px}
@@ -883,7 +889,7 @@ const ICON = {privacy:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 37;
+const APPVER = 38;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy'];
 const PARENT = {privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
