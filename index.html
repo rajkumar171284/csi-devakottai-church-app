@@ -119,7 +119,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 input,select,textarea{font:16px "Mukta Malar",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
 input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--red);cursor:pointer}
 textarea{min-height:90px}
-.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(140px,calc(50% - 12px)),1fr));gap:12px}
 .pr{padding:14px 0;border-top:1px solid var(--line)}.pr:first-child{border-top:0}
 .pr p{margin:0 0 4px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -279,10 +279,14 @@ textarea{min-height:90px}
 .mic.on{background:#b3261e;border-color:#b3261e;color:#fff}
 .pwbox{position:relative;display:block}
 .admtop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.admtop #admOut{margin-inline-start:auto}
-.tabar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-weight:400}
-.tabar button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
-.tabar button[aria-pressed=true]{background:#2a9d8f22;border-color:#2a9d8f;color:inherit}
-.tabar .tahelp{flex-basis:100%;font-size:13px;color:var(--mute)}
+.tabar{position:absolute;z-index:70;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border-radius:14px;background:#2b1418;color:#fff;box-shadow:0 8px 24px #0006;font-weight:400;max-width:min(92vw,420px);animation:taIn .15s ease-out}
+@keyframes taIn{from{opacity:0;transform:translateY(-4px)}}
+.tabar::before{content:'';position:absolute;top:-6px;left:var(--ax,18px);border:6px solid transparent;border-top:0;border-bottom-color:#2b1418}
+.tabar button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:7px 11px;border-radius:10px;line-height:1;white-space:nowrap}
+.tabar button:hover{background:#ffffff1a}
+.tabar button[data-ttog]{background:#ffffff14}.tabar button[data-ttog][aria-pressed=true]{background:#2a9d8f;color:#fff}
+.tabar button[data-thelp]{width:26px;padding:7px 0;text-align:center;border-radius:99px;background:#ffffff14}
+.tabar .tahelp{flex-basis:100%;font-size:13px;line-height:1.5;color:#f3e3e5;padding:6px 8px 4px}
 .login{display:grid;gap:14px;max-width:460px;margin:0 auto}
 .login .lgh{margin:0;display:flex;align-items:center;gap:8px}
 .login label{display:grid;gap:6px}
@@ -815,7 +819,7 @@ const T = {
  fm_auto:['Automatic by date','தேதிப்படி தானாக'],fm_none:['No theme','தீம் இல்லை'],fm_christmas:['Christmas','கிறிஸ்துமஸ்'],fm_easter:['Easter','ஈஸ்டர்'],fm_harvest:['Pongal / harvest','பொங்கல் / அறுவடை'],
  admMenu:['Admin menu','நிர்வாக மெனு'],back:['Back','பின்'],next:['Next','அடுத்து'],stepOf:['Step %d of %n','படி %d / %n'],
  a_church:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],a_send:['Send a notification','அறிவிப்பு அனுப்பு'],a_pend:['Approve prayer requests','ஜெப விண்ணப்பங்களை அனுமதி'],a_regs:['VBS registrations','VBS பதிவுகள்'],
- bulkB:['📷 Add many photos at once','📷 பல படங்களை ஒரே நேரத்தில் சேர்'],bulkF:['Choose photos (you can pick many)','படங்களைத் தேர்வு செய்யவும் (பல படங்கள்)'],bulkN:['%d photos chosen','%d படங்கள் தேர்வு'],newAlb:['＋ New album','＋ புதிய ஆல்பம்'],newAlbN:['New album name, e.g. Christmas 2026','புதிய ஆல்பம் பெயர், எ.கா. கிறிஸ்துமஸ் 2026'],upN:['Uploading %d of %n…','%n-இல் %d பதிவேற்றம்…'],bulkOk:['%d photos added to the gallery','%d படங்கள் சேர்க்கப்பட்டன'],bulkNone:['Choose at least one photo first.','முதலில் ஒரு படத்தையாவது தேர்வு செய்யவும்.'],pickPh:['📷 Choose photo (gallery or camera)','📷 படம் தேர்வு (கேலரி / கேமரா)'],rmPh:['Remove this photo','இந்தப் படத்தை நீக்கு'],welcome:['Welcome','வருக'],g_cover:['Home photo','முகப்புப் படம்'],chPh:['✎ Change photo','✎ படத்தை மாற்று'],g_high:['Highlights and winners','சிறப்புச் செய்திகள், வெற்றியாளர்கள்'],quizWin:['Quiz winner of the week','இந்த வார வினாடி வினா வெற்றியாளர்'],quizLead:['Quiz leader this week','இந்த வார வினாடி வினா முன்னணி'],quizWinTx:['%n scored %d of 5. Well done!','%n 5-க்கு %d பெற்றார். பாராட்டுகள்!'],lbWeek:['Leaderboard (this week)','மதிப்பெண் பட்டியல் (இந்த வாரம்)'],hk_trophy:['🏆 Winner','🏆 வெற்றி'],hk_crown:['👑 Champion','👑 சாம்பியன்'],hk_star:['⭐ Star','⭐ நட்சத்திரம்'],hk_medal:['🏅 Award','🏅 விருது'],hk_party:['🎉 Celebration','🎉 கொண்டாட்டம்'],onOff_on:['On','ஆம்'],onOff_off:['Off','இல்லை'],highlight:['Highlight','சிறப்பு'],g_news:['Notices and bulletin','அறிவிப்புகள், வார அறிக்கை'],g_events:['Events','நிகழ்வுகள்'],g_media:['Stories and photos','கதைகள், படங்கள்'],g_people:['Birthdays and prayers','பிறந்தநாள், ஜெபங்கள்'],g_kidsA:['Kids and VBS','சிறுவர், VBS'],g_choir:['Choir and sermons','பாடகர் குழு, பிரசங்கங்கள்'],g_womenA:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_dramaA:['Drama corner','நாடகப் பகுதி'],g_more:['Verses, festival theme and footer','வசனங்கள், பண்டிகை தீம், அடிக்குறிப்பு'],
+ bulkB:['📷 Add many photos at once','📷 பல படங்களை ஒரே நேரத்தில் சேர்'],bulkF:['Choose photos (you can pick many)','படங்களைத் தேர்வு செய்யவும் (பல படங்கள்)'],bulkN:['%d photos chosen','%d படங்கள் தேர்வு'],newAlb:['＋ New album','＋ புதிய ஆல்பம்'],newAlbN:['New album name, e.g. Christmas 2026','புதிய ஆல்பம் பெயர், எ.கா. கிறிஸ்துமஸ் 2026'],upN:['Uploading %d of %n…','%n-இல் %d பதிவேற்றம்…'],bulkOk:['%d photos added to the gallery','%d படங்கள் சேர்க்கப்பட்டன'],bulkNone:['Choose at least one photo first.','முதலில் ஒரு படத்தையாவது தேர்வு செய்யவும்.'],pickPh:['📷 Choose photo (gallery or camera)','📷 படம் தேர்வு (கேலரி / கேமரா)'],rmPh:['Remove this photo','இந்தப் படத்தை நீக்கு'],welcome:['Welcome','வருக'],g_cover:['Home photo','முகப்புப் படம்'],cvPh:['✎ Change photo','✎ படத்தை மாற்று'],g_high:['Highlights and winners','சிறப்புச் செய்திகள், வெற்றியாளர்கள்'],quizWin:['Quiz winner of the week','இந்த வார வினாடி வினா வெற்றியாளர்'],quizLead:['Quiz leader this week','இந்த வார வினாடி வினா முன்னணி'],quizWinTx:['%n scored %d of 5. Well done!','%n 5-க்கு %d பெற்றார். பாராட்டுகள்!'],lbWeek:['Leaderboard (this week)','மதிப்பெண் பட்டியல் (இந்த வாரம்)'],hk_trophy:['🏆 Winner','🏆 வெற்றி'],hk_crown:['👑 Champion','👑 சாம்பியன்'],hk_star:['⭐ Star','⭐ நட்சத்திரம்'],hk_medal:['🏅 Award','🏅 விருது'],hk_party:['🎉 Celebration','🎉 கொண்டாட்டம்'],onOff_on:['On','ஆம்'],onOff_off:['Off','இல்லை'],highlight:['Highlight','சிறப்பு'],g_news:['Notices and bulletin','அறிவிப்புகள், வார அறிக்கை'],g_events:['Events','நிகழ்வுகள்'],g_media:['Stories and photos','கதைகள், படங்கள்'],g_people:['Birthdays and prayers','பிறந்தநாள், ஜெபங்கள்'],g_kidsA:['Kids and VBS','சிறுவர், VBS'],g_choir:['Choir and sermons','பாடகர் குழு, பிரசங்கங்கள்'],g_womenA:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_dramaA:['Drama corner','நாடகப் பகுதி'],g_more:['Verses, festival theme and footer','வசனங்கள், பண்டிகை தீம், அடிக்குறிப்பு'],
  pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
  aReg:['VBS registrations (admins only)','VBS பதிவுகள் (நிர்வாகிகளுக்கு மட்டும்)'],noReg:['None yet.','இதுவரை இல்லை.'],reset:['Clear my preview data','முன்னோட்டத் தரவை அழி'],saved:['Saved. Check the app.','சேமிக்கப்பட்டது.'],full:['Phone storage is full; try a smaller photo.','சேமிப்பு நிரம்பியது; சிறிய படம் முயற்சிக்கவும்.'],
  days:[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி']],
@@ -834,7 +838,7 @@ const ICON = {privacy:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 31;
+const APPVER = 32;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy'];
 const PARENT = {privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1385,7 +1389,7 @@ function renderExtras(){
  $('cover').hidden=!cv; $('heroArt').style.display=cv?'none':''; if(cv){ if($('coverImg').getAttribute('src')!==cv) $('coverImg').src=cv; $('coverImg').alt=pick(CHURCH.name)+', '+pick(CHURCH.place); $('coverCap').innerHTML=`${esc(pick(CHURCH.name))}<small>${esc(pick(CHURCH.place))} · ${t('welcome')}</small>`; }
  const FT={...(CHURCH.footer||{}),...MAKER}; $('foot').innerHTML = `<span>© ${new Date().getFullYear()} <b>${esc(pick(CHURCH.name))}, ${esc(pick(CHURCH.place))}</b></span>${FT.note&&pick(FT.note)?`<span>${esc(pick(FT.note))}</span>`:''}${FT.by?`<span>${t('madeBy')} <span class="heart">❤</span> ${FT.link?`<a href="${esc(FT.link)}" target="_blank" rel="noopener">${esc(FT.by)}</a>`:`<b>${esc(FT.by)}</b>`}</span>`:''}<nav><a href="#contact">⛪ ${t('chOffice')}</a><a href="#privacy">${t('privacy')}</a>${FT.mail?`<a href="mailto:${esc(FT.mail)}">✉ ${t('appHelp')}</a>`:''}</nav><span style="opacity:.7">${t('appVer')} ${APPVER}</span>`;
  drawPrivacy(); $('lVOk').textContent=t('vOk'); $('prPriv').textContent=t('prPriv');
- $('cvEdit').hidden=!admin; $('cvEdit').textContent=t('chPh');
+ $('cvEdit').hidden=!admin; $('cvEdit').textContent=t('cvPh');
  $('cPhoto').hidden=!cv; if(cv&&$('cPhoto').getAttribute('src')!==cv){ $('cPhoto').src=cv; } $('cPhoto').alt=$('coverImg').alt;
  const st = CHURCH.stories||[];
  LISTS.stories = st.map(x=>({media:x.src?`<img src="${esc(x.src)}" alt="">`:art(x.art||0),title:pick(x),text:L?(x.tta||x.ten||''):(x.ten||''),rx:'st-'+x.id}));
@@ -1479,19 +1483,22 @@ const TT = (()=>{
 let ttOn = load('tamilType', true), ttEl=null, ttRec=null;
 const ttOk = el => el && el.matches && el.matches('input:not([type]),input[type=text],input[type=search],textarea') && !el.closest('#pinForm,#bulkF .imgf') && !el.readOnly &&
  (el.dataset.ta || /Ta$/.test(el.id) || el.classList.contains('sTa') || (L===1 && !el.dataset.en && !/En$/.test(el.id) && !el.classList.contains('sEn')));
+function ttPlace(){ const b=$('taBar'); if(!b||!ttEl||!ttEl.isConnected) return; const r=ttEl.getBoundingClientRect(); const w=b.offsetWidth||260;
+ b.style.top=(r.bottom+scrollY+8)+'px'; const lf=Math.max(8,Math.min(r.left+scrollX, scrollX+innerWidth-w-8)); b.style.left=lf+'px'; b.style.setProperty('--ax',Math.max(12,Math.min(w-24,r.left+scrollX-lf+18))+'px'); }
+addEventListener('resize',ttPlace); document.addEventListener('input',()=>ttPlace(),true);
 function ttBar(){
  let b=$('taBar'); if(!b){ b=document.createElement('div'); b.id='taBar'; b.className='tabar'; b.addEventListener('mousedown',e=>e.preventDefault()); }
- b.innerHTML = `<button type="button" data-ttog aria-pressed="${ttOn}">அ ${t('ttLabel')}: ${ttOn?t('onOff_on'):t('onOff_off')}</button>${SR?`<button type="button" data-tmic>🎤 ${t('ttMic')}</button>`:''}<button type="button" data-thelp aria-label="Help">?</button><span class="tahelp" hidden>${t('ttHelp')}</span>`;
+ b.innerHTML = `<button type="button" data-ttog aria-pressed="${ttOn}">${ttOn?'✓ ':''}அ ${t('ttLabel')}</button>${SR?`<button type="button" data-tmic>🎤 ${t('ttMic')}</button>`:''}<button type="button" data-thelp aria-label="Help">?</button><span class="tahelp" hidden>${t('ttHelp')}</span>`;
  return b;
 }
-document.addEventListener('focusin',e=>{ const el=e.target; if(ttOk(el)){ ttEl=el; const b=ttBar(); el.insertAdjacentElement('afterend',b); } else if(!e.target.closest('#taBar')){ const b=$('taBar'); if(b) b.remove(); ttEl=null; } });
+document.addEventListener('focusin',e=>{ const el=e.target; if(ttOk(el)){ ttEl=el; const b=ttBar(); if(b.parentNode!==document.body) document.body.appendChild(b); ttPlace(); } else if(!e.target.closest('#taBar')){ const b=$('taBar'); if(b) b.remove(); ttEl=null; } });
 const ttConvert = (el,keep) => { const pos=el.selectionStart, before=el.value.slice(0,pos-keep), m=before.match(/([A-Za-z]+)$/); if(!m) return;
  const ta=TT.word(m[1]), start=before.length-m[1].length; el.value = el.value.slice(0,start)+ta+el.value.slice(before.length); const np=start+ta.length+keep; el.setSelectionRange(np,np); };
 document.addEventListener('input',e=>{ const el=e.target; if(!ttOn || el!==ttEl || !ttOk(el)) return; if(e.inputType&&e.inputType.startsWith('delete')) return; const p=el.selectionStart, ch=el.value[p-1]; if(/[\s.,!?;:]/.test(ch||'') && /[A-Za-z]$/.test(el.value.slice(0,p-1))) ttConvert(el,1); });
 document.addEventListener('focusout',e=>{ const el=e.target; if(ttOn && el===ttEl && ttOk(el)){ const v=el.value; if(/[A-Za-z]+$/.test(v)){ el.setSelectionRange(v.length,v.length); ttConvert(el,0); } } });
 document.addEventListener('click',e=>{ const b=e.target.closest('#taBar button'); if(!b) return;
  if(b.dataset.ttog!==undefined){ ttOn=!ttOn; save('tamilType',ttOn); const nb=ttBar(); if(ttEl) ttEl.focus(); return; }
- if(b.dataset.thelp!==undefined){ const h=$('taBar').querySelector('.tahelp'); h.hidden=!h.hidden; return; }
+ if(b.dataset.thelp!==undefined){ const h=$('taBar').querySelector('.tahelp'); h.hidden=!h.hidden; ttPlace(); return; }
  if(b.dataset.tmic!==undefined && SR && ttEl){ if(ttRec){ ttRec.stop(); return; } const el=ttEl; ttRec=new SR(); ttRec.lang='ta-IN'; ttRec.interimResults=false; b.textContent='⏹ '+t('ttStop');
   ttRec.onresult=ev=>{ const tx=[...ev.results].map(r=>r[0].transcript).join(' '); const p=el.selectionStart??el.value.length; const pre=el.value.slice(0,p); el.value = pre+(pre&&!/\s$/.test(pre)?' ':'')+tx+el.value.slice(p); el.dispatchEvent(new Event('change',{bubbles:true})); };
   ttRec.onend=ttRec.onerror=()=>{ ttRec=null; const nb=$('taBar'); if(nb) ttBar(); el.focus(); }; try{ ttRec.start(); }catch(err){ ttRec=null; } }
