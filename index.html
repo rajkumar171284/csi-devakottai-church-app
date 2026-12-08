@@ -130,6 +130,52 @@ textarea{min-height:90px}
 .imgf .pick{display:inline-flex;align-items:center;gap:8px;cursor:pointer;width:max-content}
 .imgf .pick input{position:absolute;opacity:0;width:1px;height:1px}
 .imgf .rm{font-weight:400;display:flex;gap:8px;align-items:center}
+.talegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.tale{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.tale:hover,.tale:focus-visible{transform:translateY(-3px);outline:3px solid var(--gold)}
+.tale .tpic{display:block;aspect-ratio:400/260;background:#cdeeff}.tale .tpic>*{width:100%;height:100%;object-fit:cover;display:block}
+.tale .tname{display:block;padding:10px 12px 12px;font:700 17px/1.25 'Baloo Thambi 2',sans-serif}
+.tale .s{margin:0 12px 12px;align-self:flex-start}
+.reader{position:fixed;inset:0;z-index:70;background:#120b0d;color:#fff;display:flex;flex-direction:column;align-items:center;padding:10px max(2vw,10px) calc(14px + env(safe-area-inset-bottom))}
+.reader[hidden]{display:none}
+.rdTop{width:100%;max-width:900px;display:flex;align-items:center;gap:10px}.rdTop b{flex:1;font:700 19px 'Baloo Thambi 2',sans-serif}.rdTop span{opacity:.8}
+.rdPic{position:relative;width:100%;max-width:900px;flex:1 1 auto;min-height:0;display:grid;place-items:center;margin:8px 0}
+.rdFrame{position:relative;width:min(100%,calc((100dvh - 270px)*400/260));aspect-ratio:400/260}
+.rdFrame>svg,.rdFrame>img{width:100%;height:100%;object-fit:cover;border-radius:22px;background:#cdeeff;display:block}
+.rdPic.turn{animation:turn .45s ease-out}
+@keyframes turn{from{opacity:0;transform:perspective(900px) rotateY(-14deg) translateX(30px)}to{opacity:1;transform:none}}
+.bubble2{position:absolute;top:6%;inset-inline-start:6%;max-width:60%;background:#fff;color:#222;font:800 clamp(18px,3.4vw,30px)/1.15 'Baloo Thambi 2',sans-serif;padding:10px 16px;border-radius:22px;border:3px solid #222;box-shadow:4px 4px 0 #222;animation:pop .5s .3s both}
+.bubble2::after{content:'';position:absolute;bottom:-16px;inset-inline-start:30px;border:10px solid transparent;border-top:14px solid #222}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.rdTx{max-width:900px;width:100%;font:600 clamp(20px,3.2vw,28px)/1.45 'Baloo Thambi 2','Mukta Malar',sans-serif;text-align:center;margin:4px 0 10px;min-height:2.9em}
+.rdTx span{border-radius:8px;padding:0 2px;transition:background .15s}.rdTx span.hl{background:var(--gold);color:#2b1700}
+.rdDots{display:flex;gap:6px;margin-bottom:10px}.rdDots i{width:9px;height:9px;border-radius:50%;background:#ffffff40}.rdDots i.on{background:var(--gold)}
+.rdNav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.rdNav button{all:unset;cursor:pointer;min-width:64px;height:64px;padding:0 18px;border-radius:99px;background:#ffffff1f;display:grid;place-items:center;font:700 18px 'Baloo Thambi 2',sans-serif;box-sizing:border-box}
+.rdNav button:disabled{opacity:.3;cursor:default}
+.rdNav button.big{background:var(--gold);color:#2b1700;font-size:26px;min-width:84px}
+.rdNav button.on{background:#e0566a;color:#fff}
+.rdEnd{position:relative;width:min(100%,520px);aspect-ratio:400/260;display:grid;place-items:center;background:radial-gradient(#fff3b0,#f2a516);border-radius:22px}
+.rdEnd svg{width:40%;position:absolute;bottom:6%}.rdEnd .bigst{font-size:90px;position:absolute;top:4%;animation:pop .6s both}
+.an{transform-box:fill-box;transform-origin:50% 100%}
+.an-person,.an-jesus,.an-sheep,.an-elephant{animation:bob 2.6s ease-in-out infinite}
+.an-lion{animation:roar 1.6s ease-in-out infinite}
+.an-dove,.an-cloud,.an-grey{animation:drift 5s ease-in-out infinite}
+.an-waves{animation:wave 3s ease-in-out infinite}.an-boat,.an-ark{animation:rock 3s ease-in-out infinite;transform-origin:50% 80%}
+.an-rain{animation:fall .7s linear infinite}.an-sun,.an-bigstar,.an-rays{animation:glow 2.4s ease-in-out infinite;transform-origin:50% 50%}
+.an-heart{animation:beat 1.2s ease-in-out infinite;transform-origin:50% 50%}.an-fish,.an-bigfish{animation:swim 3.2s ease-in-out infinite}
+.an-stone{animation:fly 1.6s ease-in infinite}.an-wind{animation:drift 1.4s linear infinite}.an-stars{animation:twinkle 2s ease-in-out infinite}
+@keyframes roar{50%{transform:scale(1.06) translateY(-2px)}}
+@keyframes drift{50%{transform:translateX(14px)}}
+@keyframes wave{50%{transform:translateX(-20px)}}
+@keyframes rock{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes fall{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
+@keyframes glow{50%{transform:scale(1.08);filter:brightness(1.15)}}
+@keyframes beat{50%{transform:scale(1.18)}}
+@keyframes swim{50%{transform:translate(-12px,-4px)}}
+@keyframes fly{from{transform:translate(-30px,20px);opacity:0}30%{opacity:1}to{transform:translate(120px,-30px);opacity:0}}
+@keyframes twinkle{50%{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.an,.rdPic.turn,.bubble2{animation:none!important}}
 .highs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 8px 10px;margin-top:10px}
 .high{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:min(86%,420px);scroll-snap-align:start;display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;background:linear-gradient(135deg,#fff4d6,#ffe1a3);border:2px solid var(--gold);color:#3b1a00;position:relative;box-shadow:0 6px 18px #f2a51633}
 .highs .high:only-child{width:100%}
@@ -344,6 +390,7 @@ textarea{min-height:90px}
   <div class="card"><h3 id="tRec"></h3><p class="d" id="recD" style="margin:0 0 10px"></p><div class="rec" id="recBox"><button class="btn fill" id="recBtn"></button><span class="recdot"></span><b id="recTime">0:00</b></div><p class="note" id="recMsg"></p><div class="songs" id="mySongs"></div></div>
  </section>
 
+ <section id="tales" hidden><h2 id="tTales"></h2><p id="talesIntro" style="margin-top:-4px"></p><div class="talegrid" id="taleList"></div></section>
  <section id="women" hidden><h2 id="tWomen"></h2><p id="wAbout" style="margin-top:-4px"></p>
   <div class="grid2"><div class="card" style="margin:0"><h3 id="tWMeet"></h3><ul class="times" id="wMeet"></ul></div><div class="card" style="margin:0"><h3 id="tWRoles"></h3><dl id="wRoles"></dl></div></div>
   <div class="card"><h3 id="tWPh"></h3><div class="gal" id="wGal"></div></div>
@@ -415,6 +462,7 @@ textarea{min-height:90px}
   </div>
  </section>
 </main>
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="rdTop"><b id="rdT"></b><span id="rdN"></span><button class="lbBtn" id="rdX" aria-label="Close">✕</button></div><div class="rdPic" id="rdPic"></div><p class="rdTx" id="rdTx" aria-live="polite"></p><div class="rdDots" id="rdDots" aria-hidden="true"></div><div class="rdNav"><button id="rdPrev" aria-label="Previous page">◀</button><button id="rdRead" class="big" aria-label="Read aloud">🔊</button><button id="rdAuto"></button><button id="rdNext" class="big" aria-label="Next page">▶</button><button id="rdAgain" hidden></button><button id="rdMore" hidden></button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="lbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view"><div id="lbTrack"></div><div class="lbBar"><button class="lbBtn" id="lbX" aria-label="Close">✕</button></div><div class="lbNav"><button class="lbBtn" id="lbP" aria-label="Previous">‹</button><button class="lbBtn" id="lbN" aria-label="Next">›</button></div></div>
 <script>
@@ -430,7 +478,131 @@ const VAPID_KEY = '';
 /* ============ EDIT CHURCH DETAILS HERE ============
    Every item with sample:true shows a yellow "sample" tag until you replace it and delete sample:true.
    In the live version, events, notices, birthdays, photos and sermons come from the church Google Sheet instead. */
+// ---- Story time: picture-book scene kit (drawn shapes, no outside images) ----
+const SK = (()=>{
+ const g=(x,y,s,inner,fl)=>`<g transform="translate(${x} ${y}) scale(${fl?-s:s} ${s})">${inner}</g>`;
+ const face=(y,sk='#c98b5a')=>`<circle cy="${y}" r="13" fill="${sk}"/><circle cx="-4.5" cy="${y-1}" r="1.8" fill="#222"/><circle cx="4.5" cy="${y-1}" r="1.8" fill="#222"/><path d="M-4 ${y+5} q4 3 8 0" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+ const P = {
+  sun:(x,y,s)=>g(x,y,s,`<g stroke="#f2a516" stroke-width="4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="0" y1="-30" x2="0" y2="-40" transform="rotate(${a})"/>`).join('')}</g><circle r="24" fill="#ffd166"/><circle cx="-8" cy="-3" r="2.5" fill="#7a4a00"/><circle cx="8" cy="-3" r="2.5" fill="#7a4a00"/><path d="M-8 7 q8 7 16 0" stroke="#7a4a00" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+  moon:(x,y,s)=>g(x,y,s,`<path d="M10 -22 a24 24 0 1 0 0 44 a18 18 0 1 1 0 -44z" fill="#fff3b0"/>`),
+  stars:(x,y,s)=>g(x,y,s,[[0,0],[60,20],[120,-6],[180,24],[240,4],[300,18]].map(([a,b])=>`<path transform="translate(${a} ${b})" d="M0 -6 1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8z" fill="#fff8d0"/>`).join('')),
+  bigstar:(x,y,s)=>g(x,y,s,`<path d="M0 -30 7 -7 30 0 7 7 0 30 -7 7 -30 0 -7 -7z" fill="#ffe680"/><circle r="8" fill="#fff"/><path d="M0 30 L-40 160 M0 30 L40 160" stroke="#fff6b3" stroke-width="2" opacity=".5"/>`),
+  cloud:(x,y,s)=>g(x,y,s,`<g fill="#fff"><circle cx="-20" r="16"/><circle cx="2" cy="-8" r="20"/><circle cx="24" r="15"/><rect x="-36" y="0" width="76" height="15" rx="7"/></g>`),
+  grey:(x,y,s)=>g(x,y,s,`<g fill="#6b7686"><circle cx="-20" r="16"/><circle cx="2" cy="-8" r="20"/><circle cx="24" r="15"/><rect x="-36" y="0" width="76" height="15" rx="7"/></g>`),
+  rain:(x,y,s)=>g(x,y,s,`<g stroke="#9ec9ff" stroke-width="3" stroke-linecap="round">${Array.from({length:22},(_,i)=>`<line x1="${(i*37)%400}" y1="${(i*53)%120}" x2="${(i*37)%400-6}" y2="${(i*53)%120+16}"/>`).join('')}</g>`),
+  rainbow:(x,y,s)=>g(x,y,s,['#e63946','#f4a261','#ffd166','#2a9d8f','#457b9d','#6a4c93'].map((c,i)=>`<path d="M${-150+i*10} 0 a${150-i*10} ${120-i*10} 0 0 1 ${300-i*20} 0" stroke="${c}" stroke-width="10" fill="none"/>`).join('')),
+  rays:(x,y,s)=>g(x,y,s,`<circle r="60" fill="#fff3b0" opacity=".35"/><circle r="34" fill="#fff8d6"/>${Array.from({length:12},(_,i)=>`<path d="M-6 -40 0 -120 6 -40z" fill="#fff3b0" opacity=".7" transform="rotate(${i*30})"/>`).join('')}`),
+  tree:(x,y,s)=>g(x,y,s,`<rect x="-7" y="-50" width="14" height="50" fill="#7a4a24"/><circle cy="-70" r="30" fill="#3f8a3a"/><circle cx="-20" cy="-55" r="20" fill="#4c9b45"/><circle cx="20" cy="-55" r="20" fill="#4c9b45"/>`),
+  bigtree:(x,y,s)=>g(x,y,s,`<path d="M-10 0 L-8 -90 L8 -90 L10 0z" fill="#7a4a24"/><path d="M0 -80 L-34 -110 M0 -86 L30 -116" stroke="#7a4a24" stroke-width="7"/><circle cy="-130" r="44" fill="#3f8a3a"/><circle cx="-38" cy="-108" r="28" fill="#4c9b45"/><circle cx="38" cy="-112" r="28" fill="#4c9b45"/>`),
+  palm:(x,y,s)=>g(x,y,s,`<path d="M0 0 q6 -50 -4 -100" stroke="#7a4a24" stroke-width="8" fill="none"/><g fill="#3f8a3a"><path d="M-4 -100 q-36 -8 -56 18 q30 -12 56 -18z"/><path d="M-4 -100 q36 -12 58 12 q-30 -8 -58 -12z"/><path d="M-4 -100 q-10 -30 -40 -36 q24 14 40 36z"/><path d="M-4 -100 q14 -30 44 -30 q-28 10 -44 30z"/></g>`),
+  flowers:(x,y,s)=>g(x,y,s,[[0,'#e63946'],[30,'#ffd166'],[60,'#c77dff'],[90,'#ff8fab'],[120,'#ffd166']].map(([a,c])=>`<g transform="translate(${a} 0)"><line y2="-18" stroke="#3f8a3a" stroke-width="3"/><g fill="${c}"><circle cy="-24" cx="-5" r="5"/><circle cy="-24" cx="5" r="5"/><circle cy="-29" r="5"/><circle cy="-19" r="5"/></g><circle cy="-24" r="3.5" fill="#fff3b0"/></g>`).join('')),
+  reeds:(x,y,s)=>g(x,y,s,Array.from({length:9},(_,i)=>`<path d="M${i*12} 0 q${i%2?6:-6} -30 ${i%2?2:-2} -${44+i%3*10}" stroke="#5c8f3a" stroke-width="4" fill="none"/><ellipse cx="${i*12+(i%2?2:-2)}" cy="-${50+i%3*10}" rx="3" ry="8" fill="#7a4a24"/>`).join('')),
+  person:(x,y,s,o={})=>g(x,y,s,`${o.wings?`<path d="M-14 -40 q-40 -30 -34 10 q14 -6 30 4z M14 -40 q40 -30 34 10 q-14 -6 -30 4z" fill="#fff8d6" stroke="#f2a516" stroke-width="1.5"/>`:''}<path d="M-15 -46 L15 -46 L22 0 L-22 0z" fill="${o.c||'#4a7bd0'}"/>${o.sash?`<path d="M-14 -44 L16 -6" stroke="${o.sash}" stroke-width="6"/>`:''}${o.armour?`<rect x="-18" y="-46" width="36" height="22" rx="4" fill="#9aa3ad"/>`:''}${o.up?`<path d="M-14 -40 L-28 -66 M14 -40 L28 -66" stroke="${o.c||'#4a7bd0'}" stroke-width="7" stroke-linecap="round"/>`:o.pray?`<path d="M-12 -38 L0 -48 L12 -38" stroke="${o.c||'#4a7bd0'}" stroke-width="6" fill="none" stroke-linecap="round"/>`:''}${face(-58,o.sk)}${o.hair!==false?`<path d="M-13 -62 q13 -16 26 0 q-2 -12 -13 -12 q-11 0 -13 12z" fill="${o.hairc||'#2b1a10'}"/>`:''}${o.veil?`<path d="M-16 -54 q0 -24 16 -24 q16 0 16 24 L18 -40 L-18 -40z" fill="${o.veil}"/>${face(-58,o.sk)}`:''}${o.beard?`<path d="M-11 -52 q11 16 22 0 q-3 10 -11 12 q-8 -2 -11 -12z" fill="${o.beardc||'#3a2516'}"/>`:''}${o.helmet?`<path d="M-15 -62 q15 -24 30 0z" fill="#8a929b"/>`:''}${o.halo?`<ellipse cy="-78" rx="12" ry="3.5" fill="none" stroke="#f2a516" stroke-width="2.5"/>`:''}${o.crown?`<path d="M-11 -70 L-11 -80 L-5 -74 L0 -82 L5 -74 L11 -80 L11 -70z" fill="#f2a516"/>`:''}`,o.flip),
+  jesus:(x,y,s,o={})=>P.person(x,y,s,{c:'#fffaf0',sash:'#b5303e',beard:true,hairc:'#4a2c17',...o}),
+  sheep:(x,y,s,o={})=>g(x,y,s,`<g fill="#fff" stroke="#e3d6c8" stroke-width="1.5"><circle cx="-12" cy="-16" r="11"/><circle cx="2" cy="-20" r="12"/><circle cx="14" cy="-14" r="10"/><circle cx="-2" cy="-8" r="11"/></g><rect x="-10" y="-4" width="4" height="10" fill="#333"/><rect x="8" y="-4" width="4" height="10" fill="#333"/><ellipse cx="-24" cy="-18" rx="7" ry="9" fill="#333"/><circle cx="-26" cy="-20" r="1.5" fill="#fff"/>`,o.flip),
+  lion:(x,y,s,o={})=>g(x,y,s,`<ellipse cx="14" cy="-14" rx="24" ry="13" fill="#e0a43a"/><rect x="0" y="-6" width="6" height="12" fill="#e0a43a"/><rect x="26" y="-6" width="6" height="12" fill="#e0a43a"/><path d="M38 -16 q14 -6 10 -20" stroke="#e0a43a" stroke-width="3" fill="none"/><circle cx="-12" cy="-22" r="20" fill="#b5651d"/><circle cx="-12" cy="-22" r="13" fill="#f0b84c"/><circle cx="-17" cy="-25" r="2" fill="#222"/><circle cx="-7" cy="-25" r="2" fill="#222"/><path d="M-15 -17 q3 ${o.roar?6:3} 6 0" stroke="#222" stroke-width="1.8" fill="${o.roar?'#7a1f1f':'none'}"/>`,o.flip),
+  elephant:(x,y,s,o={})=>g(x,y,s,`<ellipse cx="10" cy="-26" rx="28" ry="20" fill="#9aa3ad"/><rect x="-6" y="-12" width="9" height="14" fill="#9aa3ad"/><rect x="20" y="-12" width="9" height="14" fill="#9aa3ad"/><circle cx="-18" cy="-32" r="15" fill="#9aa3ad"/><ellipse cx="-10" cy="-32" rx="8" ry="12" fill="#b7bec7"/><path d="M-30 -28 q-6 18 4 24" stroke="#9aa3ad" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-23" cy="-36" r="1.8" fill="#222"/>`,o.flip),
+  dove:(x,y,s,o={})=>g(x,y,s,`<ellipse rx="12" ry="7" fill="#fff"/><path d="M-2 -2 q-6 -18 -18 -16 q8 8 10 16z" fill="#f1f1f1"/><circle cx="10" cy="-3" r="5" fill="#fff"/><path d="M15 -3 l5 1 -5 2z" fill="#f2a516"/>${o.leaf?`<path d="M20 -2 q6 -6 12 0 q-6 6 -12 0z" fill="#3f8a3a"/>`:''}`,o.flip),
+  fish:(x,y,s,o={})=>g(x,y,s,`<ellipse rx="14" ry="8" fill="${o.c||'#f4a261'}"/><path d="M12 0 L24 -8 L24 8z" fill="${o.c||'#f4a261'}"/><circle cx="-7" cy="-2" r="1.8" fill="#222"/>`,o.flip),
+  bigfish:(x,y,s,o={})=>g(x,y,s,`<path d="M-80 0 q30 -50 100 -30 L60 -50 L50 0 L60 50 L20 30 q-70 20 -100 -30z" fill="#4f7cac"/><path d="M-80 0 q30 30 90 18" fill="#9cc3e6"/><circle cx="-52" cy="-12" r="5" fill="#fff"/><circle cx="-51" cy="-12" r="2.5" fill="#222"/><path d="M-80 2 q10 6 20 2" stroke="#2b4a6b" stroke-width="2.5" fill="none"/>`,o.flip),
+  ark:(x,y,s)=>g(x,y,s,`<path d="M-110 -20 L110 -20 L86 20 L-86 20z" fill="#8b5a2b"/><path d="M-110 -20 L110 -20" stroke="#6b4320" stroke-width="5"/><rect x="-60" y="-62" width="120" height="42" fill="#a86f3a"/><path d="M-70 -62 L0 -90 L70 -62z" fill="#6b4320"/><rect x="-40" y="-50" width="18" height="16" fill="#3a2516"/><rect x="-9" y="-50" width="18" height="16" fill="#3a2516"/><rect x="22" y="-50" width="18" height="16" fill="#3a2516"/>`),
+  boat:(x,y,s,o={})=>g(x,y,s,`<path d="M-60 -10 L60 -10 L44 14 L-44 14z" fill="#8b5a2b"/><line x1="0" y1="-10" x2="0" y2="-80" stroke="#6b4320" stroke-width="4"/><path d="M4 -76 L4 -16 L46 -16z" fill="#fff8ea"/>`,o.flip),
+  waves:(x,y,s,o={})=>g(x,y,s,`<path d="M0 0 ${Array.from({length:9},(_,i)=>`q25 ${o.big?-26:-12} 50 0`).join(' ')} V80 H0z" fill="${o.c||'#2f7fc1'}"/><path d="M0 10 ${Array.from({length:9},()=>`q25 ${o.big?-20:-8} 50 0`).join(' ')}" stroke="#bfe3ff" stroke-width="3" fill="none" opacity=".7"/>`),
+  basket:(x,y,s)=>g(x,y,s,`<ellipse cy="0" rx="34" ry="12" fill="#c8913f"/><path d="M-34 0 q34 24 68 0" fill="#a8742c"/><path d="M-26 -4 q26 -12 52 0" fill="#fff"/><circle cx="-14" cy="-8" r="8" fill="#c98b5a"/><circle cx="-16" cy="-9" r="1.2" fill="#222"/><circle cx="-11" cy="-9" r="1.2" fill="#222"/>`),
+  manger:(x,y,s)=>g(x,y,s,`<path d="M-34 -22 L34 -22 L24 0 L-24 0z" fill="#a86f3a"/><path d="M-24 0 L-32 14 M24 0 L32 14" stroke="#6b4320" stroke-width="5"/><path d="M-34 -22 q34 -8 68 0" stroke="#e9c46a" stroke-width="6" fill="none"/><ellipse cy="-28" rx="20" ry="9" fill="#fffaf0"/><circle cx="-14" cy="-30" r="8" fill="#c98b5a"/><circle cx="-16" cy="-31" r="1.2" fill="#222"/><circle cx="-12" cy="-31" r="1.2" fill="#222"/><ellipse cx="-14" cy="-42" rx="10" ry="3" fill="none" stroke="#f2a516" stroke-width="2"/>`),
+  stable:(x,y,s)=>g(x,y,s,`<rect x="-120" y="-120" width="240" height="120" fill="#5a3a22" opacity=".55"/><path d="M-140 -110 L0 -170 L140 -110z" fill="#6b4320"/><rect x="-124" y="-112" width="10" height="112" fill="#6b4320"/><rect x="114" y="-112" width="10" height="112" fill="#6b4320"/>`),
+  den:(x,y,s)=>g(x,y,s,`<path d="M-150 0 L-150 -90 q150 -110 300 0 L150 0z" fill="#5b4636"/><path d="M-100 0 L-100 -60 q100 -80 200 0 L100 0z" fill="#2c211a"/>`),
+  house:(x,y,s,o={})=>g(x,y,s,`<rect x="-30" y="-44" width="60" height="44" fill="${o.c||'#e9c9a0'}"/><rect x="-34" y="-50" width="68" height="8" fill="#b08a5a"/><rect x="-8" y="-24" width="16" height="24" fill="#6b4320"/><rect x="-24" y="-36" width="10" height="10" fill="#5a8fc1"/>`),
+  wall:(x,y,s)=>g(x,y,s,`<rect x="-120" y="-60" width="240" height="60" fill="#d9b382"/>${Array.from({length:7},(_,i)=>`<rect x="${-120+i*40}" y="-74" width="20" height="16" fill="#d9b382"/>`).join('')}<rect x="-16" y="-40" width="32" height="40" rx="16" fill="#6b4320"/>`),
+  stone:(x,y,s)=>g(x,y,s,`<circle r="6" fill="#7a7f87"/><path d="M-10 0 h-24 M-10 -6 h-16 M-10 6 h-16" stroke="#fff" stroke-width="2" opacity=".7"/>`),
+  loaves:(x,y,s)=>g(x,y,s,`${[-30,-15,0,15,30].map(a=>`<ellipse cx="${a}" cy="0" rx="9" ry="6" fill="#d9a35a" stroke="#a8742c"/>`).join('')}${P.fish(-12,16,.8,{c:'#9cc3e6'})}${P.fish(16,16,.8,{c:'#9cc3e6',flip:1})}`),
+  baskets:(x,y,s)=>g(x,y,s,Array.from({length:12},(_,i)=>`<g transform="translate(${(i%6)*44} ${Math.floor(i/6)*30})"><path d="M-16 -10 L16 -10 L12 8 L-12 8z" fill="#c8913f"/><ellipse cy="-12" rx="12" ry="5" fill="#d9a35a"/></g>`).join('')),
+  gifts:(x,y,s)=>g(x,y,s,`<rect x="-30" y="-16" width="18" height="16" fill="#f2a516"/><rect x="-6" y="-20" width="20" height="20" fill="#b5303e"/><rect x="20" y="-14" width="16" height="14" fill="#2a9d8f"/><path d="M-21 -16 v16 M4 -20 v20 M28 -14 v14" stroke="#fff" stroke-width="2"/>`),
+  heart:(x,y,s)=>g(x,y,s,`<path d="M0 10 C-30 -10 -18 -34 0 -20 C18 -34 30 -10 0 10z" fill="#e63946"/>`),
+  crowd:(x,y,s)=>g(x,y,s,['#e76f51','#2a9d8f','#e9c46a','#6a4c93','#457b9d','#f4a261','#8ab17d'].map((c,i)=>P.person(i*30,(i%2)*6,.62,{c,veil:i%3===1?'#d4a373':null,hair:i%3!==1})).join('')),
+  wind:(x,y,s)=>g(x,y,s,`<g stroke="#e6eef7" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"><path d="M0 0 h60 q14 0 14 -10"/><path d="M20 20 h80 q14 0 14 10"/><path d="M-10 40 h50"/></g>`),
+ };
+ const BG = {
+  day:`<rect width="400" height="260" fill="#bfe6ff"/><rect y="196" width="400" height="64" fill="#8bc46a"/>`,
+  field:`<rect width="400" height="260" fill="#cdeeff"/><path d="M0 190 q100 -30 200 0 t200 0 V260 H0z" fill="#8bc46a"/><path d="M0 215 q120 -20 240 4 t160 -4 V260 H0z" fill="#74b35a"/>`,
+  night:`<rect width="400" height="260" fill="#1d2a52"/><rect y="200" width="400" height="60" fill="#3a5a40"/>`,
+  dark:`<rect width="400" height="260" fill="#0d0d1a"/>`,
+  sea:`<rect width="400" height="260" fill="#bfe6ff"/>`,
+  storm:`<rect width="400" height="260" fill="#56606e"/>`,
+  desert:`<rect width="400" height="260" fill="#ffe8c2"/><rect y="196" width="400" height="64" fill="#e3c08d"/>`,
+  river:`<rect width="400" height="260" fill="#cdeeff"/><rect y="170" width="400" height="90" fill="#e3c08d"/><path d="M0 200 q100 -14 200 0 t200 0 V250 q-100 14 -200 0 t-200 0z" fill="#4f9fd8"/>`,
+  palace:`<rect width="400" height="260" fill="#ffe8c2"/><rect y="200" width="400" height="60" fill="#e3c08d"/><rect x="250" y="70" width="140" height="130" fill="#f4d9a8"/><rect x="262" y="90" width="20" height="110" fill="#e9c58c"/><rect x="306" y="90" width="20" height="110" fill="#e9c58c"/><rect x="350" y="90" width="20" height="110" fill="#e9c58c"/><path d="M244 70 L320 40 L396 70z" fill="#d9b382"/>`,
+  room:`<rect width="400" height="260" fill="#f4e3c8"/><rect y="200" width="400" height="60" fill="#c8a27a"/><rect x="250" y="40" width="80" height="70" fill="#9ec9ff" stroke="#8b5a2b" stroke-width="6"/><path d="M290 40 v70 M250 75 h80" stroke="#8b5a2b" stroke-width="4"/>`,
+ };
+ const scene = sc => { if(!sc) return ''; const [bg,...items]=sc; return `<svg viewBox="0 0 400 260" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${BG[bg]||BG.day}${items.map(([k,x,y,s,o],i)=>P[k]?`<g class="an an-${k}" style="animation-delay:${(i%4)*.35}s">${P[k](x,y,s||1,o||{})}</g>`:'').join('')}</svg>`; };
+ return {scene};
+})();
+
+const TALES = [
+ {id:'t1',en:'God made everything',ta:'தேவன் எல்லாவற்றையும் படைத்தார்',pages:[
+  {sc:['dark',['rays',200,120,1]],en:"In the beginning, it was all dark. God said, \"Let there be light!\" And there was light.",ta:"ஆதியில் எல்லாம் இருட்டாக இருந்தது. \"வெளிச்சம் உண்டாகட்டும்!\" என்று தேவன் சொன்னார். வெளிச்சம் உண்டானது.",say:{en:'Let there be light!',ta:'வெளிச்சம் உண்டாகட்டும்!'}},
+  {sc:['field',['cloud',90,60,1],['tree',300,200,1],['palm',70,215,.9],['flowers',140,222,1]],en:"God made the sky, the sea and the land. He made trees and pretty flowers.",ta:"தேவன் வானத்தையும் கடலையும் நிலத்தையும் படைத்தார். மரங்களையும் அழகான பூக்களையும் படைத்தார்."},
+  {sc:['day',['sun',330,56,1],['dove',90,70,1.2],['dove',140,50,.9,{flip:1}],['elephant',120,212,1.1],['lion',270,212,1,{flip:1}],['sheep',200,214,.9]],en:"God made the sun, the moon and the stars. He made fish, birds and all the animals.",ta:"சூரியனையும் சந்திரனையும் நட்சத்திரங்களையும் படைத்தார். மீன்களையும் பறவைகளையும் எல்லா மிருகங்களையும் படைத்தார்."},
+  {sc:['field',['sun',340,50,.8],['tree',70,210,1],['person',170,224,1.2,{c:'#e9c46a'}],['person',230,224,1.2,{c:'#e76f51',veil:'#6b4320'}],['heart',200,70,1.4],['flowers',280,232,.8]],en:"Then God made people, and He loved them very much. God saw that everything was very good!",ta:"பிறகு தேவன் மனிதரைப் படைத்தார்; அவர்களை மிகவும் நேசித்தார். எல்லாம் மிகவும் நன்றாக இருப்பதைத் தேவன் கண்டார்!"}]},
+ {id:'t2',en:"Noah's big boat",ta:'நோவாவின் பேழை',pages:[
+  {sc:['day',['sun',60,50,.8],['ark',250,196,1],['jesus',90,226,1.2,{sash:'#2a9d8f',beardc:'#ddd',hairc:'#ccc',c:'#a8dadc'}]],en:"Noah loved God. God told Noah, \"Build a big boat, an ark!\"",ta:"நோவா தேவனை நேசித்தார். \"ஒரு பெரிய பேழையைக் கட்டு!\" என்று தேவன் நோவாவிடம் சொன்னார்.",say:{en:'Build a big ark!',ta:'பெரிய பேழையைக் கட்டு!'}},
+  {sc:['day',['ark',290,190,.8],['elephant',90,220,.9,{flip:1}],['elephant',150,224,.7,{flip:1}],['lion',200,224,.7,{flip:1}],['sheep',60,232,.7,{flip:1}],['dove',230,80,1],['dove',260,60,.8]],en:"The animals came two by two. Elephants, lions, sheep and birds went into the ark.",ta:"மிருகங்கள் இரண்டிரண்டாக வந்தன. யானைகள், சிங்கங்கள், ஆடுகள், பறவைகள் பேழைக்குள் சென்றன."},
+  {sc:['storm',['grey',80,50,1.2],['grey',300,40,1.4],['rain',0,70,1],['ark',200,180,1],['waves',0,200,1,{c:'#2b5d8a',big:1}]],en:"It rained and rained for forty days. But God kept Noah and the animals safe.",ta:"நாற்பது நாள் மழை பெய்தது. ஆனால் தேவன் நோவாவையும் மிருகங்களையும் பாதுகாத்தார்."},
+  {sc:['sea',['rainbow',200,190,1.1],['sun',340,50,.7],['ark',200,196,.9],['dove',90,90,1.3,{leaf:1}],['waves',0,212,1]],en:"The rain stopped. God put a rainbow in the sky. It was His promise of love.",ta:"மழை நின்றது. தேவன் வானத்தில் வானவில்லை வைத்தார். அது அவருடைய அன்பின் வாக்குத்தத்தம்."}]},
+ {id:'t3',en:'Baby Moses',ta:'குழந்தை மோசே',pages:[
+  {sc:['river',['sun',340,50,.7],['person',110,200,1.3,{c:'#6a4c93',veil:'#3a2516'}],['basket',200,222,1],['reeds',260,226,1]],en:"A mother loved her baby boy. She put him in a little basket on the river.",ta:"ஒரு தாய் தன் ஆண் குழந்தையை நேசித்தாள். அவனை ஒரு சிறிய கூடையில் வைத்து நதியில் விட்டாள்."},
+  {sc:['river',['reeds',20,226,1],['basket',200,224,1],['reeds',280,226,1],['person',340,196,1,{c:'#e76f51',hairc:'#3a2516'}]],en:"His big sister Miriam watched the basket among the tall grass.",ta:"அவனுடைய அக்கா மிரியாம் நாணல்களுக்கு நடுவே இருந்த கூடையைக் கவனித்துக்கொண்டிருந்தாள்."},
+  {sc:['palace',['person',150,210,1.3,{c:'#f4f1de',crown:1,sash:'#f2a516'}],['basket',230,226,1]],en:"A princess found the baby. \"I will call him Moses,\" she said.",ta:"ஒரு இளவரசி குழந்தையைக் கண்டாள். \"இவனுக்கு மோசே என்று பெயரிடுவேன்\" என்றாள்.",say:{en:'I will call him Moses!',ta:'இவன் பெயர் மோசே!'}},
+  {sc:['desert',['sun',340,50,.8],['jesus',140,226,1.3,{c:'#c1793e',sash:'#2a9d8f'}],['crowd',190,226,1]],en:"God took care of baby Moses. When he grew up, he led God's people.",ta:"தேவன் குழந்தை மோசேயைப் பாதுகாத்தார். அவன் வளர்ந்து தேவனுடைய மக்களை வழிநடத்தினான்."}]},
+ {id:'t4',en:'David and the giant',ta:'தாவீதும் இராட்சதனும்',pages:[
+  {sc:['field',['sun',340,50,.8],['person',150,220,1.2,{c:'#e9c46a'}],['sheep',230,226,.9],['sheep',290,232,.8,{flip:1}],['sheep',90,236,.7]],en:"David was a shepherd boy. He looked after his sheep and sang songs to God.",ta:"தாவீது ஒரு மேய்ப்பச் சிறுவன். ஆடுகளைக் கவனித்து, தேவனுக்குப் பாடல்கள் பாடினான்."},
+  {sc:['desert',['person',260,236,2.6,{c:'#5c4a3a',armour:1,helmet:1,beard:1}],['person',90,236,1,{c:'#e9c46a'}]],en:"Goliath was a very big giant. Everyone was afraid of him.",ta:"கோலியாத் மிகப் பெரிய இராட்சதன். எல்லாரும் அவனுக்குப் பயந்தார்கள்."},
+  {sc:['desert',['person',130,230,1.3,{c:'#e9c46a',up:1}],['stone',180,140,1.2]],en:"David said, \"God is with me!\" He put a small stone in his sling.",ta:"\"தேவன் என்னோடு இருக்கிறார்!\" என்று தாவீது சொன்னான். கவணில் ஒரு சிறிய கல்லை வைத்தான்.",say:{en:'God is with me!',ta:'தேவன் என்னோடு!'}},
+  {sc:['desert',['sun',340,50,.8],['person',120,226,1.2,{c:'#e9c46a',up:1}],['crowd',170,232,.9]],en:"Whoosh! The stone hit Goliath and he fell down. God helped little David win!",ta:"விர்ர்! கல் கோலியாத்தைத் தாக்கியது, அவன் கீழே விழுந்தான். தேவன் சிறிய தாவீதுக்கு வெற்றி தந்தார்!"}]},
+ {id:'t5',en:'Daniel and the lions',ta:'தானியேலும் சிங்கங்களும்',pages:[
+  {sc:['room',['person',170,224,1.4,{c:'#457b9d',pray:1,beard:1}]],en:"Daniel prayed to God three times every day.",ta:"தானியேல் தினமும் மூன்று முறை தேவனிடம் ஜெபம் செய்தான்."},
+  {sc:['palace',['person',90,224,1.1,{c:'#7a7a7a',beard:1,flip:1}],['person',140,224,1.1,{c:'#5a5a5a',beard:1,flip:1}],['person',300,224,1.1,{c:'#457b9d',pray:1,beard:1}]],en:"Some men made a rule: no praying to God! But Daniel still prayed.",ta:"தேவனிடம் ஜெபிக்கக் கூடாது என்று சில மனிதர்கள் சட்டம் போட்டார்கள். ஆனாலும் தானியேல் ஜெபித்தான்."},
+  {sc:['night',['den',200,230,1],['lion',110,232,1,{roar:1}],['lion',290,232,1,{roar:1,flip:1}],['person',200,236,1.1,{c:'#457b9d',pray:1,beard:1}]],en:"They put Daniel in a den of hungry lions. Roar!",ta:"பசியுள்ள சிங்கங்கள் இருந்த குகையில் தானியேலைப் போட்டார்கள். கர்ர்!",say:{en:'ROAR!',ta:'கர்ர்ர்!'}},
+  {sc:['day',['den',200,230,1],['person',150,232,1.1,{c:'#fffaf0',wings:1,halo:1,hairc:'#e9c46a'}],['person',220,236,1.1,{c:'#457b9d',beard:1}],['lion',300,236,.9,{flip:1}],['lion',90,236,.8]],en:"God sent an angel to shut the lions' mouths. In the morning, Daniel was safe!",ta:"தேவன் ஒரு தூதனை அனுப்பி சிங்கங்களின் வாயை அடைத்தார். காலையில் தானியேல் பத்திரமாக இருந்தான்!"}]},
+ {id:'t6',en:'Jonah and the big fish',ta:'யோனாவும் பெரிய மீனும்',pages:[
+  {sc:['sea',['sun',60,50,.8],['boat',250,190,1.3],['person',230,176,.7,{c:'#e76f51',beard:1}],['waves',0,200,1]],en:"God told Jonah, \"Go to Nineveh.\" But Jonah ran away on a ship.",ta:"\"நினிவேக்குப் போ\" என்று தேவன் யோனாவிடம் சொன்னார். ஆனால் யோனா கப்பலில் ஏறி ஓடிப்போனான்."},
+  {sc:['storm',['grey',100,50,1.4],['rain',0,60,1],['boat',200,180,1.3],['wind',260,90,1],['waves',0,196,1,{c:'#2b5d8a',big:1}]],en:"A big storm came. The sailors threw Jonah into the sea. Splash!",ta:"பெரிய புயல் வந்தது. மாலுமிகள் யோனாவைக் கடலில் போட்டார்கள். தொப்!",say:{en:'Splash!',ta:'தொப்!'}},
+  {sc:['sea',['waves',0,60,1,{c:'#2f7fc1'}],['bigfish',210,170,1.2],['fish',70,220,1],['fish',340,110,.8,{c:'#ffd166'}]],en:"God sent a big fish to swallow Jonah. Inside the fish, Jonah prayed.",ta:"ஒரு பெரிய மீன் யோனாவை விழுங்கும்படி தேவன் செய்தார். மீனின் வயிற்றில் யோனா ஜெபித்தான்."},
+  {sc:['desert',['sun',340,50,.8],['wall',260,200,.9],['person',90,226,1.2,{c:'#e76f51',beard:1}]],en:"After three days the fish spat Jonah out. This time Jonah obeyed God and went to Nineveh.",ta:"மூன்று நாள் கழித்து மீன் யோனாவைக் கரையில் கக்கியது. இந்த முறை யோனா தேவனுக்குக் கீழ்ப்படிந்து நினிவேக்குப் போனான்."}]},
+ {id:'t7',en:'Baby Jesus is born',ta:'குழந்தை இயேசு பிறந்தார்',pages:[
+  {sc:['night',['stars',30,30,1],['moon',340,50,1],['house',260,206,1.2],['person',120,224,1.1,{c:'#457b9d',veil:'#f4f1de'}],['person',170,224,1.2,{c:'#a86f3a',beard:1}]],en:"Mary and Joseph went to Bethlehem. There was no room for them at the inn.",ta:"மரியாளும் யோசேப்பும் பெத்லகேமுக்குப் போனார்கள். சத்திரத்தில் அவர்களுக்கு இடம் இல்லை."},
+  {sc:['night',['bigstar',200,40,1],['stable',200,220,1],['manger',200,214,1.2],['person',120,222,1.1,{c:'#457b9d',veil:'#f4f1de'}],['person',290,222,1.2,{c:'#a86f3a',beard:1,flip:1}],['sheep',330,230,.7,{flip:1}]],en:"Baby Jesus was born. Mary laid Him in a manger.",ta:"குழந்தை இயேசு பிறந்தார். மரியாள் அவரை முன்னணையில் கிடத்தினாள்."},
+  {sc:['night',['stars',20,30,1],['person',200,120,1.2,{c:'#fffaf0',wings:1,halo:1,hairc:'#e9c46a'}],['person',80,226,1,{c:'#8ab17d',beard:1}],['person',300,226,1,{c:'#e9c46a'}],['sheep',150,232,.8],['sheep',250,234,.7,{flip:1}]],en:"Angels sang to the shepherds: \"Glory to God! A Saviour is born!\"",ta:"தூதர்கள் மேய்ப்பர்களுக்குப் பாடினார்கள்: \"தேவனுக்கு மகிமை! இரட்சகர் பிறந்திருக்கிறார்!\"",say:{en:'Glory to God!',ta:'தேவனுக்கு மகிமை!'}},
+  {sc:['night',['bigstar',300,40,1],['person',80,226,1.1,{c:'#6a4c93',crown:1,beard:1}],['person',140,226,1.1,{c:'#b5303e',crown:1}],['person',200,226,1.1,{c:'#2a9d8f',crown:1,beard:1}],['gifts',290,226,1.2]],en:"Wise men followed a bright star and brought gifts for Jesus.",ta:"ஞானிகள் ஒளிரும் நட்சத்திரத்தைப் பின்தொடர்ந்து இயேசுவுக்குக் காணிக்கைகள் கொண்டு வந்தார்கள்."}]},
+ {id:'t8',en:'Jesus calms the storm',ta:'இயேசு புயலை அமர்த்தினார்',pages:[
+  {sc:['sea',['sun',340,40,.6],['boat',200,186,1.6],['jesus',170,170,.7],['person',230,170,.7,{c:'#e76f51',beard:1}],['waves',0,198,1]],en:"Jesus and His friends got into a boat. Jesus fell asleep.",ta:"இயேசுவும் அவருடைய சீஷர்களும் படகில் ஏறினார்கள். இயேசு தூங்கினார்."},
+  {sc:['storm',['grey',80,50,1.3],['grey',300,40,1.2],['rain',0,60,1],['boat',200,182,1.6],['person',230,166,.7,{c:'#e76f51',beard:1,up:1}],['wind',40,100,1],['waves',0,192,1,{c:'#2b5d8a',big:1}]],en:"A big storm came! The waves were high. His friends were scared.",ta:"பெரிய புயல் வந்தது! அலைகள் உயர்ந்தன. சீஷர்கள் பயந்தார்கள்."},
+  {sc:['storm',['grey',300,40,1],['boat',200,182,1.6],['jesus',190,166,.8,{up:1}],['waves',0,192,1,{c:'#2b5d8a',big:1}]],en:"Jesus stood up and said, \"Peace, be still!\"",ta:"இயேசு எழுந்து, \"இரையாதே, அமைதலாயிரு!\" என்றார்.",say:{en:'Peace, be still!',ta:'அமைதலாயிரு!'}},
+  {sc:['sea',['sun',330,50,.9],['rainbow',200,200,.8],['boat',200,186,1.6],['jesus',170,170,.7],['person',230,170,.7,{c:'#e76f51',beard:1}],['waves',0,198,1]],en:"The wind stopped and the sea was calm. Jesus can do anything!",ta:"காற்று நின்றது, கடல் அமைதியானது. இயேசுவால் எல்லாம் கூடும்!"}]},
+ {id:'t9',en:'Five loaves and two fish',ta:'ஐந்து அப்பமும் இரண்டு மீனும்',pages:[
+  {sc:['field',['sun',340,50,.8],['jesus',90,214,1.2],['crowd',150,222,1],['crowd',170,240,.9]],en:"Many people came to listen to Jesus. Soon they were hungry.",ta:"இயேசுவின் பேச்சைக் கேட்க ஏராளமான மக்கள் வந்தார்கள். சிறிது நேரத்தில் அவர்களுக்குப் பசித்தது."},
+  {sc:['field',['person',150,226,1,{c:'#e9c46a'}],['loaves',230,190,1.4],['jesus',320,226,1.2,{flip:1}]],en:"A little boy shared his lunch: five loaves and two fish.",ta:"ஒரு சிறுவன் தன்னிடம் இருந்த ஐந்து அப்பங்களையும் இரண்டு மீன்களையும் கொடுத்தான்."},
+  {sc:['field',['jesus',200,214,1.3,{up:1}],['loaves',200,236,1.1]],en:"Jesus thanked God and shared the food.",ta:"இயேசு தேவனுக்கு நன்றி சொல்லி உணவைப் பகிர்ந்து கொடுத்தார்.",say:{en:'Thank You, Father!',ta:'பிதாவே, நன்றி!'}},
+  {sc:['field',['crowd',30,214,.9],['baskets',100,226,1],['heart',340,60,1]],en:"Everyone ate and was full. There were twelve baskets left over!",ta:"எல்லாரும் சாப்பிட்டுத் திருப்தியடைந்தார்கள். பன்னிரண்டு கூடை மீதியானது!"}]},
+ {id:'t10',en:'The lost sheep',ta:'காணாமல் போன ஆடு',pages:[
+  {sc:['field',['sun',340,50,.8],['jesus',80,220,1.2,{c:'#f4f1de'}],['sheep',150,220,.8],['sheep',200,228,.8],['sheep',250,218,.8],['sheep',300,232,.8],['sheep',180,244,.7]],en:"A good shepherd had one hundred sheep.",ta:"ஒரு நல்ல மேய்ப்பனிடம் நூறு ஆடுகள் இருந்தன."},
+  {sc:['night',['moon',330,50,1],['tree',90,210,1],['reeds',200,214,1],['sheep',300,226,.9,{flip:1}]],en:"One little sheep got lost. Baa! Baa!",ta:"ஒரு சிறிய ஆடு காணாமல் போனது. மே! மே!",say:{en:'Baa! Baa!',ta:'மே! மே!'}},
+  {sc:['night',['moon',60,50,1],['jesus',140,222,1.2,{c:'#f4f1de'}],['tree',300,210,1],['sheep',260,232,.8,{flip:1}]],en:"The shepherd looked everywhere until he found it.",ta:"அதைக் கண்டுபிடிக்கும் வரை மேய்ப்பன் எல்லா இடத்திலும் தேடினான்."},
+  {sc:['field',['sun',340,50,.8],['jesus',200,226,1.4,{c:'#f4f1de'}],['sheep',212,150,.8],['heart',290,90,1.2]],en:"He carried it home and was very happy. Jesus loves us just like that!",ta:"அதைத் தோளில் சுமந்து மகிழ்ச்சியோடு வீட்டுக்கு வந்தான். இயேசு நம்மையும் அப்படியே நேசிக்கிறார்!"}]},
+ {id:'t11',en:'Zacchaeus climbs a tree',ta:'மரத்தில் ஏறிய சகேயு',pages:[
+  {sc:['desert',['sun',340,50,.8],['house',300,200,1],['person',150,226,.8,{c:'#6a4c93',beard:1}]],en:"Zacchaeus was a short man. He wanted to see Jesus.",ta:"சகேயு குள்ளமான மனிதன். அவன் இயேசுவைப் பார்க்க விரும்பினான்."},
+  {sc:['desert',['bigtree',290,214,1],['crowd',30,222,1.1],['person',300,100,.6,{c:'#6a4c93',beard:1}]],en:"The crowd was too big, so he climbed up a tree.",ta:"கூட்டம் மிகப் பெரியதாக இருந்ததால், அவன் ஒரு மரத்தில் ஏறினான்."},
+  {sc:['desert',['bigtree',290,214,1],['person',300,100,.6,{c:'#6a4c93',beard:1}],['jesus',180,226,1.2,{up:1}]],en:"Jesus looked up and said, \"Zacchaeus, come down! I will come to your house today.\"",ta:"இயேசு மேலே பார்த்து, \"சகேயுவே, இறங்கி வா! இன்று உன் வீட்டுக்கு வருகிறேன்\" என்றார்.",say:{en:'Zacchaeus, come down!',ta:'சகேயுவே, இறங்கி வா!'}},
+  {sc:['room',['jesus',140,224,1.2],['person',230,224,1,{c:'#6a4c93',beard:1,up:1}],['heart',300,80,1.2]],en:"Zacchaeus was so happy. He said sorry and gave back more than he took.",ta:"சகேயு மிகவும் மகிழ்ந்தான். மன்னிப்புக் கேட்டு, எடுத்ததைவிட அதிகமாகத் திருப்பிக் கொடுத்தான்."}]},
+ {id:'t12',en:'Jesus loves the children',ta:'இயேசு பிள்ளைகளை நேசிக்கிறார்',pages:[
+  {sc:['field',['sun',340,50,.8],['person',90,224,1.2,{c:'#e76f51',veil:'#6b4320'}],['person',130,230,.7,{c:'#ffd166'}],['person',190,224,1.2,{c:'#2a9d8f',veil:'#f4f1de'}],['person',230,230,.7,{c:'#c77dff'}]],en:"Mothers brought their little children to see Jesus.",ta:"தாய்மார் தங்கள் சிறு பிள்ளைகளை இயேசுவிடம் கொண்டு வந்தார்கள்."},
+  {sc:['field',['person',260,224,1.2,{c:'#457b9d',beard:1,flip:1}],['person',120,230,.7,{c:'#ffd166'}],['person',170,230,.7,{c:'#c77dff'}]],en:"The disciples said, \"Go away. Jesus is busy.\"",ta:"\"போங்கள், இயேசு வேலையாக இருக்கிறார்\" என்று சீஷர்கள் சொன்னார்கள்."},
+  {sc:['field',['jesus',200,220,1.3,{up:1}],['person',120,232,.7,{c:'#ffd166'}],['person',280,232,.7,{c:'#c77dff'}]],en:"Jesus said, \"Let the little children come to me!\"",ta:"\"சிறு பிள்ளைகளை என்னிடத்தில் வரவிடுங்கள்!\" என்று இயேசு சொன்னார்.",say:{en:'Let the children come!',ta:'பிள்ளைகளை வரவிடுங்கள்!'}},
+  {sc:['field',['sun',340,50,.8],['heart',200,60,1.6],['jesus',200,226,1.3],['person',140,234,.7,{c:'#ffd166'}],['person',260,234,.7,{c:'#c77dff'}],['person',100,236,.6,{c:'#8ab17d'}],['person',300,236,.6,{c:'#e76f51'}]],en:"Jesus hugged them and blessed them. Jesus loves you too!",ta:"இயேசு அவர்களை அணைத்து ஆசீர்வதித்தார். இயேசு உன்னையும் நேசிக்கிறார்!"}]}
+];
+
 const CHURCH = {
+ tales:TALES,
  name:{en:'CSI Church',ta:'சி.எஸ்.ஐ. ஆலயம்'},
  place:{en:'Devakottai',ta:'தேவகோட்டை'},
  diocese:{en:'Madurai-Ramnad Diocese, Church of South India',ta:'மதுரை-இராமநாதபுரம் திருமண்டலம், தென்னிந்தியத் திருச்சபை',sample:true},
@@ -585,7 +757,7 @@ const T = {
  notiOn:['Turn on notifications','அறிவிப்புகளை இயக்கு'],notiDone:['Notifications are on for this phone.','இந்த போனில் அறிவிப்புகள் இயக்கப்பட்டுள்ளன.'],notiDenied:['Notifications are blocked. Allow them in your browser or phone settings for this site.','அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. உலாவி / போன் அமைப்புகளில் அனுமதிக்கவும்.'],
  notiIos:['On iPhone, first add this app to your Home Screen (iOS 16.4 or newer), open it from there, then tap this button.','iPhone-ல் முதலில் இந்த செயலியை Home Screen-ல் சேர்த்து (iOS 16.4 அல்லது புதியது), அங்கிருந்து திறந்து இந்த பொத்தானைத் தொடவும்.'],notiErr:['Could not turn on notifications:','அறிவிப்புகளை இயக்க முடியவில்லை:'],
  sendT:['Send a notification to all members','அனைவருக்கும் அறிவிப்பு அனுப்பு'],sendTitle:['Title','தலைப்பு'],sendBody:['Message','செய்தி'],sendLink:['Opens this page when tapped','தொட்டால் திறக்கும் பக்கம்'],sendGo:['Send to all phones','அனைத்து போன்களுக்கும் அனுப்பு'],sendDone:['Sent to %d phones.','%d போன்களுக்கு அனுப்பப்பட்டது.'],sendOff:['Notifications start working after the Google Sheet and Firebase setup (SETUP.md).','Google Sheet மற்றும் Firebase அமைப்புக்குப் பின் அறிவிப்புகள் வேலை செய்யும்.'],
- women:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],drama:['Drama corner','நாடகப் பகுதி'],d_women:['Meetings, roles and photos','கூட்டங்கள், பொறுப்புகள், படங்கள்'],d_drama:['Festival dramas by kids and adults','சிறுவர், பெரியோர் பண்டிகை நாடகங்கள்'],
+ tales:['Story time','கதை நேரம்'],d_tales:['Bible picture stories read aloud','படக் கதைகள், சத்தமாக வாசிப்பு'],talesIn:['Tap a story. Tap 🔊 to hear it, or ▶ Auto to listen to the whole story.','ஒரு கதையைத் தொடவும். கேட்க 🔊, முழுக் கதையையும் கேட்க ▶ தானாக.'],theEnd:['The end!','முடிந்தது!'],gotStar:['You earned a star ⭐','உனக்கு ஒரு நட்சத்திரம் ⭐'],rdAuto:['▶ Auto','▶ தானாக'],rdAgain:['↺ Read again','↺ மீண்டும்'],rdMore:['More stories','மேலும் கதைகள்'],women:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],drama:['Drama corner','நாடகப் பகுதி'],d_women:['Meetings, roles and photos','கூட்டங்கள், பொறுப்புகள், படங்கள்'],d_drama:['Festival dramas by kids and adults','சிறுவர், பெரியோர் பண்டிகை நாடகங்கள்'],
  wMeet:['Meetings','கூட்டங்கள்'],wRoles:['Who does what','பொறுப்புகள்'],wPh:['Fellowship photos','ஐக்கியப் படங்கள்'],dIntro:['Dramas for Christmas, Easter and other festivals, acted by our children and adults.','கிறிஸ்துமஸ், ஈஸ்டர் மற்றும் பண்டிகைகளுக்கான நாடகங்கள், நம் பிள்ளைகளும் பெரியோரும் நடிப்பவை.'],dPh:['Drama photos','நாடகப் படங்கள்'],cast:['Cast','நடிகர்கள்'],practice:['Practice','பயிற்சி'],script:['Open script','ஸ்கிரிப்டைத் திற'],watch:['Watch video','வீடியோ பார்'],
  g_kids:['Kids','சிறுவர்'],g_youth:['Youth','வாலிபர்'],g_women:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_adults:['Adults','பெரியோர்'],
  callCh:['Call church','ஆலயத்தை அழை'],memGot:['I learned it! +2 stars','கற்றுக்கொண்டேன்! +2 நட்சத்திரம்'],memDone:['Learned this week','இந்த வாரம் கற்றது'],myStars:['My stars','என் நட்சத்திரங்கள்'],
@@ -613,13 +785,13 @@ const PROMPTS = [
  ['Write a VBS invitation','VBS அழைப்பிதழ் எழுத','Write a cheerful WhatsApp invitation for our Vacation Bible School in Tamil and English. Dates: [dates]. Time: [time]. Theme: [theme]. Ages: 4 to 15. Ask parents to register in the church app.'],
  ['Summarise a sermon','பிரசங்கச் சுருக்கம்','Here are my notes from Sunday\'s sermon. Write a 5-line summary in Tamil and English for members who missed it, with the main Bible reference.\n\nNotes: [paste notes]']
 ];
-const ICON = {home:'M3 11 12 3l9 8v10h-6v-6H9v6H3z',events:'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4',bulletin:'M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h4',verse:'M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14',contact:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+const ICON = {tales:'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6zM16 9l1 1 2-2',home:'M3 11 12 3l9 8v10h-6v-6H9v6H3z',events:'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4',bulletin:'M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h4',verse:'M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14',contact:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
  prayer:'M12 21c-1-3-6-5-6-11a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 6-5 8-6 11z',kids:'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 22v-6l-2-4 5-2h6l5 2-2 4v6',more:'M4 6h16M4 12h16M4 18h16',gallery:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5a1.5 1.5 0 1 0 0-.1',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const PAGES = [...TABS,'women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper'];
-const PARENT = {women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+const PAGES = [...TABS,'tales','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper'];
+const PARENT = {tales:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
@@ -693,6 +865,50 @@ const LISTS = {};
 const pid = p => p.id || ('ph-'+String(p.src?p.src.slice(-40):(p.en||'')).replace(/[^A-Za-z0-9]/g,'').slice(-24));
 const photoHTML = (list,name) => { LISTS[name] = list.map(p=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:pick(p),rx:pid(p)})); return list.map((p,i)=>`<figure><button class="phb" data-open="${name}" data-i="${i}" aria-label="${esc(pick(p))}">${p.src?`<img src="${esc(p.src)}" alt="${esc(pick(p))}" loading="lazy">`:art(p.art||0)}</button><figcaption><span>${esc(pick(p))}${tag(p)}</span><a target="_blank" rel="noopener" href="${wa(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place))}">WhatsApp</a></figcaption></figure>`).join(''); };
 
+// ---- Story time reader ----
+let RD=null, rdAuto=false, rdTimer=null;
+const taleList = () => (CHURCH.tales||[]).map(x=>({...x,pages:(x.pages||[]).filter(p=>p&&(p.en||p.src||p.sc))})).filter(x=>x.pages.length);
+const talePic = (p,i) => p.src ? `<img src="${esc(p.src)}" alt="">` : p.sc ? SK.scene(p.sc) : art(i||0);
+function drawTales(){
+ $('tTales').textContent = t('tales'); $('talesIntro').textContent = t('talesIn'); $('rdAuto').textContent=t('rdAuto'); $('rdAgain').textContent=t('rdAgain'); $('rdMore').textContent=t('rdMore');
+ const done = U.tales||{};
+ $('taleList').innerHTML = taleList().map((x,i)=>`<button class="tale" data-tale="${i}"><span class="tpic">${talePic(x.pages[0],i)}</span><span class="tname">${esc(pick(x))}${done[x.id]?' <span aria-label="done">⭐</span>':''}</span>${tag(x)}</button>`).join('');
+}
+function rdStop(){ clearTimeout(rdTimer); if(window.speechSynthesis) speechSynthesis.cancel(); $('rdRead').classList.remove('on'); }
+function rdShow(){
+ const tl=RD.tale, n=tl.pages.length, end=RD.i>=n; rdStop();
+ $('rdT').textContent = pick(tl); $('rdN').textContent = end ? '' : `${RD.i+1} / ${n}`;
+ $('rdDots').innerHTML = Array.from({length:n+1},(_,k)=>`<i class="${k===RD.i?'on':''}"></i>`).join('');
+ $('rdPrev').disabled = RD.i===0;
+ const pic=$('rdPic'); pic.classList.remove('turn'); void pic.offsetWidth; pic.classList.add('turn');
+ if(end){
+  const first = !(U.tales||{})[tl.id]; U.tales=U.tales||{}; if(first){ U.tales[tl.id]=1; U.stars=(U.stars||0)+1; persist(); }
+  pic.innerHTML = `<div class="rdEnd"><div class="bigst">⭐</div>${LAMB}</div>`;
+  $('rdTx').innerHTML = `<b>${t('theEnd')}</b> ${first?t('gotStar'):''}`;
+  $('rdNext').hidden=true; $('rdAgain').hidden=false; $('rdMore').hidden=false; $('rdRead').hidden=true; $('rdAuto').hidden=true;
+  confetti(); rdAuto=false; $('rdAuto').classList.remove('on'); drawTales(); return;
+ }
+ $('rdNext').hidden=false; $('rdAgain').hidden=true; $('rdMore').hidden=true; $('rdRead').hidden=false; $('rdAuto').hidden=false;
+ const p=tl.pages[RD.i], txt=L?(p.ta||p.en||''):(p.en||''), say=p.say?(L?(p.say.ta||p.say.en):p.say.en):'';
+ pic.innerHTML = `<div class="rdFrame">${talePic(p,RD.i)}${say?`<div class="bubble2">${esc(say)}</div>`:''}</div>`;
+ let pos=0; RD.words=[]; $('rdTx').innerHTML = txt.split(/(\s+)/).map(w=>{ const s=pos; pos+=w.length; if(!w.trim()) return w; RD.words.push(s); return `<span data-w="${s}">${esc(w)}</span>`; }).join('');
+ RD.txt=txt;
+ if(rdAuto) rdRead();
+}
+function rdRead(){
+ const S=window.speechSynthesis; if(!S){ if(rdAuto) rdTimer=setTimeout(()=>rdGo(1),6000); return; }
+ if($('rdRead').classList.contains('on')){ rdStop(); return; }
+ S.cancel(); const u=new SpeechSynthesisUtterance(RD.txt); u.lang=L?'ta-IN':'en-IN'; u.rate=.82; u.pitch=1.1;
+ const vs=S.getVoices(), v=L?vs.find(x=>x.lang.toLowerCase().startsWith('ta')):(vs.find(x=>/en.IN/i.test(x.lang))||vs.find(x=>x.lang.startsWith('en'))); if(v) u.voice=v;
+ const spans=[...$('rdTx').querySelectorAll('[data-w]')];
+ u.onboundary=e=>{ if(e.name&&e.name!=='word') return; let k=spans.length-1; for(let j=0;j<spans.length;j++){ if(+spans[j].dataset.w>e.charIndex){ k=j-1; break; } } spans.forEach((s,j)=>s.classList.toggle('hl',j===Math.max(0,k))); };
+ u.onend=()=>{ spans.forEach(s=>s.classList.remove('hl')); $('rdRead').classList.remove('on'); if(rdAuto&&RD) rdTimer=setTimeout(()=>rdGo(1),900); };
+ $('rdRead').classList.add('on'); S.speak(u);
+}
+function rdGo(d){ if(!RD) return; RD.i=Math.max(0,Math.min(RD.tale.pages.length,RD.i+d)); rdShow(); }
+function rdOpen(i){ const tl=taleList()[i]; if(!tl) return; RD={tale:tl,i:0}; $('reader').hidden=false; document.body.style.overflow='hidden'; rdShow(); $('rdX').focus(); }
+function rdClose(){ rdStop(); rdAuto=false; $('rdAuto').classList.remove('on'); RD=null; $('reader').hidden=true; document.body.style.overflow=''; }
+
 let speaking = null;
 function note(btn,msg){ let n=btn.parentNode.nextElementSibling; if(!n||!n.classList.contains('say')){ n=document.createElement('p'); n.className='note say'; btn.parentNode.after(n); } n.textContent=msg; }
 function speak(btn, text){
@@ -736,7 +952,7 @@ function render(){
  const ws = allWishes();
  $('wishCard').innerHTML = `<h3>${t('wishes')}</h3>` + (ws.length ? ws.map(w=>{ const ty=w.type==='a'?t('anniv'):t('bday');
   return `<div class="wish"><div><b>${esc(w.name)}</b>${tag(w)}<br><span class="d">${ty} · ${w.in===0?t('todayW'):w.in===1?t('tomorrow'):fill(t('inDays'),{d:w.in})}</span></div><a class="btn sm" target="_blank" rel="noopener" href="${wa(fill(t('wishMsg'),{n:w.name,t:L?ty:ty.toLowerCase()}))}">${t('wish')}</a></div>`}).join('') : `<p class="d" style="margin:0">${t('noWish')}</p>`);
- $('homeTiles').innerHTML = tiles(['prayer','kids','vbs','gallery','women','drama']);
+ $('homeTiles').innerHTML = tiles(['tales','prayer','kids','vbs','gallery','women','drama']);
  $('inst').textContent = t('install');
  $('notiCard').hidden = !(LIVE && FIREBASE.apiKey && VAPID_KEY);
  $('notiT').textContent = t('notiT'); $('notiD').textContent = t('notiD'); $('notiBtn').textContent = t('notiOn');
@@ -773,7 +989,8 @@ function render(){
  const QW=CHURCH.quizWeek||{}, wk=QW.reset==='on', wks=weekStart(0).getTime();
  $('tLb').textContent = t(wk?'lbWeek':'lb');
  $('lb').innerHTML = [...CHURCH.leaderboard.map(x=>({n:x[0],s:+x[1],sample:!(U.over&&U.over.leaderboard)})),...memberScores().filter(x=>!wk||!x.t||x.t>=wks)].sort((a,b)=>b.s-a.s).slice(0,10).map(x=>`<li><span>${esc(x.n)}${tag(x)}</span><b>${x.s}/5</b></li>`).join('');
- $('kidTiles').innerHTML = tiles(['vbs','choir','drama']);
+ $('kidTiles').innerHTML = tiles(['tales','vbs','choir','drama']);
+ drawTales();
  // vbs
  $('vbsHead').innerHTML = `<h2>${t('vbsh')} ${vs.getFullYear()}${tag(V)}</h2><p style="margin:0;font-size:20px;font-weight:600">${esc(pick(V.theme))}</p><p class="d" style="margin:6px 0 0">${fmtDate(vs)} – ${fmtDate(ve)} · ${fmtTime(V.from)} – ${fmtTime(V.to)}</p>`;
  $('tVSch').textContent = t('vSch'); $('vSch').innerHTML = V.schedule.map(s=>`<li><span class="t">${fmtTime(s[0])}</span><span>${esc(L?s[2]:s[1])}</span></li>`).join('');
@@ -878,6 +1095,7 @@ const SEC = [
  {id:'cover',path:'cover',single:true,l:['Church cover photo (Home and Contact)','ஆலய முகப்புப் படம்'],f:[F('src','img','Cover photo','முகப்புப் படம்')]},
  {id:'highlights',path:'highlights',l:['Highlights on Home (winners, awards, news)','முகப்பில் சிறப்புச் செய்திகள்'],f:[F('kind','sel','Badge','அடையாளம்',()=>['trophy','crown','star','medal','party'].map(k=>[k,t('hk_'+k)])),F('src','img','Photo (optional)','படம் (விருப்பம்)'),...P('en','ta','Title','தலைப்பு'),...P('ten','tta','Short message','சிறு செய்தி','area'),F('until','date','Show until (leave empty to keep)','இந்தத் தேதி வரை காட்டு')]},
  {id:'quizweek',path:'quizWeek',single:true,l:['Weekly quiz winner','வாராந்திர வினாடி வினா வெற்றியாளர்'],f:[F('auto','sel','Show quiz winner on Home automatically','வெற்றியாளரை முகப்பில் தானாகக் காட்டு',()=>['on','off'].map(k=>[k,t('onOff_'+k)])),F('reset','sel','Start a fresh leaderboard every Monday','ஒவ்வொரு திங்களும் புதிய பட்டியல்',()=>['on','off'].map(k=>[k,t('onOff_'+k)]))]},
+ {id:'tales',path:'tales',wmax:5,l:['Story time (picture stories)','கதை நேரம் (படக் கதைகள்)'],f:[...P('en','ta','Story title','கதைத் தலைப்பு'),...(x=>(x[0].brk=1,x))(P('pages.0.en','pages.0.ta','Page 1 words','பக்கம் 1 வரிகள்','area')),F('pages.0.src','img','Page 1 picture','பக்கம் 1 படம்'),...(x=>(x[0].brk=1,x))(P('pages.1.en','pages.1.ta','Page 2 words','பக்கம் 2 வரிகள்','area')),F('pages.1.src','img','Page 2 picture','பக்கம் 2 படம்'),...(x=>(x[0].brk=1,x))(P('pages.2.en','pages.2.ta','Page 3 words','பக்கம் 3 வரிகள்','area')),F('pages.2.src','img','Page 3 picture','பக்கம் 3 படம்'),...(x=>(x[0].brk=1,x))(P('pages.3.en','pages.3.ta','Page 4 words','பக்கம் 4 வரிகள்','area')),F('pages.3.src','img','Page 4 picture','பக்கம் 4 படம்'),...(x=>(x[0].brk=1,x))(P('pages.4.en','pages.4.ta','Page 5 words','பக்கம் 5 வரிகள்','area')),F('pages.4.src','img','Page 5 picture','பக்கம் 5 படம்'),...(x=>(x[0].brk=1,x))(P('pages.5.en','pages.5.ta','Page 6 words','பக்கம் 6 வரிகள்','area')),F('pages.5.src','img','Page 6 picture','பக்கம் 6 படம்')]},
  {id:'stories',path:'stories',l:['Stories (top of Home)','கதைகள் (முகப்பு)'],f:[F('src','img','Photo','படம்'),...P('en','ta','Title','தலைப்பு'),...P('ten','tta','Story','கதை','area')]},
  {id:'women',path:'women',single:true,l:["Women's Fellowship: about",'பெண்கள் ஐக்கியம்: பற்றி'],f:P('about.en','about.ta','About','பற்றி','area')},
  {id:'wmeet',path:'women.meetings',l:["Women's Fellowship: meetings",'பெண்கள் ஐக்கியம்: கூட்டங்கள்'],f:[F('d','day','Day','நாள்'),F('t','time','Time','நேரம்'),...P('en','ta','Meeting','கூட்டம்')]},
@@ -898,7 +1116,7 @@ function fieldHTML(f,j,v){
  return `<label${f.ty==='area'?' style="grid-column:1/-1"':''}>${esc(f.l[L])}${inp}</label>`;
 }
 const formHTML = (S,it,idx) => { const groups=[]; let cur=[], w=0;
- S.f.forEach((f,j)=>{ const sz=f.ty==='area'?2:1; if(cur.length && w+sz>4){ groups.push(cur); cur=[]; w=0; } cur.push(fieldHTML(f,j,it?getP(it,f.k):'')); w+=sz; });
+ S.f.forEach((f,j)=>{ const sz=f.ty==='area'?2:1; if(cur.length && (w+sz>(S.wmax||4) || f.brk)){ groups.push(cur); cur=[]; w=0; } cur.push(fieldHTML(f,j,it?getP(it,f.k):'')); w+=sz; });
  if(cur.length) groups.push(cur);
  return `<form class="edf steps" data-idx="${idx}" style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)">${groups.map(g=>`<div class="step f2">${g.join('')}</div>`).join('')}<button class="btn fill">${t('saveB')}</button>${S.single?'':`<button type="button" class="btn" data-cancel="1">${t('cancel')}</button>`}</form>`; };
 /* Splits a form's .step blocks into Back / Next screens; the Save button shows on the last one. */
@@ -918,7 +1136,7 @@ function initSteps(form){
 let toastT=null;
 function toast(msg,kind){ const el=$('toast'); el.className='toast '+(kind||'ok'); el.textContent=(kind==='err'?'⚠ ':kind==='info'?'':'✓ ')+msg; void el.offsetWidth; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),kind==='info'?6000:3000); }
 const amsg = (msg,kind) => { $('aMsg').textContent=msg; toast(msg,kind); };
-const AGROUPS = [['g_high',['highlights','quizweek'],'star'],['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['photos','albums','cover','stories'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_more',['verses','festival'],'verse']];
+const AGROUPS = [['g_high',['highlights','quizweek'],'star'],['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['photos','albums','cover','stories'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['tales','songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_more',['verses','festival'],'verse']];
 let admPane='menu';
 function drawAdmin(){
  const pendN = LIVE ? ((ADMIN&&ADMIN.pending)||[]).length : U.prayers.length, regN = LIVE ? ((ADMIN&&ADMIN.regs)||[]).length : U.regs.length;
@@ -1093,6 +1311,10 @@ function show(){
 const setL = x => { L=x; save('lang',x?'ta':'en'); render(); };
 $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
 $('lbX').onclick = closeLB;
+$('rdX').onclick = rdClose; $('rdPrev').onclick = ()=>rdGo(-1); $('rdNext').onclick = ()=>rdGo(1); $('rdRead').onclick = ()=>rdRead();
+$('rdAuto').onclick = ()=>{ rdAuto=!rdAuto; $('rdAuto').classList.toggle('on',rdAuto); if(rdAuto) rdRead(); else rdStop(); };
+$('rdAgain').onclick = ()=>{ RD.i=0; rdShow(); }; $('rdMore').onclick = rdClose;
+{ let x0=null; $('rdPic').addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true}); $('rdPic').addEventListener('touchend',e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) rdGo(dx<0?(document.dir==='rtl'?-1:1):(document.dir==='rtl'?1:-1)); x0=null; }); }
 $('pinEye').onclick = ()=>{ const show=$('pin').type==='password'; $('pin').type=show?'text':'password'; $('pinEye').setAttribute('aria-pressed',show); $('pinEye').setAttribute('aria-label',show?'Hide password':'Show password'); $('pin').focus(); };
 $('colArt').addEventListener('click',e=>{ const r=e.target.closest('[data-r]'); if(!r) return; U.colour=U.colour||{}; (U.colour[colPic]=U.colour[colPic]||{})[r.dataset.r]=colCol; r.setAttribute('fill',colCol); persist(); });
 $('colClear').onclick = ()=>{ if(U.colour) delete U.colour[colPic]; persist(); drawColour(); };
@@ -1122,7 +1344,7 @@ $('micBtn').onclick = ()=>{
 drawSongs();
 $('lbP').onclick = ()=>$('lbTrack').scrollBy({left:-$('lbTrack').clientWidth,behavior:'smooth'});
 $('lbN').onclick = ()=>$('lbTrack').scrollBy({left:$('lbTrack').clientWidth,behavior:'smooth'});
-addEventListener('keydown',e=>{ if($('lbox').hidden) return; if(e.key==='Escape') closeLB(); if(e.key==='ArrowRight') $('lbN').click(); if(e.key==='ArrowLeft') $('lbP').click(); });
+addEventListener('keydown',e=>{ if(!$('reader').hidden){ if(e.key==='Escape') rdClose(); if(e.key==='ArrowRight') rdGo(1); if(e.key==='ArrowLeft') rdGo(-1); return; } if($('lbox').hidden) return; if(e.key==='Escape') closeLB(); if(e.key==='ArrowRight') $('lbN').click(); if(e.key==='ArrowLeft') $('lbP').click(); });
 $('memGot').onclick = ()=>{ if(U.memWeek===weekKey()) return; U.memWeek=weekKey(); U.stars=(U.stars||0)+2; persist(); render(); confetti(); hop(); };
 $('bBig').onclick = ()=>{ BIG=!BIG; save('big',BIG); render(); };
 $('vPrev').onclick = ()=>{vOff--;render()}; $('vNext').onclick = ()=>{vOff++;render()};
@@ -1135,6 +1357,7 @@ document.addEventListener('click', async e=>{
  const b = e.target.closest('button'); if(!b) return;
  const d = b.dataset;
  if(d.apane){ admPane=d.apane; editIdx=null; drawAdmin(); drawSec(); scrollTo(0,0); return; }
+ if(d.tale!==undefined){ rdOpen(+d.tale); return; }
  if(d.open!==undefined){ openLB(d.open,+d.i); return; }
  if(d.cpic){ colPic=d.cpic; drawColour(); return; }
  if(d.ccol){ colCol=d.ccol; drawColour(); return; }
