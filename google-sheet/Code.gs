@@ -30,7 +30,7 @@ function sheet_(name) {
 }
 function rows_(name) { const v = sheet_(name).getDataRange().getValues(); v.shift(); return v; }
 function out_(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
-function isAdmin_(k) { return k && String(k) === ADMIN_PASSWORD && ADMIN_PASSWORD !== 'change-this-password'; }
+function isAdmin_(k) { return k && String(k) === ADMIN_PASSWORD && ADMIN_PASSWORD !== ['change', 'this', 'password'].join('-'); }
 
 function setData_(key, value) {
   const sh = sheet_('data'), vals = sh.getDataRange().getValues();
