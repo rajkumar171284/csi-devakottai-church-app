@@ -96,6 +96,7 @@ dl{margin:0}dt{font-size:14px;color:var(--mute);margin-top:12px}dt:first-child{m
 form{display:grid;gap:12px}
 label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 input,select,textarea{font:16px "Mukta Malar",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--red);cursor:pointer}
 textarea{min-height:90px}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .pr{padding:14px 0;border-top:1px solid var(--line)}.pr:first-child{border-top:0}
@@ -130,7 +131,8 @@ textarea{min-height:90px}
 .imgf .pv{width:160px;max-height:160px;object-fit:cover;border-radius:12px;display:block}
 .imgf .pick{display:inline-flex;align-items:center;gap:8px;cursor:pointer;width:max-content}
 .imgf .pick input{position:absolute;opacity:0;width:1px;height:1px}
-.imgf .rm{font-weight:400;display:flex;gap:8px;align-items:center}
+.imgf .rm{font-weight:600;display:inline-flex;gap:10px;align-items:center;justify-content:flex-start;width:max-content;max-width:100%;padding:8px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink)}
+.imgf .rm:has(input:checked){border-color:#e0566a;background:#e0566a1a}
 .hcard{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;margin:0 0 14px}
 .hpic{all:unset;cursor:pointer;display:block;border-radius:14px;overflow:hidden;aspect-ratio:400/260;align-self:start;background:#cdeeff}.hpic>*{width:100%;height:100%;object-fit:cover;display:block}
 .hcard h3{margin:4px 0 6px}.hcard p{margin:0 0 8px}
@@ -805,7 +807,7 @@ const ICON = {history:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 6v6M9 8
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 23;
+const APPVER = 24;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper'];
 const PARENT = {tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1201,7 +1203,7 @@ function fieldHTML(f,j,v){
   : (f.ty==='sel'||f.ty==='seln') ? `<select ${n}>${f.o().map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(v)?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`
    : f.ty==='md' ? `<input type="date" ${n} value="${v?new Date().getFullYear()+'-'+val:''}">`
   : `<input type="${f.ty==='num'?'number':f.ty==='url'?'url':['date','time'].includes(f.ty)?f.ty:'text'}" ${n} value="${val}">`;
- if(f.ty==='img') return `<div class="imgf">${esc(f.l[L])}<img class="pv" src="${val}" alt=""${v?'':' hidden'}><label class="btn pick"><input type="file" accept="image/*" ${n} data-pv="1">${t('pickPh')}</label>${v?`<label class="rm"><input type="checkbox" name="rm${j}"> ${t('rmPh')}</label>`:''}</div>`;
+ if(f.ty==='img') return `<div class="imgf">${esc(f.l[L])}<img class="pv" src="${val}" alt=""${v?'':' hidden'}><label class="btn pick"><input type="file" accept="image/*" ${n} data-pv="1">${t('pickPh')}</label>${v?`<label class="rm"><input type="checkbox" name="rm${j}"><span>🗑 ${t('rmPh')}</span></label>`:''}</div>`;
  return `<label${f.ty==='area'?' style="grid-column:1/-1"':''}>${esc(f.l[L])}${inp}</label>`;
 }
 const formHTML = (S,it,idx) => { const groups=[]; let cur=[], w=0;
@@ -1243,7 +1245,7 @@ function drawSec(){
  $('secChips').innerHTML = shown.map(x=>`<button class="chip" data-sec="${x.id}" aria-pressed="${x.id===sec}">${x.l[L]}</button>`).join('');
  if(S.single){ $('secBody').innerHTML = formHTML(S,getP(CHURCH,S.path),'s'); $('secBody').querySelectorAll('form.steps').forEach(initSteps); return; }
  const arr = getP(CHURCH,S.path)||[];
- const sum = it => { const img=S.f.find(f=>f.ty==='img'); return (img&&getP(it,img.k)?`<img src="${esc(getP(it,img.k))}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline-end:8px">`:'') + S.f.filter(f=>!['img','area'].includes(f.ty)).slice(0,3).map(f=>fmtVal(f,getP(it,f.k))).filter(Boolean).join(' · '); };
+ const sum = it => { const img=S.f.find(f=>f.ty==='img'); return (img&&getP(it,img.k)?`<img src="${esc(getP(it,img.k))}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline-end:8px">`:'') + (S.f.filter(f=>!['img','area'].includes(f.ty)).slice(0,3).map(f=>fmtVal(f,getP(it,f.k))).filter(Boolean).join(' · ') || (x=>x.length>90?x.slice(0,90)+'…':x)(String(getP(it,(S.f.find(f=>f.ty==='area')||{}).k)||''))); };
  const bulk = S.id==='photos' ? (()=>{ const AL=albList(); return `<form id="bulkF" class="card" ${editIdx==='bulk'?'':'hidden'} style="margin:0 0 12px"><div class="imgf">${t('bulkF')}<label class="btn pick"><input type="file" accept="image/*" multiple id="bulkFiles">${t('pickPh')}</label><span class="d" id="bulkCount"></span><div class="gal" id="bulkPv" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))"></div></div><label>${t('alb')}<select id="bulkAlb">${Object.keys(AL).filter(k=>k!=='all').map(k=>`<option value="${esc(k)}">${esc(AL[k][L])}</option>`).join('')}<option value="__new" selected>${t('newAlb')}</option></select></label><div class="f2" id="bulkNew"><label>${t('newAlbN')}<input id="bulkNEn"></label><label>${t('newAlbN').split(',')[0]} (தமிழ்)<input id="bulkNTa"></label></div><label>${t('cap')}<input id="bulkCap"></label><div class="stepnav"><button class="btn fill" id="bulkGo">${t('saveB')}</button><button type="button" class="btn" data-ed="-2">${t('cancel')}</button></div></form>`; })() : '';
  $('secBody').innerHTML = `<div class="acts" style="margin:0 0 6px"><button class="btn sm fill" data-ed="-1">${t('addNew')}</button>${S.id==='photos'?`<button class="btn sm fill" data-bulk="1">${t('bulkB')}</button>`:''}</div>` + bulk + (editIdx===-1?formHTML(S,null,-1):'') +
   (arr.length ? arr.map((it,i)=>`<div class="wish"><div>${sum(it)||esc(String(it[0]||''))}${tag(it)}</div><div class="acts" style="margin:0;flex:none"><button class="btn sm" data-ed="${i}">${t('edit')}</button><button class="btn sm" data-rm="${i}">${t('svcDel')}</button></div></div>${editIdx===i?formHTML(S,it,i):''}`).join('') : `<p class="d">${t('empty')}</p>`);
