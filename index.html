@@ -185,7 +185,9 @@ textarea{min-height:90px}
 .rdNav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .rdNav button{all:unset;cursor:pointer;min-width:64px;height:64px;padding:0 18px;border-radius:99px;background:#ffffff1f;display:grid;place-items:center;font:700 18px 'Baloo Thambi 2',sans-serif;box-sizing:border-box}
 .rdNav button:disabled{opacity:.3;cursor:default}
+@media(max-width:420px){.rdNav{gap:7px}.rdNav button{min-width:54px;height:56px;padding:0 12px;font-size:16px}}
 .rdNav button.big{background:var(--gold);color:#2b1700;font-size:26px;min-width:84px}
+@media(max-width:420px){.rdNav button.big{min-width:62px;font-size:22px}}
 .rdNav button.on{background:#e0566a;color:#fff}
 .rdEnd{position:relative;width:min(100%,520px);aspect-ratio:400/260;display:grid;place-items:center;background:radial-gradient(#fff3b0,#f2a516);border-radius:22px}
 .rdEnd svg{width:40%;position:absolute;bottom:6%}.rdEnd .bigst{font-size:90px;position:absolute;top:4%;animation:pop .6s both}
@@ -503,7 +505,7 @@ textarea{min-height:90px}
  </section>
 <footer class="foot" id="foot"></footer>
 </main>
-<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="rdTop"><b id="rdT"></b><span id="rdN"></span><button class="lbBtn" id="rdX" aria-label="Close">✕</button></div><div class="rdPic" id="rdPic"></div><p class="rdTx" id="rdTx" aria-live="polite"></p><div class="rdDots" id="rdDots" aria-hidden="true"></div><div class="rdNav"><button id="rdPrev" aria-label="Previous page">◀</button><button id="rdRead" class="big" aria-label="Read aloud">🔊</button><button id="rdAuto"></button><button id="rdNext" class="big" aria-label="Next page">▶</button><button id="rdAgain" hidden></button><button id="rdMore" hidden></button></div></div>
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="rdTop"><b id="rdT"></b><span id="rdN"></span><button class="lbBtn" id="rdX" aria-label="Close">✕</button></div><div class="rdPic" id="rdPic"></div><p class="rdTx" id="rdTx" aria-live="polite"></p><div class="rdDots" id="rdDots" aria-hidden="true"></div><div class="rdNav"><button id="rdPrev" aria-label="Previous page">◀</button><button id="rdRead" class="big" aria-label="Read aloud">🔊</button><button id="rdAuto"></button><button id="rdVoice" aria-label="Change voice">🗣</button><button id="rdNext" class="big" aria-label="Next page">▶</button><button id="rdAgain" hidden></button><button id="rdMore" hidden></button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="lbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view"><div id="lbTrack"></div><div class="lbBar"><button class="lbBtn" id="lbX" aria-label="Close">✕</button></div><div class="lbNav"><button class="lbBtn" id="lbP" aria-label="Previous">‹</button><button class="lbBtn" id="lbN" aria-label="Next">›</button></div></div>
 <script>
@@ -769,7 +771,7 @@ const T = {
  vh:['Verse of the day','இன்றைய வசனம்'],prev:['Previous','முந்தையது'],nxt:['Next','அடுத்தது'],copy:['Copy','நகலெடு'],copied:['Copied','நகலெடுக்கப்பட்டது'],listen:['Read aloud','சத்தமாக வாசி'],stop:['Stop','நிறுத்து'],
  find:['Find a verse for how you feel','உங்கள் மனநிலைக்கு ஒரு வசனம்'],findN:['Works offline on the phone, no internet AI needed.','இணையம் இல்லாமல் போனிலேயே வேலை செய்யும்.'],
  vn:['English: King James Version. Tamil: Bible Society of India (O.V.). A new verse appears each day.','ஆங்கிலம்: கிங் ஜேம்ஸ் பதிப்பு. தமிழ்: இந்திய வேதாகம சங்கம் (பழைய பதிப்பு). ஒவ்வொரு நாளும் புதிய வசனம்.'],
- noTa:['Tamil voice is not installed on this phone. Add the Tamil voice under Settings > Text-to-speech.','இந்த போனில் தமிழ் குரல் இல்லை. Settings > Text-to-speech-ல் தமிழ் குரலைச் சேர்க்கவும்.'],
+ noIn:['No Indian English voice on this phone yet. Android: Settings > Text-to-speech > Google > Install voice data > English (India). iPhone: Settings > Accessibility > Spoken Content > Voices > English > India.','இந்தத் தொலைபேசியில் இந்திய ஆங்கிலக் குரல் இல்லை. Android: Settings > Text-to-speech > Google > Install voice data > English (India). iPhone: Settings > Accessibility > Spoken Content > Voices > English > India.'],voiceTa:['Tamil uses the phone Tamil voice','தமிழுக்குத் தொலைபேசியின் தமிழ்க் குரல் பயன்படும்'],noTa:['Tamil voice is not installed on this phone. Add the Tamil voice under Settings > Text-to-speech.','இந்த போனில் தமிழ் குரல் இல்லை. Settings > Text-to-speech-ல் தமிழ் குரலைச் சேர்க்கவும்.'],
  ch:['Contact and location','தொடர்பு மற்றும் இடம்'],addr:['Address','முகவரி'],pastor:['Presbyter','சபைக் குரு'],phone:['Phone','தொலைபேசி'],email:['Email','மின்னஞ்சல்'],dio:['Diocese','திருமண்டலம்'],
  map:['Open in Google Maps','கூகுள் வரைபடத்தில் திற'],
  sample:['sample','மாதிரி'],cnote:['Details tagged "sample" are placeholders until the church confirms them.','"மாதிரி" என குறிக்கப்பட்டவை சபை உறுதிப்படுத்தும் வரை தற்காலிக விவரங்கள்.'],
@@ -832,7 +834,7 @@ const ICON = {privacy:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 27;
+const APPVER = 28;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy'];
 const PARENT = {privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -938,11 +940,27 @@ function rdShow(){
  RD.txt=txt;
  if(rdAuto) rdRead();
 }
+const INV=/india|heera|ravi|rishi|veena|neerja|prabhat|aditi|kajal|swara|madhur/i;
+const isIn = x => /^en[-_]in/i.test(x.lang) || (/^en/i.test(x.lang) && INV.test(x.name));
+const inVoices = () => { try{ const vs=speechSynthesis.getVoices().filter(isIn); const f=/veena|heera|neerja|aditi|kajal|swara|female/i; return vs.sort((a,b)=>(f.test(b.name)-f.test(a.name))||(b.localService-a.localService)); }catch(e){ return []; } };
+function pickVoice(){
+ let vs=[]; try{ vs=speechSynthesis.getVoices(); }catch(e){ return null; }
+ if(L) return vs.find(x=>/^ta/i.test(x.lang))||null;
+ const iv=inVoices(), saved=localStorage.getItem('voiceEn');
+ return iv.find(x=>x.voiceURI===saved) || iv[0] || vs.find(x=>/^en/i.test(x.lang)) || null;
+}
+function rdVoice(){
+ if(L){ toast(t('voiceTa'),'info'); return; }
+ const iv=inVoices(); if(!iv.length){ toast(t('noIn'),'info'); return; }
+ const cur=pickVoice(), i=(iv.indexOf(cur)+1)%iv.length; localStorage.setItem('voiceEn',iv[i].voiceURI);
+ toast('🗣 '+iv[i].name.replace(/^(Microsoft|Google)\s*/,'').replace(/\s*Online.*$/,''),'ok');
+ if(RD){ rdStop(); rdRead(); }
+}
 function rdRead(){
  const S=window.speechSynthesis; if(!S){ if(rdAuto) rdTimer=setTimeout(()=>rdGo(1),6000); return; }
  if($('rdRead').classList.contains('on')){ rdStop(); return; }
  S.cancel(); const u=new SpeechSynthesisUtterance(RD.txt); u.lang=L?'ta-IN':'en-IN'; u.rate=.82; u.pitch=1.1;
- const vs=S.getVoices(), v=L?vs.find(x=>x.lang.toLowerCase().startsWith('ta')):(vs.find(x=>/en.IN/i.test(x.lang))||vs.find(x=>x.lang.startsWith('en'))); if(v) u.voice=v;
+ const v=pickVoice(); if(v){ u.voice=v; u.lang=v.lang; }
  const spans=[...$('rdTx').querySelectorAll('[data-w]')];
  u.onboundary=e=>{ if(e.name&&e.name!=='word') return; let k=spans.length-1; for(let j=0;j<spans.length;j++){ if(+spans[j].dataset.w>e.charIndex){ k=j-1; break; } } spans.forEach((s,j)=>s.classList.toggle('hl',j===Math.max(0,k))); };
  u.onend=()=>{ spans.forEach(s=>s.classList.remove('hl')); $('rdRead').classList.remove('on'); if(rdAuto&&RD) rdTimer=setTimeout(()=>rdGo(1),900); };
@@ -1048,9 +1066,9 @@ function speak(btn, text){
  const S = window.speechSynthesis; if(!S) return;
  if(speaking===btn){ S.cancel(); speaking=null; btn.textContent=t('listen'); return; }
  S.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang = L?'ta-IN':'en-IN'; u.rate = .9;
- const vs=S.getVoices(), v = L ? vs.find(x=>x.lang.toLowerCase().startsWith('ta')) : (vs.find(x=>/en.IN/i.test(x.lang))||vs.find(x=>x.lang.startsWith('en')));
- if(L && !v) note(btn,t('noTa'));
- if(v) u.voice=v;
+ const v = pickVoice();
+ if(L && !v) note(btn,t('noTa')); else if(!L && !inVoices().length) note(btn,t('noIn'));
+ if(v){ u.voice=v; u.lang=v.lang; }
  u.onend = ()=>{ speaking=null; btn.textContent=t('listen'); };
  speaking=btn; btn.textContent=t('stop'); S.speak(u);
 }
@@ -1499,6 +1517,7 @@ $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
 $('lbX').onclick = closeLB;
 $('rdX').onclick = rdClose; $('rdPrev').onclick = ()=>rdGo(-1); $('rdNext').onclick = ()=>rdGo(1); $('rdRead').onclick = ()=>rdRead();
 $('rdAuto').onclick = ()=>{ rdAuto=!rdAuto; $('rdAuto').classList.toggle('on',rdAuto); if(rdAuto) rdRead(); else rdStop(); };
+$('rdVoice').onclick = rdVoice;
 $('rdAgain').onclick = ()=>{ RD.i=0; rdShow(); }; $('rdMore').onclick = rdClose;
 { let x0=null; $('rdPic').addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true}); $('rdPic').addEventListener('touchend',e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) rdGo(dx<0?(document.dir==='rtl'?-1:1):(document.dir==='rtl'?1:-1)); x0=null; }); }
 $('pinEye').onclick = ()=>{ const show=$('pin').type==='password'; $('pin').type=show?'text':'password'; $('pinEye').setAttribute('aria-pressed',show); $('pinEye').setAttribute('aria-label',show?'Hide password':'Show password'); $('pin').focus(); };
