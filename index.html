@@ -411,7 +411,7 @@ textarea{min-height:90px}
 
  <section id="gallery" hidden><h2 id="tGal"></h2><div class="chips" id="galF" style="margin-bottom:16px"></div><div class="gal" id="gal"></div></section>
 
- <section id="more" hidden><h2 id="tMore"></h2><div class="tiles" id="moreTiles" style="margin-top:0"></div><p class="note" id="moreNote"></p></section>
+ <section id="more" hidden><h2 id="tMore"></h2><div class="tiles" id="moreTiles" style="margin-top:0"></div><p class="note" id="moreNote"></p><p class="note" id="appVer" style="opacity:.7"></p></section>
 
  <section id="bulletin" hidden>
   <h2 id="tBul"></h2><p id="bulDate" class="note" style="margin-top:-6px"></p>
@@ -759,7 +759,7 @@ const T = {
  morh:['More','மேலும்'],moreN:['Everything here is free: no ads, no fees.','இங்குள்ள அனைத்தும் இலவசம்: விளம்பரம் இல்லை, கட்டணம் இல்லை.'],
  serh:['Sermons','பிரசங்கங்கள்'],serN:['Audio to be added','ஒலிப்பதிவு விரைவில்'],serNote:['Record on a phone, upload free to YouTube or Google Drive, and paste the link in the Sheet.','போனில் பதிவு செய்து YouTube அல்லது Google Drive-ல் இலவசமாகப் பதிவேற்றி, இணைப்பை Sheet-ல் சேர்க்கவும்.'],play:['Listen','கேளுங்கள்'],
  helph:['Free AI helper','இலவச AI உதவி'],helpI:['For admins and teachers: copy a ready-made request, open a free AI app, paste it and fill in the brackets. No cost, nothing to install.','நிர்வாகிகள், ஆசிரியர்களுக்கு: தயாரான கோரிக்கையை நகலெடுத்து, இலவச AI-ல் ஒட்டி, அடைப்புக்குறிகளை நிரப்புங்கள்.'],helpN:['Always check Bible verses that AI gives against your Bible before posting.','AI தரும் வசனங்களை பதிவிடும் முன் வேதாகமத்தில் சரிபார்க்கவும்.'],
- adh:['Admin','நிர்வாகம்'],pin:['Admin PIN','நிர்வாக PIN'],pinGo:['Log in','உள்நுழை'],logout:['Log out','வெளியேறு'],loggedOut:['Logged out on this phone','இந்தத் தொலைபேசியில் வெளியேறினீர்கள்'],login:['Admin login','நிர்வாக உள்நுழைவு'],checking:['Checking password…','கடவுச்சொல் சரிபார்க்கிறது…'],pwBad:['Wrong password. Please try again.','தவறான கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.'],netErr:['Could not reach the church sheet. Check your internet and try again.','ஆலய ஷீட்டை அணுக முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'],welcomeA:['Welcome, admin','வருக, நிர்வாகி'],pinN:['Preview PIN is 1234. In the live app, admins post through the church Google account instead.','முன்னோட்ட PIN 1234. நேரடி செயலியில் சபையின் Google கணக்கு மூலம் பதிவிடுவார்கள்.'],pinBad:['Wrong PIN or password','தவறான PIN அல்லது கடவுச்சொல்'],
+ adh:['Admin','நிர்வாகம்'],pin:['Admin PIN','நிர்வாக PIN'],pinGo:['Log in','உள்நுழை'],appVer:['App version','செயலி பதிப்பு'],logout:['Log out','வெளியேறு'],loggedOut:['Logged out on this phone','இந்தத் தொலைபேசியில் வெளியேறினீர்கள்'],login:['Admin login','நிர்வாக உள்நுழைவு'],checking:['Checking password…','கடவுச்சொல் சரிபார்க்கிறது…'],pwBad:['Wrong password. Please try again.','தவறான கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.'],netErr:['Could not reach the church sheet. Check your internet and try again.','ஆலய ஷீட்டை அணுக முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'],welcomeA:['Welcome, admin','வருக, நிர்வாகி'],pinN:['Preview PIN is 1234. In the live app, admins post through the church Google account instead.','முன்னோட்ட PIN 1234. நேரடி செயலியில் சபையின் Google கணக்கு மூலம் பதிவிடுவார்கள்.'],pinBad:['Wrong PIN or password','தவறான PIN அல்லது கடவுச்சொல்'],
  adminHow:['Live version: these forms save to the church Google Sheet, and photos go to the church Google Drive. The app updates for everyone within a minute.','நேரடி செயலியில்: இவை சபையின் Google Sheet-லும், படங்கள் Google Drive-லும் சேமிக்கப்படும். ஒரு நிமிடத்தில் அனைவருக்கும் தெரியும்.'],
  aEv:['Post an event','நிகழ்வு பதிவிடு'],aPh:['Add a photo','படம் சேர்'],aNt:['Add a notice','அறிவிப்பு சேர்'],aBd:['Add birthday or anniversary','பிறந்தநாள் / திருமணநாள் சேர்'],date:['Date','தேதி'],time:['Time','நேரம்'],det:['Details','விவரம்'],file:['Photo','படம்'],cap:['Caption','தலைப்பு'],alb:['Album','ஆல்பம்'],nm:['Name','பெயர்'],type:['Type','வகை'],add:['Add','சேர்'],
  aCh:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],aSvc:['Service timings','ஆராதனை நேரங்கள்'],svcAdd:['Add a service','ஆராதனை சேர்'],svcDel:['Remove','நீக்கு'],chSave:['Save church details','விவரங்களைச் சேமி'],chPh:['Phone','தொலைபேசி'],chEm:['Email','மின்னஞ்சல்'],chMap:['Google Maps search words','Google Maps தேடல் சொற்கள்'],
@@ -801,6 +801,7 @@ const ICON = {history:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 6v6M9 8
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
+const APPVER = 22;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper'];
 const PARENT = {tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1095,7 +1096,7 @@ function render(){
  const AL=albList(); $('galF').innerHTML = Object.keys(AL).map(k=>`<button class="chip" data-alb="${k}" aria-pressed="${k===alb}">${esc(AL[k][L])}</button>`).join('');
  $('gal').innerHTML = photoHTML(allPhotos().filter(p=>alb==='all'||p.alb===alb),'gal');
  // more
- $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['history','gallery','women','drama','bulletin','verse','sermons','choir','vbs','contact','helper','admin']); $('moreNote').textContent = t('moreN');
+ $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['history','gallery','women','drama','bulletin','verse','sermons','choir','vbs','contact','helper','admin']); $('moreNote').textContent = t('moreN'); $('appVer').textContent = t('appVer')+' '+APPVER;
  // bulletin
  const B = CHURCH.bulletin, sun = new Date(); sun.setDate(sun.getDate()+((7-sun.getDay())%7));
  $('tBul').innerHTML = esc(t('bul')) + tag(B);
@@ -1518,7 +1519,11 @@ $('sendForm').onsubmit = async e=>{ e.preventDefault(); if(!LIVE){ $('sendMsg').
 addEventListener('appinstalled',()=>{ $('inst').classList.remove('on'); $('howInst').open=true; $('instMsg').textContent=t('installed'); });
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').classList.add('on')});
 $('inst').onclick = async ()=>{ if(!deferred) return; deferred.prompt(); try{await deferred.userChoice}catch(e){} deferred=null; $('inst').classList.remove('on'); };
-try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+try{ if('serviceWorker' in navigator && location.protocol==='https:'){
+ const hadSW = !!navigator.serviceWorker.controller; let reloaded=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(hadSW && !reloaded){ reloaded=true; location.reload(); } });
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ r.update(); setInterval(()=>r.update(),30*60*1000); }).catch(()=>{});
+} }catch(e){}
 try{ speechSynthesis.getVoices(); }catch(e){}
 if(LIVE ? !!ADMINKEY : load('adminOk',false)){ admin=true; fillChurchForm(); }
 render();
