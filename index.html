@@ -834,7 +834,7 @@ const ICON = {privacy:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 29;
+const APPVER = 30;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy'];
 const PARENT = {privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1033,7 +1033,7 @@ const HQUIZ = {
 };
 let histCh='israel', hqAns={};
 /* App maker credit and support contact. Fixed in code on purpose: church admins cannot change these from the Admin page. */
-const MAKER = {by:'RajLabs', link:'', mail:'', phone:''};
+const MAKER = {by:'RajLabs', link:'', mail:'rajlabs.apps@gmail.com', phone:'+91 87549 72875'};
 const PRIV = {
  upd:['Last updated: December 2026','கடைசியாகப் புதுப்பித்தது: டிசம்பர் 2026'],
  s:[
