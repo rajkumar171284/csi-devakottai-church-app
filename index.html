@@ -123,6 +123,18 @@ textarea{min-height:90px}
 .pfx:focus-within{outline:3px solid var(--gold);outline-offset:-1px}
 .pfx b{display:flex;align-items:center;padding:0 12px;background:#8a1c2b14;color:var(--red2);font-weight:700;white-space:nowrap;border-right:1px solid var(--line);user-select:none}
 .pfx input{border:0!important;border-radius:0!important;outline:none!important;box-shadow:none!important;min-width:0;flex:1;margin:0}
+.chatHead{display:flex;justify-content:space-between;align-items:center;gap:10px}.chatHead h3{margin:0}
+.chatLog{display:flex;flex-direction:column;gap:10px;max-height:min(60vh,520px);overflow-y:auto;padding:14px 2px;scroll-behavior:smooth}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word;font-size:16px}
+.msg.u{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:6px}
+.msg.m{align-self:flex-start;background:#8a1c2b0f;border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.m .say{all:unset;cursor:pointer;font-size:13px;opacity:.7;margin-top:6px;display:inline-block}
+.msg.err{border-color:#e0a10055;background:#f2a51614}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.4;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{50%{opacity:1;transform:translateY(-3px)}}
+.chatIn{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.chatIn textarea{flex:1;min-height:48px;max-height:140px;resize:none;margin:0}
+.chatIn .btn{height:48px;min-width:48px;padding:0 14px;margin:0}
+#chatSug{margin:4px 0 0}#chatSug button{font-size:14px}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(140px,calc(50% - 12px)),1fr));gap:12px}
 .pr{padding:14px 0;border-top:1px solid var(--line)}.pr:first-child{border-top:0}
 .pr p{margin:0 0 4px}
@@ -487,7 +499,12 @@ textarea{min-height:90px}
  </section>
 
  <section id="helper" hidden>
-  <h2 id="tHelp"></h2><p id="helpIntro" style="margin-top:-4px"></p>
+  <h2 id="tHelp"></h2>
+  <div class="card chat" id="chatCard"><div class="chatHead"><h3 id="tChat"></h3><button type="button" class="btn sm" id="chatClr"></button></div>
+   <div class="chatLog" id="chatLog" aria-live="polite"></div><div class="chips" id="chatSug"></div>
+   <form id="chatForm" class="chatIn"><textarea id="chatQ" rows="1" maxlength="600" required></textarea><button type="button" class="btn mic" id="chatMic" hidden aria-label="Speak">🎤</button><button class="btn fill" id="chatGo" aria-label="Send">➤</button></form>
+   <p class="d" id="chatNote" style="margin:8px 0 0"></p></div>
+  <h3 id="tOtherAI" style="margin-top:28px"></h3><p id="helpIntro" style="margin-top:-4px"></p>
   <div id="prompts"></div>
   <p class="note" id="helpNote"></p>
  </section>
@@ -769,8 +786,8 @@ const TOPICS = {fear:['Afraid','பயம்'],sad:['Sad','துக்கம்
 const ALB = {all:['All','அனைத்தும்'],fest:['Festivals','பண்டிகைகள்'],kids:['Kids','பிள்ளைகள்'],vbs:['VBS','VBS'],choir:['Choir','பாடகர் குழு'],women:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],drama:['Drama','நாடகம்']};
 const T = {
  home:['Home','முகப்பு'],events:['Events','நிகழ்வுகள்'],prayer:['Prayer','ஜெபம்'],kids:['Kids','சிறுவர்'],more:['More','மேலும்'],
- gallery:['Photos','புகைப்படங்கள்'],bulletin:['Bulletin','வார அறிக்கை'],verse:['Verse','வசனம்'],sermons:['Sermons','பிரசங்கங்கள்'],choir:['Choir','பாடகர் குழு'],vbs:['VBS','VBS'],contact:['Contact','தொடர்பு'],admin:['Admin','நிர்வாகம்'],helper:['AI helper','AI உதவி'],
- d_gallery:['Church programs and festivals','சபை நிகழ்ச்சிகள், பண்டிகைகள்'],d_bulletin:["This Sunday's order",'இந்த ஞாயிறு ஆராதனை முறை'],d_verse:['Daily verse and verse finder','தினசரி வசனம், வசனத் தேடல்'],d_sermons:['Listen if you missed a service','தவறவிட்ட பிரசங்கங்களைக் கேளுங்கள்'],d_choir:['Practice times and videos','பயிற்சி நேரங்கள், வீடியோக்கள்'],d_vbs:['Summer Bible school','கோடை வேதாகமப் பள்ளி'],d_contact:['Address, phone and map','முகவரி, தொலைபேசி, வரைபடம்'],d_admin:['Post events, photos, notices','நிகழ்வுகள், படங்கள், அறிவிப்புகள் பதிவு'],d_helper:['Free AI for notices and quizzes','அறிவிப்பு, வினாடி வினாவுக்கு இலவச AI'],d_prayer:['Share and pray together','பகிர்ந்து சேர்ந்து ஜெபிப்போம்'],d_kids:['Songs, quiz, memory verse','பாடல், வினாடி வினா, வசனம்'],
+ gallery:['Photos','புகைப்படங்கள்'],bulletin:['Bulletin','வார அறிக்கை'],verse:['Verse','வசனம்'],sermons:['Sermons','பிரசங்கங்கள்'],choir:['Choir','பாடகர் குழு'],vbs:['VBS','VBS'],contact:['Contact','தொடர்பு'],admin:['Admin','நிர்வாகம்'],helper:['Ask the helper','உதவியாளரிடம் கேள்'],
+ d_gallery:['Church programs and festivals','சபை நிகழ்ச்சிகள், பண்டிகைகள்'],d_bulletin:["This Sunday's order",'இந்த ஞாயிறு ஆராதனை முறை'],d_verse:['Daily verse and verse finder','தினசரி வசனம், வசனத் தேடல்'],d_sermons:['Listen if you missed a service','தவறவிட்ட பிரசங்கங்களைக் கேளுங்கள்'],d_choir:['Practice times and videos','பயிற்சி நேரங்கள், வீடியோக்கள்'],d_vbs:['Summer Bible school','கோடை வேதாகமப் பள்ளி'],d_contact:['Address, phone and map','முகவரி, தொலைபேசி, வரைபடம்'],d_admin:['Post events, photos, notices','நிகழ்வுகள், படங்கள், அறிவிப்புகள் பதிவு'],d_helper:['Ask about services, events and the Bible','ஆராதனை, நிகழ்வுகள், வேதாகமம் பற்றிக் கேளுங்கள்'],d_prayer:['Share and pray together','பகிர்ந்து சேர்ந்து ஜெபிப்போம்'],d_kids:['Songs, quiz, memory verse','பாடல், வினாடி வினா, வசனம்'],
  preview:['Preview: anything you add or tap is saved on this phone only. In the live app it goes to the church Google Sheet, so everyone sees it.','முன்னோட்டம்: நீங்கள் சேர்ப்பவை இந்த போனில் மட்டும் சேமிக்கப்படும். நேரடி செயலியில் சபையின் Google Sheet-க்குச் சென்று அனைவருக்கும் தெரியும்.'],
  times:['Service timings','ஆராதனை நேரங்கள்'],today:["Today's verse",'இன்றைய வசனம்'],next:['Next service','அடுத்த ஆராதனை'],
  evh:['Announcements and events','அறிவிப்புகள் மற்றும் நிகழ்வுகள்'],evn:['Past events are shown faded. "Add reminder" puts the event in your Google Calendar.','முடிந்த நிகழ்வுகள் மங்கலாகக் காட்டப்படும். "நினைவூட்டல்" உங்கள் Google Calendar-ல் சேர்க்கும்.'],
@@ -799,7 +816,7 @@ const T = {
  galh:['Photo gallery','புகைப்படத் தொகுப்பு'],
  morh:['More','மேலும்'],moreN:['Everything here is free: no ads, no fees.','இங்குள்ள அனைத்தும் இலவசம்: விளம்பரம் இல்லை, கட்டணம் இல்லை.'],
  serh:['Sermons','பிரசங்கங்கள்'],serN:['Audio to be added','ஒலிப்பதிவு விரைவில்'],serNote:['Record on a phone, upload free to YouTube or Google Drive, and paste the link in the Sheet.','போனில் பதிவு செய்து YouTube அல்லது Google Drive-ல் இலவசமாகப் பதிவேற்றி, இணைப்பை Sheet-ல் சேர்க்கவும்.'],play:['Listen','கேளுங்கள்'],
- helph:['Free AI helper','இலவச AI உதவி'],helpI:['For admins and teachers: copy a ready-made request, open a free AI app, paste it and fill in the brackets. No cost, nothing to install.','நிர்வாகிகள், ஆசிரியர்களுக்கு: தயாரான கோரிக்கையை நகலெடுத்து, இலவச AI-ல் ஒட்டி, அடைப்புக்குறிகளை நிரப்புங்கள்.'],helpN:['Always check Bible verses that AI gives against your Bible before posting.','AI தரும் வசனங்களை பதிவிடும் முன் வேதாகமத்தில் சரிபார்க்கவும்.'],
+ helph:['Church helper','சபை உதவியாளர்'],chatT:['Ask me anything','எதையும் கேளுங்கள்'],chatHi:['Vanakkam! I can tell you service times and events, find Bible verses, and explain Bible stories simply. Ask in Tamil or English.','வணக்கம்! ஆராதனை நேரங்கள், நிகழ்வுகள், வேத வசனங்கள், வேதாகமக் கதைகளை எளிமையாகச் சொல்வேன். தமிழிலோ ஆங்கிலத்திலோ கேளுங்கள்.'],chatPh:['Type your question…','உங்கள் கேள்வியை எழுதுங்கள்…'],chatNote:['AI can make mistakes. Please check important things with the church. Do not type private details here; use the Prayer page for prayer needs.','AI தவறு செய்யலாம். முக்கியமானவற்றைச் சபையிடம் உறுதிசெய்யவும். தனிப்பட்ட விவரங்களை இங்கே எழுத வேண்டாம்; ஜெப தேவைகளுக்கு ஜெபம் பக்கத்தைப் பயன்படுத்தவும்.'],chatClr:['New chat','புதிய உரையாடல்'],chatOff:['The full AI helper is not switched on yet, so here is what the app knows:','முழு AI உதவியாளர் இன்னும் இயக்கப்படவில்லை. செயலிக்குத் தெரிந்தவை:'],chatLim:["Today's free questions are used up. Please try again tomorrow. Here is what the app knows:",'இன்றைய இலவசக் கேள்விகள் முடிந்தன. நாளை மீண்டும் முயற்சிக்கவும். செயலிக்குத் தெரிந்தவை:'],chatErr:['Sorry, I could not answer just now. Check your internet and try again.','மன்னிக்கவும், இப்போது பதில் தர முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'],chatDunno:['For other questions, please ask the presbyter or the church office.','மற்ற கேள்விகளுக்குப் போதகரிடமோ சபை அலுவலகத்திடமோ கேளுங்கள்.'],otherAI:['Ready-made requests for admins and teachers','நிர்வாகிகள், ஆசிரியர்களுக்கான தயார் கோரிக்கைகள்'],helpI:['For admins and teachers: copy a ready-made request, open a free AI app, paste it and fill in the brackets. No cost, nothing to install.','நிர்வாகிகள், ஆசிரியர்களுக்கு: தயாரான கோரிக்கையை நகலெடுத்து, இலவச AI-ல் ஒட்டி, அடைப்புக்குறிகளை நிரப்புங்கள்.'],helpN:['Always check Bible verses that AI gives against your Bible before posting.','AI தரும் வசனங்களை பதிவிடும் முன் வேதாகமத்தில் சரிபார்க்கவும்.'],
  adh:['Admin','நிர்வாகம்'],pin:['Admin PIN','நிர்வாக PIN'],pinGo:['Log in','உள்நுழை'],ttLabel:['Tamil typing','தமிழ் தட்டச்சு'],ttMic:['Speak Tamil','தமிழில் பேசு'],ttStop:['Stop','நிறுத்து'],ttHelp:['Type Tamil words in English letters, then press space: amma → அம்மா, vaNakkam → வணக்கம், thEvan → தேவன், iyEsu → இயேசு. Capitals give the other letter: N ண, L ள, R ற, zh ழ, E ஏ, O ஓ. Or tap 🎤 and speak.','தமிழ் சொற்களை ஆங்கில எழுத்தில் தட்டச்சு செய்து இடைவெளி அழுத்தவும்: amma → அம்மா, vaNakkam → வணக்கம், thEvan → தேவன், iyEsu → இயேசு. பெரிய எழுத்து: N ண, L ள, R ற, zh ழ, E ஏ, O ஓ. அல்லது 🎤 தொட்டுப் பேசவும்.'],appVer:['App version','செயலி பதிப்பு'],privacy:['Privacy and terms','தனியுரிமை, விதிமுறைகள்'],d_privacy:['What we keep and the simple rules','நாங்கள் வைப்பவை, எளிய விதிகள்'],support:['Support','உதவி'],chOffice:['Church contact','சபைத் தொடர்பு'],appHelp:['App help','செயலி உதவி'],callUs:['Call','அழைக்க'],vOk:['I am the parent or guardian and I agree the church may keep this name, age and phone for VBS. Only church admins can see it.','நான் பெற்றோர் அல்லது பாதுகாவலர். VBS-க்காக இந்தப் பெயர், வயது, தொலைபேசியை சபை வைத்திருக்க ஒப்புக்கொள்கிறேன். சபை நிர்வாகிகள் மட்டுமே பார்க்க முடியும்.'],prPriv:['An admin reads every request before it is shown. Leave your name empty to stay anonymous.','ஒவ்வொரு விண்ணப்பத்தையும் நிர்வாகி படித்த பின்பே காட்டப்படும். பெயர் இல்லாமல் அனுப்பலாம்.'],madeBy:['Made with','அன்புடன் உருவாக்கியது'],logout:['Log out','வெளியேறு'],loggedOut:['Logged out on this phone','இந்தத் தொலைபேசியில் வெளியேறினீர்கள்'],login:['Admin login','நிர்வாக உள்நுழைவு'],checking:['Checking password…','கடவுச்சொல் சரிபார்க்கிறது…'],pwBad:['Wrong password. Please try again.','தவறான கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.'],netErr:['Could not reach the church sheet. Check your internet and try again.','ஆலய ஷீட்டை அணுக முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'],welcomeA:['Welcome, admin','வருக, நிர்வாகி'],pinN:['Preview PIN is 1234. In the live app, admins post through the church Google account instead.','முன்னோட்ட PIN 1234. நேரடி செயலியில் சபையின் Google கணக்கு மூலம் பதிவிடுவார்கள்.'],pinBad:['Wrong PIN or password','தவறான PIN அல்லது கடவுச்சொல்'],
  adminHow:['Live version: these forms save to the church Google Sheet, and photos go to the church Google Drive. The app updates for everyone within a minute.','நேரடி செயலியில்: இவை சபையின் Google Sheet-லும், படங்கள் Google Drive-லும் சேமிக்கப்படும். ஒரு நிமிடத்தில் அனைவருக்கும் தெரியும்.'],
  aEv:['Post an event','நிகழ்வு பதிவிடு'],aPh:['Add a photo','படம் சேர்'],aNt:['Add a notice','அறிவிப்பு சேர்'],aBd:['Add birthday or anniversary','பிறந்தநாள் / திருமணநாள் சேர்'],date:['Date','தேதி'],time:['Time','நேரம்'],det:['Details','விவரம்'],file:['Photo','படம்'],cap:['Caption','தலைப்பு'],alb:['Album','ஆல்பம்'],nm:['Name','பெயர்'],type:['Type','வகை'],add:['Add','சேர்'],
@@ -842,7 +859,7 @@ const ICON = {privacy:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 33;
+const APPVER = 34;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy'];
 const PARENT = {privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -900,6 +917,47 @@ const art = i => { const [a,b]=ART[i%ART.length];
  const top = i===0?`<path d="M100 14l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="${b}"/>`:i===3?`<g stroke="${b}" stroke-width="4" fill="none">${[0,1,2,3,4,5].map(k=>`<path d="M${40+k*24} 70 q6 -24 0 -46"/>`).join('')}</g>`:i===4?`<g fill="${b}" stroke="${b}" stroke-width="3"><circle cx="70" cy="40" r="6"/><circle cx="130" cy="34" r="6"/><path d="M76 40V18l60-8v24" fill="none"/></g>`:`<circle cx="160" cy="34" r="16" fill="${b}"/>`;
  return `<svg viewBox="0 0 200 150" role="img" aria-hidden="true"><rect width="200" height="150" fill="${a}"/>${top}<rect y="118" width="200" height="32" fill="#00000030"/>${people}</svg>`; };
 
+// ---- Helper chat (free Gemini AI through the church Apps Script) ----
+let CHAT = []; try{ CHAT = JSON.parse(sessionStorage.getItem('chat')||'[]'); }catch(e){}
+let chatBusy = false;
+const CHSUG = [['When is the next service?','அடுத்த ஆராதனை எப்போது?'],['What events are coming up?','வரவிருக்கும் நிகழ்வுகள் என்ன?'],['A Bible verse for exam fear','தேர்வு பயத்துக்கு ஒரு வசனம்'],['Explain Psalm 23 for a child','சங்கீதம் 23-ஐ குழந்தைக்கு விளக்கு'],['Tell the Christmas story in short','கிறிஸ்துமஸ் கதையைச் சுருக்கமாகச் சொல்']];
+function chatFacts(){
+ const C=CHURCH, two=o=>o?(o.en===o.ta?o.en:`${o.en} / ${o.ta}`):'', D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const today=new Date().toISOString().slice(0,10);
+ const ev=allEvents().filter(e=>(e.date||'')>=today).slice(0,12).map(e=>`- ${e.date} ${e.time||''}: ${e.en}${e.ta?` / ${e.ta}`:''}${e.den?` (${e.den})`:''}${e.place?` at ${e.place}`:''}`);
+ const B=C.bulletin||{}, notices=(B.notices||[]).map(n=>`- ${n[0]}`), reads=(B.readings||[]).map(r=>`- ${r[0]}: ${r[2]||''}`);
+ const V=C.vbs||{}, hl=(C.highlights||[]).map(h=>`- ${h.en}${h.ten?': '+h.ten:''}`);
+ return [`Church: ${two(C.name)}, ${two(C.place)}. ${C.diocese?C.diocese.en:''}`,`Address: ${C.address?C.address.en:''}`,`Presbyter: ${C.pastor&&!C.pastor.sample?C.pastor.en:'(ask the church office)'}`,
+  `Church phone: ${C.phone&&!C.phone.sample?C.phone.v:'(not set)'}; email: ${C.email&&!C.email.sample?C.email.v:'(not set)'}`,
+  'Weekly services:', ...(C.services||[]).map(x=>`- ${D[x.d]} ${x.t}: ${x.en}${x.ta?` / ${x.ta}`:''}`),
+  'Upcoming events:', ...(ev.length?ev:['- none listed']), 'This week\'s notices:', ...(notices.length?notices:['- none']), 'Sunday readings:', ...reads,
+  'Highlights:', ...(hl.length?hl:['- none']), V.start?`VBS (Vacation Bible School): ${V.start} to ${V.end}, ${V.from}-${V.to}, theme "${V.theme?V.theme.en:''}". Register in the app on the VBS page (Kids tab).`:'',
+  'App pages: Home, Events, Kids (story time, quiz, VBS, Bible lands and history), Prayer (send a prayer request), More (photos, sermons, choir, bulletin, contact).'].join('\n');
+}
+function chatLocal(q){
+ q=(q||'').toLowerCase(); const out=[];
+ if(/servi|worship|time|sunday|mass|ஆராதனை|நேரம்|ஞாயிறு/.test(q)){ const n=nextService(); out.push(...CHURCH.services.map(x=>`• ${T.days[L][x.d]} ${fmtTime(x.t)}: ${pick(x)}`)); if(n) out.unshift(`${t('next')}: ${n.add===0?t('todayW'):n.add===1?t('tomorrow'):T.days[L][n.d.getDay()]}, ${fmtTime(n.s.t)} (${pick(n.s)})`); }
+ if(/event|program|function|christmas|carol|நிகழ்|விழா|கிறிஸ்து/.test(q)){ const today=new Date().toISOString().slice(0,10); out.push(...allEvents().filter(e=>(e.date||'')>=today).slice(0,6).map(e=>`• ${fmtDate(new Date(e.date+'T00:00'))}${e.time?' '+fmtTime(e.time):''}: ${pick(e)}`)); }
+ if(/phone|call|contact|address|pastor|presbyter|rev|தொடர்பு|போதகர்|முகவரி|குரு/.test(q)){ out.push(`• ${pick(CHURCH.pastor)}`, `• ☎ ${CHURCH.phone.v}`, `• ${pick(CHURCH.address)}`); }
+ if(/vbs|vacation|விடுமுறை/.test(q)&&CHURCH.vbs){ const V=CHURCH.vbs; out.push(`• VBS: ${V.start} – ${V.end}, ${fmtTime(V.from)}–${fmtTime(V.to)}`); }
+ out.push(t('chatDunno')); return out.join('\n');
+}
+const chatSave = () => { try{ sessionStorage.setItem('chat',JSON.stringify(CHAT.slice(-30))); }catch(e){} };
+function drawChat(){
+ $('tChat').textContent=t('chatT'); $('chatClr').textContent=t('chatClr'); $('chatClr').hidden=!CHAT.length; $('chatQ').placeholder=t('chatPh'); $('chatNote').textContent=t('chatNote'); $('tOtherAI').textContent=t('otherAI'); $('chatMic').hidden=!SR;
+ const fmt=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^\s*[*-] /gm,'• ');
+ $('chatLog').innerHTML = `<div class="msg m">${esc(t('chatHi'))}</div>` + CHAT.map((m,i)=>`<div class="msg ${m.r}${m.e?' err':''}">${fmt(m.t)}${m.r==='m'?`<br><button class="say" data-csay="${i}">🔊 ${t('listen')}</button>`:''}</div>`).join('') + (chatBusy?'<div class="msg m"><span class="dots"><i></i><i></i><i></i></span></div>':'');
+ $('chatSug').innerHTML = CHAT.length?'':CHSUG.map((x,i)=>`<button type="button" class="chip" data-csug="${i}">${esc(x[L])}</button>`).join('');
+ const lg=$('chatLog'); lg.scrollTop=lg.scrollHeight;
+}
+async function chatSend(q){
+ q=(q||'').trim(); if(!q||chatBusy) return; CHAT.push({r:'u',t:q}); chatBusy=true; drawChat(); $('chatQ').value='';
+ let ans, err=false;
+ if(!LIVE){ ans=t('chatOff')+'\n'+chatLocal(q); err=true; }
+ else { const d=await post({action:'chat',msgs:CHAT.filter(m=>!m.e).slice(-8).map(m=>({r:m.r,t:m.t})),facts:chatFacts(),lang:L?'ta':'en'});
+  if(d.ok) ans=d.text; else { err=true; ans = d.error==='limit'?t('chatLim')+'\n'+chatLocal(q) : (d.error==='nokey'||d.error==='unknown action'||d.error==='wrong password')?t('chatOff')+'\n'+chatLocal(q) : t('chatErr'); } }
+ chatBusy=false; CHAT.push({r:'m',t:ans,e:err}); chatSave(); drawChat();
+}
 function nextService(){
  const now=new Date(); let best=null;
  for(const s of CHURCH.services){ const [h,m]=s.t.split(':').map(Number);
@@ -1113,7 +1171,7 @@ function render(){
  const ws = allWishes();
  $('wishCard').innerHTML = `<h3>${t('wishes')}</h3>` + (ws.length ? ws.map(w=>{ const ty=w.type==='a'?t('anniv'):t('bday');
   return `<div class="wish"><div><b>${esc(w.name)}</b>${tag(w)}<br><span class="d">${ty} · ${w.in===0?t('todayW'):w.in===1?t('tomorrow'):fill(t('inDays'),{d:w.in})}</span></div><a class="btn sm" target="_blank" rel="noopener" href="${wa(fill(t('wishMsg'),{n:w.name,t:L?ty:ty.toLowerCase()}))}">${t('wish')}</a></div>`}).join('') : `<p class="d" style="margin:0">${t('noWish')}</p>`);
- $('homeTiles').innerHTML = tiles(['tales','prayer','kids','vbs','gallery','women','drama']);
+ $('homeTiles').innerHTML = tiles(['tales','helper','prayer','kids','vbs','gallery','women','drama']);
  $('inst').textContent = t('install');
  $('notiCard').hidden = !(LIVE && FIREBASE.apiKey && VAPID_KEY);
  $('notiT').textContent = t('notiT'); $('notiD').textContent = t('notiD'); $('notiBtn').textContent = t('notiOn');
@@ -1172,7 +1230,7 @@ function render(){
  const AL=albList(); $('galF').innerHTML = Object.keys(AL).map(k=>`<button class="chip" data-alb="${k}" aria-pressed="${k===alb}">${esc(AL[k][L])}</button>`).join('');
  $('gal').innerHTML = photoHTML(allPhotos().filter(p=>alb==='all'||p.alb===alb),'gal');
  // more
- $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['history','gallery','women','drama','bulletin','verse','sermons','choir','vbs','contact','helper','privacy','admin']); $('moreNote').textContent = t('moreN');
+ $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['helper','history','gallery','women','drama','bulletin','verse','sermons','choir','vbs','contact','privacy','admin']); $('moreNote').textContent = t('moreN');
  // bulletin
  const B = CHURCH.bulletin, sun = new Date(); sun.setDate(sun.getDate()+((7-sun.getDay())%7));
  $('tBul').innerHTML = esc(t('bul')) + tag(B);
@@ -1204,7 +1262,7 @@ function render(){
  $('mapLink').href = 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CHURCH.mapQuery);
  $('mapTxt').textContent = t('map'); $('cNote').textContent = t('cnote');
  // helper
- $('tHelp').textContent = t('helph'); $('helpIntro').textContent = t('helpI'); $('helpNote').textContent = t('helpN');
+ $('tHelp').textContent = t('helph'); drawChat(); $('helpIntro').textContent = t('helpI'); $('helpNote').textContent = t('helpN');
  $('prompts').innerHTML = PROMPTS.map((p,i)=>`<div class="card"><h3>${esc(p[L])}</h3><div class="prompt">${esc(p[2])}</div><div class="acts"><button class="btn sm fill" data-prompt="${i}">${t('copy')}</button><a class="btn sm" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a><a class="btn sm" href="https://claude.ai" target="_blank" rel="noopener">Claude</a><a class="btn sm" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></div></div>`).join('');
  // admin
  $('tAdmin').textContent = t('adh'); $('lPin').textContent = t('pin'); $('pinGo').textContent = t('pinGo'); $('admOut').textContent = '⎋ '+t('logout'); $('tLogin').textContent = t('login'); $('pinNote').textContent = t(LIVE?'pinLive':'pinN'); $('lPin').textContent = t(LIVE?'pwd':'pin'); $('aReset').hidden = LIVE; $('pin').inputMode = LIVE ? 'text' : 'numeric'; $('adminHow').textContent = t('adminHow');
@@ -1537,6 +1595,16 @@ $('lbX').onclick = closeLB;
 $('rdX').onclick = rdClose; $('rdPrev').onclick = ()=>rdGo(-1); $('rdNext').onclick = ()=>rdGo(1); $('rdRead').onclick = ()=>rdRead();
 $('rdAuto').onclick = ()=>{ rdAuto=!rdAuto; $('rdAuto').classList.toggle('on',rdAuto); if(rdAuto) rdRead(); else rdStop(); };
 $('rdVoice').onclick = rdVoice;
+$('chatForm').onsubmit = e=>{ e.preventDefault(); chatSend($('chatQ').value); };
+$('chatQ').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); if(ttOn&&ttEl===e.target&&typeof ttConvert==='function') ttConvert(e.target,0); chatSend(e.target.value); } });
+$('chatQ').addEventListener('input',e=>{ const el=e.target; el.style.height='auto'; el.style.height=Math.min(140,el.scrollHeight)+'px'; });
+$('chatClr').onclick = ()=>{ CHAT=[]; chatSave(); drawChat(); };
+$('chatCard').addEventListener('click',e=>{ const b=e.target.closest('[data-csug],[data-csay]'); if(!b) return;
+ if(b.dataset.csug!==undefined) chatSend(CHSUG[+b.dataset.csug][L]); else speak(b, CHAT[+b.dataset.csay].t.replace(/\*\*/g,'')); });
+let chatRec=null;
+$('chatMic').onclick = ()=>{ if(!SR) return; if(chatRec){ chatRec.stop(); return; } chatRec=new SR(); chatRec.lang=L?'ta-IN':'en-IN'; chatRec.interimResults=false; $('chatMic').classList.add('on');
+ chatRec.onresult=ev=>{ const tx=[...ev.results].map(r=>r[0].transcript).join(' '); const q=$('chatQ'); q.value=(q.value?q.value+' ':'')+tx; q.focus(); };
+ chatRec.onend=chatRec.onerror=()=>{ chatRec=null; $('chatMic').classList.remove('on'); }; try{ chatRec.start(); }catch(err){ chatRec=null; $('chatMic').classList.remove('on'); } };
 $('rdAgain').onclick = ()=>{ RD.i=0; rdShow(); }; $('rdMore').onclick = rdClose;
 { let x0=null; $('rdPic').addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true}); $('rdPic').addEventListener('touchend',e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) rdGo(dx<0?(document.dir==='rtl'?-1:1):(document.dir==='rtl'?1:-1)); x0=null; }); }
 $('pinEye').onclick = ()=>{ const show=$('pin').type==='password'; $('pin').type=show?'text':'password'; $('pinEye').setAttribute('aria-pressed',show); $('pinEye').setAttribute('aria-label',show?'Hide password':'Show password'); $('pin').focus(); };

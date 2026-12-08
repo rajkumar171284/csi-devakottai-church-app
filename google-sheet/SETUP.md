@@ -127,3 +127,37 @@ This key **is secret**. Never send it to anyone or post it in WhatsApp. It only 
 ## How admins send
 
 More → Admin → **Send a notification to all members**. Type a short title and message, choose which page opens when it's tapped, then tap **Send to all phones**.
+
+---
+
+# Part 3. Helper chat with free Google AI (about 5 minutes)
+
+The **Ask the helper** page answers members' questions about service times, events and the Bible.
+It uses Google's free Gemini AI. No card or payment is needed.
+
+## Step 9. Get a free Gemini key (2 minutes)
+
+This key **is secret**, like the Firebase key. Never send it to anyone or post it in WhatsApp, and never paste it into the app.
+
+1. Sign in with the **church Gmail** and open **aistudio.google.com**.
+2. Click **Get API key**, then **Create API key**. Accept the terms if asked.
+3. Copy the key. It is a long line that starts with `AIza`.
+
+## Step 10. Put the key into the church script (3 minutes)
+
+1. Open the church Google Sheet → **Extensions → Apps Script**.
+2. Paste the newest **Code.gs** over the old one and click 💾 **Save**.
+3. Click ⚙️ **Project Settings** → **Script Properties** → **Add script property**.
+   - Property: `GEMINI_KEY`
+   - Value: paste the key.
+   Click **Save script properties**.
+4. Click **< >** Editor, choose **testChat** in the function box and click **▶ Run**. Allow access if Google asks.
+   The log should show `"ok":true` and a short hello.
+5. Click **Deploy → Manage deployments → ✏️ Edit**, set Version to **New version**, then click **Deploy**.
+
+That's it. Open **More → Ask the helper** in the app and ask a question.
+
+**Good to know**
+- The free plan has a daily limit. The script also stops at 400 questions a day (change `CHAT_DAILY_LIMIT` at the top of Code.gs). When the limit is reached, the app says "try again tomorrow" and shows the service times and events it already knows.
+- On the free plan Google may use the chats to improve its AI. The app tells members not to type private details and to use the Prayer page for prayer needs.
+- Until the key is added, the helper still answers simple questions (service times, events, contact) from the app's own information.
