@@ -69,6 +69,7 @@ function doGet(e) {
 function doPost(e) {
   let pre = {};
   try { pre = JSON.parse(e.postData.contents || '{}'); } catch (err) { return out_({ ok: false, error: 'bad request' }); }
+  if (pre.action === 'tr') { try { return out_(isAdmin_(pre.key) ? translate_(pre) : { ok: false, error: 'wrong password' }); } catch (err) { return out_({ ok: false, error: String(err) }); } }
   if (pre.action === 'chat') { try { return out_(chat_(pre)); } catch (err) { return out_({ ok: false, error: String(err) }); } } // no lock: AI replies take a few seconds
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
@@ -196,6 +197,15 @@ function chat_(b) {
     contents: msgs,
     generationConfig: { temperature: 0.5, maxOutputTokens: 4096 }
   };
+  return gemini_(key, body);
+}
+
+/** Run this once from the editor after adding GEMINI_KEY. The log should show ok: true and a short answer. */
+function testChat() {
+  Logger.log(JSON.stringify(chat_({ msgs: [{ r: 'u', t: 'Say hello to our church in one short line, in Tamil and English.' }], facts: 'Church: CSI Church, Devakottai.' })));
+}
+
+function gemini_(key, body) {
   const models = [PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL') || 'gemini-flash-latest', 'gemini-flash-lite-latest'];
   let last = '';
   for (const model of models) {
@@ -217,7 +227,23 @@ function chat_(b) {
   return { ok: false, error: last };
 }
 
-/** Run this once from the editor after adding GEMINI_KEY. The log should show ok: true and a short answer. */
-function testChat() {
-  Logger.log(JSON.stringify(chat_({ msgs: [{ r: 'u', t: 'Say hello to our church in one short line, in Tamil and English.' }], facts: 'Church: CSI Church, Devakottai.' })));
+/* Admin forms: English -> Tamil for the matching Tamil box (admins only). */
+function translate_(b) {
+  const key = PropertiesService.getScriptProperties().getProperty('GEMINI_KEY');
+  if (!key) return { ok: false, error: 'nokey' };
+  const cache = CacheService.getScriptCache(), text = String(b.text || '').slice(0, 1500).trim();
+  if (!text) return { ok: true, text: '' };
+  const ck = 'tr' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, text, Utilities.Charset.UTF_8));
+  const hit = cache.get(ck); if (hit) return { ok: true, text: hit };
+  const day = 'trn' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd'), used = Number(cache.get(day) || 0);
+  if (used >= 300) return { ok: false, error: 'limit' };
+  cache.put(day, String(used + 1), 86400);
+  const body = {
+    systemInstruction: { parts: [{ text: 'You translate short English texts for a CSI (Church of South India) church app in Devakottai, Tamil Nadu into natural Tamil, as Tamil Christians write it (BSI Bible words, e.g. ஆராதனை, திருவிருந்து, போதகர், சபை). Names of people and places are written in Tamil script, not translated (Devakottai = தேவகோட்டை, CSI = சி.எஸ்.ஐ.). Keep numbers, times, dates and Bible references as they are. Reply with ONLY the Tamil text, nothing else.' }] },
+    contents: [{ role: 'user', parts: [{ text: text }] }],
+    generationConfig: { temperature: 0.2, maxOutputTokens: 2048 }
+  };
+  const r = gemini_(key, body);
+  if (r.ok) { r.text = r.text.replace(/^["'`]+|["'`]+$/g, '').trim(); cache.put(ck, r.text, 21600); }
+  return r;
 }

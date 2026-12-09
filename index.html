@@ -167,6 +167,8 @@ textarea{min-height:90px}
 .ohI h3{margin:8px 0 4px}.ohI img{width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin:8px 0}
 .ohB{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;margin-top:8px}
 .ohB.y{background:#2a9d8f22;color:light-dark(#1d6f65,#7fdccf)}.ohB.n{background:#f2a51626;color:light-dark(#8a5300,#f5c46a)}
+.autoTa{animation:autoTa 1.2s ease-out}@keyframes autoTa{0%{box-shadow:0 0 0 3px #2a9d8f}100%{box-shadow:0 0 0 0 #2a9d8f00}}
+.trBusy{background-image:linear-gradient(90deg,transparent,#f2a51626,transparent)!important;background-size:200% 100%!important;animation:trB 1s linear infinite}@keyframes trB{from{background-position:200% 0}to{background-position:-200% 0}}
 .f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(140px,calc(50% - 12px)),1fr));gap:12px}
 .pr{padding:14px 0;border-top:1px solid var(--line)}.pr:first-child{border-top:0}
 .pr p{margin:0 0 4px}
@@ -919,7 +921,7 @@ const ICON = {ourhist:'M3 21h18M5 21V10l7-6 7 6v11M10 21v-5h4v5M12 2v3M10.5 3.5h
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 43;
+const APPVER = 44;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist'];
 const PARENT = {ourhist:'more',privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1400,7 +1402,7 @@ const SEC = [
 let sec = 'events', editIdx = null;
 const fmtVal = (f,v) => v==null||v==='' ? '' : f.ty==='day' ? T.days[L][v] : f.ty==='time' ? fmtTime(v) : (f.ty==='sel'||f.ty==='seln') ? ((f.o().find(o=>String(o[0])===String(v))||[])[1]||v) : esc(v);
 function fieldHTML(f,j,v){
- const n=`name="f${j}"${f.fb!==undefined?' data-ta="1"':''}${/\(English\)$/.test(f.l[0])?' data-en="1"':''}`, val=esc(v==null?'':v);
+ const n=`name="f${j}"${f.fb!==undefined?` data-ta="1" data-from="f${j-1}"`:''}${/\(English\)$/.test(f.l[0])?' data-en="1"':''}`, val=esc(v==null?'':v);
  const inp = f.ty==='area' ? `<textarea ${n}>${val}</textarea>`
   : f.ty==='day' ? `<select ${n}>${T.days[L].map((d,k)=>`<option value="${k}"${+v===k?' selected':''}>${d}</option>`).join('')}</select>`
   : (f.ty==='sel'||f.ty==='seln') ? `<select ${n}>${f.o().map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(v)?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`
@@ -1589,6 +1591,24 @@ function drawColour(){
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recog=null;
 // ---- Tamil typing helper: type Tamil words with English letters (amma -> அம்மா), or speak in Tamil ----
+// ---- Admin: fill the Tamil box from the English one (AI translation in the live app, letters-only fallback in preview) ----
+const trPartner = el => { if(!el || !el.closest || !el.closest('#admin')) return null;
+ if(el.id && /En$/.test(el.id)){ const p=$(el.id.replace(/En$/,'Ta')); return p||null; }
+ if(el.name && el.dataset.en){ const f=el.closest('form'); return f && f.querySelector(`[data-from="${el.name}"]`); } return null; };
+async function autoTamil(en){
+ const ta=trPartner(en); if(!ta) return; const src=en.value.trim();
+ if(ta.dataset.manual) return;                             // admin typed in the Tamil box: never overwrite it
+ if(!src){ if(ta.dataset.auto){ ta.value=''; delete ta.dataset.auto; } return; }
+ if(/[஀-௿]/.test(src)){ ta.value=src; ta.dataset.auto='1'; return; }
+ let out='';
+ if(LIVE && ADMINKEY){ ta.classList.add('trBusy'); const d=await post({action:'tr',key:ADMINKEY,text:src}); ta.classList.remove('trBusy'); if(d.ok) out=d.text; }
+ if(!out && src.split(/\s+/).length<=2) out=src.split(/\s+/).map(w=>/^[A-Za-z]+$/.test(w)?TT.word(w):w).join(' ');
+ if(!out || en.value.trim()!==src || ta.dataset.manual) return;
+ const pfx=ta.closest('.pfx'); ta.value = pfx && typeof pfxStrip==='function' && PFX[ta.id] ? pfxStrip(ta.id,out) : out;
+ ta.dataset.auto='1'; ta.classList.remove('autoTa'); void ta.offsetWidth; ta.classList.add('autoTa');
+}
+document.addEventListener('change',e=>{ const el=e.target; if(el.matches && el.matches('input[type=text],input:not([type]),textarea') && trPartner(el)) autoTamil(el); });
+document.addEventListener('input',e=>{ const el=e.target; if(e.isTrusted && el && el.dataset && el.closest && el.closest('#admin') && (el.dataset.from || /Ta$/.test(el.id||''))){ el.dataset.manual='1'; delete el.dataset.auto; } });
 const TT = (()=>{
  const V=[['aa','ஆ','ா'],['ai','ஐ','ை'],['au','ஔ','ௌ'],['ae','ஏ','ே'],['ee','ஈ','ீ'],['ii','ஈ','ீ'],['oo','ஊ','ூ'],['oa','ஓ','ோ'],['uu','ஊ','ூ'],['A','ஆ','ா'],['I','ஈ','ீ'],['U','ஊ','ூ'],['E','ஏ','ே'],['O','ஓ','ோ'],['a','அ',''],['i','இ','ி'],['u','உ','ு'],['e','எ','ெ'],['o','ஒ','ொ']];
  const C=[['ndr','ன்ற'],['nr','ன்ற'],['tr','ற்ற'],['ksh','க்ஷ'],['sh','ஷ'],['ch','ச'],['zh','ழ'],['th','த'],['dh','த'],['nj','ஞ'],['ng','ங'],['k','க'],['g','க'],['c','ச'],['s','ச'],['S','ஸ'],['j','ஜ'],['z','ஜ'],['t','ட'],['T','ட'],['d','ட'],['D','ட'],['N','ண'],['p','ப'],['b','ப'],['m','ம'],['y','ய'],['r','ர'],['R','ற'],['l','ல'],['L','ள'],['v','வ'],['w','வ'],['h','ஹ'],['f','ஃப'],['x','க்ஸ'],['q','ஃ'],['n','n']];
