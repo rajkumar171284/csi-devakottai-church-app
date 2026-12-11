@@ -449,6 +449,17 @@ body.scrolled .chatFab b{display:none}body.scrolled .chatFab{padding:0 16px}
  .big .mascot{flex-direction:column;align-items:stretch}.big .mascot svg{width:90px;align-self:center}
  .big .crBack{padding:0;width:48px;height:48px;min-height:0}
 }
+/* v48 notification switches */
+.swr{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.swr:first-of-type{border-top:0}
+.swr>span{flex:1;min-width:0}.swr small{display:block;color:var(--mute);font-size:.86em;line-height:1.35}
+.swr input{appearance:none;-webkit-appearance:none;margin:0;width:48px;height:28px;border-radius:14px;background:light-dark(#d6cbc4,#4a3a3f);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.swr input::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
+.swr input:checked{background:var(--red2)}.swr input:checked::after{left:23px}
+.swr input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.alGrp{margin:0 0 4px;font-size:1.05em}
+.mdrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.alOn{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -478,7 +489,7 @@ body.scrolled .chatFab b{display:none}body.scrolled .chatFab{padding:0 16px}
     <p class="ta" id="sub"></p>
     <div class="next" id="next"></div>
     <p style="margin-top:14px"><button class="btn fill install" id="inst"></button></p>
-    <div class="card" id="notiCard" hidden style="margin-top:12px"><b id="notiT"></b><p class="d" id="notiD" style="margin:4px 0 10px"></p><button class="btn fill" id="notiBtn"></button><p class="note" id="notiMsg" style="margin-top:8px"></p></div>
+    <div class="card" id="notiCard" hidden style="margin-top:12px"><b id="notiT"></b><p class="d" id="notiD" style="margin:4px 0 10px"></p><button class="btn fill" id="notiBtn"></button> <a class="btn" href="#alerts" id="notiMore"></a><p class="note" id="notiMsg" style="margin-top:8px"></p></div>
     <details class="card" id="howInst" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600" id="howT"></summary><ol id="howL" style="margin:10px 0 0;padding-inline-start:20px"></ol><p class="note" id="instMsg"></p></details>
    </div>
    <figure class="cover" id="cover" hidden><img id="coverImg" alt=""><figcaption id="coverCap"></figcaption><a class="cvEdit" id="cvEdit" href="#admin" hidden></a></figure>
@@ -559,6 +570,7 @@ body.scrolled .chatFab b{display:none}body.scrolled .chatFab{padding:0 16px}
   <div class="card"><h3 id="tRec"></h3><p class="d" id="recD" style="margin:0 0 10px"></p><div class="rec" id="recBox"><button class="btn fill" id="recBtn"></button><span class="recdot"></span><b id="recTime">0:00</b></div><p class="note" id="recMsg"></p><div class="songs" id="mySongs"></div></div>
  </section>
 
+ <section id="alerts" hidden><h2 id="tAl"></h2><p id="alIntro" style="margin-top:-4px"></p><div class="card" id="alState" style="margin-top:0"></div><div class="card" id="alList"></div><div class="card" id="alDates"></div></section>
  <section id="privacy" hidden><h2 id="tPriv"></h2><p class="d" id="privUpd"></p><div class="card priv" id="privBody"></div></section>
  <section id="ourhist" hidden><h2 id="tOurH"></h2><p id="ohAbout" style="margin-top:-4px"></p><div class="ohTl" id="ohList"></div><div class="card banner" id="ohAsk"></div></section>
  <section id="history" hidden><h2 id="tHist"></h2><p id="histIntro" style="margin-top:-4px"></p><div class="chips" id="histChips" style="margin-bottom:16px"></div><div id="histCards"></div><div class="card" id="histQuiz"></div></section>
@@ -631,7 +643,7 @@ body.scrolled .chatFab b{display:none}body.scrolled .chatFab{padding:0 16px}
     <div class="step f2"><label>Diocese (English)<input id="chDioEn"></label><label>திருமண்டலம் (தமிழ்)<input id="chDioTa"></label><label><span id="lChPh"></span><span class="pfx"><b>+91</b><input id="chPhone" type="tel" inputmode="numeric" pattern="[0-9 ]{10,12}" placeholder="98765 43210" maxlength="12"></span></label><label><span id="lChEm"></span><input id="chEmail" type="email"></label><label style="grid-column:1/-1"><span id="lChMap"></span><input id="chMap"></label></div>
     <div class="step"><h3 id="tASvc" style="margin-bottom:8px"></h3><div id="aSvc" style="display:grid;gap:10px"></div><div class="acts"><button type="button" class="btn sm" id="svcAdd"></button></div></div>
     <button class="btn fill" id="aChGo"></button></form></div>
-   <div class="card" id="sendCard" data-pane="send" style="margin-top:0"><h3 id="tSend"></h3><form id="sendForm"><label><span id="lSendT"></span><input id="sendT" maxlength="60" required></label><label><span id="lSendB"></span><textarea id="sendB" maxlength="200" required></textarea></label><label><span id="lSendL"></span><select id="sendL"></select></label><button class="btn fill" id="sendGo"></button></form><p class="note" id="sendMsg"></p></div>
+   <div class="card" id="sendCard" data-pane="send" style="margin-top:0"><h3 id="tSend"></h3><form id="sendForm"><label><span id="lSendT"></span><input id="sendT" maxlength="60" required></label><label><span id="lSendB"></span><textarea id="sendB" maxlength="200" required></textarea></label><label><span id="lSendL"></span><select id="sendL"></select></label><label><span id="lSendA"></span><select id="sendA"></select></label><button class="btn fill" id="sendGo"></button></form><p class="note" id="sendMsg"></p><p class="note" id="sendAuto"></p></div>
    <div class="card" data-pane="pend" style="margin-top:0"><h3 id="tPend"></h3><div id="pend"></div></div>
    <div class="card" data-pane="content" style="margin-top:0"><h3 id="tMan"></h3><p class="d" id="manN" style="margin:0 0 10px"></p><div class="chips" id="secChips"></div><div id="secBody" style="margin-top:14px"></div></div>
    <div class="card" data-pane="regs" style="margin-top:0"><h3 id="tAReg"></h3><div id="aReg"></div><div class="row"><button class="btn sm" id="aReset"></button></div></div>
@@ -942,7 +954,23 @@ const T = {
  aEv:['Post an event','நிகழ்வு பதிவிடு'],aPh:['Add a photo','படம் சேர்'],aNt:['Add a notice','அறிவிப்பு சேர்'],aBd:['Add birthday or anniversary','பிறந்தநாள் / திருமணநாள் சேர்'],date:['Date','தேதி'],time:['Time','நேரம்'],det:['Details','விவரம்'],file:['Photo','படம்'],cap:['Caption','தலைப்பு'],alb:['Album','ஆல்பம்'],nm:['Name','பெயர்'],type:['Type','வகை'],add:['Add','சேர்'],
  aCh:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],aSvc:['Service timings','ஆராதனை நேரங்கள்'],svcAdd:['Add a service','ஆராதனை சேர்'],svcDel:['Remove','நீக்கு'],chSave:['Save church details','விவரங்களைச் சேமி'],chPh:['Phone','தொலைபேசி'],chEm:['Email','மின்னஞ்சல்'],chMap:['Google Maps search words','Google Maps தேடல் சொற்கள்'],
  saving:['Saving…','சேமிக்கிறது…'],savedAll:['Saved. Every member will see it within a minute.','சேமிக்கப்பட்டது. ஒரு நிமிடத்தில் அனைவருக்கும் தெரியும்.'],saveErr:['Could not save. Check the internet and the password.','சேமிக்க முடியவில்லை. இணையம், கடவுச்சொல்லைச் சரிபார்க்கவும்.'],pwd:['Admin password','நிர்வாகக் கடவுச்சொல்'],pinLive:['Type the admin password written in the Google Sheet script.','Google Sheet ஸ்கிரிப்டில் உள்ள நிர்வாகக் கடவுச்சொல்லை உள்ளிடவும்.'],
- notiT:['Get church news on your phone','சபைச் செய்திகளை போனில் பெறுங்கள்'],notiD:['Admins send a notification for new events, notices and prayer needs. Free, no WhatsApp needed.','புதிய நிகழ்வுகள், அறிவிப்புகள், ஜெப தேவைகளுக்கு நிர்வாகிகள் அறிவிப்பு அனுப்புவார்கள். இலவசம்.'],
+ alerts:['Notifications','அறிவிப்புகள்'],d_alerts:['Choose what reaches your phone','உங்கள் போனுக்கு வருவதைத் தேர்வு செய்யுங்கள்'],alIntro:['Pick the alerts you want. Everything is free, and you can change it any time.','நீங்கள் விரும்பும் அறிவிப்புகளைத் தேர்வு செய்யுங்கள். அனைத்தும் இலவசம்; எப்போது வேண்டுமானாலும் மாற்றலாம்.'],
+ alSoon:['Notifications will start once the church finishes setting them up. Your choices below are already saved on this phone.','சபை அமைப்பை முடித்தவுடன் அறிவிப்புகள் தொடங்கும். கீழே உள்ள உங்கள் தேர்வுகள் இந்த போனில் சேமிக்கப்பட்டுள்ளன.'],alOff:['Turn off on this phone','இந்த போனில் நிறுத்து'],alOffD:['Notifications are off for this phone.','இந்த போனில் அறிவிப்புகள் நிறுத்தப்பட்டுள்ளன.'],alSaved:['Saved','சேமிக்கப்பட்டது'],notiMore:['Choose which ones','எவை என்று தேர்வு செய்'],
+ alG_mem:['For everyone','அனைவருக்கும்'],alG_kids:['Kids and parents','சிறுவர், பெற்றோர்'],alG_adm:['Admins only','நிர்வாகிகளுக்கு மட்டும்'],
+ al_sunday:['Sunday service reminder','ஞாயிறு ஆராதனை நினைவூட்டல்'],ald_sunday:['Saturday evening, with the service times','சனி மாலை, ஆராதனை நேரங்களுடன்'],
+ al_events:['New events','புதிய நிகழ்வுகள்'],ald_events:['When the church adds an event','சபை புதிய நிகழ்வு சேர்க்கும்போது'],
+ al_rsvp:['Reminder for events I am going to','நான் வரும் நிகழ்வுகளுக்கு நினைவூட்டல்'],ald_rsvp:['The day before, if you tapped "I\'m coming"','"வருகிறேன்" தொட்டிருந்தால், முந்தைய நாள்'],
+ al_news:['Notices and news','அறிவிப்புகள், செய்திகள்'],ald_news:['New notices, and new stories on Home','புதிய அறிவிப்புகள், முகப்பில் புதிய கதைகள்'],
+ al_prayer:['My prayer requests','என் ஜெப விண்ணப்பங்கள்'],ald_prayer:['When your request is approved, or someone prays for it','அனுமதிக்கப்படும்போது, அல்லது யாராவது ஜெபிக்கும்போது'],
+ al_bday:['Birthday and anniversary wishes','பிறந்தநாள், திருமணநாள் வாழ்த்துகள்'],ald_bday:['A wish on your day, and who is celebrating in church today','உங்கள் நாளில் வாழ்த்து, இன்று சபையில் கொண்டாடுபவர்கள்'],
+ al_media:['Sermons, photos and choir videos','பிரசங்கங்கள், படங்கள், பாடகர் வீடியோக்கள்'],ald_media:['When new ones are added','புதியவை சேர்க்கப்படும்போது'],
+ al_kids:['Kids corner','சிறுவர் பகுதி'],ald_kids:['New quiz, Monday quiz winner, new Bible story or memory verse','புதிய வினாடி வினா, திங்கள் வெற்றியாளர், புதிய கதை, மனப்பாட வசனம்'],
+ al_vbs:['VBS registration opens','VBS பதிவு தொடக்கம்'],ald_vbs:['Once a year, before the summer holidays','ஆண்டுக்கு ஒருமுறை, கோடை விடுமுறைக்கு முன்'],
+ al_admin:['Admin alerts','நிர்வாக அறிவிப்புகள்'],ald_admin:['New prayer requests to approve, and a short summary at 8 PM when something is new','அனுமதிக்க வேண்டிய ஜெப விண்ணப்பங்கள், புதியவை இருந்தால் இரவு 8 மணிக்கு சுருக்கம்'],
+ alDates:['My special days (optional)','என் சிறப்பு நாட்கள் (விருப்பம்)'],alDatesD:['Only used to send you a wish on the day. Not shown to anyone.','அந்த நாளில் உங்களுக்கு வாழ்த்து அனுப்ப மட்டுமே. யாருக்கும் காட்டப்படாது.'],alBd:['My birthday','என் பிறந்தநாள்'],alAn:['Wedding anniversary','திருமணநாள்'],alDay:['Day','நாள்'],alMon:['Month','மாதம்'],
+ sendA:['Send to','யாருக்கு'],aud_all:['Everyone','அனைவருக்கும்'],aud_kids:['Kids and parents','சிறுவர், பெற்றோர்'],aud_admin:['Admins only','நிர்வாகிகள் மட்டும்'],
+ sendAuto:['No need to send these by hand, they go out automatically: new events, notices, sermons, photos, quiz, Bible stories, memory verse, VBS opening, the Saturday service reminder, event reminders, birthday wishes, prayer updates and the Monday quiz winner.','இவற்றைக் கையால் அனுப்பத் தேவையில்லை, தானாகவே செல்லும்: புதிய நிகழ்வுகள், அறிவிப்புகள், பிரசங்கங்கள், படங்கள், வினாடி வினா, கதைகள், மனப்பாட வசனம், VBS தொடக்கம், சனி ஆராதனை நினைவூட்டல், நிகழ்வு நினைவூட்டல், பிறந்தநாள் வாழ்த்து, ஜெப செய்திகள், திங்கள் வினாடி வினா வெற்றியாளர்.'],
+ notiT:['Get church news on your phone','சபைச் செய்திகளை போனில் பெறுங்கள்'],notiD:['Sunday service reminders, new events and notices, prayer updates and kids quiz news. Free, no WhatsApp needed.','ஞாயிறு ஆராதனை நினைவூட்டல், புதிய நிகழ்வுகள், அறிவிப்புகள், ஜெப செய்திகள், சிறுவர் வினாடி வினா. இலவசம், WhatsApp தேவையில்லை.'],
  notiOn:['Turn on notifications','அறிவிப்புகளை இயக்கு'],notiDone:['Notifications are on for this phone.','இந்த போனில் அறிவிப்புகள் இயக்கப்பட்டுள்ளன.'],notiDenied:['Notifications are blocked. Allow them in your browser or phone settings for this site.','அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. உலாவி / போன் அமைப்புகளில் அனுமதிக்கவும்.'],
  notiIos:['On iPhone, first add this app to your Home Screen (iOS 16.4 or newer), open it from there, then tap this button.','iPhone-ல் முதலில் இந்த செயலியை Home Screen-ல் சேர்த்து (iOS 16.4 அல்லது புதியது), அங்கிருந்து திறந்து இந்த பொத்தானைத் தொடவும்.'],notiErr:['Could not turn on notifications:','அறிவிப்புகளை இயக்க முடியவில்லை:'],
  sendT:['Send a notification to all members','அனைவருக்கும் அறிவிப்பு அனுப்பு'],sendTitle:['Title','தலைப்பு'],sendBody:['Message','செய்தி'],sendLink:['Opens this page when tapped','தொட்டால் திறக்கும் பக்கம்'],sendGo:['Send to all phones','அனைத்து போன்களுக்கும் அனுப்பு'],sendDone:['Sent to %d phones.','%d போன்களுக்கு அனுப்பப்பட்டது.'],sendOff:['Notifications start working after the Google Sheet and Firebase setup (SETUP.md).','Google Sheet மற்றும் Firebase அமைப்புக்குப் பின் அறிவிப்புகள் வேலை செய்யும்.'],
@@ -974,14 +1002,14 @@ const PROMPTS = [
  ['Write a VBS invitation','VBS அழைப்பிதழ் எழுத','Write a cheerful WhatsApp invitation for our Vacation Bible School in Tamil and English. Dates: [dates]. Time: [time]. Theme: [theme]. Ages: 4 to 15. Ask parents to register in the church app.'],
  ['Summarise a sermon','பிரசங்கச் சுருக்கம்','Here are my notes from Sunday\'s sermon. Write a 5-line summary in Tamil and English for members who missed it, with the main Bible reference.\n\nNotes: [paste notes]']
 ];
-const ICON = {tour:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01',ourhist:'M3 21h18M5 21V10l7-6 7 6v11M10 21v-5h4v5M12 2v3M10.5 3.5h3',privacy:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',history:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 6v6M9 8h6',tales:'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6zM16 9l1 1 2-2',home:'M3 11 12 3l9 8v10h-6v-6H9v6H3z',events:'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4',bulletin:'M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h4',verse:'M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14',contact:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+const ICON = {alerts:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',tour:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01',ourhist:'M3 21h18M5 21V10l7-6 7 6v11M10 21v-5h4v5M12 2v3M10.5 3.5h3',privacy:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',history:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 6v6M9 8h6',tales:'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6zM16 9l1 1 2-2',home:'M3 11 12 3l9 8v10h-6v-6H9v6H3z',events:'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4',bulletin:'M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h4',verse:'M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14',contact:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
  prayer:'M12 21c-1-3-6-5-6-11a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 6-5 8-6 11z',kids:'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 22v-6l-2-4 5-2h6l5 2-2 4v6',more:'M4 6h16M4 12h16M4 18h16',gallery:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5a1.5 1.5 0 1 0 0-.1',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 49;
-const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist'];
-const PARENT = {ourhist:'more',privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+const APPVER = 50;
+const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts'];
+const PARENT = {alerts:'more',ourhist:'more',privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
@@ -1000,10 +1028,12 @@ const applyChurch = () => { for(const k in PRISTINE) CHURCH[k]=clone(PRISTINE[k]
 applyChurch();
 const LIVE = !!API;
 let SRV = LIVE ? load('srvCache',null) : null, ADMIN = null, ADMINKEY = load('adminKey','');
+/* A random code for this phone (no name, no number): links "I'm coming" and prayer requests to this phone's notifications. */
+const PID = load('pid','') || (v=>(save('pid',v),v))('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
 const post = body => fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json()).catch(()=>({ok:false,error:'offline'}));
 const useServer = d => { if(!d) return; SRV=d; U.church=d.church; U.services=d.services; U.over=d.over||{}; applyChurch(); };
 const cntOf = k => (SRV&&SRV.counts&&SRV.counts[k])||0;
-const bump = (k,on) => { if(!SRV) return; SRV.counts=SRV.counts||{}; SRV.counts[k]=Math.max(0,cntOf(k)+(on?1:-1)); post({action:'count',id:k,delta:on?1:-1}); };
+const bump = (k,on) => { if(!SRV) return; SRV.counts=SRV.counts||{}; SRV.counts[k]=Math.max(0,cntOf(k)+(on?1:-1)); post({action:'count',id:k,delta:on?1:-1,pid:PID}); };
 function refresh(){ if(!LIVE) return Promise.resolve(); return fetch(API+(admin?'?key='+encodeURIComponent(ADMINKEY):'')).then(r=>r.json()).then(d=>{ if(d.ok){ if(admin){ if(d.admin) ADMIN=d; else { adminOut(); toast(t('pwBad'),'err'); } } const pub={...d}; delete pub.pending; delete pub.regs; save('srvCache',pub); useServer(pub); render(); } }).catch(()=>{}); }
 if(SRV) useServer(SRV);
 let svcDraft = [];
@@ -1226,7 +1256,7 @@ const PRIV = {
  upd:['Last updated: December 2026','கடைசியாகப் புதுப்பித்தது: டிசம்பர் 2026'],
  s:[
   [['Who runs this app','இந்தச் செயலியை நடத்துவது யார்'],['This free app is for the church family of {c}. Church admins post the news, events and photos. It has no ads and sells nothing.','இந்த இலவசச் செயலி {c} சபைக் குடும்பத்துக்கானது. செய்திகள், நிகழ்வுகள், படங்களைச் சபை நிர்வாகிகள் பதிவிடுவார்கள். விளம்பரம் இல்லை, எதையும் விற்பதில்லை.']],
-  [['What we keep','நாங்கள் வைத்திருப்பவை'],['<ul><li>Prayer requests you send, with your name only if you type it. An admin checks each one before it is shown.</li><li>VBS registrations: child name, age and a parent phone. Only church admins can see these.</li><li>Kids quiz scores with the name typed.</li><li>News, events, photos and sermons posted by admins.</li><li>How many people tapped 🙏 or ❤ (counts only, no names).</li><li>If you turn on notifications, a device code so we can send church alerts.</li></ul>','<ul><li>நீங்கள் அனுப்பும் ஜெப விண்ணப்பங்கள் (பெயர் தட்டச்சு செய்தால் மட்டும் பெயர்). காட்டப்படும் முன் நிர்வாகி சரிபார்ப்பார்.</li><li>VBS பதிவுகள்: குழந்தையின் பெயர், வயது, பெற்றோர் தொலைபேசி. சபை நிர்வாகிகள் மட்டுமே பார்க்க முடியும்.</li><li>குழந்தைகள் வினாடி வினா மதிப்பெண்கள் (தட்டச்சு செய்த பெயருடன்).</li><li>நிர்வாகிகள் பதிவிடும் செய்திகள், நிகழ்வுகள், படங்கள், பிரசங்கங்கள்.</li><li>🙏 அல்லது ❤ தொட்ட எண்ணிக்கை மட்டும் (பெயர்கள் இல்லை).</li><li>அறிவிப்புகளை இயக்கினால், சபை அறிவிப்புகள் அனுப்ப ஒரு சாதனக் குறியீடு.</li></ul>']],
+  [['What we keep','நாங்கள் வைத்திருப்பவை'],['<ul><li>Prayer requests you send, with your name only if you type it. An admin checks each one before it is shown.</li><li>VBS registrations: child name, age and a parent phone. Only church admins can see these.</li><li>Kids quiz scores with the name typed.</li><li>News, events, photos and sermons posted by admins.</li><li>How many people tapped 🙏 or ❤ (counts only, no names).</li><li>If you turn on notifications: a device code, the alerts you chose, your language and, only if you add them, the day and month of your birthday or anniversary. These are used only to send your alerts.</li></ul>','<ul><li>நீங்கள் அனுப்பும் ஜெப விண்ணப்பங்கள் (பெயர் தட்டச்சு செய்தால் மட்டும் பெயர்). காட்டப்படும் முன் நிர்வாகி சரிபார்ப்பார்.</li><li>VBS பதிவுகள்: குழந்தையின் பெயர், வயது, பெற்றோர் தொலைபேசி. சபை நிர்வாகிகள் மட்டுமே பார்க்க முடியும்.</li><li>குழந்தைகள் வினாடி வினா மதிப்பெண்கள் (தட்டச்சு செய்த பெயருடன்).</li><li>நிர்வாகிகள் பதிவிடும் செய்திகள், நிகழ்வுகள், படங்கள், பிரசங்கங்கள்.</li><li>🙏 அல்லது ❤ தொட்ட எண்ணிக்கை மட்டும் (பெயர்கள் இல்லை).</li><li>அறிவிப்புகளை இயக்கினால்: ஒரு சாதனக் குறியீடு, நீங்கள் தேர்ந்த அறிவிப்புகள், மொழி, நீங்கள் சேர்த்தால் மட்டும் பிறந்தநாள் / திருமணநாள் (நாள், மாதம்). உங்கள் அறிவிப்புகளை அனுப்ப மட்டுமே.</li></ul>']],
   [['What stays on your phone','உங்கள் தொலைபேசியில் மட்டும் இருப்பவை'],['Your stars, badges, colouring pictures, song recordings, text size and language stay on your own phone. We never see them.','உங்கள் நட்சத்திரங்கள், பதக்கங்கள், வண்ணப் படங்கள், பாடல் பதிவுகள், எழுத்து அளவு, மொழி உங்கள் தொலைபேசியிலேயே இருக்கும். நாங்கள் பார்ப்பதில்லை.']],
   [['Where it is kept','எங்கே வைக்கப்படுகிறது'],["Everything we keep is stored in the church's own Google account (Google Sheets and Drive). We do not use tracking cookies or advertising tools, and we never sell or share your details.","நாங்கள் வைப்பவை அனைத்தும் சபையின் சொந்த Google கணக்கில் (Sheets, Drive) சேமிக்கப்படும். கண்காணிப்பு குக்கீகள், விளம்பரக் கருவிகள் இல்லை. உங்கள் விவரங்களை விற்பதோ பகிர்வதோ இல்லை."]],
   [['Children','குழந்தைகள்'],['A parent or guardian should fill in VBS registration and any child details. Please do not post a child photo without the family agreeing.','VBS பதிவு மற்றும் குழந்தை விவரங்களைப் பெற்றோர் அல்லது பாதுகாவலர் நிரப்ப வேண்டும். குடும்பத்தின் ஒப்புதல் இல்லாமல் குழந்தையின் படத்தைப் பதிவிட வேண்டாம்.']],
@@ -1302,7 +1332,9 @@ function render(){
  $('homeTiles').innerHTML = tiles(['tales','prayer','kids','vbs','gallery','women','drama']);
  $('inst').textContent = t('install');
  $('notiCard').hidden = !(LIVE && FIREBASE.apiKey && VAPID_KEY);
- $('notiT').textContent = t('notiT'); $('notiD').textContent = t('notiD'); $('notiBtn').textContent = t('notiOn');
+ $('notiT').textContent = t('notiT'); $('notiD').textContent = t('notiD'); $('notiBtn').textContent = t('notiOn'); $('notiMore').textContent = t('notiMore'); $('notiBtn').hidden = notiIsOn();
+ $('lSendA').textContent = t('sendA'); { const ka=$('sendA').value; $('sendA').innerHTML=['all','kids','admin'].map(k=>`<option value="${k}">${t('aud_'+k)}</option>`).join(''); if(ka) $('sendA').value=ka; } $('sendAuto').textContent = t('sendAuto');
+ drawAlerts();
  if(load('notiOn',false) && window.Notification && Notification.permission==='granted') $('notiMsg').textContent = t('notiDone');
  $('tSend').textContent = t('sendT'); $('lSendT').textContent = t('sendTitle'); $('lSendB').textContent = t('sendBody'); $('lSendL').textContent = t('sendLink'); $('sendGo').textContent = t('sendGo');
  const keepL=$('sendL').value; $('sendL').innerHTML = ['home','events','bulletin','prayer','kids','vbs','gallery','sermons'].map(k=>`<option value="${k}">${t(k)}</option>`).join(''); if(keepL) $('sendL').value=keepL;
@@ -1359,7 +1391,7 @@ function render(){
  $('gal').innerHTML = photoHTML(allPhotos().filter(p=>alb==='all'||p.alb===alb),'gal');
  // more
  { const tm=themeNow(); $('thm').setAttribute('aria-label',t('thmH')); $('thm').innerHTML=`<h3>${esc(t('thmH'))}</h3><div>${['auto','light','dark'].map(k=>`<button class="chip" data-thm="${k}" aria-pressed="${k===tm}">${esc(t('thm_'+k))}</button>`).join('')}</div><p>${esc(t('thmN_'+tm))}</p>`; }
- $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['tour','ourhist','history','gallery','women','drama','bulletin','verse','sermons','choir','vbs','contact','privacy','admin']); $('moreNote').textContent = t('moreN');
+ $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['alerts','tour','ourhist','history','gallery','women','drama','bulletin','verse','sermons','choir','vbs','contact','privacy','admin']); $('moreNote').textContent = t('moreN');
  // bulletin
  const B = CHURCH.bulletin, sun = new Date(); sun.setDate(sun.getDate()+((7-sun.getDay())%7));
  $('tBul').innerHTML = esc(t('bul')) + tag(B);
@@ -1521,12 +1553,12 @@ function drawPend(){
  const PEND = LIVE ? (ADMIN&&ADMIN.pending)||[] : U.prayers;
  $('pend').innerHTML = PEND.length ? PEND.map((p,i)=>`<div class="wish"><div>${esc(p.en)}<br><span class="d">${esc(p.name||t('anon'))}</span></div><div class="acts" style="margin:0;flex:none"><button class="btn sm fill" data-appr="${i}">${t('appr')}</button><button class="btn sm" data-rej="${i}">${t('svcDel')}</button></div></div>`).join('') : `<p class="d" style="margin:0">${t('noPend')}</p>`;
 }
-function commit(path){
+function commit(path,news){
  const parts=path.split('.');
  for(let i=1;i<parts.length;i++){ const pp=parts.slice(0,i).join('.'), o=getP(CHURCH,pp); if(o&&o.sample){ o.sample=false; U.over[pp+'.sample']=false; } }
  U.over[path]=clone(getP(CHURCH,path));
  if(LIVE){ const keys=Object.keys(U.over).filter(k=>k===path||(k.endsWith('.sample')&&path.startsWith(k.slice(0,-7))));
-  amsg(t('saving'),'info'); Promise.all(keys.map(k=>post({action:'save',key:ADMINKEY,path:k,value:U.over[k]}))).then(rs=>{ rs.every(r=>r.ok)?amsg(t('savedAll')):amsg(t('saveErr')+' '+(rs.find(r=>!r.ok).error||''),'err'); }); }
+  amsg(t('saving'),'info'); Promise.all(keys.map(k=>post({action:'save',key:ADMINKEY,path:k,value:U.over[k],news:k===path?(news||0):0}))).then(rs=>{ rs.every(r=>r.ok)?amsg(t('savedAll')):amsg(t('saveErr')+' '+(rs.find(r=>!r.ok).error||''),'err'); }); }
  return persist();
 }
 document.addEventListener('change',e=>{ const el=e.target; if(!el.dataset||!el.dataset.pv||!el.files[0]) return; const pv=el.closest('.imgf').querySelector('.pv'); pv.src=URL.createObjectURL(el.files[0]); pv.hidden=false; });
@@ -1546,7 +1578,7 @@ document.addEventListener('submit', async e=>{
   if(LIVE){ const r=await post({action:'upload',key:ADMINKEY,data:v,name:fs[i].name}); if(!r.ok){ amsg(t('saveErr')+' '+(r.error||''),'err'); break; } v=r.url; }
   items.push({id:'p'+Date.now()+'_'+i,src:v,en:cap||nm[0],ta:cap||nm[1],alb}); }
  go.disabled=false; if(!items.length) return;
- CHURCH.photos=[...items,...(CHURCH.photos||[])]; const ok=commit('photos'); editIdx=null; render();
+ CHURCH.photos=[...items,...(CHURCH.photos||[])]; const ok=commit('photos',items.length); editIdx=null; render();
  if(!LIVE) toast(ok?fill(t('bulkOk'),{d:items.length}):t('full'),ok?'ok':'err');
 });
 const readImg = f => new Promise(res=>{ const img=new Image(), url=URL.createObjectURL(f); img.onload=()=>{ const k=Math.min(1,1200/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',.75)); }; img.onerror=()=>res(''); img.src=url; });
@@ -1564,7 +1596,7 @@ document.addEventListener('submit', async e=>{
   setP(it,f.k,v); }
  if(!Array.isArray(it)) delete it.sample;
  if(idx==='s') setP(CHURCH,S.path,it); else { if(+idx>=0) arr[+idx]=it; else arr.unshift(it); setP(CHURCH,S.path,arr); }
- const ok=commit(S.path); editIdx=null; render(); done(ok);
+ const ok=commit(S.path,(idx!=='s'&&+idx<0)||S.id==='quiz'?1:0); editIdx=null; render(); done(ok);
 });
 const rxN = k => LIVE ? cntOf('rx.'+k) : (U.rx[k]?1:0);
 const rxHTML = k => ['p','h'].map(x=>{ const key=k+'.'+x; return `<button class="rxb" data-rx="${esc(key)}" aria-pressed="${!!U.rx[key]}" aria-label="${x==='p'?'Praying':'Love'}">${x==='p'?'🙏':'❤'} <span>${rxN(key)}</span></button>`; }).join('');
@@ -1785,7 +1817,7 @@ function chatPop(open){
  if(open){ $('chatPop').hidden=false; $('chatFab').hidden=true; document.body.classList.add('chatOpen'); $('chatPopT').textContent=t('helph'); $('chatPopS').textContent=t('popS'); drawChat(); setTimeout(()=>{ if(window.matchMedia&&matchMedia('(min-width:701px)').matches) $('chatQ').focus(); },50); }
  else { $('chatPop').hidden=true; document.body.classList.remove('chatOpen'); $('chatFab').hidden = location.hash==='#admin'; }
 }
-const setL = x => { L=x; save('lang',x?'ta':'en'); render(); };
+const setL = x => { L=x; save('lang',x?'ta':'en'); render(); notiPush(); };
 $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
 $('lbX').onclick = closeLB;
 $('rdX').onclick = rdClose; $('rdBk').onclick = rdClose; $('crBack').onclick = crUp;
@@ -1882,7 +1914,7 @@ document.addEventListener('click', async e=>{
  else if(d.alb){ alb=d.alb; render(); }
  else if(d.prompt!==undefined){ try{ await navigator.clipboard.writeText(PROMPTS[+d.prompt][2]); b.textContent=t('copied'); setTimeout(()=>b.textContent=t('copy'),1500);}catch(err){} }
 });
-$('prForm').onsubmit = e=>{ e.preventDefault(); const txt=$('prText').value.trim(); if(!txt) return; U.prayers.push({id:'u'+Date.now(),name:$('prName').value.trim(),en:txt,ta:txt,n:0}); if(LIVE) post({action:'pray',name:$('prName').value.trim(),text:txt}); persist(); $('prText').value=''; render(); };
+$('prForm').onsubmit = e=>{ e.preventDefault(); const txt=$('prText').value.trim(); if(!txt) return; U.prayers.push({id:'u'+Date.now(),name:$('prName').value.trim(),en:txt,ta:txt,n:0}); if(LIVE) post({action:'pray',name:$('prName').value.trim(),text:txt,pid:PID}); persist(); $('prText').value=''; render(); };
 $('qForm').onsubmit = e=>{ e.preventDefault(); if(Object.keys(quizAns).length<CHURCH.quiz.length){ $('qMsg').textContent=t('qFirst'); return; }
  const s=CHURCH.quiz.filter((q,i)=>quizAns[i]===q[3]).length, nm=$('qName').value.trim()||t('anon'); if(LIVE){ post({action:'score',n:nm,s}); if(SRV){ SRV.scores=[...(SRV.scores||[]),{n:nm,s,t:Date.now()}]; if(SRV.recent) SRV.recent.push({n:nm,s,t:Date.now()}); } } else U.scores.push({n:nm,s,t:Date.now()}); persist(); U.stars=(U.stars||0)+s; persist(); quizAns={}; render(); $('qMsg').textContent=fill(t('qScore'),{d:s}); if(s>=4) confetti(); hop(); };
 $('vForm').onsubmit = e=>{ e.preventDefault(); const r={n:$('vChild').value.trim(),a:$('vAge').value,p:pfxGet('vPhone')}; if(LIVE) post({action:'vbs',...r}); else U.regs.push(r); persist(); certName=r.n; $('cName').value=r.n; e.target.reset(); render(); $('vMsg').textContent=fill(t('vDone'),{n:r.n}); };
@@ -1890,14 +1922,14 @@ $('cForm').onsubmit = e=>{ e.preventDefault(); certName=$('cName').value.trim()|
 $('cDl').onclick = ()=>{ try{ const img=new Image(); img.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=1600; c.height=1120; c.getContext('2d').drawImage(img,0,0,1600,1120); const a=document.createElement('a'); a.download='VBS-certificate.png'; a.href=c.toDataURL('image/png'); document.body.append(a); a.click(); a.remove(); }catch(err){} }; img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(certSVG(certName)); }catch(err){} };
 const pinMsg = (m,err) => { $('pinNote').textContent=m; $('pinNote').classList.toggle('err',!!err); };
 const pinBusy = b => { const g=$('pinGo'); g.disabled=b; g.innerHTML = b ? `<span class="spin" aria-hidden="true"></span>${esc(t('checking'))}` : esc(t('pinGo')); };
-function adminOut(){ admin=false; ADMIN=null; ADMINKEY=''; save('adminKey',''); save('adminOk',false); $('pin').value=''; admPane='menu'; editIdx=null; render(); }
+function adminOut(){ admin=false; ADMIN=null; ADMINKEY=''; save('adminKey',''); save('adminOk',false); $('pin').value=''; admPane='menu'; editIdx=null; render(); notiPush(); }
 $('admOut').onclick = ()=>{ adminOut(); toast(t('loggedOut'),'info'); };
 const pinOk = () => { pinMsg(t(LIVE?'pinLive':'pinN')); toast(t('welcomeA')); };
 $('pinForm').onsubmit = e=>{ e.preventDefault(); const pw=$('pin').value;
  if(!pw){ pinMsg(t('pwBad'),true); $('pin').focus(); return; }
  if(!LIVE){ if(pw===CHURCH.adminPin){ admin=true; save('adminOk',true); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); } return; }
  pinMsg(''); pinBusy(true);
- fetch(API+'?key='+encodeURIComponent(pw)).then(r=>r.json()).then(d=>{ pinBusy(false); if(d.admin){ ADMINKEY=pw; save('adminKey',pw); admin=true; ADMIN=d; const pub={...d}; delete pub.pending; delete pub.regs; useServer(pub); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); $('pin').select(); } }).catch(()=>{ pinBusy(false); pinMsg(t('netErr'),true); toast(t('netErr'),'err'); }); };
+ fetch(API+'?key='+encodeURIComponent(pw)).then(r=>r.json()).then(d=>{ pinBusy(false); if(d.admin){ ADMINKEY=pw; save('adminKey',pw); admin=true; ADMIN=d; setTimeout(notiPush,500); const pub={...d}; delete pub.pending; delete pub.regs; useServer(pub); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); $('pin').select(); } }).catch(()=>{ pinBusy(false); pinMsg(t('netErr'),true); toast(t('netErr'),'err'); }); };
 $('pin').value = ADMINKEY;
 const done = ok => { if(!LIVE) amsg(ok?t('saved'):t('full'),ok?'ok':'err'); };
 $('aReset').onclick = ()=>{ Object.assign(U,EMPTY()); persist(); applyChurch(); fillChurchForm(); render(); };
@@ -1912,22 +1944,58 @@ $('aCh').onsubmit = e=>{ e.preventDefault(); readSvc(); const v=id=>$(id).value.
 $('cvEdit').onclick = ()=>{ admPane='g:g_cover'; editIdx=null; sec='cover'; };
 addEventListener('hashchange',e=>{ try{ prevHash=new URL(e.oldURL).hash; }catch(x){ prevHash=''; } if(location.hash==='#tour'){ history.replaceState(null,'','#more'); introOpen(); show(); return; } if(location.hash==='#admin'&&admPane==='g:g_cover'&&admin){ drawAdmin(); drawSec(); } show();scrollTo(0,0)});
 let deferred=null;
-$('notiBtn').onclick = async ()=>{
- const msg = x => $('notiMsg').textContent = x;
+/* ---- Notifications: turn on/off, per-phone choices (v48) ---- */
+const AL_GROUPS = [['alG_mem',['sunday','events','rsvp','news','prayer','bday','media']],['alG_kids',['kids','vbs']],['alG_adm',['admin']]];
+const AL_ALL = AL_GROUPS.flatMap(g=>g[1]);
+const alPrefs = () => load('alPrefs',AL_ALL);
+const notiReady = () => !!(LIVE && FIREBASE.apiKey && VAPID_KEY);
+const notiIsOn = () => !!(load('notiTok','') && window.Notification && Notification.permission==='granted');
+const alMd = k => load('al_'+k,'');
+const subBody = tok => ({action:'subscribe',token:tok,pid:PID,prefs:alPrefs(),lang:L?'ta':'en',bday:alMd('bd'),anniv:alMd('an'),key:admin?ADMINKEY:''});
+/* Sends this phone's latest choices to the church sheet (only if notifications are on). */
+function notiPush(){ const tok=load('notiTok',''); if(!LIVE||!tok) return Promise.resolve({ok:true}); return post(subBody(tok)).then(r=>{ if(r.ok) save('notiSync',Date.now()); return r; }); }
+async function notiTurnOn(quiet){
+ const msg = x => { if(quiet) return; $('notiMsg').textContent = x; const el=$('alMsg'); if(el) el.textContent=x; };
  const ios = /iPhone|iPad/.test(navigator.userAgent), standalone = navigator.standalone===true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+ if(!notiReady()){ msg(t('alSoon')); return; }
  if(!('serviceWorker' in navigator) || !window.Notification){ msg(ios&&!standalone?t('notiIos'):t('notiErr')+' not supported'); return; }
  if(ios && !standalone){ msg(t('notiIos')); return; }
  try{
-  const perm = await Notification.requestPermission(); if(perm!=='granted'){ msg(t('notiDenied')); return; }
+  const perm = quiet ? Notification.permission : await Notification.requestPermission(); if(perm!=='granted'){ msg(t('notiDenied')); return; }
   const V='10.12.2', {initializeApp} = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`), {getMessaging,getToken} = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-messaging.js`);
   const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
   const token = await getToken(getMessaging(initializeApp(FIREBASE)),{vapidKey:VAPID_KEY,serviceWorkerRegistration:reg});
-  const r = await post({action:'subscribe',token}); if(!r.ok) throw new Error(r.error||'server');
-  save('notiOn',true); msg(t('notiDone'));
+  const r = await post(subBody(token)); if(!r.ok) throw new Error(r.error||'server');
+  save('notiTok',token); save('notiOn',true); save('notiSync',Date.now()); msg(t('notiDone')); if(!quiet) toast(t('notiDone'));
  }catch(err){ msg(t('notiErr')+' '+(err&&err.message||err)); }
-};
+ render();
+}
+async function notiTurnOff(){
+ const tok=load('notiTok',''); if(tok&&LIVE) await post({action:'unsubscribe',token:tok});
+ save('notiTok',''); save('notiOn',false); render(); toast(t('alOffD'),'info');
+}
+function drawAlerts(){
+ $('tAl').textContent=t('alerts'); $('alIntro').textContent=t('alIntro');
+ const on=notiIsOn(), P=alPrefs();
+ $('alState').innerHTML = `<div class="alOn">${notiReady() ? (on ? `<b style="flex:1">✓ ${t('notiDone')}</b><button class="btn" id="alOffB">${t('alOff')}</button>` : `<button class="btn fill" id="alOnB">${t('notiOn')}</button>`) : ''}</div><p class="note" id="alMsg" style="margin:${notiReady()?'8px':'0'} 0 0">${notiReady()?'':t('alSoon')}</p>`;
+ $('alList').innerHTML = AL_GROUPS.filter(g=>g[0]!=='alG_adm'||admin).map(([g,ks])=>`<h3 class="alGrp">${t(g)}</h3>`+ks.map(k=>`<label class="swr"><span><b>${t('al_'+k)}</b><small>${t('ald_'+k)}</small></span><input type="checkbox" data-al="${k}"${P.includes(k)?' checked':''}></label>`).join('')).join('<div style="height:14px"></div>');
+ const mdSel = k => { const v=alMd(k), [m,d]=v?v.split('-').map(Number):[0,0];
+  return `<div class="mdrow"><label>${t('alDay')}<select data-md="${k}" data-part="d"><option value="">–</option>${Array.from({length:31},(_,i)=>`<option${i+1===d?' selected':''}>${i+1}</option>`).join('')}</select></label><label>${t('alMon')}<select data-md="${k}" data-part="m"><option value="">–</option>${T.mon[L].map((x,i)=>`<option value="${i+1}"${i+1===m?' selected':''}>${esc(x)}</option>`).join('')}</select></label></div>`; };
+ $('alDates').innerHTML = `<h3 style="margin-top:0">${t('alDates')}</h3><p class="d" style="margin-top:-4px">${t('alDatesD')}</p><b>${t('alBd')}</b>${mdSel('bd')}<b>${t('alAn')}</b>${mdSel('an')}`;
+}
+let alT=null;
+const alSaved = () => { clearTimeout(alT); alT=setTimeout(()=>{ notiPush().then(r=>toast(r.ok?t('alSaved'):t('saveErr')+' '+(r.error||''),r.ok?'ok':'err')); },600); };
+document.addEventListener('change',e=>{ const el=e.target; if(!el.dataset) return;
+ if(el.dataset.al){ const P=new Set(alPrefs()); el.checked?P.add(el.dataset.al):P.delete(el.dataset.al); save('alPrefs',AL_ALL.filter(k=>P.has(k))); alSaved(); }
+ else if(el.dataset.md){ const k=el.dataset.md, d=document.querySelector(`[data-md="${k}"][data-part="d"]`).value, m=document.querySelector(`[data-md="${k}"][data-part="m"]`).value;
+  if(d&&m) save('al_'+k,pad(m)+'-'+pad(d)); else if(!d&&!m) save('al_'+k,''); else return; alSaved(); }
+});
+document.addEventListener('click',e=>{ const b=e.target.closest('#alOnB,#alOffB'); if(!b) return; b.id==='alOnB'?notiTurnOn():notiTurnOff(); });
+$('notiBtn').onclick = ()=>notiTurnOn();
+// Keep this phone's notification code fresh (phones change it now and then): once a week, quietly.
+setTimeout(()=>{ if(notiReady() && notiIsOn() && Date.now()-load('notiSync',0)>7*864e5) notiTurnOn(true); },8000);
 $('sendForm').onsubmit = async e=>{ e.preventDefault(); if(!LIVE){ $('sendMsg').textContent=t('sendOff'); return; }
- $('sendMsg').textContent=t('saving'); const r = await post({action:'notify',key:ADMINKEY,title:$('sendT').value.trim(),body:$('sendB').value.trim(),link:'./#'+$('sendL').value});
+ $('sendMsg').textContent=t('saving'); const r = await post({action:'notify',key:ADMINKEY,title:$('sendT').value.trim(),body:$('sendB').value.trim(),link:'./#'+$('sendL').value,aud:$('sendA').value});
  $('sendMsg').textContent = r.ok ? fill(t('sendDone'),{d:r.sent}) : t('saveErr')+' '+(r.error||''); amsg($('sendMsg').textContent, r.ok?'ok':'err'); if(r.ok) e.target.reset(); };
 addEventListener('appinstalled',()=>{ $('inst').classList.remove('on'); $('howInst').open=true; $('instMsg').textContent=t('installed'); });
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('inst').classList.add('on')});

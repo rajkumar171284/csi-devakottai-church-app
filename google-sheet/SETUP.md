@@ -115,18 +115,44 @@ This key **is secret**. Never send it to anyone or post it in WhatsApp. It only 
 6. Click **< >** Editor in the left bar. Make sure the latest **Code.gs** is pasted there; if I sent you a newer one, paste it again and click 💾 Save.
 7. Choose **testNotification** in the function box and click **▶ Run**. Allow access if Google asks.
    The log at the bottom should say `"ok":true`. It sends nothing until phones have signed up.
-8. Click **Deploy → Manage deployments → ✏️ Edit**, set Version to **New version**, then click **Deploy**.
-9. Delete the downloaded key file from your computer.
+8. Choose **setup** in the function box and click **▶ Run**. Allow access if Google asks (it asks once more because the automatic notifications need a timer).
+   The log should say `Done. Automatic notifications are on.`
+9. Click **Deploy → Manage deployments → ✏️ Edit**, set Version to **New version**, then click **Deploy**.
+10. Delete the downloaded key file from your computer.
+
+## Step 8b. Automatic notifications (nothing to do after setup)
+
+Running **setup** once (step 8 above) turns these on. They're free and run by themselves every 10 minutes, in Indian time:
+
+| When | What | Who gets it |
+|---|---|---|
+| About 10 minutes after an admin adds it | New event, notice, Home story, sermon, choir video, photos, Bible story, memory verse | Everyone who chose it |
+| About 10 minutes after an admin saves the quiz | "A new Bible quiz is out" (at most once every 3 days) | Kids and parents |
+| When VBS dates are set for the coming year | "VBS registration is open" | Kids and parents |
+| Saturday, 6 PM | Sunday service reminder with the Sunday times | Everyone who chose it |
+| Every day, 5 PM | Reminder for tomorrow's events | Only people who tapped **I'm coming** |
+| Every day, 7 AM | Birthday and anniversary wishes | The person (if they added their day in **More → Notifications**), and a "today in our church" note from the Birthdays list |
+| Monday, 8 AM | Quiz winner of the week | Kids and parents |
+| When it happens | "Your prayer request is on the prayer list" and "Someone prayed for your request" | Only the person who sent the request |
+| About 10 minutes after a member sends one | "New prayer request to approve" | Admin phones only |
+| Every day, 8 PM, only if something is new | Summary: new VBS registrations, new "I'm coming", prayer requests waiting | Admin phones only |
+
+Members choose which ones they want in **More → Notifications**. An admin phone is one where an admin has logged in to Admin;
+log in once on your phone **after** turning on notifications, so it gets the admin alerts.
+
+To see every automatic message on admin phones right now, choose **testAutoAlerts** in the function box and click **▶ Run**.
 
 ## How members turn it on
 
-- **Android:** open the app and tap **Turn on notifications** on the home page, then **Allow**.
+- **Android:** open the app and tap **Turn on notifications** on the home page (or in **More → Notifications**), then **Allow**.
 - **iPhone:** this only works on iPhones with **iOS 16.4 or newer**, and only when the app is added to the Home Screen first
   (Safari → Share → Add to Home Screen). Open the app from the Home Screen icon, then tap **Turn on notifications**.
 
 ## How admins send
 
-More → Admin → **Send a notification to all members**. Type a short title and message, choose which page opens when it's tapped, then tap **Send to all phones**.
+More → Admin → **Send a notification to all members**. Type a short title and message, choose which page opens when it's tapped,
+choose who gets it (**Everyone**, **Kids and parents**, or **Admins only**), then tap **Send to all phones**.
+Messages sent to **Everyone** reach every phone with notifications on, whatever they chose, so keep them for important news.
 
 ---
 
