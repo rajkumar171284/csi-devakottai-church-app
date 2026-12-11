@@ -397,6 +397,21 @@ body.scrolled .chatFab b{display:none}body.scrolled .chatFab{padding:0 16px}
 .stepbar i b{display:block;height:100%;background:var(--gold)}
 .stepnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .step[hidden]{display:none!important}
+.crumb{background:var(--bg);color:var(--ink);margin:12px calc(-1*max(4vw,16px)) 0;padding:6px max(4vw,16px);border-bottom:1px solid var(--line);box-shadow:0 2px 6px #0000000d}
+.crumb[hidden]{display:none}
+.crumb>div{max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px}
+.crBack{all:unset;cursor:pointer;flex:none;display:flex;align-items:center;gap:6px;background:var(--red);color:#fff;border-radius:99px;padding:6px 16px 6px 12px;min-height:34px;font:700 16px/1 'Baloo Thambi 2','Mukta Malar',sans-serif}
+.crBack b{font-size:22px;line-height:1}
+.crumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:15px;line-height:1.3;color:var(--mute)}
+.crumb li{display:flex;align-items:center;gap:6px}
+.crumb li+li::before{content:'›';color:var(--mute);font-weight:700}
+.crumb li a,.crumb li button{all:unset;cursor:pointer;color:var(--red2);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.crumb li[aria-current] {color:var(--ink);font-weight:700}
+.top.hasCr{padding-bottom:0!important}
+.big .crumb ol{font-size:19px}.big .crBack{font-size:20px;min-height:42px;padding:8px 18px 8px 14px}.big .crBack b{font-size:26px}
+@media(max-width:700px){.crumb{margin-top:10px}.crBack span{display:none}.crBack{padding:0;width:44px;height:44px;min-height:0;justify-content:center}}
+.rdTop #rdT{opacity:1}.rdCr{display:block;font:400 13px/1.2 'Mukta Malar',sans-serif;opacity:.75}
+.rdBk{all:unset;cursor:pointer;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffffff22;font-size:24px}
 @media(max-width:700px){
  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--red);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9;gap:0}
  .tabs a{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;border-radius:10px;flex:1;text-align:center;min-height:52px;justify-content:center}
@@ -422,6 +437,7 @@ body.scrolled .chatFab b{display:none}body.scrolled .chatFab{padding:0 16px}
   </div>
  </div>
  <nav class="tabs" id="tabs"></nav>
+ <nav class="crumb" id="crumb" hidden aria-label="Breadcrumb"><div><button type="button" class="crBack" id="crBack"><b aria-hidden="true">←</b><span id="crBackT"></span></button><ol id="crList"></ol></div></nav>
 </header>
 <main>
  <div class="fest" id="fest" hidden></div>
@@ -600,7 +616,7 @@ body.scrolled .chatFab b{display:none}body.scrolled .chatFab{padding:0 16px}
 <div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-label="Welcome"><button class="inSkip" id="inSkip"></button><div class="inTrack" id="inTrack"></div><div class="inDots" id="inDots"></div><div class="inNav"><button class="btn" id="inBack"></button><button class="btn fill" id="inNext"></button></div></div>
 <button class="chatFab" id="chatFab" aria-label="Ask the helper"><span>💬</span><b id="chatFabL"></b></button>
 <div class="chatPop" id="chatPop" hidden role="dialog" aria-modal="false" aria-label="Church helper"><div class="chatPopTop"><span class="cpAv">⛪</span><div><b id="chatPopT"></b><small id="chatPopS"></small></div><button class="lbBtn" id="chatPopX" aria-label="Close">✕</button></div><div id="chatPopBody"></div></div>
-<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="rdTop"><b id="rdT"></b><span id="rdN"></span><button class="lbBtn" id="rdX" aria-label="Close">✕</button></div><div class="rdPic" id="rdPic"></div><p class="rdTx" id="rdTx" aria-live="polite"></p><div class="rdDots" id="rdDots" aria-hidden="true"></div><div class="rdNav"><button id="rdPrev" aria-label="Previous page">◀</button><button id="rdRead" class="big" aria-label="Read aloud">🔊</button><button id="rdAuto"></button><button id="rdVoice" aria-label="Change voice">🗣</button><button id="rdNext" class="big" aria-label="Next page">▶</button><button id="rdAgain" hidden></button><button id="rdMore" hidden></button></div></div>
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="rdTop"><button class="rdBk" id="rdBk" aria-label="Back">←</button><b><small class="rdCr" id="rdCr"></small><span id="rdT"></span></b><span id="rdN"></span><button class="lbBtn" id="rdX" aria-label="Close">✕</button></div><div class="rdPic" id="rdPic"></div><p class="rdTx" id="rdTx" aria-live="polite"></p><div class="rdDots" id="rdDots" aria-hidden="true"></div><div class="rdNav"><button id="rdPrev" aria-label="Previous page">◀</button><button id="rdRead" class="big" aria-label="Read aloud">🔊</button><button id="rdAuto"></button><button id="rdVoice" aria-label="Change voice">🗣</button><button id="rdNext" class="big" aria-label="Next page">▶</button><button id="rdAgain" hidden></button><button id="rdMore" hidden></button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="lbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view"><div id="lbTrack"></div><div class="lbBar"><button class="lbBtn" id="lbX" aria-label="Close">✕</button></div><div class="lbNav"><button class="lbBtn" id="lbP" aria-label="Previous">‹</button><button class="lbBtn" id="lbN" aria-label="Next">›</button></div></div>
 <script>
@@ -915,7 +931,7 @@ const T = {
  rec:['My song – practice recorder','என் பாடல் – பயிற்சிப் பதிவு'],recD:['Record yourself singing, listen back and practise. Recordings stay on this phone only.','நீங்கள் பாடுவதைப் பதிவு செய்து கேட்டுப் பயிற்சி செய்யுங்கள். பதிவுகள் இந்த போனில் மட்டும்.'],recStart:['Start recording','பதிவைத் தொடங்கு'],recStop:['Stop','நிறுத்து'],recNo:['Recording is not available here. Open the app in Chrome or Safari and allow the microphone.','இங்கு பதிவு செய்ய முடியாது. Chrome அல்லது Safari-ல் திறந்து மைக்கை அனுமதிக்கவும்.'],recDel:['Delete','நீக்கு'],recSave:['Save to phone','போனில் சேமி'],
  mic:['Speak instead of typing','தட்டச்சுக்குப் பதில் பேசுங்கள்'],micOn:['Listening… tap to stop','கேட்கிறது… நிறுத்த தொடவும்'],micErr:['Could not hear. Check microphone permission.','கேட்க முடியவில்லை. மைக் அனுமதியைச் சரிபார்க்கவும்.'],
  fm_auto:['Automatic by date','தேதிப்படி தானாக'],fm_none:['No theme','தீம் இல்லை'],fm_christmas:['Christmas','கிறிஸ்துமஸ்'],fm_easter:['Easter','ஈஸ்டர்'],fm_harvest:['Pongal / harvest','பொங்கல் / அறுவடை'],
- admMenu:['Admin menu','நிர்வாக மெனு'],back:['Back','பின்'],next:['Next','அடுத்து'],stepOf:['Step %d of %n','படி %d / %n'],
+ admMenu:['Admin menu','நிர்வாக மெனு'],crumbL:['You are here','நீங்கள் இருக்கும் இடம்'],back:['Back','பின்'],next:['Next','அடுத்து'],stepOf:['Step %d of %n','படி %d / %n'],
  a_church:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],a_send:['Send a notification','அறிவிப்பு அனுப்பு'],a_pend:['Approve prayer requests','ஜெப விண்ணப்பங்களை அனுமதி'],a_regs:['VBS registrations','VBS பதிவுகள்'],
  bulkB:['📷 Add many photos at once','📷 பல படங்களை ஒரே நேரத்தில் சேர்'],bulkF:['Choose photos (you can pick many)','படங்களைத் தேர்வு செய்யவும் (பல படங்கள்)'],bulkN:['%d photos chosen','%d படங்கள் தேர்வு'],newAlb:['＋ New album','＋ புதிய ஆல்பம்'],newAlbN:['New album name, e.g. Christmas 2026','புதிய ஆல்பம் பெயர், எ.கா. கிறிஸ்துமஸ் 2026'],upN:['Uploading %d of %n…','%n-இல் %d பதிவேற்றம்…'],bulkOk:['%d photos added to the gallery','%d படங்கள் சேர்க்கப்பட்டன'],bulkNone:['Choose at least one photo first.','முதலில் ஒரு படத்தையாவது தேர்வு செய்யவும்.'],pickPh:['📷 Choose photo (gallery or camera)','📷 படம் தேர்வு (கேலரி / கேமரா)'],rmPh:['Remove this photo','இந்தப் படத்தை நீக்கு'],welcome:['Welcome','வருக'],g_cover:['Home photo','முகப்புப் படம்'],cvPh:['✎ Change photo','✎ படத்தை மாற்று'],ourhist:['Our church history','நம் ஆலய வரலாறு'],tour:['How to use this app','செயலியைப் பயன்படுத்துவது எப்படி'],d_tour:['A quick 4-step welcome','4 படி எளிய அறிமுகம்'],d_ourhist:['How our church came to be','நம் ஆலயம் உருவான வரலாறு'],ohSrc:['Source','ஆதாரம்'],ohOk:['From a published source','வெளியிடப்பட்ட ஆதாரம்'],ohChk:['To be confirmed by elders','மூப்பர்கள் உறுதிசெய்ய வேண்டும்'],ohAsk:['Do you know our church history? Old photos, the foundation stone, names of past presbyters? Please share them with the presbyter or church office so they can be added here.','நம் ஆலய வரலாறு உங்களுக்குத் தெரியுமா? பழைய படங்கள், அடிக்கல், முன்னாள் போதகர்களின் பெயர்கள்? இங்கே சேர்க்க போதகரிடமோ சபை அலுவலகத்திடமோ பகிருங்கள்.'],g_ourh:['Our church history','நம் ஆலய வரலாறு'],g_high:['Highlights and winners','சிறப்புச் செய்திகள், வெற்றியாளர்கள்'],quizWin:['Quiz winner of the week','இந்த வார வினாடி வினா வெற்றியாளர்'],quizLead:['Quiz leader this week','இந்த வார வினாடி வினா முன்னணி'],quizWinTx:['%n scored %d of 5. Well done!','%n 5-க்கு %d பெற்றார். பாராட்டுகள்!'],lbWeek:['Leaderboard (this week)','மதிப்பெண் பட்டியல் (இந்த வாரம்)'],hk_trophy:['🏆 Winner','🏆 வெற்றி'],hk_crown:['👑 Champion','👑 சாம்பியன்'],hk_star:['⭐ Star','⭐ நட்சத்திரம்'],hk_medal:['🏅 Award','🏅 விருது'],hk_party:['🎉 Celebration','🎉 கொண்டாட்டம்'],onOff_on:['On','ஆம்'],onOff_off:['Off','இல்லை'],highlight:['Highlight','சிறப்பு'],g_news:['Notices and bulletin','அறிவிப்புகள், வார அறிக்கை'],g_events:['Events','நிகழ்வுகள்'],g_media:['Stories and photos','கதைகள், படங்கள்'],g_people:['Birthdays and prayers','பிறந்தநாள், ஜெபங்கள்'],g_kidsA:['Kids and VBS','சிறுவர், VBS'],g_choir:['Choir and sermons','பாடகர் குழு, பிரசங்கங்கள்'],g_womenA:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_dramaA:['Drama corner','நாடகப் பகுதி'],g_more:['Verses, festival theme and footer','வசனங்கள், பண்டிகை தீம், அடிக்குறிப்பு'],
  pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
@@ -936,7 +952,7 @@ const ICON = {tour:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 45;
+const APPVER = 46;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist'];
 const PARENT = {ourhist:'more',privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1065,7 +1081,7 @@ function drawTales(){
 function rdStop(){ clearTimeout(rdTimer); if(window.speechSynthesis) speechSynthesis.cancel(); $('rdRead').classList.remove('on'); }
 function rdShow(){
  const tl=RD.tale, n=tl.pages.length, end=RD.i>=n; rdStop();
- $('rdT').textContent = pick(tl); $('rdN').textContent = end ? '' : `${RD.i+1} / ${n}`;
+ $('rdT').textContent = pick(tl); $('rdCr').textContent = t('kids')+' › '+t('tales'); $('rdBk').setAttribute('aria-label',t('back')+': '+t('tales')); $('rdN').textContent = end ? '' : `${RD.i+1} / ${n}`;
  $('rdDots').innerHTML = Array.from({length:n+1},(_,k)=>`<i class="${k===RD.i?'on':''}"></i>`).join('');
  $('rdPrev').disabled = RD.i===0;
  const pic=$('rdPic'); pic.classList.remove('turn'); void pic.offsetWidth; pic.classList.add('turn');
@@ -1110,8 +1126,10 @@ function rdRead(){
  $('rdRead').classList.add('on'); S.speak(u);
 }
 function rdGo(d){ if(!RD) return; RD.i=Math.max(0,Math.min(RD.tale.pages.length,RD.i+d)); rdShow(); }
-function rdOpen(i){ const tl=taleList()[i]; if(!tl) return; RD={tale:tl,i:0}; $('reader').hidden=false; document.body.style.overflow='hidden'; rdShow(); $('rdX').focus(); }
-function rdClose(){ rdStop(); rdAuto=false; $('rdAuto').classList.remove('on'); RD=null; $('reader').hidden=true; document.body.style.overflow=''; }
+function rdOpen(i){ const tl=taleList()[i]; if(!tl) return; RD={tale:tl,i:0}; if(!rdPushed){ history.pushState({rd:1},'',location.href); rdPushed=true; } $('reader').hidden=false; document.body.style.overflow='hidden'; rdShow(); $('rdX').focus(); }
+let rdPushed=false;
+function rdClose(){ if(rdPushed){ rdPushed=false; history.back(); return; } rdShut(); }
+function rdShut(){ rdStop(); rdAuto=false; $('rdAuto').classList.remove('on'); RD=null; $('reader').hidden=true; document.body.style.overflow=''; }
 
 // ---- Bible lands and church history (older kids and youth) ----
 const HK2 = (()=>{
@@ -1454,7 +1472,7 @@ function drawAdmin(){
  const tile=(id,ic,l,n)=>`<button data-apane="${id}">${icon(ic)}${esc(l)}${n?`<b class="n">${n}</b>`:''}</button>`;
  $('admTiles').innerHTML = tile('church','contact',t('a_church')) + tile('send','bulletin',t('a_send')) + tile('pend','prayer',t('a_pend'),pendN) + AGROUPS.map(g=>tile('g:'+g[0],g[2],t(g[0]))).join('') + tile('regs','vbs',t('a_regs'),regN);
  const grp = admPane.startsWith('g:') ? AGROUPS.find(g=>g[0]===admPane.slice(2)) : null;
- $('admMenu').hidden = admPane!=='menu'; $('admBack').hidden = admPane==='menu'; $('admBack').textContent='‹ '+t('admMenu');
+ $('admMenu').hidden = admPane!=='menu'; $('admBack').hidden = true; if(crPage) drawCrumb(); $('admBack').textContent='‹ '+t('admMenu');
  document.querySelectorAll('#adminBody [data-pane]').forEach(el=>el.hidden = !(el.dataset.pane===admPane || (grp && el.dataset.pane==='content')));
  if(grp){ $('tMan').textContent=t(grp[0]); $('manN').hidden=true; if(!grp[1].includes(sec)) sec=grp[1][0]; }
 }
@@ -1709,9 +1727,28 @@ let LB = null;
 function drawLB(){ const list=LISTS[LB.name]||[]; $('lbTrack').innerHTML = list.map(s=>`<div class="slide">${s.media}<h3>${esc(s.title)}</h3>${s.text?`<p>${esc(s.text)}</p>`:''}${s.rx?`<div class="rx">${rxHTML(s.rx)}</div>`:''}</div>`).join(''); const many=list.length>1; $('lbP').hidden=!many; $('lbN').hidden=!many; }
 function openLB(name,i){ LB={name}; drawLB(); $('lbox').hidden=false; document.body.style.overflow='hidden'; const tr=$('lbTrack'); requestAnimationFrame(()=>{ tr.scrollLeft = i*tr.clientWidth; }); $('lbX').focus(); }
 function closeLB(){ $('lbox').hidden=true; LB=null; document.body.style.overflow=''; }
+/* Breadcrumb bar on deeper pages: "← Kids › Story time". Parent = the tab the person came from (or the usual parent when opened from a link). */
+let lastTab=null, crFrom=null, crPage=null, prevHash='';
+const admPaneName = () => admPane.startsWith('g:') ? t(admPane.slice(2)) : ({church:t('a_church'),send:t('a_send'),pend:t('a_pend'),regs:t('a_regs')})[admPane]||'';
+function drawCrumb(){
+ const p=crPage, deep = p && !TABS.includes(p), sub = deep && p==='admin' && admin && admPane!=='menu';
+ $('crumb').hidden = !deep; document.querySelector('.top').classList.toggle('hasCr',!!deep); if(!deep) return;
+ $('crumb').setAttribute('aria-label',t('crumbL'));
+ const up = sub ? t('admin') : t(crFrom);
+ $('crBackT').textContent = up; $('crBack').setAttribute('aria-label',t('back')+': '+up);
+ $('crList').innerHTML = `<li><a href="#${crFrom}">${esc(t(crFrom))}</a></li>` + (sub ? `<li><button type="button" id="crAdm">${esc(t('admin'))}</button></li><li aria-current="page">${esc(admPaneName())}</li>` : `<li aria-current="page">${esc(t(p))}</li>`);
+ if(sub) $('crAdm').onclick = crUp;
+}
+function crUp(){
+ if(crPage==='admin' && admin && admPane!=='menu'){ admPane='menu'; editIdx=null; drawAdmin(); drawCrumb(); scrollTo(0,0); return; }
+ if(prevHash==='#'+crFrom) history.back(); else location.replace('#'+crFrom);
+}
 function show(){
- const p = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home', tab = PARENT[p]||p;
+ const p = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+ if(TABS.includes(p)) lastTab=p; else if(crPage!==p) crFrom = lastTab||PARENT[p]||'more';
+ crPage=p; const tab = TABS.includes(p) ? p : crFrom;
  PAGES.forEach(x=>$(x).hidden = x!==p);
+ drawCrumb();
  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.hash==='#'+tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
  $('chatFab').hidden = p==='admin' || !$('chatPop').hidden;
 }
@@ -1723,7 +1760,8 @@ function chatPop(open){
 const setL = x => { L=x; save('lang',x?'ta':'en'); render(); };
 $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
 $('lbX').onclick = closeLB;
-$('rdX').onclick = rdClose; $('rdPrev').onclick = ()=>rdGo(-1); $('rdNext').onclick = ()=>rdGo(1); $('rdRead').onclick = ()=>rdRead();
+$('rdX').onclick = rdClose; $('rdBk').onclick = rdClose; $('crBack').onclick = crUp;
+addEventListener('popstate',()=>{ if(!$('reader').hidden){ rdPushed=false; rdShut(); } }); $('rdPrev').onclick = ()=>rdGo(-1); $('rdNext').onclick = ()=>rdGo(1); $('rdRead').onclick = ()=>rdRead();
 $('rdAuto').onclick = ()=>{ rdAuto=!rdAuto; $('rdAuto').classList.toggle('on',rdAuto); if(rdAuto) rdRead(); else rdStop(); };
 $('rdVoice').onclick = rdVoice;
 $('inSkip').onclick=introClose; $('inBack').onclick=()=>inGo(inI-1);
@@ -1842,7 +1880,7 @@ $('aCh').onsubmit = e=>{ e.preventDefault(); readSvc(); const v=id=>$(id).value.
  const ok=persist(); applyChurch(); fillChurchForm(); render(); done(ok);
  if(LIVE){ amsg(t('saving'),'info'); Promise.all([post({action:'save',key:ADMINKEY,path:'church',value:U.church}),post({action:'save',key:ADMINKEY,path:'services',value:U.services})]).then(rs=>rs.every(r=>r.ok)?amsg(t('savedAll')):amsg(t('saveErr'),'err')); } };
 $('cvEdit').onclick = ()=>{ admPane='g:g_cover'; editIdx=null; sec='cover'; };
-addEventListener('hashchange',()=>{ if(location.hash==='#tour'){ history.replaceState(null,'','#more'); introOpen(); show(); return; } if(location.hash==='#admin'&&admPane==='g:g_cover'&&admin){ drawAdmin(); drawSec(); } show();scrollTo(0,0)});
+addEventListener('hashchange',e=>{ try{ prevHash=new URL(e.oldURL).hash; }catch(x){ prevHash=''; } if(location.hash==='#tour'){ history.replaceState(null,'','#more'); introOpen(); show(); return; } if(location.hash==='#admin'&&admPane==='g:g_cover'&&admin){ drawAdmin(); drawSec(); } show();scrollTo(0,0)});
 let deferred=null;
 $('notiBtn').onclick = async ()=>{
  const msg = x => $('notiMsg').textContent = x;
