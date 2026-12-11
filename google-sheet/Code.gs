@@ -15,11 +15,15 @@ const CHAT_DAILY_LIMIT = 400;   // most chat questions per day for the whole chu
 const SHEETS = {
   data: ['key', 'value', 'updated'],                 // app content (shown to everyone)
   counts: ['key', 'count'],                          // "I'm coming" and "Praying" taps
-  pending_prayers: ['id', 'time', 'name', 'request'],// waits for admin approval
+  pending_prayers: ['id', 'time', 'name', 'request', 'phone id'],// waits for admin approval
   vbs_registrations: ['time', 'child', 'age', 'parent phone'], // PRIVATE: never sent to members
   quiz_scores: ['time', 'name', 'score'],
-  phones: ['token', 'added']                         // phones that turned on notifications (private)
+  phones: ['token', 'added', 'alerts', 'admin', 'phone id', 'language', 'birthday', 'anniversary'], // phones that turned on notifications (private)
+  rsvps: ['event', 'phone id', 'time'],              // who tapped "I'm coming" (private, for the day-before reminder)
+  prayer_owners: ['prayer id', 'phone id']           // who sent each approved prayer (private, for "someone prayed")
 };
+const TZ = 'Asia/Kolkata';
+const ALERTS = ['sunday', 'events', 'rsvp', 'news', 'prayer', 'bday', 'media', 'kids', 'vbs', 'admin'];
 const PHOTO_FOLDER = 'CSI Church App Photos';
 
 function sheet_(name) {
@@ -77,17 +81,32 @@ function doPost(e) {
     const clip = (s, n) => String(s == null ? '' : s).slice(0, n || 500);
     switch (b.action) {
       // ----- anyone -----
-      case 'pray': sheet_('pending_prayers').appendRow(['u' + Date.now(), new Date(), clip(b.name, 60), clip(b.text, 600)]); return out_({ ok: true });
+      case 'pray':
+        sheet_('pending_prayers').appendRow(['u' + Date.now(), new Date(), clip(b.name, 60), clip(b.text, 600), clip(b.pid, 40)]);
+        queue_('pendpr', 1); return out_({ ok: true });
+      case 'unsubscribe': {
+        const tok = clip(b.token, 400), sh = sheet_('phones'), vals = sh.getDataRange().getValues();
+        for (let i = vals.length - 1; i >= 1; i--) if (tok && vals[i][0] === tok) sh.deleteRow(i + 1);
+        return out_({ ok: true });
+      }
       case 'vbs': sheet_('vbs_registrations').appendRow([new Date(), clip(b.n, 80), clip(b.a, 3), clip(b.p, 20)]); return out_({ ok: true });
       case 'score': sheet_('quiz_scores').appendRow([new Date(), clip(b.n, 40), Math.max(0, Math.min(5, Number(b.s) || 0))]); return out_({ ok: true });
       case 'subscribe': {
         const tok = clip(b.token, 400); if (!tok) return out_({ ok: false, error: 'no token' });
-        const sh = sheet_('phones'), have = sh.getDataRange().getValues().some(r => r[0] === tok);
-        if (!have) sh.appendRow([tok, new Date()]);
+        const pid = clip(b.pid, 40), md = x => /^\d\d-\d\d$/.test(String(x || '')) ? "'" + x : '';
+        const prefs = (Array.isArray(b.prefs) ? b.prefs : ALERTS).filter(x => ALERTS.indexOf(x) >= 0).join(',') || 'none';
+        const row = [tok, new Date(), prefs, isAdmin_(b.key) ? 'yes' : '', pid, b.lang === 'ta' ? 'ta' : 'en', md(b.bday), md(b.anniv)];
+        const sh = sheet_('phones'), vals = sh.getDataRange().getValues(); let done = false;
+        for (let i = vals.length - 1; i >= 1; i--) {
+          if (vals[i][0] === tok && !done) { sh.getRange(i + 1, 1, 1, row.length).setValues([row]); done = true; }
+          else if (vals[i][0] === tok || (pid && vals[i][4] === pid)) sh.deleteRow(i + 1); // old code of the same phone
+        }
+        if (!done) sh.appendRow(row);
         return out_({ ok: true });
       }
       case 'count': {
         const sh = sheet_('counts'), vals = sh.getDataRange().getValues(), key = clip(b.id, 60), dlt = b.delta > 0 ? 1 : -1;
+        try { countHook_(key, dlt, clip(b.pid, 40)); } catch (err) { console.log('count hook: ' + err); }
         for (let i = 1; i < vals.length; i++) if (vals[i][0] === key) { sh.getRange(i + 1, 2).setValue(Math.max(0, (Number(vals[i][1]) || 0) + dlt)); return out_({ ok: true }); }
         sh.appendRow([key, Math.max(0, dlt)]); return out_({ ok: true });
       }
@@ -97,7 +116,10 @@ function doPost(e) {
     switch (b.action) {
       case 'save': {
         const k = b.path === 'church' || b.path === 'services' ? b.path : 'over.' + clip(b.path, 80);
-        setData_(k, b.value); return out_({ ok: true });
+        const before = getData_()[k];
+        setData_(k, b.value);
+        try { autoNews_(clip(b.path, 80), before, b.value, b.news); } catch (err) { console.log('auto news: ' + err); }
+        return out_({ ok: true });
       }
       case 'upload': {
         const it = DriveApp.getFoldersByName(PHOTO_FOLDER), folder = it.hasNext() ? it.next() : DriveApp.createFolder(PHOTO_FOLDER);
@@ -106,7 +128,7 @@ function doPost(e) {
         file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
         return out_({ ok: true, url: 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w1200' });
       }
-      case 'notify': return out_(notify_(clip(b.title, 60), clip(b.body, 200), clip(b.link, 100) || './'));
+      case 'notify': return out_(notify_(clip(b.title, 60), clip(b.body, 200), clip(b.link, 100) || './', clip(b.aud, 10)));
       case 'approve': case 'reject': {
         const sh = sheet_('pending_prayers'), vals = sh.getDataRange().getValues();
         for (let i = 1; i < vals.length; i++) if (String(vals[i][0]) === String(b.id)) {
@@ -114,6 +136,11 @@ function doPost(e) {
             const d = getData_(), list = d['over.prayers'] || b.current || [];
             list.unshift({ id: String(vals[i][0]), name: String(vals[i][2]), en: String(vals[i][3]), ta: String(vals[i][3]), n: 0 });
             setData_('over.prayers', list);
+            const pid = String(vals[i][4] || '');
+            if (pid) {
+              sheet_('prayer_owners').appendRow([String(vals[i][0]), pid]);
+              try { push_(r => r[4] === pid && wants_(r, 'prayer'), { en: ['🙏 Your prayer request is on the prayer list', 'The church is praying with you.'], ta: ['🙏 உங்கள் ஜெப விண்ணப்பம் ஜெபப் பட்டியலில் சேர்க்கப்பட்டது', 'சபை உங்களோடு சேர்ந்து ஜெபிக்கிறது.'] }, './#prayer', 'pr-ok'); } catch (err) { console.log(err); }
+            }
           }
           sh.deleteRow(i + 1); break;
         }
@@ -126,26 +153,41 @@ function doPost(e) {
   } finally { lock.releaseLock(); }
 }
 
-/* Sends one notification to every phone that turned notifications on. Free (Firebase Cloud Messaging). */
-function notify_(title, body, link) {
+/* Admin "Send a notification" button. aud: 'all' (everyone), 'kids' (kids and parents), 'admin' (admin phones only). */
+function notify_(title, body, link, aud) {
+  const pick = aud === 'admin' ? (r => r[3] === 'yes') : aud === 'kids' ? (r => wants_(r, 'kids')) : (r => true);
+  return push_(pick, { en: [title, body] }, link, 'admin-' + Date.now());
+}
+
+/* Does this phone want this kind of alert? Old phones (no choices saved) get everything except admin alerts. */
+function wants_(r, pref) {
+  if (pref === 'admin' && r[3] !== 'yes') return false;
+  const p = String(r[2] || '');
+  return !p || p.split(',').indexOf(pref) >= 0;
+}
+
+/* Sends a notification to the phones that pick(row) chooses. msg = { en: [title, body], ta: [title, body] }.
+   Free (Firebase Cloud Messaging). Phones that uninstalled the app are removed. */
+function push_(pick, msg, link, tag) {
   const keyText = PropertiesService.getScriptProperties().getProperty('FIREBASE_KEY');
   if (!keyText) return { ok: false, error: 'FIREBASE_KEY is missing in Script Properties' };
   const sa = JSON.parse(keyText);
   const sh = sheet_('phones'), rows = sh.getDataRange().getValues(); rows.shift();
-  const tokens = rows.map(r => r[0]).filter(String);
-  if (!tokens.length) return { ok: true, sent: 0 };
+  const targets = rows.filter(r => r[0] && pick(r));
+  if (!targets.length) return { ok: true, sent: 0 };
   const url = 'https://fcm.googleapis.com/v1/projects/' + sa.project_id + '/messages:send';
   const auth = 'Bearer ' + fcmToken_(sa);
   let sent = 0; const dead = [];
-  for (let i = 0; i < tokens.length; i += 50) {
-    const batch = tokens.slice(i, i + 50);
-    const res = UrlFetchApp.fetchAll(batch.map(tok => ({
-      url, method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { Authorization: auth },
-      payload: JSON.stringify({ message: { token: tok,
-        data: { title, body, link },
-        webpush: { headers: { Urgency: 'high', TTL: '86400' }, notification: { title, body, icon: 'icon-192.png' }, fcm_options: {} } } })
-    })));
-    res.forEach((r, j) => { const c = r.getResponseCode(); if (c === 200) sent++; else if (c === 404 || c === 400) dead.push(batch[j]); });
+  for (let i = 0; i < targets.length; i += 50) {
+    const batch = targets.slice(i, i + 50);
+    const res = UrlFetchApp.fetchAll(batch.map(r => {
+      const m = (r[5] === 'ta' && msg.ta) ? msg.ta : msg.en, title = String(m[0]).slice(0, 120), body = String(m[1] || '').slice(0, 300);
+      return { url, method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { Authorization: auth },
+        payload: JSON.stringify({ message: { token: r[0],
+          data: { title, body, link: link || './', tag: tag || '' },
+          webpush: { headers: { Urgency: 'high', TTL: '86400' }, notification: { title, body, icon: 'icon-192.png', tag: tag || undefined }, fcm_options: {} } } }) };
+    }));
+    res.forEach((x, j) => { const c = x.getResponseCode(); if (c === 200) sent++; else if (c === 404 || c === 400) dead.push(batch[j][0]); });
   }
   // remove phones that uninstalled the app or turned notifications off
   if (dead.length) { const all = sh.getDataRange().getValues(); for (let k = all.length - 1; k >= 1; k--) if (dead.indexOf(all[k][0]) >= 0) sh.deleteRow(k + 1); }
@@ -165,10 +207,170 @@ function fcmToken_(sa) {
 }
 
 /* Admin test: run this from the editor to send yourself a test notification. */
-function testNotification() { Logger.log(JSON.stringify(notify_('Test', 'Notifications are working.', './'))); }
+function testNotification() { Logger.log(JSON.stringify(notify_('Test', 'Notifications are working.', './', 'all'))); }
 
-/* Optional: run once from the editor to create all the tabs and allow Drive access. */
-function setup() { Object.keys(SHEETS).forEach(sheet_); DriveApp.getRootFolder(); UrlFetchApp.getRequest('https://fcm.googleapis.com'); }
+/* Run this ONCE from the editor (choose "setup" at the top, press Run, then Allow).
+   It creates the tabs, allows Drive and sending, and switches on the automatic notifications (runs every 10 minutes, free). */
+function setup() {
+  Object.keys(SHEETS).forEach(n => { const sh = sheet_(n); sh.getRange(1, 1, 1, SHEETS[n].length).setValues([SHEETS[n]]); });
+  DriveApp.getRootFolder(); UrlFetchApp.getRequest('https://fcm.googleapis.com');
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'autoAlerts').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('autoAlerts').timeBased().everyMinutes(10).create();
+  Logger.log('Done. Automatic notifications are on.');
+}
+
+/* ---------- Automatic notifications (free; switched on by running setup once) ---------- */
+const ymd_ = d => Utilities.formatDate(d, TZ, 'yyyy-MM-dd');
+const t12_ = hm => { const p = String(hm || '').split(':').map(Number); if (p.length < 2 || isNaN(p[0])) return ''; return ((p[0] + 11) % 12 + 1) + ':' + ('0' + p[1]).slice(-2) + (p[0] < 12 ? ' AM' : ' PM'); };
+const real_ = a => (Array.isArray(a) ? a : []).filter(x => x && !x.sample);
+const trim_ = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+const plural_ = (n, en, ta) => n > 1 ? { en: n + ' ' + en[1], ta: n + ' ' + ta[1] } : { en: en[0], ta: ta[0] };
+
+/* What a new item in each admin section sends. it = the newest item, n = how many were added. */
+const AUTO = {
+  'events': { pref: 'events', link: '#events', msg: (it, n) => {
+    const when = it.date ? Utilities.formatDate(new Date(it.date + 'T12:00:00+05:30'), TZ, 'EEE d MMM') + (it.time ? ', ' + t12_(it.time) : '') : '';
+    return { en: [(n > 1 ? '📅 ' + n + ' new events. Latest: ' : '📅 New event: ') + it.en, [when, trim_(it.den, 80)].filter(String).join(' · ')],
+             ta: [(n > 1 ? '📅 ' + n + ' புதிய நிகழ்வுகள். சமீபத்தியது: ' : '📅 புதிய நிகழ்வு: ') + (it.ta || it.en), [when, trim_(it.dta || it.den, 80)].filter(String).join(' · ')] }; } },
+  'bulletin.notices': { pref: 'news', link: '#bulletin', msg: (it, n) => ({ en: [n > 1 ? '📢 ' + n + ' new notices' : '📢 New notice', trim_(it[0], 140)], ta: [n > 1 ? '📢 ' + n + ' புதிய அறிவிப்புகள்' : '📢 புதிய அறிவிப்பு', trim_(it[1] || it[0], 140)] }) },
+  'stories': { pref: 'news', link: './', msg: (it, n) => ({ en: ['✨ New on Home: ' + it.en, trim_(it.ten, 120)], ta: ['✨ முகப்பில் புதியது: ' + (it.ta || it.en), trim_(it.tta || it.ten, 120)] }) },
+  'sermons': { pref: 'media', link: '#sermons', msg: (it, n) => ({ en: ['🎧 New sermon: ' + it.en, it.by ? 'By ' + it.by : 'Tap to listen'], ta: ['🎧 புதிய பிரசங்கம்: ' + (it.ta || it.en), it.by || 'கேட்கத் தொடவும்'] }) },
+  'choir.videos': { pref: 'media', link: '#choir', msg: (it, n) => ({ en: ['🎵 New choir video: ' + it.en, 'Tap to watch'], ta: ['🎵 புதிய பாடகர் வீடியோ: ' + (it.ta || it.en), 'பார்க்கத் தொடவும்'] }) },
+  'photos': { pref: 'media', link: '#gallery', gap: 3 * 3600e3, msg: (it, n) => ({ en: ['📷 New photos in the gallery', (n > 1 ? n + ' new photos' : '1 new photo') + (it.en ? ': ' + trim_(it.en, 80) : '')], ta: ['📷 படத்தொகுப்பில் புதிய படங்கள்', n + ' புதிய படங்கள்' + (it.ta || it.en ? ': ' + trim_(it.ta || it.en, 80) : '')] }) },
+  'quiz': { pref: 'kids', link: '#kids', gap: 3 * 864e5, msg: () => ({ en: ['🧒 A new Bible quiz is out!', 'Play now and try to top the leaderboard.'], ta: ['🧒 புதிய வேத வினாடி வினா வந்துவிட்டது!', 'இப்போதே விளையாடி முதலிடம் பிடியுங்கள்.'] }) },
+  'tales': { pref: 'kids', link: '#tales', msg: (it) => ({ en: ['📖 New Bible story: ' + it.en, 'Read it together in Story time.'], ta: ['📖 புதிய வேதாகமக் கதை: ' + (it.ta || it.en), 'கதை நேரத்தில் சேர்ந்து படியுங்கள்.'] }) },
+  'memory': { pref: 'kids', link: '#kids', single: x => x && x.ref, msg: (it) => ({ en: ['✝ New memory verse: ' + it.ref, trim_(it.en, 140)], ta: ['✝ புதிய மனப்பாட வசனம்: ' + (it.refta || it.ref), trim_(it.ta || it.en, 140)] }) },
+  'vbs': { pref: 'vbs', link: '#vbs', single: x => x && x.start && x.start >= ymd_(new Date()) ? x.start : '', msg: (it) => {
+    const d = s => s ? Utilities.formatDate(new Date(s + 'T12:00:00+05:30'), TZ, 'd MMM') : '';
+    return { en: ['🎉 VBS registration is open!', 'VBS ' + d(it.start) + (it.end ? ' to ' + d(it.end) : '') + '. Register your children in the app.'], ta: ['🎉 VBS பதிவு தொடங்கியது!', 'VBS ' + d(it.start) + (it.end ? ' முதல் ' + d(it.end) : '') + '. உங்கள் பிள்ளைகளை செயலியில் பதிவு செய்யுங்கள்.'] }; } },
+  'pendpr': { pref: 'admin', link: '#admin', msg: (it, n) => ({ en: ['🙏 ' + (n > 1 ? n + ' new prayer requests' : 'A new prayer request') + ' to approve', 'Open Admin > Approve prayer requests.'], ta: ['🙏 அனுமதிக்க ' + n + ' புதிய ஜெப விண்ணப்பம்', 'நிர்வாகம் > ஜெப விண்ணப்பங்களை அனுமதி என்பதைத் திறக்கவும்.'] }) }
+};
+
+/* Called after an admin saves a section. news = how many items the admin just added (the app sends it),
+   so edits, deletes and sample items never send anything. Single sections (memory verse, VBS) send when they change. */
+function autoNews_(path, before, after, news) {
+  const A = AUTO[path]; if (!A || path === 'pendpr') return;
+  if (A.single) { const k = A.single(after); if (k && k !== A.single(before)) queue_(path, 1, after); return; }
+  const n = Math.min(Number(news) || 0, 200); if (!n) return;
+  const idOf = x => Array.isArray(x) ? String(x[0]) : String(x.id || x.src || x.en || '');
+  const seen = {}; real_(before).forEach(x => seen[idOf(x)] = 1);
+  const fresh = real_(after).filter(x => !seen[idOf(x)]);
+  const item = (fresh.length ? fresh : real_(after))[0];
+  if (item) queue_(path, path === 'quiz' ? 1 : n, item);
+}
+
+/* Waits about 10 minutes before sending, so several saves become one notification. */
+function queue_(kind, n, item) {
+  const P = PropertiesService.getScriptProperties(), box = JSON.parse(P.getProperty('outbox') || '{}'), now = Date.now(), q = box[kind];
+  if (q) { q.n += n; if (item) q.it = item; q.due = Math.min(now + 9 * 60e3, q.first + 60 * 60e3); }
+  else box[kind] = { n, it: item || {}, first: now, due: now + 9 * 60e3 };
+  P.setProperty('outbox', JSON.stringify(box).slice(0, 8500));
+}
+function flush_() {
+  const P = PropertiesService.getScriptProperties(), lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return;
+  let ready = [];
+  try {
+    const box = JSON.parse(P.getProperty('outbox') || '{}'), now = Date.now();
+    Object.keys(box).forEach(k => { if (box[k].due <= now) { ready.push([k, box[k]]); delete box[k]; } });
+    if (ready.length) P.setProperty('outbox', JSON.stringify(box));
+  } finally { lock.releaseLock(); }
+  ready.forEach(([k, q]) => {
+    const A = AUTO[k]; if (!A) return;
+    const last = Number(P.getProperty('last.' + k) || 0);
+    if (A.gap && Date.now() - last < A.gap) return; // e.g. at most one "new quiz" every 3 days
+    P.setProperty('last.' + k, String(Date.now()));
+    try { console.log(k + ': ' + JSON.stringify(push_(r => wants_(r, A.pref), A.msg(q.it, q.n), './' + (A.link === './' ? '' : A.link), k))); } catch (e) { console.log(k + ': ' + e); }
+  });
+}
+
+/* "I'm coming" taps are remembered per phone for the reminder; a 🙏 tap tells the person who asked for prayer. */
+function countHook_(key, dlt, pid) {
+  if (key.indexOf('ev.') === 0 && pid) {
+    const id = key.slice(3), sh = sheet_('rsvps'), vals = sh.getDataRange().getValues();
+    let at = -1; for (let i = 1; i < vals.length; i++) if (String(vals[i][0]) === id && vals[i][1] === pid) at = i;
+    if (dlt > 0 && at < 0) sh.appendRow([id, pid, new Date()]);
+    if (dlt < 0 && at > 0) sh.deleteRow(at + 1);
+  }
+  if (key.indexOf('pr.') === 0 && dlt > 0) {
+    const id = key.slice(3), own = rows_('prayer_owners').filter(r => String(r[0]) === id)[0];
+    if (!own || own[1] === pid) return;
+    const cache = CacheService.getScriptCache(), ck = 'prd.' + id;
+    if (cache.get(ck)) return; // at most one every 6 hours per request
+    cache.put(ck, '1', 21600);
+    push_(r => r[4] === own[1] && wants_(r, 'prayer'), { en: ['🙏 Someone prayed for your request', 'Our church family is praying with you.'], ta: ['🙏 உங்கள் விண்ணப்பத்துக்காக ஒருவர் ஜெபித்தார்', 'சபைக் குடும்பம் உங்களோடு ஜெபிக்கிறது.'] }, './#prayer', 'pr-' + id);
+  }
+}
+
+/* Runs every 10 minutes (made by setup). Each daily job runs once, in Indian time. */
+function autoAlerts() {
+  flush_();
+  const now = new Date(), h = Number(Utilities.formatDate(now, TZ, 'H')), dow = Number(Utilities.formatDate(now, TZ, 'u')), today = ymd_(now);
+  const P = PropertiesService.getScriptProperties();
+  const job = (name, due, fn) => { if (!due || P.getProperty('ran.' + name) === today) return; P.setProperty('ran.' + name, today); try { fn(now); } catch (e) { console.log(name + ': ' + e); } };
+  job('bday', h >= 7 && h < 10, birthdays_);                 // every morning, 7 AM
+  job('sunday', dow === 6 && h >= 18 && h < 21, sundayReminder_); // Saturday, 6 PM
+  job('rsvp', h >= 17 && h < 20, rsvpReminders_);            // every evening, 5 PM, for tomorrow's events
+  job('quizwin', dow === 1 && h >= 8 && h < 11, quizWinner_); // Monday, 8 AM
+  job('admin', h >= 20 && h < 23, adminSummary_);            // every night, 8 PM, only if something new
+}
+
+function birthdays_(now) {
+  const md = Utilities.formatDate(now, TZ, 'MM-dd'), mdOf = v => v instanceof Date ? Utilities.formatDate(v, TZ, 'MM-dd') : String(v || '').replace(/^'/, '');
+  push_(r => mdOf(r[6]) === md && wants_(r, 'bday'), { en: ['🎂 Happy birthday!', 'The church family wishes you a blessed year. "The Lord bless thee, and keep thee." Numbers 6:24'], ta: ['🎂 இனிய பிறந்தநாள் வாழ்த்துகள்!', 'சபைக் குடும்பம் உங்களுக்கு ஆசீர்வாதமான ஆண்டை வாழ்த்துகிறது. "கர்த்தர் உன்னை ஆசீர்வதித்து, உன்னைக் காக்கக்கடவர்." எண்ணாகமம் 6:24'] }, './', 'bday');
+  push_(r => mdOf(r[7]) === md && wants_(r, 'bday'), { en: ['💐 Happy wedding anniversary!', 'May God bless your family with love and joy. The church family is praying for you.'], ta: ['💐 இனிய திருமணநாள் வாழ்த்துகள்!', 'தேவன் உங்கள் குடும்பத்தை அன்பாலும் மகிழ்ச்சியாலும் ஆசீர்வதிப்பாராக.'] }, './', 'anniv');
+  const ws = real_(getData_()['over.wishes']).filter(w => w.md === md);
+  if (!ws.length) return;
+  const b = ws.filter(w => w.type !== 'a').map(w => w.name), a = ws.filter(w => w.type === 'a').map(w => w.name);
+  const en = [b.length ? 'Happy birthday to ' + b.join(', ') + '.' : '', a.length ? 'Happy anniversary to ' + a.join(', ') + '.' : ''].filter(String).join(' ');
+  const ta = [b.length ? b.join(', ') + ' அவர்களுக்கு பிறந்தநாள் வாழ்த்துகள்.' : '', a.length ? a.join(', ') + ' அவர்களுக்கு திருமணநாள் வாழ்த்துகள்.' : ''].filter(String).join(' ');
+  push_(r => wants_(r, 'bday'), { en: ['🎉 Today in our church family', en + ' Send them a wish!'], ta: ['🎉 இன்று நம் சபைக் குடும்பத்தில்', ta + ' வாழ்த்துங்கள்!'] }, './', 'wishes');
+}
+
+function sundayReminder_() {
+  const sv = real_(getData_().services).filter(s => Number(s.d) === 0).sort((x, y) => String(x.t).localeCompare(String(y.t)));
+  const en = sv.length ? sv.map(s => t12_(s.t) + ' ' + s.en).join(' · ') : 'Join us for worship tomorrow. See you in church!';
+  const ta = sv.length ? sv.map(s => t12_(s.t) + ' ' + (s.ta || s.en)).join(' · ') : 'நாளை ஆராதனைக்கு வாருங்கள். ஆலயத்தில் சந்திப்போம்!';
+  push_(r => wants_(r, 'sunday'), { en: ['⛪ Tomorrow is Sunday', en], ta: ['⛪ நாளை ஞாயிறு ஆராதனை', ta] }, './', 'sunday');
+}
+
+function rsvpReminders_(now) {
+  const tmr = ymd_(new Date(now.getTime() + 864e5)), sh = sheet_('rsvps'), rs = rows_('rsvps');
+  real_(getData_()['over.events']).filter(e => e.date === tmr).forEach(e => {
+    const pids = rs.filter(r => String(r[0]) === String(e.id)).map(r => r[1]);
+    if (!pids.length) return;
+    const tm = t12_(e.time);
+    push_(r => pids.indexOf(r[4]) >= 0 && wants_(r, 'rsvp'), { en: ['⏰ Tomorrow: ' + e.en, (tm ? tm + '. ' : '') + 'You said you are coming. See you there!'], ta: ['⏰ நாளை: ' + (e.ta || e.en), (tm ? tm + '. ' : '') + 'நீங்கள் வருவதாகச் சொன்னீர்கள். சந்திப்போம்!'] }, './#events', 'rsvp-' + e.id);
+  });
+  // forget "I'm coming" taps older than 4 months
+  const all = sh.getDataRange().getValues(), old = Date.now() - 120 * 864e5;
+  for (let i = all.length - 1; i >= 1; i--) if (new Date(all[i][2]).getTime() < old) sh.deleteRow(i + 1);
+}
+
+function quizWinner_(now) {
+  if ((getData_()['over.quizWeek'] || {}).auto === 'off') return;
+  const end = new Date(ymd_(now) + 'T00:00:00+05:30').getTime(), start = end - 7 * 864e5;
+  const best = rows_('quiz_scores').map(r => ({ n: String(r[1]), s: Number(r[2]), t: new Date(r[0]).getTime() || 0 }))
+    .filter(x => x.t >= start && x.t < end).sort((x, y) => y.s - x.s || x.t - y.t)[0];
+  if (!best) return;
+  push_(r => wants_(r, 'kids'), { en: ['🏆 Quiz winner of the week: ' + best.n, best.n + ' scored ' + best.s + ' of 5. Well done! A new week starts today.'], ta: ['🏆 இந்த வார வினாடி வினா வெற்றியாளர்: ' + best.n, best.n + ' 5-க்கு ' + best.s + ' பெற்றார். பாராட்டுகள்! புதிய வாரம் இன்று தொடங்குகிறது.'] }, './#kids', 'quizwin');
+}
+
+function adminSummary_(now) {
+  const since = now.getTime() - 864e5, recent = n => rows_(n).filter(r => new Date(n === 'rsvps' ? r[2] : r[0]).getTime() >= since).length;
+  const regs = recent('vbs_registrations'), rsv = recent('rsvps'), pend = rows_('pending_prayers').length;
+  if (!regs && !rsv && !pend) return;
+  const en = [regs ? regs + ' new VBS registration' + (regs > 1 ? 's' : '') : '', rsv ? rsv + ' new "I\'m coming"' : '', pend ? pend + ' prayer request' + (pend > 1 ? 's' : '') + ' waiting' : ''].filter(String).join(' · ');
+  const ta = [regs ? regs + ' புதிய VBS பதிவு' : '', rsv ? rsv + ' புதிய "வருகிறேன்"' : '', pend ? pend + ' ஜெப விண்ணப்பம் காத்திருக்கிறது' : ''].filter(String).join(' · ');
+  push_(r => wants_(r, 'admin'), { en: ['📋 Today in the church app', en], ta: ['📋 இன்று சபை செயலியில்', ta] }, './#admin', 'admin-day');
+}
+
+/* Admin test: run from the editor to see each automatic message on admin phones right now. */
+function testAutoAlerts() {
+  const n = new Date(), adm = r => r[3] === 'yes';
+  Object.keys(AUTO).forEach(k => push_(adm, AUTO[k].msg({ en: 'Sample', ta: 'மாதிரி', ref: 'John 3:16', start: ymd_(n), date: ymd_(n), time: '18:00' }, 1), './', 'test-' + k));
+  Logger.log('Sent ' + Object.keys(AUTO).length + ' samples to admin phones.');
+}
 
 /* ---------- Helper chat (Google Gemini, free tier) ---------- */
 const CHAT_RULES = [
