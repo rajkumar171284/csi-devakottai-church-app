@@ -460,6 +460,31 @@ body.scrolled .chatFab b{display:none}body.scrolled .chatFab{padding:0 16px}
 .alGrp{margin:0 0 4px;font-size:1.05em}
 .mdrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
 .alOn{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* v52 UI polish: 44px tap targets, press feedback, Tamil heading spacing, stories heading, Home verse card, past events divider */
+.pill button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.chip{min-height:44px}
+.rxb{min-height:44px}
+.btn.sm{min-height:44px}
+:lang(ta) h1,:lang(ta) h2,:lang(ta) h3,:lang(ta) .bar b,:lang(ta) .verse blockquote,:lang(ta) .next strong,:lang(ta) .high strong,:lang(ta) .tale .tname,:lang(ta) .simple a{line-height:1.3}
+.stHead{font-size:19px;margin:22px 0 0}
+.stHead[hidden]{display:none}
+.stHead + .stories{margin-top:10px}
+.story .stLbl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.todayV{display:block;margin-top:20px;text-decoration:none;color:#fff;cursor:pointer}
+.todayV h3{color:#fff;font-size:15px;font-weight:600;opacity:.85;margin-bottom:8px}
+.todayV .tvTx{margin:0;font-family:'Baloo Thambi 2','Mukta Malar',sans-serif;font-size:clamp(20px,4.2vw,26px);line-height:1.35;font-weight:600}
+.todayV .tvTx b{display:block;margin-top:10px;color:var(--gold);font-size:17px;font-weight:600}
+:lang(ta) .todayV .tvTx{line-height:1.5}
+.todayV .tvMore{margin-inline-start:auto;align-self:center;color:var(--gold);font-weight:700;font-size:15px}
+.evSep{margin:6px 0 0;padding:18px 0 0;border-top:2px dashed var(--line);font-family:'Baloo Thambi 2','Mukta Malar',sans-serif;font-size:19px;font-weight:700;color:var(--mute)}
+.evNone{margin:0;padding:14px 0;color:var(--mute)}
+svg.artFb{object-fit:cover}
+@media(prefers-reduced-motion:no-preference){
+ .btn,.tiles a,.admtiles button,.story,.high,.tabs a,.chip,.tale,.simple a,.rxb,.phb{transition:transform .12s ease}
+ .btn:active,.tiles a:active,.admtiles button:active,.story:active,.high:active,.tabs a:active,.chip:active,.tale:active,.simple a:active,.rxb:active,.phb:active{transform:scale(.96)}
+ .tiles a:active,.admtiles button:active,.simple a:active{transform:scale(.97)}
+}
 </style>
 </head>
 <body>
@@ -516,11 +541,12 @@ body.scrolled .chatFab b{display:none}body.scrolled .chatFab{padding:0 16px}
    </svg>
   </div>
   <div class="highs" id="highs" hidden></div>
+  <h3 class="stHead" id="stHead" hidden></h3>
   <div class="stories" id="stories"></div>
   <div class="card" id="wishCard"></div>
   <div class="tiles" id="homeTiles"></div>
   <div class="card"><h2 id="tTimes"></h2><ul class="times" id="times"></ul></div>
-  <div class="card"><h3 id="tToday"></h3><p id="todayV" style="margin:0"></p><div class="row"><button class="btn sm" id="todaySpeak"></button></div></div>
+  <div class="verse todayV" id="todayCard"><h3 id="tToday"></h3><p class="tvTx" id="todayV"></p><div class="row"><button class="btn sm" id="todaySpeak"></button><a class="tvMore" id="todayMore" href="#verse"></a></div></div>
  </section>
 
  <section id="events" hidden><h2 id="tEvents"></h2><div class="card" id="evList" style="margin-top:0"></div><p class="note" id="evNote"></p></section>
@@ -989,7 +1015,7 @@ const T = {
  admMenu:['Admin menu','நிர்வாக மெனு'],crumbL:['You are here','நீங்கள் இருக்கும் இடம்'],back:['Back','பின்'],next:['Next','அடுத்து'],stepOf:['Step %d of %n','படி %d / %n'],
  a_church:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],a_send:['Send a notification','அறிவிப்பு அனுப்பு'],a_pend:['Approve prayer requests','ஜெப விண்ணப்பங்களை அனுமதி'],a_regs:['VBS registrations','VBS பதிவுகள்'],
  bulkB:['📷 Add many photos at once','📷 பல படங்களை ஒரே நேரத்தில் சேர்'],bulkF:['Choose photos (you can pick many)','படங்களைத் தேர்வு செய்யவும் (பல படங்கள்)'],bulkN:['%d photos chosen','%d படங்கள் தேர்வு'],newAlb:['＋ New album','＋ புதிய ஆல்பம்'],newAlbN:['New album name, e.g. Christmas 2026','புதிய ஆல்பம் பெயர், எ.கா. கிறிஸ்துமஸ் 2026'],upN:['Uploading %d of %n…','%n-இல் %d பதிவேற்றம்…'],bulkOk:['%d photos added to the gallery','%d படங்கள் சேர்க்கப்பட்டன'],bulkNone:['Choose at least one photo first.','முதலில் ஒரு படத்தையாவது தேர்வு செய்யவும்.'],pickPh:['📷 Choose photo (gallery or camera)','📷 படம் தேர்வு (கேலரி / கேமரா)'],rmPh:['Remove this photo','இந்தப் படத்தை நீக்கு'],welcome:['Welcome','வருக'],g_cover:['Home photo','முகப்புப் படம்'],cvPh:['✎ Change photo','✎ படத்தை மாற்று'],ourhist:['Our church history','நம் ஆலய வரலாறு'],tour:['How to use this app','செயலியைப் பயன்படுத்துவது எப்படி'],d_tour:['A quick 4-step welcome','4 படி எளிய அறிமுகம்'],d_ourhist:['How our church came to be','நம் ஆலயம் உருவான வரலாறு'],ohSrc:['Source','ஆதாரம்'],ohOk:['From a published source','வெளியிடப்பட்ட ஆதாரம்'],ohChk:['To be confirmed by elders','மூப்பர்கள் உறுதிசெய்ய வேண்டும்'],ohAsk:['Do you know our church history? Old photos, the foundation stone, names of past presbyters? Please share them with the presbyter or church office so they can be added here.','நம் ஆலய வரலாறு உங்களுக்குத் தெரியுமா? பழைய படங்கள், அடிக்கல், முன்னாள் போதகர்களின் பெயர்கள்? இங்கே சேர்க்க போதகரிடமோ சபை அலுவலகத்திடமோ பகிருங்கள்.'],g_ourh:['Our church history','நம் ஆலய வரலாறு'],g_high:['Highlights and winners','சிறப்புச் செய்திகள், வெற்றியாளர்கள்'],quizWin:['Quiz winner of the week','இந்த வார வினாடி வினா வெற்றியாளர்'],quizLead:['Quiz leader this week','இந்த வார வினாடி வினா முன்னணி'],quizWinTx:['%n scored %d of 5. Well done!','%n 5-க்கு %d பெற்றார். பாராட்டுகள்!'],lbWeek:['Leaderboard (this week)','மதிப்பெண் பட்டியல் (இந்த வாரம்)'],hk_trophy:['🏆 Winner','🏆 வெற்றி'],hk_crown:['👑 Champion','👑 சாம்பியன்'],hk_star:['⭐ Star','⭐ நட்சத்திரம்'],hk_medal:['🏅 Award','🏅 விருது'],hk_party:['🎉 Celebration','🎉 கொண்டாட்டம்'],onOff_on:['On','ஆம்'],onOff_off:['Off','இல்லை'],highlight:['Highlight','சிறப்பு'],g_news:['Notices and bulletin','அறிவிப்புகள், வார அறிக்கை'],g_events:['Events','நிகழ்வுகள்'],g_media:['Stories and photos','கதைகள், படங்கள்'],g_people:['Birthdays and prayers','பிறந்தநாள், ஜெபங்கள்'],g_kidsA:['Kids and VBS','சிறுவர், VBS'],g_choir:['Choir and sermons','பாடகர் குழு, பிரசங்கங்கள்'],g_womenA:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_dramaA:['Drama corner','நாடகப் பகுதி'],g_more:['Verses, festival theme and footer','வசனங்கள், பண்டிகை தீம், அடிக்குறிப்பு'],
- pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
+ stWeek:['This week at church','இந்த வாரம் ஆலயத்தில்'],moreVerse:['All verses ›','எல்லா வசனங்களும் ›'],pastEvs:['Past events','முடிந்த நிகழ்வுகள்'],noUpcoming:['No upcoming events right now.','இப்போது வரவிருக்கும் நிகழ்வுகள் இல்லை.'],prSent:['Thank you! Your prayer request was sent. An admin will read it before it is shown.','நன்றி! உங்கள் ஜெப விண்ணப்பம் அனுப்பப்பட்டது. காட்டும் முன் நிர்வாகி படிப்பார்.'],prSaved:['Thank you! Your prayer request was saved on this phone.','நன்றி! உங்கள் ஜெப விண்ணப்பம் இந்தப் போனில் சேமிக்கப்பட்டது.'],prOffline:['No internet. Your prayer request was not sent. Please try again when you are online.','இணையம் இல்லை. உங்கள் ஜெப விண்ணப்பம் அனுப்பப்படவில்லை. இணையம் வந்ததும் மீண்டும் முயற்சிக்கவும்.'],prFail:['Could not send your prayer request. Please try again later.','உங்கள் ஜெப விண்ணப்பத்தை அனுப்ப முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.'],pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
  aReg:['VBS registrations (admins only)','VBS பதிவுகள் (நிர்வாகிகளுக்கு மட்டும்)'],noReg:['None yet.','இதுவரை இல்லை.'],reset:['Clear my preview data','முன்னோட்டத் தரவை அழி'],saved:['Saved. Check the app.','சேமிக்கப்பட்டது.'],full:['Phone storage is full; try a smaller photo.','சேமிப்பு நிரம்பியது; சிறிய படம் முயற்சிக்கவும்.'],
  days:[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி']],
  mon:[['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['ஜன','பிப்','மார்','ஏப்','மே','ஜூன்','ஜூலை','ஆக','செப்','அக்','நவ','டிச']],
@@ -1007,7 +1033,7 @@ const ICON = {alerts:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.9
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 51;
+const APPVER = 52;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts'];
 const PARENT = {alerts:'more',ourhist:'more',privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1115,6 +1141,8 @@ function nextService(){
  return best;
 }
 const allEvents = () => [...CHURCH.events,...U.events].sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1);
+/* v52: upcoming events first (soonest first), then past events (most recent first) */
+const eventsOrdered = today => { const all=allEvents(); return [...all.filter(e=>localDate(e.date)>=today), ...all.filter(e=>localDate(e.date)<today).reverse()]; };
 function allWishes(){ const today=midnight();
  const base = CHURCH.wishes.map(w=>{ if(w.md) return w; const d=new Date(today); d.setDate(d.getDate()+w.off); return {...w,md:`${pad(d.getMonth()+1)}-${pad(d.getDate())}`}; });
  return [...base,...U.wishes].map(w=>{ const [m,dd]=w.md.split('-').map(Number); const d=new Date(today.getFullYear(),m-1,dd); if(d<today) d.setFullYear(d.getFullYear()+1); return {...w,in:Math.round((d-today)/864e5)}; }).filter(w=>w.in<=7).sort((a,b)=>a.in-b.in); }
@@ -1343,14 +1371,15 @@ function render(){
  $('tTimes').textContent = t('times');
  $('times').innerHTML = CHURCH.services.map(s=>`<li><span class="t">${fmtTime(s.t)}</span><span>${esc(pick(s))}${tag(s)}<br><span class="d">${T.days[L][s.d]}</span></span></li>`).join('');
  const tv = verseAt(0);
- $('tToday').textContent = t('today'); $('todayV').innerHTML = `“${esc(L?tv[3]:tv[2])}” <b>${esc(L?tv[1]:tv[0])}</b>`; $('todaySpeak').textContent = t('listen');
+ $('tToday').textContent = t('today'); $('todayV').innerHTML = `“${esc(L?tv[3]:tv[2])}” <b>${esc(L?tv[1]:tv[0])}</b>`; $('todaySpeak').textContent = t('listen'); $('todayMore').textContent = t('moreVerse');
  // events
  $('tEvents').textContent = t('evh'); $('evNote').textContent = t('evn');
- let EVI=0; LISTS.events = allEvents().map(e=>{ const d=localDate(e.date); return {media:e.src?`<img src="${esc(e.src)}" alt="">`:dateArt(d),title:pick(e),text:`${fmtDate(d)} ${d.getFullYear()}, ${fmtTime(e.time)}\n${L?(e.dta||e.den||''):(e.den||'')}`,rx:'ev-'+e.id}; });
- $('evList').innerHTML = allEvents().map(e=>{ const d=localDate(e.date), past=d<today, mine=!!U.coming[e.id], cnt=LIVE?cntOf('ev.'+e.id):(e.sample?(e.id.charCodeAt(1)*7%40+12):0)+(mine?1:0);
+ let EVI=0; const EVS=eventsOrdered(today); LISTS.events = EVS.map(e=>{ const d=localDate(e.date); return {media:e.src?`<img src="${esc(e.src)}" alt="">`:dateArt(d),title:pick(e),text:`${fmtDate(d)} ${d.getFullYear()}, ${fmtTime(e.time)}\n${L?(e.dta||e.den||''):(e.den||'')}`,rx:'ev-'+e.id}; });
+ let evSepDone=false; const evUp=EVS.filter(e=>localDate(e.date)>=today).length; $('evList').innerHTML = (EVS.length&&!evUp?`<p class="evNone">${t('noUpcoming')}</p>`:'') + EVS.map(e=>{ const d=localDate(e.date), past=d<today, mine=!!U.coming[e.id], cnt=LIVE?cntOf('ev.'+e.id):(e.sample?(e.id.charCodeAt(1)*7%40+12):0)+(mine?1:0);
   const det = L?(e.dta||e.den||''):(e.den||'');
   const msg = `${pick(e)} – ${fmtDate(d)}, ${fmtTime(e.time)}. ${det} (${pick(CHURCH.name)}, ${pick(CHURCH.place)})`;
-  return `<div class="ev${past?' past':''}"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3><button data-open="events" data-i="${EVI++}">${esc(pick(e))}</button>${tag(e)}</h3>${e.src?`<button class="evph" data-open="events" data-i="${EVI-1}" aria-label="${esc(pick(e))}"><img src="${esc(e.src)}" alt="" loading="lazy"></button>`:''}<p>${T.days[L][d.getDay()]}, ${fmtTime(e.time)}${det?' · '+esc(det):''}</p>${past?'':`<div class="acts"><button class="btn sm${mine?' on':''}" data-coming="${esc(e.id)}" aria-pressed="${mine}">${t('coming')}</button><span class="d" style="align-self:center">${cnt} ${t('going')}</span><a class="btn sm" target="_blank" rel="noopener" href="${gcal(e)}">${t('remind')}</a><a class="btn sm" target="_blank" rel="noopener" href="${wa(msg)}">WhatsApp</a></div>`}</div></div>`}).join('');
+  const sep = past && !evSepDone ? (evSepDone=true, `<h3 class="evSep">${t('pastEvs')}</h3>`) : '';
+  return sep + `<div class="ev${past?' past':''}"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3><button data-open="events" data-i="${EVI++}">${esc(pick(e))}</button>${tag(e)}</h3>${e.src?`<button class="evph" data-open="events" data-i="${EVI-1}" aria-label="${esc(pick(e))}"><img src="${esc(e.src)}" alt="" loading="lazy"></button>`:''}<p>${T.days[L][d.getDay()]}, ${fmtTime(e.time)}${det?' · '+esc(det):''}</p>${past?'':`<div class="acts"><button class="btn sm${mine?' on':''}" data-coming="${esc(e.id)}" aria-pressed="${mine}">${t('coming')}</button><span class="d" style="align-self:center">${cnt} ${t('going')}</span><a class="btn sm" target="_blank" rel="noopener" href="${gcal(e)}">${t('remind')}</a><a class="btn sm" target="_blank" rel="noopener" href="${wa(msg)}">WhatsApp</a></div>`}</div></div>`}).join('');
  // prayer
  $('tPrayer').textContent = t('prh'); $('tPrForm').textContent = t('prf'); $('lPrName').textContent = t('prName'); $('lPrText').textContent = t('prText'); $('prSend').textContent = t('prSend');
  $('prList').innerHTML = [...U.prayers.filter(p=>!CHURCH.prayers.some(x=>x.en===p.en)).reverse().map(p=>({...p,pending:true})),...CHURCH.prayers].map(p=>{ const on=!!U.praying[p.id], c=LIVE?cntOf('pr.'+p.id):(p.n||0)+(on?1:0);
@@ -1607,6 +1636,8 @@ const weekKey = () => { const n=new Date(), j=new Date(n.getFullYear(),0,1); ret
 function confetti(){ const cs=['#f2a516','#8a1c2b','#2a9d8f','#1d3f8a','#e0566a']; for(let i=0;i<46;i++){ const c=document.createElement('i'); c.className='conf'; c.style.left=(Math.random()*100)+'vw'; c.style.background=cs[i%cs.length]; c.style.animationDelay=(Math.random()*.6)+'s'; document.body.append(c); setTimeout(()=>c.remove(),3400); } }
 function hop(){ const m=document.querySelector('#kidStars .mascot svg'); if(!m) return; m.classList.remove('hop'); void m.getBoundingClientRect(); m.classList.add('hop'); }
 function renderExtras(){
+ // v52: keep the sideways scroll position of the stories and highlights rows across redraws
+ const keepX={stories:$('stories').scrollLeft,highs:$('highs').scrollLeft};
  const phone=(CHURCH.phone&&CHURCH.phone.v||'').replace(/\s/g,'');
  $('simple').hidden = !BIG;
  $('simple').innerHTML = [['verse',t('today')],['prayer',t('prayer')],['events',t('events')]].map(([k,l])=>`<a href="#${k}">${icon(k)}${esc(l)}</a>`).join('') + `<a href="tel:${esc(phone)}">${icon('call')}${t('callCh')}<small style="font:400 15px 'Mukta Malar',sans-serif">${esc(CHURCH.phone.v)}</small></a>`;
@@ -1624,8 +1655,8 @@ function renderExtras(){
  $('cPhoto').hidden=!cv; if(cv&&$('cPhoto').getAttribute('src')!==cv){ $('cPhoto').src=cv; } $('cPhoto').alt=$('coverImg').alt;
  const st = CHURCH.stories||[];
  LISTS.stories = st.map(x=>({media:x.src?`<img src="${esc(x.src)}" alt="">`:art(x.art||0),title:pick(x),text:L?(x.tta||x.ten||''):(x.ten||''),rx:'st-'+x.id}));
- $('stories').hidden = !st.length;
- $('stories').innerHTML = st.map((x,i)=>`<button class="story" data-open="stories" data-i="${i}"><span class="ring">${x.src?`<img src="${esc(x.src)}" alt="">`:`<span>${art(x.art||0)}</span>`}</span>${esc(pick(x))}</button>`).join('');
+ $('stories').hidden = !st.length; $('stHead').hidden = !st.length; $('stHead').textContent = t('stWeek');
+ $('stories').innerHTML = st.map((x,i)=>`<button class="story" data-open="stories" data-i="${i}"><span class="ring">${x.src?`<img src="${esc(x.src)}" alt="">`:`<span>${art(x.art||0)}</span>`}</span><span class="stLbl">${esc(pick(x))}</span></button>`).join('');
  // kids stars
  const n=U.stars||0, nb=BADGES.find(b=>n<b[0]);
  const say = n===0 ? t('lamb0') : nb ? fill(t('lambN'),{d:nb[0]-n,n:nb[L+1]}) : t('lambAll');
@@ -1656,6 +1687,7 @@ function renderExtras(){
  $('tRec').textContent=t('rec'); $('recD').textContent=t('recD'); if(!mediaRec) $('recBtn').textContent=t('recStart');
  $('micBtn').hidden=!SR; if(!recog) $('micBtn').textContent='🎤 '+t('mic');
  if(!$('lbox').hidden && LB) drawLB();
+ requestAnimationFrame(()=>{ $('stories').scrollLeft=keepX.stories; $('highs').scrollLeft=keepX.highs; });
 }
 function easter(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }
 function festNow(){ const F=CHURCH.festival||{}, mode=F.mode||'auto'; if(mode!=='auto') return mode==='none'?'':mode;
@@ -1785,8 +1817,10 @@ async function drawSongs(){ let list=[]; try{ list=(await songTx('readonly',st=>
   return `<div class="pr"><b>${fmtDate(d)}, ${fmtTime(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))}</b><audio controls src="${u}"></audio><div class="acts" style="margin-top:6px"><a class="btn sm" href="${u}" download="my-song-${x.id}.${x.ext}">${t('recSave')}</a><button class="btn sm" data-sdel="${x.id}">${t('recDel')}</button></div></div>`; }).join(''); }
 let LB = null;
 function drawLB(){ const list=LISTS[LB.name]||[]; $('lbTrack').innerHTML = list.map(s=>`<div class="slide">${s.media}<h3>${esc(s.title)}</h3>${s.text?`<p>${esc(s.text)}</p>`:''}${s.rx?`<div class="rx">${rxHTML(s.rx)}</div>`:''}</div>`).join(''); const many=list.length>1; $('lbP').hidden=!many; $('lbN').hidden=!many; }
-function openLB(name,i){ LB={name}; drawLB(); $('lbox').hidden=false; document.body.style.overflow='hidden'; const tr=$('lbTrack'); requestAnimationFrame(()=>{ tr.scrollLeft = i*tr.clientWidth; }); $('lbX').focus(); }
-function closeLB(){ $('lbox').hidden=true; LB=null; document.body.style.overflow=''; }
+let lbPushed=false;
+function openLB(name,i){ LB={name}; drawLB(); if(!lbPushed){ history.pushState({lb:1},'',location.href); lbPushed=true; } $('lbox').hidden=false; document.body.style.overflow='hidden'; const tr=$('lbTrack'); requestAnimationFrame(()=>{ tr.scrollLeft = i*tr.clientWidth; }); $('lbX').focus(); }
+function closeLB(){ if(lbPushed){ lbPushed=false; history.back(); return; } lbShut(); }
+function lbShut(){ $('lbox').hidden=true; LB=null; document.body.style.overflow=''; }
 /* Breadcrumb bar on deeper pages: "← Kids › Story time". Parent = the tab the person came from (or the usual parent when opened from a link). */
 let lastTab=null, crFrom=null, crPage=null, prevHash='';
 const admPaneName = () => admPane.startsWith('g:') ? t(admPane.slice(2)) : ({church:t('a_church'),send:t('a_send'),pend:t('a_pend'),regs:t('a_regs')})[admPane]||'';
@@ -1812,7 +1846,13 @@ function show(){
  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.hash==='#'+tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
  $('chatFab').hidden = p==='admin' || !$('chatPop').hidden;
 }
+let chatPushed=false;
 function chatPop(open){
+ if(open && !chatPushed){ history.pushState({chat:1},'',location.href); chatPushed=true; }
+ if(!open && chatPushed){ chatPushed=false; history.back(); return; }
+ chatPopNow(open);
+}
+function chatPopNow(open){
  const card=$('chatCard');
  if(open){ $('chatPop').hidden=false; $('chatFab').hidden=true; document.body.classList.add('chatOpen'); $('chatPopT').textContent=t('helph'); $('chatPopS').textContent=t('popS'); drawChat(); setTimeout(()=>{ if(window.matchMedia&&matchMedia('(min-width:701px)').matches) $('chatQ').focus(); },50); }
  else { $('chatPop').hidden=true; document.body.classList.remove('chatOpen'); $('chatFab').hidden = location.hash==='#admin'; }
@@ -1821,7 +1861,9 @@ const setL = x => { L=x; save('lang',x?'ta':'en'); render(); notiPush(); };
 $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
 $('lbX').onclick = closeLB;
 $('rdX').onclick = rdClose; $('rdBk').onclick = rdClose; $('crBack').onclick = crUp;
-addEventListener('popstate',()=>{ if(!$('reader').hidden){ rdPushed=false; rdShut(); } }); $('rdPrev').onclick = ()=>rdGo(-1); $('rdNext').onclick = ()=>rdGo(1); $('rdRead').onclick = ()=>rdRead();
+addEventListener('popstate',()=>{ if(!$('reader').hidden){ rdPushed=false; rdShut(); } if(!$('lbox').hidden){ lbPushed=false; lbShut(); } if(!$('chatPop').hidden){ chatPushed=false; chatPopNow(false); } });
+// v52: if the page changes while the photo viewer or chat is open (e.g. a link inside), close it and drop its Back entry
+addEventListener('hashchange',()=>{ if(lbPushed && !$('lbox').hidden){ lbPushed=false; lbShut(); if(history.state&&history.state.lb) history.back(); } if(chatPushed && !$('chatPop').hidden){ chatPushed=false; chatPopNow(false); if(history.state&&history.state.chat) history.back(); } }); $('rdPrev').onclick = ()=>rdGo(-1); $('rdNext').onclick = ()=>rdGo(1); $('rdRead').onclick = ()=>rdRead();
 $('rdAuto').onclick = ()=>{ rdAuto=!rdAuto; $('rdAuto').classList.toggle('on',rdAuto); if(rdAuto) rdRead(); else rdStop(); };
 $('rdVoice').onclick = rdVoice;
 $('inSkip').onclick=introClose; $('inBack').onclick=()=>inGo(inI-1);
@@ -1881,6 +1923,7 @@ setInterval(themeNow,60000); document.addEventListener('visibilitychange',()=>{ 
 $('vPrev').onclick = ()=>{vOff--;render()}; $('vNext').onclick = ()=>{vOff++;render()};
 $('vCopy').onclick = async ()=>{ const v=verseAt(vOff); try{ await navigator.clipboard.writeText(`${L?v[3]:v[2]} – ${L?v[1]:v[0]}`); $('vCopy').textContent=t('copied'); setTimeout(()=>$('vCopy').textContent=t('copy'),1500);}catch(e){} };
 $('vSpeak').onclick = e=>speak(e.currentTarget,vText(verseAt(vOff)));
+$('todayCard').onclick = e=>{ if(e.target.closest('button,a')) return; location.hash='#verse'; };
 $('todaySpeak').onclick = e=>speak(e.currentTarget,vText(verseAt(0)));
 $('memSpeak').onclick = e=>speak(e.currentTarget,vText(memV()));
 $('ntSpeak').onclick = e=>speak(e.currentTarget,[...document.querySelectorAll('#notices li')].map(li=>li.textContent).join('. '));
@@ -1914,7 +1957,15 @@ document.addEventListener('click', async e=>{
  else if(d.alb){ alb=d.alb; render(); }
  else if(d.prompt!==undefined){ try{ await navigator.clipboard.writeText(PROMPTS[+d.prompt][2]); b.textContent=t('copied'); setTimeout(()=>b.textContent=t('copy'),1500);}catch(err){} }
 });
-$('prForm').onsubmit = e=>{ e.preventDefault(); const txt=$('prText').value.trim(); if(!txt) return; U.prayers.push({id:'u'+Date.now(),name:$('prName').value.trim(),en:txt,ta:txt,n:0}); if(LIVE) post({action:'pray',name:$('prName').value.trim(),text:txt,pid:PID}); persist(); $('prText').value=''; render(); };
+$('prForm').onsubmit = e=>{ e.preventDefault(); const txt=$('prText').value.trim(); if(!txt) return; const nm=$('prName').value.trim(), item={id:'u'+Date.now(),name:nm,en:txt,ta:txt,n:0}; U.prayers.push(item); persist(); $('prText').value=''; render();
+ if(!LIVE){ toast(t('prSaved')); return; }
+ const btn=$('prSend'); btn.disabled=true;
+ post({action:'pray',name:nm,text:txt,pid:PID}).then(r=>{ btn.disabled=false;
+  if(r && r.ok){ toast(t('prSent')); return; }
+  // not sent: take it back off this phone's list and put the words back so it can be sent again
+  U.prayers=U.prayers.filter(p=>p.id!==item.id); persist(); if(!$('prText').value) $('prText').value=txt; render();
+  const off = (r && r.error==='offline') || navigator.onLine===false; toast(t(off?'prOffline':'prFail'),'err');
+ }); };
 $('qForm').onsubmit = e=>{ e.preventDefault(); if(Object.keys(quizAns).length<CHURCH.quiz.length){ $('qMsg').textContent=t('qFirst'); return; }
  const s=CHURCH.quiz.filter((q,i)=>quizAns[i]===q[3]).length, nm=$('qName').value.trim()||t('anon'); if(LIVE){ post({action:'score',n:nm,s}); if(SRV){ SRV.scores=[...(SRV.scores||[]),{n:nm,s,t:Date.now()}]; if(SRV.recent) SRV.recent.push({n:nm,s,t:Date.now()}); } } else U.scores.push({n:nm,s,t:Date.now()}); persist(); U.stars=(U.stars||0)+s; persist(); quizAns={}; render(); $('qMsg').textContent=fill(t('qScore'),{d:s}); if(s>=4) confetti(); hop(); };
 $('vForm').onsubmit = e=>{ e.preventDefault(); const r={n:$('vChild').value.trim(),a:$('vAge').value,p:pfxGet('vPhone')}; if(LIVE) post({action:'vbs',...r}); else U.regs.push(r); persist(); certName=r.n; $('cName').value=r.n; e.target.reset(); render(); $('vMsg').textContent=fill(t('vDone'),{n:r.n}); };
@@ -2010,6 +2061,14 @@ try{ if('serviceWorker' in navigator && location.protocol==='https:'){
 } }catch(e){}
 try{ speechSynthesis.getVoices(); }catch(e){}
 if(LIVE ? !!ADMINKEY : load('adminOk',false)){ admin=true; fillChurchForm(); }
+/* v52: a photo that fails to load (e.g. a broken Drive link) is swapped for one of the app's drawn pictures */
+document.addEventListener('error', e=>{ const im=e.target; if(!(im instanceof HTMLImageElement) || im.dataset.fb) return; im.dataset.fb='1';
+ const seed=[...(im.getAttribute('src')||'')].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+ const box=document.createElement('span'); box.innerHTML=art(seed%5); const svg=box.firstElementChild;
+ svg.setAttribute('class',((im.getAttribute('class')||'')+' artFb').trim()); svg.setAttribute('aria-hidden','true');
+ if(im.id) svg.id=im.id; if(im.alt){ svg.setAttribute('role','img'); svg.setAttribute('aria-label',im.alt); }
+ if(im.hidden) svg.setAttribute('hidden',''); if(im.style.cssText) svg.style.cssText=im.style.cssText;
+ im.replaceWith(svg); }, true);
 render();
 const APPICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2550"/><stop offset="1" stop-color="#3a1030"/></linearGradient><radialGradient id="sgl"><stop offset="0" stop-color="#ff5a5a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a5a" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="110" fill="url(#sbg)"/><circle cx="256" cy="92" r="70" fill="url(#sgl)"/><g fill="#ff3b3b"><rect x="248" y="52" width="16" height="70" rx="3"/><rect x="226" y="70" width="60" height="15" rx="3"/></g><g fill="#f1e6d6"><path d="M236 128 h40 l8 60 h-56z"/><rect x="214" y="188" width="84" height="70"/><rect x="198" y="258" width="116" height="80"/><rect x="176" y="338" width="160" height="100"/></g><g fill="#5b4a6b"><rect x="246" y="206" width="20" height="36" rx="10"/><rect x="222" y="276" width="18" height="40" rx="9"/><rect x="272" y="276" width="18" height="40" rx="9"/><path d="M226 438 V392 a30 30 0 0 1 60 0 V438z"/></g><g fill="#8a1c2b"><rect x="251" y="350" width="10" height="34"/><rect x="240" y="360" width="32" height="9"/></g><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="248.0" cy="140.7" r="4.5" fill="#3ddc84"/><circle class="tw" cx="240.0" cy="159.4" r="4.5" fill="#ffd166"/><circle class="tw" cx="232.0" cy="178.1" r="4.5" fill="#4dabff"/><circle class="tw" cx="224.0" cy="196.8" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="216.0" cy="215.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="208.0" cy="234.2" r="4.5" fill="#3ddc84"/><circle class="tw" cx="200.0" cy="252.9" r="4.5" fill="#ffd166"/><circle class="tw" cx="192.0" cy="271.6" r="4.5" fill="#4dabff"/><circle class="tw" cx="184.0" cy="290.4" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="176.0" cy="309.1" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="168.0" cy="327.8" r="4.5" fill="#3ddc84"/><circle class="tw" cx="160.0" cy="346.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="152.0" cy="365.2" r="4.5" fill="#4dabff"/><circle class="tw" cx="144.0" cy="383.9" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="136.0" cy="402.6" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="128.0" cy="421.3" r="4.5" fill="#3ddc84"/><circle class="tw" cx="120.0" cy="440.0" r="4.5" fill="#ffd166"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#ffd166"/><circle class="tw" cx="264.0" cy="140.7" r="4.5" fill="#4dabff"/><circle class="tw" cx="272.0" cy="159.4" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="280.0" cy="178.1" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="288.0" cy="196.8" r="4.5" fill="#3ddc84"/><circle class="tw" cx="296.0" cy="215.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="304.0" cy="234.2" r="4.5" fill="#4dabff"/><circle class="tw" cx="312.0" cy="252.9" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="320.0" cy="271.6" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="328.0" cy="290.4" r="4.5" fill="#3ddc84"/><circle class="tw" cx="336.0" cy="309.1" r="4.5" fill="#ffd166"/><circle class="tw" cx="344.0" cy="327.8" r="4.5" fill="#4dabff"/><circle class="tw" cx="352.0" cy="346.5" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="360.0" cy="365.2" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="368.0" cy="383.9" r="4.5" fill="#3ddc84"/><circle class="tw" cx="376.0" cy="402.6" r="4.5" fill="#ffd166"/><circle class="tw" cx="384.0" cy="421.3" r="4.5" fill="#4dabff"/><circle class="tw" cx="392.0" cy="440.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#3ddc84"/><circle class="tw" cx="250.9" cy="146.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="245.8" cy="170.9" r="4.5" fill="#4dabff"/><circle class="tw" cx="240.8" cy="195.4" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="235.7" cy="219.8" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="230.6" cy="244.3" r="4.5" fill="#3ddc84"/><circle class="tw" cx="225.5" cy="268.8" r="4.5" fill="#ffd166"/><circle class="tw" cx="220.5" cy="293.2" r="4.5" fill="#4dabff"/><circle class="tw" cx="215.4" cy="317.7" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="210.3" cy="342.2" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="205.2" cy="366.6" r="4.5" fill="#3ddc84"/><circle class="tw" cx="200.2" cy="391.1" r="4.5" fill="#ffd166"/><circle class="tw" cx="195.1" cy="415.5" r="4.5" fill="#4dabff"/><circle class="tw" cx="190.0" cy="440.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#4dabff"/><circle class="tw" cx="261.1" cy="146.5" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="266.2" cy="170.9" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="271.2" cy="195.4" r="4.5" fill="#3ddc84"/><circle class="tw" cx="276.3" cy="219.8" r="4.5" fill="#ffd166"/><circle class="tw" cx="281.4" cy="244.3" r="4.5" fill="#4dabff"/><circle class="tw" cx="286.5" cy="268.8" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="291.5" cy="293.2" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="296.6" cy="317.7" r="4.5" fill="#3ddc84"/><circle class="tw" cx="301.7" cy="342.2" r="4.5" fill="#ffd166"/><circle class="tw" cx="306.8" cy="366.6" r="4.5" fill="#4dabff"/><circle class="tw" cx="311.8" cy="391.1" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="316.9" cy="415.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="322.0" cy="440.0" r="4.5" fill="#3ddc84"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="148.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="256.0" cy="175.0" r="4.5" fill="#3ddc84"/><circle class="tw" cx="256.0" cy="201.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="256.0" cy="228.0" r="4.5" fill="#4dabff"/><circle class="tw" cx="256.0" cy="254.5" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="281.0" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="256.0" cy="307.5" r="4.5" fill="#3ddc84"/><circle class="tw" cx="256.0" cy="334.0" r="4.5" fill="#ffd166"/><circle class="tw" cx="256.0" cy="360.5" r="4.5" fill="#4dabff"/><circle class="tw" cx="256.0" cy="387.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="413.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="256.0" cy="440.0" r="4.5" fill="#3ddc84"/><rect x="96" y="438" width="320" height="14" rx="7" fill="#f2a516"/></svg>`;
 (()=>{ const sp=$('splash'); if(!sp) return; try{ sessionStorage.setItem('splDone','1'); }catch(e){} $('splIcon').innerHTML=APPICON; $('splName').textContent=pick(CHURCH.name)+', '+pick(CHURCH.place); $('splSub').textContent=t('welcome')+' 🙏';
