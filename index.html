@@ -485,6 +485,16 @@ svg.artFb{object-fit:cover}
  .btn:active,.tiles a:active,.admtiles button:active,.story:active,.high:active,.tabs a:active,.chip:active,.tale:active,.simple a:active,.rxb:active,.phb:active{transform:scale(.96)}
  .tiles a:active,.admtiles button:active,.simple a:active{transform:scale(.97)}
 }
+
+/* v53: offline notice, admin delete confirmation, empty states */
+.offbar{display:flex;align-items:center;gap:10px;background:light-dark(#fdecea,#3d1c1c);border:1px solid light-dark(#e0a9a3,#7a3a3a);border-radius:12px;padding:8px 8px 8px 14px;font-size:14px;font-weight:600;margin-bottom:18px}
+.offbar[hidden]{display:none}
+.offbar span{flex:1}
+.offbar button{all:unset;cursor:pointer;flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:18px}
+.rmAsk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:10px 12px;border-radius:12px;background:light-dark(#fdecea,#3d1c1c);border:1px solid light-dark(#e0a9a3,#7a3a3a);font-weight:600}
+.rmAsk span{flex:1 1 100%}
+.emptyS{margin:0;padding:6px 0;color:var(--mute);text-align:center}
+#dList .emptyS{padding:18px 12px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
 </style>
 </head>
 <body>
@@ -505,6 +515,7 @@ svg.artFb{object-fit:cover}
 <main>
  <div class="fest" id="fest" hidden></div>
  <div class="banner" id="prev"></div>
+ <div class="offbar" id="offBar" role="status" hidden><span id="offTxt"></span><button type="button" id="offX" aria-label="Close">✕</button></div>
 
  <section id="home">
   <div class="simple" id="simple" hidden></div>
@@ -569,7 +580,7 @@ svg.artFb{object-fit:cover}
   </div>
   <div class="card"><h3 id="tQuiz"></h3><div id="quiz"></div><form id="qForm" class="row" style="display:flex"><input id="qName" style="flex:1 1 180px;width:auto"><button class="btn fill" id="qSave"></button></form><p class="note" id="qMsg"></p></div>
   <div class="card"><h3 id="tLb"></h3><ul class="lb" id="lb"></ul></div>
-  <div class="card"><h3 id="tCol"></h3><div class="chips" id="colPick"></div><div class="colwrap" id="colArt"></div><div class="pal" id="pal"></div><div class="acts"><button class="btn sm" id="colClear"></button></div></div>
+  <div class="card"><h3 id="tCol"></h3><div class="chips" id="colPick"></div><div class="colwrap" id="colArt"></div><div class="pal" id="pal"></div><div class="acts"><button class="btn sm" id="colClear"></button><button class="btn sm fill" id="colShare"></button></div></div>
   <div class="tiles" id="kidTiles"></div>
  </section>
 
@@ -616,7 +627,7 @@ svg.artFb{object-fit:cover}
   <h2 id="tBul"></h2><p id="bulDate" class="note" style="margin-top:-6px"></p>
   <div class="grid2">
    <div class="card"><h3 id="tOrder"></h3><ol class="order" id="order"></ol></div>
-   <div class="card"><h3 id="tRead"></h3><dl id="readings"></dl><h3 id="tNotices" style="margin-top:20px"></h3><ul id="notices" style="padding-inline-start:20px;margin:0"></ul><div class="row"><button class="btn sm" id="ntSpeak"></button></div></div>
+   <div class="card"><h3 id="tRead"></h3><dl id="readings"></dl><h3 id="tNotices" style="margin-top:20px"></h3><ul id="notices" style="padding-inline-start:20px;margin:0"></ul><div class="row"><button class="btn sm" id="ntSpeak"></button><a class="btn sm" id="bulWa" target="_blank" rel="noopener">WhatsApp</a></div></div>
   </div>
  </section>
 
@@ -1015,7 +1026,7 @@ const T = {
  admMenu:['Admin menu','நிர்வாக மெனு'],crumbL:['You are here','நீங்கள் இருக்கும் இடம்'],back:['Back','பின்'],next:['Next','அடுத்து'],stepOf:['Step %d of %n','படி %d / %n'],
  a_church:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],a_send:['Send a notification','அறிவிப்பு அனுப்பு'],a_pend:['Approve prayer requests','ஜெப விண்ணப்பங்களை அனுமதி'],a_regs:['VBS registrations','VBS பதிவுகள்'],
  bulkB:['📷 Add many photos at once','📷 பல படங்களை ஒரே நேரத்தில் சேர்'],bulkF:['Choose photos (you can pick many)','படங்களைத் தேர்வு செய்யவும் (பல படங்கள்)'],bulkN:['%d photos chosen','%d படங்கள் தேர்வு'],newAlb:['＋ New album','＋ புதிய ஆல்பம்'],newAlbN:['New album name, e.g. Christmas 2026','புதிய ஆல்பம் பெயர், எ.கா. கிறிஸ்துமஸ் 2026'],upN:['Uploading %d of %n…','%n-இல் %d பதிவேற்றம்…'],bulkOk:['%d photos added to the gallery','%d படங்கள் சேர்க்கப்பட்டன'],bulkNone:['Choose at least one photo first.','முதலில் ஒரு படத்தையாவது தேர்வு செய்யவும்.'],pickPh:['📷 Choose photo (gallery or camera)','📷 படம் தேர்வு (கேலரி / கேமரா)'],rmPh:['Remove this photo','இந்தப் படத்தை நீக்கு'],welcome:['Welcome','வருக'],g_cover:['Home photo','முகப்புப் படம்'],cvPh:['✎ Change photo','✎ படத்தை மாற்று'],ourhist:['Our church history','நம் ஆலய வரலாறு'],tour:['How to use this app','செயலியைப் பயன்படுத்துவது எப்படி'],d_tour:['A quick 4-step welcome','4 படி எளிய அறிமுகம்'],d_ourhist:['How our church came to be','நம் ஆலயம் உருவான வரலாறு'],ohSrc:['Source','ஆதாரம்'],ohOk:['From a published source','வெளியிடப்பட்ட ஆதாரம்'],ohChk:['To be confirmed by elders','மூப்பர்கள் உறுதிசெய்ய வேண்டும்'],ohAsk:['Do you know our church history? Old photos, the foundation stone, names of past presbyters? Please share them with the presbyter or church office so they can be added here.','நம் ஆலய வரலாறு உங்களுக்குத் தெரியுமா? பழைய படங்கள், அடிக்கல், முன்னாள் போதகர்களின் பெயர்கள்? இங்கே சேர்க்க போதகரிடமோ சபை அலுவலகத்திடமோ பகிருங்கள்.'],g_ourh:['Our church history','நம் ஆலய வரலாறு'],g_high:['Highlights and winners','சிறப்புச் செய்திகள், வெற்றியாளர்கள்'],quizWin:['Quiz winner of the week','இந்த வார வினாடி வினா வெற்றியாளர்'],quizLead:['Quiz leader this week','இந்த வார வினாடி வினா முன்னணி'],quizWinTx:['%n scored %d of 5. Well done!','%n 5-க்கு %d பெற்றார். பாராட்டுகள்!'],lbWeek:['Leaderboard (this week)','மதிப்பெண் பட்டியல் (இந்த வாரம்)'],hk_trophy:['🏆 Winner','🏆 வெற்றி'],hk_crown:['👑 Champion','👑 சாம்பியன்'],hk_star:['⭐ Star','⭐ நட்சத்திரம்'],hk_medal:['🏅 Award','🏅 விருது'],hk_party:['🎉 Celebration','🎉 கொண்டாட்டம்'],onOff_on:['On','ஆம்'],onOff_off:['Off','இல்லை'],highlight:['Highlight','சிறப்பு'],g_news:['Notices and bulletin','அறிவிப்புகள், வார அறிக்கை'],g_events:['Events','நிகழ்வுகள்'],g_media:['Stories and photos','கதைகள், படங்கள்'],g_people:['Birthdays and prayers','பிறந்தநாள், ஜெபங்கள்'],g_kidsA:['Kids and VBS','சிறுவர், VBS'],g_choir:['Choir and sermons','பாடகர் குழு, பிரசங்கங்கள்'],g_womenA:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_dramaA:['Drama corner','நாடகப் பகுதி'],g_more:['Verses, festival theme and footer','வசனங்கள், பண்டிகை தீம், அடிக்குறிப்பு'],
- stWeek:['This week at church','இந்த வாரம் ஆலயத்தில்'],moreVerse:['All verses ›','எல்லா வசனங்களும் ›'],pastEvs:['Past events','முடிந்த நிகழ்வுகள்'],noUpcoming:['No upcoming events right now.','இப்போது வரவிருக்கும் நிகழ்வுகள் இல்லை.'],prSent:['Thank you! Your prayer request was sent. An admin will read it before it is shown.','நன்றி! உங்கள் ஜெப விண்ணப்பம் அனுப்பப்பட்டது. காட்டும் முன் நிர்வாகி படிப்பார்.'],prSaved:['Thank you! Your prayer request was saved on this phone.','நன்றி! உங்கள் ஜெப விண்ணப்பம் இந்தப் போனில் சேமிக்கப்பட்டது.'],prOffline:['No internet. Your prayer request was not sent. Please try again when you are online.','இணையம் இல்லை. உங்கள் ஜெப விண்ணப்பம் அனுப்பப்படவில்லை. இணையம் வந்ததும் மீண்டும் முயற்சிக்கவும்.'],prFail:['Could not send your prayer request. Please try again later.','உங்கள் ஜெப விண்ணப்பத்தை அனுப்ப முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.'],pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
+ stWeek:['This week at church','இந்த வாரம் ஆலயத்தில்'],moreVerse:['All verses ›','எல்லா வசனங்களும் ›'],pastEvs:['Past events','முடிந்த நிகழ்வுகள்'],noUpcoming:['No upcoming events right now.','இப்போது வரவிருக்கும் நிகழ்வுகள் இல்லை.'],prSent:['Thank you! Your prayer request was sent. An admin will read it before it is shown.','நன்றி! உங்கள் ஜெப விண்ணப்பம் அனுப்பப்பட்டது. காட்டும் முன் நிர்வாகி படிப்பார்.'],prSaved:['Thank you! Your prayer request was saved on this phone.','நன்றி! உங்கள் ஜெப விண்ணப்பம் இந்தப் போனில் சேமிக்கப்பட்டது.'],prOffline:['No internet. Your prayer request was not sent. Please try again when you are online.','இணையம் இல்லை. உங்கள் ஜெப விண்ணப்பம் அனுப்பப்படவில்லை. இணையம் வந்ததும் மீண்டும் முயற்சிக்கவும்.'],prFail:['Could not send your prayer request. Please try again later.','உங்கள் ஜெப விண்ணப்பத்தை அனுப்ப முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.'],offSaved:['Offline – showing saved content','இணையம் இல்லை – சேமித்த தகவல் காட்டப்படுகிறது'],close:['Close','மூடு'],shareWa:['Share on WhatsApp','WhatsApp-ல் பகிர்'],bulShare:['Sunday bulletin','ஞாயிறு ஆராதனை குறிப்பு'],openInApp:['Open in the church app:','ஆலய செயலியில் பார்க்க:'],delAsk:['Delete this item? Everyone will stop seeing it.','இதை நீக்கவா? இது இனி யாருக்கும் தெரியாது.'],delYes:['Yes, delete','ஆம், நீக்கு'],cancelB:['Cancel','வேண்டாம்'],deleted:['Deleted.','நீக்கப்பட்டது.'],colShare:['Save / Share','சேமி / பகிர்'],colSaved:['Picture saved to your phone.','படம் உங்கள் போனில் சேமிக்கப்பட்டது.'],colShared:['Picture shared.','படம் பகிரப்பட்டது.'],noGal:['No photos here yet. New photos from church events will appear here.','இங்கே இன்னும் படங்கள் இல்லை. ஆலய நிகழ்வுகளின் புதிய படங்கள் இங்கே வரும்.'],noPrL:['No prayer requests yet. You can be the first to share one.','இன்னும் ஜெப விண்ணப்பங்கள் இல்லை. நீங்களே முதலில் பகிரலாம்.'],noDrama:['No dramas yet. Drama news will appear here.','இன்னும் நாடகங்கள் இல்லை. நாடகச் செய்திகள் இங்கே வரும்.'],noSer:['No sermons yet. Sermon recordings will appear here.','இன்னும் பிரசங்கங்கள் இல்லை. பிரசங்கப் பதிவுகள் இங்கே வரும்.'],pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
  aReg:['VBS registrations (admins only)','VBS பதிவுகள் (நிர்வாகிகளுக்கு மட்டும்)'],noReg:['None yet.','இதுவரை இல்லை.'],reset:['Clear my preview data','முன்னோட்டத் தரவை அழி'],saved:['Saved. Check the app.','சேமிக்கப்பட்டது.'],full:['Phone storage is full; try a smaller photo.','சேமிப்பு நிரம்பியது; சிறிய படம் முயற்சிக்கவும்.'],
  days:[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி']],
  mon:[['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['ஜன','பிப்','மார்','ஏப்','மே','ஜூன்','ஜூலை','ஆக','செப்','அக்','நவ','டிச']],
@@ -1033,7 +1044,7 @@ const ICON = {alerts:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.9
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 52;
+const APPVER = 53;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts'];
 const PARENT = {alerts:'more',ourhist:'more',privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1060,7 +1071,12 @@ const post = body => fetch(API,{method:'POST',headers:{'Content-Type':'text/plai
 const useServer = d => { if(!d) return; SRV=d; U.church=d.church; U.services=d.services; U.over=d.over||{}; applyChurch(); };
 const cntOf = k => (SRV&&SRV.counts&&SRV.counts[k])||0;
 const bump = (k,on) => { if(!SRV) return; SRV.counts=SRV.counts||{}; SRV.counts[k]=Math.max(0,cntOf(k)+(on?1:-1)); post({action:'count',id:k,delta:on?1:-1,pid:PID}); };
-function refresh(){ if(!LIVE) return Promise.resolve(); return fetch(API+(admin?'?key='+encodeURIComponent(ADMINKEY):'')).then(r=>r.json()).then(d=>{ if(d.ok){ if(admin){ if(d.admin) ADMIN=d; else { adminOut(); toast(t('pwBad'),'err'); } } const pub={...d}; delete pub.pending; delete pub.regs; save('srvCache',pub); useServer(pub); render(); } }).catch(()=>{}); }
+function refresh(){ if(!LIVE) return Promise.resolve(); lastRefresh=Date.now(); return fetch(API+(admin?'?key='+encodeURIComponent(ADMINKEY):'')).then(r=>r.json()).then(d=>{ setOffline(false); if(d.ok){ if(admin){ if(d.admin) ADMIN=d; else { adminOut(); toast(t('pwBad'),'err'); } } const pub={...d}; delete pub.pending; delete pub.regs; save('srvCache',pub); useServer(pub); render(); } }).catch(()=>{ setOffline(true); }); }
+/* v53: offline notice + refresh when the app is opened again */
+var lastRefresh=0;
+function setOffline(on){ const b=$('offBar'); if(!b) return; $('offTxt').textContent=t('offSaved'); $('offX').setAttribute('aria-label',t('close')); b.hidden=!on; }
+function refreshIfStale(){ if(!LIVE || document.visibilityState!=='visible' || Date.now()-lastRefresh<30000) return; refresh(); }
+document.addEventListener('visibilitychange',refreshIfStale); addEventListener('pageshow',e=>{ if(e.persisted) refreshIfStale(); }); addEventListener('online',()=>{ if(LIVE) refresh(); });
 if(SRV) useServer(SRV);
 let svcDraft = [];
 const t = k => T[k][L];
@@ -1082,6 +1098,19 @@ const verseAt = o => { const A=CHURCH.verses; return A[((dayIndex()+o)%A.length+
 const memV = () => { const M=CHURCH.memory; return [M.ref,M.refta||M.ref,M.en,M.ta||M.en]; };
 const vText = v => L ? v[3]+' '+v[1] : v[2]+' '+v[0];
 const wa = txt => 'https://wa.me/?text='+encodeURIComponent(txt);
+/* v53: direct link to a page of this app, e.g. https://…/csi-devakottai-church-app/#events */
+const appUrl = page => location.origin + location.pathname.replace(/index\.html$/, '') + (page ? '#'+page : '');
+const withLink = (txt, page) => `${txt}\n\n${t('openInApp')} ${appUrl(page)}`;
+/* v53: standard calendar file (.ics) that opens in any phone calendar app; times are India time */
+const icsEsc = x => String(x||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsHref(date, time, title, details){
+ const [y,m,d]=String(date).split('-').map(Number), [h,mi]=String(time||'18:00').split(':').map(Number);
+ const st=new Date(Date.UTC(y,m-1,d,h,mi||0)-330*60000), en=new Date(st.getTime()+2*3600e3), now=new Date();
+ const f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CSI Church Devakottai//Church App//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${st.getTime()}-${Math.abs([...String(title)].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7))}@csi-devakottai`,`DTSTAMP:${f(now)}`,`DTSTART:${f(st)}`,`DTEND:${f(en)}`,`SUMMARY:${icsEsc(title+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place))}`,`DESCRIPTION:${icsEsc(details||'')}`,`LOCATION:${icsEsc(pick(CHURCH.address)||CHURCH.mapQuery||'')}`,'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(title)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
+ return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+}
+const icsName = (date, title) => `${date}-${String(title||'event').replace(/[^A-Za-z0-9\u0B80-\u0BFF]+/g,'-').slice(0,40)}.ics`;
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 const tiles = list => list.map(p=>`<a href="#${p}">${icon(p)}${t(p)}<span>${t('d_'+p)}</span></a>`).join('');
 const fmtDate = d => `${T.days[L][d.getDay()]}, ${d.getDate()} ${T.mon[L][d.getMonth()]}`;
@@ -1152,7 +1181,7 @@ const albList = () => { const o={...ALB}; (CHURCH.albums||[]).forEach(a=>{ if(a&
 const allPhotos = () => [...U.photos.slice().reverse(),...CHURCH.photos];
 const LISTS = {};
 const pid = p => p.id || ('ph-'+String(p.src?p.src.slice(-40):(p.en||'')).replace(/[^A-Za-z0-9]/g,'').slice(-24));
-const photoHTML = (list,name) => { LISTS[name] = list.map(p=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:pick(p),rx:pid(p)})); return list.map((p,i)=>`<figure><button class="phb" data-open="${name}" data-i="${i}" aria-label="${esc(pick(p))}">${p.src?`<img src="${esc(p.src)}" alt="${esc(pick(p))}" loading="lazy">`:art(p.art||0)}</button><figcaption><span>${esc(pick(p))}${tag(p)}</span><a target="_blank" rel="noopener" href="${wa(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place))}">WhatsApp</a></figcaption></figure>`).join(''); };
+const photoHTML = (list,name) => { LISTS[name] = list.map(p=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:pick(p),rx:pid(p)})); return list.map((p,i)=>`<figure><button class="phb" data-open="${name}" data-i="${i}" aria-label="${esc(pick(p))}">${p.src?`<img src="${esc(p.src)}" alt="${esc(pick(p))}" loading="lazy">`:art(p.art||0)}</button><figcaption><span>${esc(pick(p))}${tag(p)}</span><a target="_blank" rel="noopener" href="${wa(withLink(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place), name==='drama'?'drama':name==='women'?'women':name==='vbs'?'vbs':'gallery'))}">WhatsApp</a></figcaption></figure>`).join(''); };
 
 // ---- Story time reader ----
 let RD=null, rdAuto=false, rdTimer=null;
@@ -1356,7 +1385,7 @@ function render(){
  $('next').innerHTML = n ? `<small>${t('next')}</small><strong>${n.add===0?t('todayW'):n.add===1?t('tomorrow'):T.days[L][n.d.getDay()]}, ${fmtTime(n.s.t)}</strong>${esc(pick(n.s))}${tag(n.s)}` : '';
  const ws = allWishes();
  $('wishCard').innerHTML = `<h3>${t('wishes')}</h3>` + (ws.length ? ws.map(w=>{ const ty=w.type==='a'?t('anniv'):t('bday');
-  return `<div class="wish"><div><b>${esc(w.name)}</b>${tag(w)}<br><span class="d">${ty} · ${w.in===0?t('todayW'):w.in===1?t('tomorrow'):fill(t('inDays'),{d:w.in})}</span></div><a class="btn sm" target="_blank" rel="noopener" href="${wa(fill(t('wishMsg'),{n:w.name,t:L?ty:ty.toLowerCase()}))}">${t('wish')}</a></div>`}).join('') : `<p class="d" style="margin:0">${t('noWish')}</p>`);
+  return `<div class="wish"><div><b>${esc(w.name)}</b>${tag(w)}<br><span class="d">${ty} · ${w.in===0?t('todayW'):w.in===1?t('tomorrow'):fill(t('inDays'),{d:w.in})}</span></div><a class="btn sm" target="_blank" rel="noopener" href="${wa(withLink(fill(t('wishMsg'),{n:w.name,t:L?ty:ty.toLowerCase()}),'home'))}">${t('wish')}</a></div>`}).join('') : `<p class="d" style="margin:0">${t('noWish')}</p>`);
  $('homeTiles').innerHTML = tiles(['tales','prayer','kids','vbs','gallery','women','drama']);
  $('inst').textContent = t('install');
  $('notiCard').hidden = !(LIVE && FIREBASE.apiKey && VAPID_KEY);
@@ -1377,13 +1406,13 @@ function render(){
  let EVI=0; const EVS=eventsOrdered(today); LISTS.events = EVS.map(e=>{ const d=localDate(e.date); return {media:e.src?`<img src="${esc(e.src)}" alt="">`:dateArt(d),title:pick(e),text:`${fmtDate(d)} ${d.getFullYear()}, ${fmtTime(e.time)}\n${L?(e.dta||e.den||''):(e.den||'')}`,rx:'ev-'+e.id}; });
  let evSepDone=false; const evUp=EVS.filter(e=>localDate(e.date)>=today).length; $('evList').innerHTML = (EVS.length&&!evUp?`<p class="evNone">${t('noUpcoming')}</p>`:'') + EVS.map(e=>{ const d=localDate(e.date), past=d<today, mine=!!U.coming[e.id], cnt=LIVE?cntOf('ev.'+e.id):(e.sample?(e.id.charCodeAt(1)*7%40+12):0)+(mine?1:0);
   const det = L?(e.dta||e.den||''):(e.den||'');
-  const msg = `${pick(e)} – ${fmtDate(d)}, ${fmtTime(e.time)}. ${det} (${pick(CHURCH.name)}, ${pick(CHURCH.place)})`;
+  const msg = withLink(`${pick(e)} – ${fmtDate(d)}, ${fmtTime(e.time)}. ${det} (${pick(CHURCH.name)}, ${pick(CHURCH.place)})`,'events');
   const sep = past && !evSepDone ? (evSepDone=true, `<h3 class="evSep">${t('pastEvs')}</h3>`) : '';
-  return sep + `<div class="ev${past?' past':''}"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3><button data-open="events" data-i="${EVI++}">${esc(pick(e))}</button>${tag(e)}</h3>${e.src?`<button class="evph" data-open="events" data-i="${EVI-1}" aria-label="${esc(pick(e))}"><img src="${esc(e.src)}" alt="" loading="lazy"></button>`:''}<p>${T.days[L][d.getDay()]}, ${fmtTime(e.time)}${det?' · '+esc(det):''}</p>${past?'':`<div class="acts"><button class="btn sm${mine?' on':''}" data-coming="${esc(e.id)}" aria-pressed="${mine}">${t('coming')}</button><span class="d" style="align-self:center">${cnt} ${t('going')}</span><a class="btn sm" target="_blank" rel="noopener" href="${gcal(e)}">${t('remind')}</a><a class="btn sm" target="_blank" rel="noopener" href="${wa(msg)}">WhatsApp</a></div>`}</div></div>`}).join('');
+  return sep + `<div class="ev${past?' past':''}"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3><button data-open="events" data-i="${EVI++}">${esc(pick(e))}</button>${tag(e)}</h3>${e.src?`<button class="evph" data-open="events" data-i="${EVI-1}" aria-label="${esc(pick(e))}"><img src="${esc(e.src)}" alt="" loading="lazy"></button>`:''}<p>${T.days[L][d.getDay()]}, ${fmtTime(e.time)}${det?' · '+esc(det):''}</p>${past?'':`<div class="acts"><button class="btn sm${mine?' on':''}" data-coming="${esc(e.id)}" aria-pressed="${mine}">${t('coming')}</button><span class="d" style="align-self:center">${cnt} ${t('going')}</span><a class="btn sm" download="${esc(icsName(e.date,pick(e)))}" href="${icsHref(e.date,e.time,pick(e),det)}">${t('remind')}</a><a class="btn sm" target="_blank" rel="noopener" href="${wa(msg)}">WhatsApp</a></div>`}</div></div>`}).join('');
  // prayer
  $('tPrayer').textContent = t('prh'); $('tPrForm').textContent = t('prf'); $('lPrName').textContent = t('prName'); $('lPrText').textContent = t('prText'); $('prSend').textContent = t('prSend');
  $('prList').innerHTML = [...U.prayers.filter(p=>!CHURCH.prayers.some(x=>x.en===p.en)).reverse().map(p=>({...p,pending:true})),...CHURCH.prayers].map(p=>{ const on=!!U.praying[p.id], c=LIVE?cntOf('pr.'+p.id):(p.n||0)+(on?1:0);
-  return `<div class="pr"><p>${esc(L?(p.ta||p.en):p.en)}${tag(p)}${p.pending?`<span class="s">${t('pending')}</span>`:''}</p><div class="acts" style="margin-top:4px;align-items:center"><span class="d" style="flex:1">${esc(p.name||t('anon'))} · ${fill(t('prN'),{d:c})}</span><button class="btn sm${on?' on':''}" data-pray="${esc(p.id)}" aria-pressed="${on}">${t('praying')}</button></div></div>`}).join('');
+  return `<div class="pr"><p>${esc(L?(p.ta||p.en):p.en)}${tag(p)}${p.pending?`<span class="s">${t('pending')}</span>`:''}</p><div class="acts" style="margin-top:4px;align-items:center"><span class="d" style="flex:1">${esc(p.name||t('anon'))} · ${fill(t('prN'),{d:c})}</span><button class="btn sm${on?' on':''}" data-pray="${esc(p.id)}" aria-pressed="${on}">${t('praying')}</button></div></div>`}).join('') || `<p class="emptyS">${t('noPrL')}</p>`;
  // kids
  $('tKids').textContent = t('kh');
  const V=CHURCH.vbs, vs=localDate(V.start), ve=localDate(V.end), dd=Math.round((vs-today)/864e5);
@@ -1417,7 +1446,7 @@ function render(){
  // gallery
  $('tGal').textContent = t('galh');
  const AL=albList(); $('galF').innerHTML = Object.keys(AL).map(k=>`<button class="chip" data-alb="${k}" aria-pressed="${k===alb}">${esc(AL[k][L])}</button>`).join('');
- $('gal').innerHTML = photoHTML(allPhotos().filter(p=>alb==='all'||p.alb===alb),'gal');
+ const galItems=allPhotos().filter(p=>alb==='all'||p.alb===alb); $('gal').innerHTML = galItems.length ? photoHTML(galItems,'gal') : `<p class="emptyS" style="grid-column:1/-1">${t('noGal')}</p>`;
  // more
  { const tm=themeNow(); $('thm').setAttribute('aria-label',t('thmH')); $('thm').innerHTML=`<h3>${esc(t('thmH'))}</h3><div>${['auto','light','dark'].map(k=>`<button class="chip" data-thm="${k}" aria-pressed="${k===tm}">${esc(t('thm_'+k))}</button>`).join('')}</div><p>${esc(t('thmN_'+tm))}</p>`; }
  $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['alerts','tour','ourhist','history','gallery','women','drama','bulletin','verse','sermons','choir','vbs','contact','privacy','admin']); $('moreNote').textContent = t('moreN');
@@ -1429,18 +1458,21 @@ function render(){
  $('order').innerHTML = B.order.map(o=>`<li><span>${esc(o[L])}</span><em>${esc(o[2]||'')}</em></li>`).join('');
  $('readings').innerHTML = B.readings.map(r=>`<dt>${esc(r[L])}</dt><dd>${esc(r[2])}</dd>`).join('');
  $('notices').innerHTML = [...U.notices.map(x=>[x.en,x.ta||x.en]),...B.notices].map(x=>`<li style="margin-bottom:8px">${esc(x[L])}<div class="rx" style="margin-top:4px">${rxHTML('nt-'+String(x[0]).replace(/[^A-Za-z0-9]/g,'').slice(0,24))}</div></li>`).join('');
+ { const nts=[...U.notices.map(x=>[x.en,x.ta||x.en]),...B.notices];
+   const txt=`⛪ *${pick(CHURCH.name)}, ${pick(CHURCH.place)}*\n*${t('bulShare')} – ${$('bulDate').textContent}*\n\n*${t('read')}*\n${B.readings.map(r=>`• ${r[L]}: ${r[2]}`).join('\n')}${nts.length?`\n\n*${t('notices')}*\n${nts.map(x=>'• '+x[L]).join('\n')}`:''}`;
+   $('bulWa').href=wa(withLink(txt,'bulletin')); $('bulWa').textContent=t('shareWa'); }
  // verse
  const v = verseAt(vOff);
  $('tVerse').textContent = t('vh'); $('vMain').textContent = L?v[3]:v[2]; $('vRef').textContent = L?v[1]:v[0];
  $('vAlt').textContent = (L?v[2]:v[3]) + ' (' + (L?v[0]:v[1]) + ')';
  $('vPrev').textContent = '‹ '+t('prev'); $('vNext').textContent = t('nxt')+' ›'; $('vCopy').textContent = t('copy'); $('vSpeak').textContent = t('listen'); $('vNote').textContent = t('vn');
- $('vWa').href = wa(`${L?v[3]:v[2]} – ${L?v[1]:v[0]}`);
+ $('vWa').href = wa(withLink(`${L?v[3]:v[2]} – ${L?v[1]:v[0]}`,'verse'));
  $('tFind').textContent = t('find'); $('findNote').textContent = t('findN');
  $('topics').innerHTML = Object.keys(TOPICS).map(k=>`<button class="chip" data-topic="${k}" aria-pressed="${k===topic}">${TOPICS[k][L]}</button>`).join('');
  $('found').innerHTML = CHURCH.verses.filter(x=>String(x[4]||'').split(/\s+/).includes(topic)).map(x=>`<div class="q"><p style="margin:0">“${esc(L?x[3]:x[2])}”</p><b>${esc(L?x[1]:x[0])}</b></div>`).join('');
  // sermons
  $('tSer').textContent = t('serh'); $('serNote').textContent = t('serNote');
- $('serList').innerHTML = CHURCH.sermons.map(s=>{ const d=localDate(s.date); return `<div class="ev"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3>${esc(pick(s))}${tag(s)}</h3><p>${esc(s.by)}</p><div class="acts">${s.url?`<a class="btn sm" href="${esc(s.url)}" target="_blank" rel="noopener">${t('play')}</a>`:`<span class="d">${t('serN')}</span>`}</div></div></div>`}).join('');
+ $('serList').innerHTML = CHURCH.sermons.map(s=>{ const d=localDate(s.date); return `<div class="ev"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3>${esc(pick(s))}${tag(s)}</h3><p>${esc(s.by)}</p><div class="acts">${s.url?`<a class="btn sm" href="${esc(s.url)}" target="_blank" rel="noopener">${t('play')}</a>`:`<span class="d">${t('serN')}</span>`}</div></div></div>`}).join('') || `<p class="emptyS">${t('noSer')}</p>`;
  // contact
  $('tContact').textContent = t('ch');
  const ph = CHURCH.phone.v;
@@ -1521,7 +1553,7 @@ const SEC = [
  {id:'drama',path:'drama',l:['Drama corner','நாடகப் பகுதி'],f:[DATE,TIME,F('src','img','Photo (optional)','படம் (விருப்பம்)'),...P('en','ta','Drama title','நாடகத் தலைப்பு'),F('group','sel','Who performs','நடிப்பவர்கள்',()=>['kids','youth','women','adults'].map(k=>[k,t('g_'+k)])),...P('den','dta','About the drama','நாடகம் பற்றி','area'),F('cast','area','Cast (one per line)','நடிகர்கள் (வரிக்கு ஒருவர்)'),F('practice','text','Practice times','பயிற்சி நேரங்கள்'),F('script','url','Script link (Google Drive)','ஸ்கிரிப்ட் இணைப்பு (Google Drive)'),F('video','url','Video link (YouTube)','வீடியோ இணைப்பு (YouTube)')]},
  {id:'verses',path:'verses',l:['Daily verses','தினசரி வசனங்கள்'],f:[...P(0,1,'Reference','குறிப்பு'),...P(2,3,'Verse','வசனம்','area'),F(4,'text','Topics: '+Object.keys(TOPICS).join(' '),'தலைப்புகள்: '+Object.keys(TOPICS).join(' '))]}
 ];
-let sec = 'events', editIdx = null;
+let sec = 'events', editIdx = null, rmAsk = null;
 const fmtVal = (f,v) => v==null||v==='' ? '' : f.ty==='day' ? T.days[L][v] : f.ty==='time' ? fmtTime(v) : (f.ty==='sel'||f.ty==='seln') ? ((f.o().find(o=>String(o[0])===String(v))||[])[1]||v) : esc(v);
 function fieldHTML(f,j,v){
  const n=`name="f${j}"${f.fb!==undefined?` data-ta="1" data-from="f${j-1}"`:''}${/\(English\)$/.test(f.l[0])?' data-en="1"':''}`, val=esc(v==null?'':v);
@@ -1575,7 +1607,7 @@ function drawSec(){
  const sum = it => { const img=S.f.find(f=>f.ty==='img'); return (img&&getP(it,img.k)?`<img src="${esc(getP(it,img.k))}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline-end:8px">`:'') + (S.f.filter(f=>!['img','area'].includes(f.ty)).slice(0,3).map(f=>fmtVal(f,getP(it,f.k))).filter(Boolean).join(' · ') || (x=>x.length>90?x.slice(0,90)+'…':x)(String(getP(it,(S.f.find(f=>f.ty==='area')||{}).k)||''))); };
  const bulk = S.id==='photos' ? (()=>{ const AL=albList(); return `<form id="bulkF" class="card" ${editIdx==='bulk'?'':'hidden'} style="margin:0 0 12px"><div class="imgf">${t('bulkF')}<label class="btn pick"><input type="file" accept="image/*" multiple id="bulkFiles">${t('pickPh')}</label><span class="d" id="bulkCount"></span><div class="gal" id="bulkPv" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))"></div></div><label>${t('alb')}<select id="bulkAlb">${Object.keys(AL).filter(k=>k!=='all').map(k=>`<option value="${esc(k)}">${esc(AL[k][L])}</option>`).join('')}<option value="__new" selected>${t('newAlb')}</option></select></label><div class="f2" id="bulkNew"><label>${t('newAlbN')}<input id="bulkNEn"></label><label>${t('newAlbN').split(',')[0]} (தமிழ்)<input id="bulkNTa"></label></div><label>${t('cap')}<input id="bulkCap"></label><div class="stepnav"><button class="btn fill" id="bulkGo">${t('saveB')}</button><button type="button" class="btn" data-ed="-2">${t('cancel')}</button></div></form>`; })() : '';
  $('secBody').innerHTML = `<div class="acts" style="margin:0 0 6px"><button class="btn sm fill" data-ed="-1">${t('addNew')}</button>${S.id==='photos'?`<button class="btn sm fill" data-bulk="1">${t('bulkB')}</button>`:''}</div>` + bulk + (editIdx===-1?formHTML(S,null,-1):'') +
-  (arr.length ? arr.map((it,i)=>`<div class="wish"><div>${sum(it)||esc(String(it[0]||''))}${tag(it)}</div><div class="acts" style="margin:0;flex:none"><button class="btn sm" data-ed="${i}">${t('edit')}</button><button class="btn sm" data-rm="${i}">${t('svcDel')}</button></div></div>${editIdx===i?formHTML(S,it,i):''}`).join('') : `<p class="d">${t('empty')}</p>`);
+  (arr.length ? arr.map((it,i)=>`<div class="wish"><div>${sum(it)||esc(String(it[0]||''))}${tag(it)}</div><div class="acts" style="margin:0;flex:none"><button class="btn sm" data-ed="${i}">${t('edit')}</button><button class="btn sm" data-rm="${i}">${t('svcDel')}</button></div></div>${rmAsk===i?`<div class="rmAsk" role="alertdialog"><span>${t('delAsk')}</span><button class="btn sm fill" data-rmyes="${i}">${t('delYes')}</button><button class="btn sm" data-rmno="1">${t('cancelB')}</button></div>`:''}${editIdx===i?formHTML(S,it,i):''}`).join('') : `<p class="d">${t('empty')}</p>`);
  $('secBody').querySelectorAll('form.steps').forEach(initSteps);
 }
 function drawPend(){
@@ -1675,7 +1707,7 @@ function renderExtras(){
  LISTS.dramas = DR.map(x=>({media:x.src?`<img src="${esc(x.src)}" alt="">`:dateArt(localDate(x.date)),title:pick(x),text:`${t('g_'+(x.group||'adults'))}\n${L?(x.dta||x.den||''):(x.den||'')}\n\n${t('cast')}:\n${x.cast||''}`,rx:'dr-'+x.id}));
  $('dList').innerHTML = DR.map((x,i)=>{ const d=localDate(x.date); return `<div class="card${d<today?' past':''}"><div class="ev" style="padding:0;border:0"><div class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></div><div><h3><button class="phb" style="display:inline;text-decoration:underline dotted 1px;text-underline-offset:4px" data-open="dramas" data-i="${i}">${esc(pick(x))}</button>${tag(x)}</h3><p>${t('g_'+(x.group||'adults'))} · ${T.days[L][d.getDay()]}, ${fmtTime(x.time)}</p></div></div>
   ${x.src?`<button class="evph" data-open="dramas" data-i="${i}" aria-label="${esc(pick(x))}"><img src="${esc(x.src)}" alt="" loading="lazy"></button>`:''}<p>${esc(L?(x.dta||x.den||''):(x.den||''))}</p><div class="grid2" style="gap:12px"><div><b>${t('cast')}</b><p style="white-space:pre-line;margin:4px 0 0">${esc(x.cast||'')}</p></div><div><b>${t('practice')}</b><p style="margin:4px 0 0">${esc(x.practice||'')}</p></div></div>
-  <div class="acts">${x.script?`<a class="btn sm fill" href="${esc(x.script)}" target="_blank" rel="noopener">${t('script')}</a>`:''}${x.video?`<a class="btn sm" href="${esc(x.video)}" target="_blank" rel="noopener">${t('watch')}</a>`:''}<span class="rx">${rxHTML('dr-'+x.id)}</span></div></div>`; }).join('');
+  <div class="acts">${x.script?`<a class="btn sm fill" href="${esc(x.script)}" target="_blank" rel="noopener">${t('script')}</a>`:''}${x.video?`<a class="btn sm" href="${esc(x.video)}" target="_blank" rel="noopener">${t('watch')}</a>`:''}<span class="rx">${rxHTML('dr-'+x.id)}</span>${d>=today&&x.date?`<a class="btn sm" download="${esc(icsName(x.date,pick(x)))}" href="${icsHref(x.date,x.time,pick(x),L?(x.dta||x.den||''):(x.den||''))}">${t('remind')}</a>`:''}<a class="btn sm" target="_blank" rel="noopener" href="${wa(withLink(`🎭 *${pick(x)}*\n${fmtDate(d)}, ${d.getFullYear()}, ${fmtTime(x.time)} · ${t('g_'+(x.group||'adults'))}${(L?(x.dta||x.den||''):(x.den||''))?'\n'+(L?(x.dta||x.den||''):(x.den||'')):''}\n(${pick(CHURCH.name)}, ${pick(CHURCH.place)})`,'drama'))}">${t('shareWa')}</a></div></div>`; }).join('') || `<p class="emptyS">${t('noDrama')}</p>`;
  $('dGal').innerHTML = photoHTML(allPhotos().filter(p=>p.alb==='drama'),'drama');
  // festival
  const fe=festNow(), FM=(CHURCH.festival||{}).msg||{};
@@ -1683,7 +1715,8 @@ function renderExtras(){
  $('fest').hidden=!fe; $('fest').className='fest'+(fe?' fest-'+fe:'');
  if(fe) $('fest').innerHTML = `${FEST_ART[fe]}<div><h3>${esc((L?FM.ta:FM.en)||FM.en||t('f_'+fe))}</h3><p>${t('fv_'+fe)}</p></div>`;
  // colouring, recorder, mic
- $('tCol').textContent=t('col'); $('colClear').textContent=t('colClear'); drawColour();
+ $('tCol').textContent=t('col'); $('colClear').textContent=t('colClear'); $('colShare').textContent=t('colShare'); drawColour();
+ if(!$('offBar').hidden) setOffline(true);
  $('tRec').textContent=t('rec'); $('recD').textContent=t('recD'); if(!mediaRec) $('recBtn').textContent=t('recStart');
  $('micBtn').hidden=!SR; if(!recog) $('micBtn').textContent='🎤 '+t('mic');
  if(!$('lbox').hidden && LB) drawLB();
@@ -1861,7 +1894,7 @@ const setL = x => { L=x; save('lang',x?'ta':'en'); render(); notiPush(); };
 $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
 $('lbX').onclick = closeLB;
 $('rdX').onclick = rdClose; $('rdBk').onclick = rdClose; $('crBack').onclick = crUp;
-addEventListener('popstate',()=>{ if(!$('reader').hidden){ rdPushed=false; rdShut(); } if(!$('lbox').hidden){ lbPushed=false; lbShut(); } if(!$('chatPop').hidden){ chatPushed=false; chatPopNow(false); } });
+addEventListener('popstate',()=>{ navPop=true; setTimeout(()=>{ navPop=false; },0); if(!$('reader').hidden){ rdPushed=false; rdShut(); } if(!$('lbox').hidden){ lbPushed=false; lbShut(); } if(!$('chatPop').hidden){ chatPushed=false; chatPopNow(false); } });
 // v52: if the page changes while the photo viewer or chat is open (e.g. a link inside), close it and drop its Back entry
 addEventListener('hashchange',()=>{ if(lbPushed && !$('lbox').hidden){ lbPushed=false; lbShut(); if(history.state&&history.state.lb) history.back(); } if(chatPushed && !$('chatPop').hidden){ chatPushed=false; chatPopNow(false); if(history.state&&history.state.chat) history.back(); } }); $('rdPrev').onclick = ()=>rdGo(-1); $('rdNext').onclick = ()=>rdGo(1); $('rdRead').onclick = ()=>rdRead();
 $('rdAuto').onclick = ()=>{ rdAuto=!rdAuto; $('rdAuto').classList.toggle('on',rdAuto); if(rdAuto) rdRead(); else rdStop(); };
@@ -1888,6 +1921,28 @@ $('rdAgain').onclick = ()=>{ RD.i=0; rdShow(); }; $('rdMore').onclick = rdClose;
 { let x0=null; $('rdPic').addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; },{passive:true}); $('rdPic').addEventListener('touchend',e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) rdGo(dx<0?(document.dir==='rtl'?-1:1):(document.dir==='rtl'?1:-1)); x0=null; }); }
 $('pinEye').onclick = ()=>{ const show=$('pin').type==='password'; $('pin').type=show?'text':'password'; $('pinEye').setAttribute('aria-pressed',show); $('pinEye').setAttribute('aria-label',show?'Hide password':'Show password'); $('pin').focus(); };
 $('colArt').addEventListener('click',e=>{ const r=e.target.closest('[data-r]'); if(!r) return; U.colour=U.colour||{}; (U.colour[colPic]=U.colour[colPic]||{})[r.dataset.r]=colCol; r.setAttribute('fill',colCol); persist(); });
+$('offX').onclick = ()=>{ $('offBar').hidden=true; };
+$('colShare').onclick = colShare;
+async function colShare(){
+ const svg=$('colArt').querySelector('svg'); if(!svg) return;
+ const cp=svg.cloneNode(true); cp.setAttribute('xmlns','http://www.w3.org/2000/svg');
+ // outlines come from the page CSS, so copy them onto the exported picture
+ cp.querySelectorAll('[data-r]').forEach(r=>{ r.setAttribute('stroke','#2b2b2b'); r.setAttribute('stroke-width','2.5'); r.setAttribute('stroke-linejoin','round'); });
+ const xml=new XMLSerializer().serializeToString(cp);
+ const img=new Image();
+ img.onload=()=>{ try{
+  const c=document.createElement('canvas'); c.width=1200; c.height=960; const g=c.getContext('2d');
+  g.fillStyle='#ffffff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+  c.toBlob(async blob=>{ if(!blob) return; const name='CSI-colouring-'+colPic+'.png';
+   const file=new File([blob],name,{type:'image/png'});
+   if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+    try{ await navigator.share({files:[file],title:t('col')}); toast(t('colShared')); return; }catch(err){ if(err && err.name==='AbortError') return; }
+   }
+   const a=document.createElement('a'); a.download=name; a.href=URL.createObjectURL(blob); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast(t('colSaved'));
+  },'image/png');
+ }catch(err){} };
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+}
 $('colClear').onclick = ()=>{ if(U.colour) delete U.colour[colPic]; persist(); drawColour(); };
 $('recBtn').onclick = async ()=>{
  if(mediaRec){ mediaRec.stop(); return; }
@@ -1940,11 +1995,13 @@ document.addEventListener('click', async e=>{
  if(d.ccol){ colCol=d.ccol; drawColour(); return; }
  if(d.sdel){ songTx('readwrite',st=>st.delete(+d.sdel)).then(drawSongs).catch(()=>{}); return; }
  if(d.rx){ const k=d.rx; U.rx[k]=!U.rx[k]; if(LIVE) bump('rx.'+k,U.rx[k]); persist(); document.querySelectorAll('[data-rx]').forEach(x=>{ if(x.dataset.rx===k){ x.setAttribute('aria-pressed',!!U.rx[k]); x.querySelector('span').textContent=rxN(k); } }); return; }
- if(d.sec){ sec=d.sec; editIdx=null; drawSec(); return; }
+ if(d.sec){ sec=d.sec; editIdx=null; rmAsk=null; drawSec(); return; }
  if(d.bulk){ editIdx='bulk'; drawSec(); return; }
  if(d.ed!==undefined){ editIdx=+d.ed===-2?null:+d.ed; drawSec(); return; }
  if(d.cancel){ editIdx=null; drawSec(); return; }
- if(d.rm!==undefined){ const S=SEC.find(x=>x.id===sec), arr=getP(CHURCH,S.path); arr.splice(+d.rm,1); editIdx=null; const ok=commit(S.path); render(); done(ok); return; }
+ if(d.rm!==undefined){ rmAsk=+d.rm; drawSec(); const q=document.querySelector('[data-rmyes]'); if(q) q.focus(); return; }
+ if(d.rmno){ rmAsk=null; drawSec(); return; }
+ if(d.rmyes!==undefined){ rmAsk=null; const S=SEC.find(x=>x.id===sec), arr=getP(CHURCH,S.path); arr.splice(+d.rmyes,1); editIdx=null; const ok=commit(S.path); render(); done(ok); return; }
  if(d.appr!==undefined && LIVE){ const p=ADMIN.pending[+d.appr]; post({action:'approve',key:ADMINKEY,id:p.id,current:CHURCH.prayers}).then(refresh); return; }
  if(d.rej!==undefined && LIVE){ const p=ADMIN.pending[+d.rej]; post({action:'reject',key:ADMINKEY,id:p.id}).then(refresh); return; }
  if(d.appr!==undefined){ const p=U.prayers.splice(+d.appr,1)[0]; CHURCH.prayers.unshift({id:p.id,name:p.name,en:p.en,ta:p.ta,n:0}); const ok=commit('prayers'); render(); done(ok); return; }
@@ -1993,7 +2050,25 @@ $('aCh').onsubmit = e=>{ e.preventDefault(); readSvc(); const v=id=>$(id).value.
  const ok=persist(); applyChurch(); fillChurchForm(); render(); done(ok);
  if(LIVE){ amsg(t('saving'),'info'); Promise.all([post({action:'save',key:ADMINKEY,path:'church',value:U.church}),post({action:'save',key:ADMINKEY,path:'services',value:U.services})]).then(rs=>rs.every(r=>r.ok)?amsg(t('savedAll')):amsg(t('saveErr'),'err')); } };
 $('cvEdit').onclick = ()=>{ admPane='g:g_cover'; editIdx=null; sec='cover'; };
-addEventListener('hashchange',e=>{ try{ prevHash=new URL(e.oldURL).hash; }catch(x){ prevHash=''; } if(location.hash==='#tour'){ history.replaceState(null,'','#more'); introOpen(); show(); return; } if(location.hash==='#admin'&&admPane==='g:g_cover'&&admin){ drawAdmin(); drawSec(); } show();scrollTo(0,0)});
+addEventListener('hashchange',e=>{ try{ prevHash=new URL(e.oldURL).hash; }catch(x){ prevHash=''; } if(location.hash==='#tour'){ history.replaceState(null,'','#more'); introOpen(); show(); return; } if(location.hash==='#admin'&&admPane==='g:g_cover'&&admin){ drawAdmin(); drawSec(); } show(); navScroll(); });
+/* v53: remember the vertical scroll position of each history entry; Back returns to it, new pages start at the top */
+var navPop=false;
+try{ history.scrollRestoration='manual'; }catch(e){}
+const scrollMem={};
+let navKey=(history.state&&history.state.nk)||('n'+Date.now());
+try{ history.replaceState({...(history.state||{}),nk:navKey},'',location.href); }catch(e){}
+addEventListener('scroll',()=>{ scrollMem[navKey]=scrollY; },{passive:true});
+function navScroll(){
+ const back=navPop; navPop=false;
+ if(back && history.state && history.state.nk){
+  navKey=history.state.nk; const y=scrollMem[navKey]||0;
+  scrollTo(0,y); requestAnimationFrame(()=>scrollTo(0,y)); setTimeout(()=>scrollTo(0,y),80);
+ } else {
+  navKey='n'+Date.now()+Math.random().toString(36).slice(2,6);
+  try{ history.replaceState({...(history.state||{}),nk:navKey},'',location.href); }catch(e){}
+  scrollTo(0,0);
+ }
+}
 let deferred=null;
 /* ---- Notifications: turn on/off, per-phone choices (v48) ---- */
 const AL_GROUPS = [['alG_mem',['sunday','events','rsvp','news','prayer','bday','media']],['alG_kids',['kids','vbs']],['alG_adm',['admin']]];
