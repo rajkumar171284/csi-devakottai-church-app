@@ -151,6 +151,18 @@ section[hidden],[hidden]{display:none!important}
 .fxGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px;counter-reset:dc}
 .fxGrid span{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);line-height:1.3;counter-increment:dc}
 .fxGrid span::before{content:counter(dc);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:700;font-size:14px}
+.dcList{list-style:none;margin:10px 0 0;padding:0;counter-reset:dc}
+.dcList li{position:relative;padding:10px 0 10px 40px;border-bottom:1px dashed var(--line);counter-increment:dc;line-height:1.5}
+.dcList li:last-child{border-bottom:0}
+.dcList li::before{content:counter(dc);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:700;font-size:14px;line-height:1}
+.dcList li b{display:block;color:var(--ink);font-size:17px}
+.dcList li .dcD{display:block;overflow-wrap:anywhere;color:var(--mute);font-size:15px;line-height:1.5;margin-top:2px}
+.dcList li.tom{background:light-dark(#fff6e0,#3a2a12);border:1px solid var(--gold);border-radius:12px;padding:10px 10px 10px 46px;margin:4px 0}
+.dcList li.tom::before{left:8px}
+.dcTag{font-style:normal;display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 8px;border-radius:99px;margin-inline-start:2px;white-space:nowrap;vertical-align:baseline}
+.dcTag.bib{background:var(--red);color:#fff}
+.dcTag.trad{border:1px solid var(--line);color:var(--mute);background:var(--card)}
+.big .dcList li .dcD{font-size:16px}
 .fxGrid span.tom{border-color:var(--gold);background:light-dark(#fff6e0,#3a2a12);font-weight:700}
 .fruit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .fruit span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-weight:600;line-height:1.25;font-size:15px}
@@ -1249,7 +1261,7 @@ const talePic = (p,i) => p.src ? `<img src="${esc(p.src)}" alt="">` : p.sc ? SK.
 const FACTS = {
  pre:[['Adam','ஆதாம்',4004,3074,930],['Seth','சேத்',3874,2962,912],['Enosh','ஏனோஸ்',3769,2864,905],['Kenan','கேனான்',3679,2769,910],['Mahalalel','மகலாலெயேல்',3609,2714,895],['Jared','யாரேத்',3544,2582,962],['Enoch','ஏனோக்கு',3382,3017,365],['Methuselah','மெத்தூசலா',3317,2348,969],['Lamech','லாமேக்கு',3130,2353,777],['Noah','நோவா',2948,1998,950]],
  post:[['Shem','சேம்',600],['Arphaxad','அர்பக்சாத்',438],['Salah','சாலா',433],['Eber','ஏபேர்',464],['Peleg','பேலேகு',239],['Abraham','ஆபிரகாம்',175],['Isaac','ஈசாக்கு',180],['Jacob','யாக்கோபு',147],['Joseph','யோசேப்பு',110],['Moses','மோசே',120]],
- disc:[['Simon Peter','சீமோன் பேதுரு'],['Andrew','அந்திரேயா'],['James son of Zebedee','செபெதேயுவின் குமாரன் யாக்கோபு'],['John','யோவான்'],['Philip','பிலிப்பு'],['Bartholomew','பர்த்தொலொமேயு'],['Thomas','தோமா'],['Matthew','மத்தேயு'],['James son of Alphaeus','அல்பேயுவின் குமாரன் யாக்கோபு'],['Thaddaeus','ததேயு'],['Simon the Zealot','கானானியனாகிய சீமோன்'],['Judas Iscariot','யூதாஸ்காரியோத்து']],
+ disc:[['Simon Peter','சீமோன் பேதுரு','Crucified upside down in Rome','ரோமாபுரியில் தலைகீழாகச் சிலுவையில் அறையப்பட்டார்',0],['Andrew','அந்திரேயா','Crucified on an X-shaped cross in Patras, Greece','கிரேக்கத்தின் பத்ரா நகரில் X வடிவச் சிலுவையில் அறையப்பட்டார்',0],['James son of Zebedee','செபெதேயுவின் குமாரன் யாக்கோபு','Put to death by the sword by King Herod in Jerusalem','எருசலேமில் ஏரோது ராஜாவால் வாளால் கொல்லப்பட்டார்',1],['John','யோவான்','Exiled to Patmos; believed to be the only apostle who died naturally, in old age at Ephesus','பத்மு தீவுக்கு நாடுகடத்தப்பட்டார்; இயற்கையாகவே முதிர்வயதில் எபேசுவில் மரித்த ஒரே அப்போஸ்தலர் என நம்பப்படுகிறது',0],['Philip','பிலிப்பு','Martyred in Hierapolis (modern-day Turkey)','ஹியராப்போலி (இன்றைய துருக்கி) நகரில் இரத்தசாட்சியாக மரித்தார்',0],['Bartholomew','பர்த்தொலொமேயு','Martyred while preaching in Armenia','அர்மீனியாவில் பிரசங்கிக்கும்போது இரத்தசாட்சியாக மரித்தார்',0],['Thomas','தோமா','Brought the Gospel to South India; martyred by a spear near Mylapore, Chennai','தென்னிந்தியாவிற்கு நற்செய்தியைக் கொண்டுவந்தார்; சென்னை மயிலாப்பூர் அருகில் ஈட்டியால் குத்தப்பட்டு இரத்தசாட்சியாக மரித்தார்',0],['Matthew','மத்தேயு','Martyred by the sword while preaching in Ethiopia or Persia','எத்தியோப்பியா அல்லது பெர்சியாவில் பிரசங்கிக்கும்போது வாளால் வெட்டப்பட்டு இரத்தசாட்சியாக மரித்தார்',0],['James son of Alphaeus','அல்பேயுவின் குமாரன் யாக்கோபு','Martyred while preaching in Jerusalem or Egypt','எருசலேம் அல்லது எகிப்தில் பிரசங்கிக்கும்போது இரத்தசாட்சியாக மரித்தார்',0],['Thaddaeus','ததேயு','Martyred while preaching in Persia','பெர்சியாவில் பிரசங்கிக்கும்போது இரத்தசாட்சியாக மரித்தார்',0],['Simon the Zealot','கானானியனாகிய சீமோன்','Martyred while preaching in Persia or near the Black Sea','பெர்சியாவில் அல்லது கருங்கடல் அருகில் பிரசங்கிக்கும்போது இரத்தசாட்சியாக மரித்தார்',0],['Judas Iscariot','யூதாஸ்காரியோத்து','Took his own life after betraying Jesus; replaced by Matthias (Acts 1:26)','இயேசுவைக் காட்டிக்கொடுத்த பின் தற்கொலை செய்துகொண்டார்; இவருக்குப் பதிலாக மத்தியா தெரிந்தெடுக்கப்பட்டார் (அப். 1:26)',1]],
  fruit:[['❤️','Love','அன்பு'],['😊','Joy','சந்தோஷம்'],['🕊️','Peace','சமாதானம்'],['⏳','Patience','நீடியபொறுமை'],['🤗','Kindness','தயவு'],['🌱','Goodness','நற்குணம்'],['🤝','Faithfulness','விசுவாசம்'],['🌸','Gentleness','சாந்தம்'],['🎯','Self-control','இச்சையடக்கம்']]
 };
 const FT = {
@@ -1272,6 +1284,7 @@ const FT = {
  gShortCh:['Shortest chapter','மிகக் குறுகிய அதிகாரம்'], gShortChV:['Psalm 117, 2 verses','சங்கீதம் 117, 2 வசனங்கள்'],
  gShortV:['Shortest verse','மிகக் குறுகிய வசனம்'], gShortVV:['John 11:35, “Jesus wept.”','யோவான் 11:35, “இயேசு கண்ணீர் விட்டார்.”'],
  discH:['The 12 disciples of Jesus','இயேசுவின் 12 சீஷர்கள்'], discRef:['Matthew 10:2–4','மத்தேயு 10:2–4'],
+ dBible:['Bible','வேதாகமம்'], dTrad:['Tradition','பாரம்பரியம்'], dNote:['Note: Only the deaths of James (Acts 12:2) and Judas (Matt 27:5) are recorded in the Bible; the rest come from early church tradition.','குறிப்பு: யாக்கோபு (அப். 12:2) மற்றும் யூதாஸ் (மத். 27:5) ஆகியோரின் மரணங்கள் மட்டுமே வேதாகமத்தில் பதிவு செய்யப்பட்டுள்ளன; மற்றவை ஆதித் திருச்சபை வரலாற்று மரபிலிருந்து அறியப்படுகின்றன.'],
  thomas:['St. Thomas is traditionally remembered for bringing the Gospel to South India.','பரிசுத்த தோமா தென்னிந்தியாவிற்கு நற்செய்தியைக் கொண்டுவந்ததாகப் பாரம்பரியமாக நினைவுகூரப்படுகிறார்.'],
  fruitH:['The 9 fruits of the Spirit','ஆவியின் 9 கனிகள்'], fruitRef:['Galatians 5:22–23','கலாத்தியர் 5:22–23'],
  numH:['Memorable Bible numbers & firsts','நினைவில் கொள்ள வேண்டிய வேதாகம எண்களும் முதன்மைகளும்'],
@@ -1293,7 +1306,7 @@ function factText(id, lang){
  const sv=L; L=lang; const nm = p => lang ? p[1] : p[0]; let out='';
  if(id==='long') out = '📜 '+ft('longH')+'\n'+ft('preH')+': ' + FACTS.pre.map(p=>nm(p)+' '+p[4]).join(', ') + '.\n👑 '+nm(FACTS.pre[7])+' – '+ft('old')+': 969 '+ft('yrs')+'!\n'+ft('postH')+': ' + FACTS.post.map(p=>nm(p)+' '+p[2]).join(', ') + '.';
  if(id==='glance') out = '📖 '+ft('glanceH')+': 66 '+ft('books')+' ('+ft('otnt')+'), 1,189 '+ft('chapters')+'. '+ft('gLongBook')+': '+ft('gLongBookV')+'. '+ft('gLongCh')+': '+ft('gLongChV')+'. '+ft('gShortCh')+': '+ft('gShortChV')+'. '+ft('gShortV')+': '+ft('gShortVV');
- if(id==='disc') out = '✝️ '+ft('discH')+' ('+ft('discRef')+'): ' + FACTS.disc.map(nm).join(', ') + '. 🇮🇳 '+ft('thomas');
+ if(id==='disc') out = '✝️ '+ft('discH')+' ('+ft('discRef')+')\n' + FACTS.disc.map((d,i)=>(i+1)+'. '+nm(d)+' – '+(lang?d[3]:d[2])+' ('+ft(d[4]?'dBible':'dTrad')+')').join('\n') + '\n🇮🇳 '+ft('thomas')+'\n'+ft('dNote');
  if(id==='fruit') out = '🍇 '+ft('fruitH')+' ('+ft('fruitRef')+'): ' + FACTS.fruit.map(nm).join(', ') + '.';
  if(id==='num') out = '🔢 '+ft('numH')+': 7 '+ft('n7')+'; 10 '+ft('n10')+'; 12 '+ft('n12')+'; 40 '+ft('n40')+'. '+ft('first')+': '+ft('firstV')+'. '+ft('four')+': '+ft('fourV')+'.';
  L=sv; return out;
@@ -1324,8 +1337,8 @@ function drawFacts(){
   + fxActs('glance')+'</div>';
  if(show('people')){
   h += '<div class="card" data-fsec="people"><h3 class="fxH" style="margin-top:0">✝️ '+ft('discH')+'</h3><p class="d" style="margin:0">'+ft('discRef')+'</p>'
-   + '<div class="fxGrid">'+FACTS.disc.map(d=>'<span class="'+(d[0]==='Thomas'?'tom':'')+'">'+esc(L?d[1]:d[0])+(d[0]==='Thomas'?' 🇮🇳':'')+'</span>').join('')+'</div>'
-   + '<p class="fxNote" style="margin-top:12px">🇮🇳 '+ft('thomas')+'</p>'+fxActs('disc')+'</div>';
+   + '<ol class="dcList">'+FACTS.disc.map(d=>'<li class="'+(d[0]==='Thomas'?'tom':'')+'"><b>'+esc(L?d[1]:d[0])+(d[0]==='Thomas'?' 🇮🇳':'')+'</b><span class="dcD">'+esc(L?d[3]:d[2])+' <em class="dcTag '+(d[4]?'bib':'trad')+'">'+(d[4]?'📖 ':'')+esc(ft(d[4]?'dBible':'dTrad'))+'</em></span></li>').join('')+'</ol>'
+   + '<p class="fxNote" style="margin-top:12px">🇮🇳 '+ft('thomas')+'</p><p class="fxNote">'+esc(ft('dNote'))+'</p>'+fxActs('disc')+'</div>';
   h += '<div class="card" data-fsec="people"><h3 class="fxH" style="margin-top:0">🍇 '+ft('fruitH')+'</h3><p class="d" style="margin:0">'+ft('fruitRef')+'</p>'
    + '<div class="fruit">'+FACTS.fruit.map(f=>'<span><i aria-hidden="true">'+f[0]+'</i>'+esc(L?f[2]:f[1])+'</span>').join('')+'</div>'+fxActs('fruit')+'</div>';
   h += '<div class="card" data-fsec="people"><h3 class="fxH" style="margin-top:0">🔢 '+ft('numH')+'</h3>'
