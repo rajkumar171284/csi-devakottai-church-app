@@ -117,6 +117,63 @@ section[hidden],[hidden]{display:none!important}
 .btn.on{background:var(--gold);border-color:var(--gold);color:#3a2300}
 .btn.sm{min-height:38px;padding:0 12px;font-size:14px}
 .btn.sshr{min-height:44px}
+/* v55: Bible Facts */
+.factLink{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);min-height:64px}
+.factLink .fi{font-size:34px;line-height:1;flex:none}
+.factLink b{display:block;font-size:18px;color:var(--red2)}
+.factLink small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.factLink .arr{margin-inline-start:auto;font-size:26px;color:var(--red2);flex:none}
+.fxH{font-size:clamp(21px,4.5vw,26px);margin:26px 0 4px}
+.fxSub{margin:18px 0 6px;font-size:18px;color:var(--red2)}
+.fxHero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#8a1c2b,#b8344a);color:#fff;border-radius:16px;padding:16px 18px;margin-top:14px}
+.fxHero .big{font:800 44px/1 'Baloo Thambi 2',sans-serif;color:#ffd36b;flex:none}
+.fxHero b{display:block;font-size:18px}
+.fxHero small{display:block;opacity:.92;font-size:14px;line-height:1.35}
+.ageRow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr) auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ageRow:last-child{border-bottom:0}
+.ageRow .nm{font-weight:700;line-height:1.25}
+.ageRow .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px;line-height:1.3}
+.ageRow .ageBar{height:16px;border-radius:99px;background:light-dark(#f1e4e6,#3a252b);overflow:hidden}
+.ageRow .ageBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f2a516,#f7c35c)}
+.ageRow .ag{font-weight:800;min-width:3ch;text-align:end;font-variant-numeric:tabular-nums}
+.ageRow.top{background:light-dark(#fff6e0,#3a2a12);border-radius:12px;padding:10px 8px;border-bottom:0;margin:4px -8px}
+.ageRow.top .ageBar i{background:linear-gradient(90deg,#8a1c2b,#e0566a)}
+.ageRow.top .ag{color:var(--red2)}
+.ageRow.post .ageBar i{background:linear-gradient(90deg,#3f8f8a,#7cc4bf)}
+.fxNote{font-size:14px;color:var(--mute);margin:10px 0 0;line-height:1.45}
+.fxDrop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px;border-radius:14px;background:light-dark(#eef7f6,#1b2c2b);font-weight:700;text-align:center}
+.fxDrop span{font:800 26px/1 'Baloo Thambi 2',sans-serif}
+.fxList{list-style:none;margin:6px 0 0;padding:0}
+.fxList li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.4}
+.fxList li:last-child{border-bottom:0}
+.fxList li .k{flex:none;font-size:20px}
+.fxList li b{color:var(--red2)}
+.fxGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px;counter-reset:dc}
+.fxGrid span{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);line-height:1.3;counter-increment:dc}
+.fxGrid span::before{content:counter(dc);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:700;font-size:14px}
+.dcList{list-style:none;margin:10px 0 0;padding:0;counter-reset:dc}
+.dcList li{position:relative;padding:10px 0 10px 40px;border-bottom:1px dashed var(--line);counter-increment:dc;line-height:1.5}
+.dcList li:last-child{border-bottom:0}
+.dcList li::before{content:counter(dc);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:700;font-size:14px;line-height:1}
+.dcList li b{display:block;color:var(--ink);font-size:17px}
+.dcList li .dcD{display:block;overflow-wrap:anywhere;color:var(--mute);font-size:15px;line-height:1.5;margin-top:2px}
+.dcList li.tom{background:light-dark(#fff6e0,#3a2a12);border:1px solid var(--gold);border-radius:12px;padding:10px 10px 10px 46px;margin:4px 0}
+.dcList li.tom::before{left:8px}
+.dcTag{font-style:normal;display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:1px 8px;border-radius:99px;margin-inline-start:2px;white-space:nowrap;vertical-align:baseline}
+.dcTag.bib{background:var(--red);color:#fff}
+.dcTag.trad{border:1px solid var(--line);color:var(--mute);background:var(--card)}
+.big .dcList li .dcD{font-size:16px}
+.fxGrid span.tom{border-color:var(--gold);background:light-dark(#fff6e0,#3a2a12);font-weight:700}
+.fruit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.fruit span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-weight:600;line-height:1.25;font-size:15px}
+.fruit i{font-style:normal;font-size:26px;line-height:1}
+.numGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.numGrid div{padding:12px 10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-align:center;line-height:1.3}
+.numGrid b{display:block;font:800 30px/1.1 'Baloo Thambi 2',sans-serif;color:var(--red2)}
+.numGrid small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.fxActs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fxActs .btn{min-height:44px}
+.big .ageRow .nm small,.big .fxNote{font-size:15px}
 .verse .btn,.vbs .btn{border-color:#fff;color:#fff}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .grid2>.card{margin-top:0}
@@ -642,6 +699,13 @@ svg.artFb{object-fit:cover}
    <div class="row"><button class="btn sm" id="vPrev"></button><button class="btn sm" id="vNext"></button><button class="btn sm" id="vSpeak"></button><button class="btn sm" id="vCopy"></button><a class="btn sm" id="vWa" target="_blank" rel="noopener">WhatsApp</a></div></div>
   <div class="card"><h3 id="tFind"></h3><p class="d" id="findNote" style="margin:0 0 10px"></p><div class="chips" id="topics"></div><div id="found"></div></div>
   <p class="note" id="vNote"></p>
+  <a class="card factLink" href="#facts" id="vFacts"></a>
+ </section>
+
+ <section id="facts" hidden>
+  <h2 id="tFacts"></h2><p id="factsIntro" class="d" style="margin-top:-6px"></p>
+  <div class="chips" id="factChips" role="group" style="margin-bottom:4px"></div>
+  <div id="factBody"></div>
  </section>
 
  <section id="sermons" hidden><h2 id="tSer"></h2><div class="card" id="serList" style="margin-top:0"></div><p class="note" id="serNote"></p></section>
@@ -960,7 +1024,7 @@ const TOPICS = {fear:['Afraid','பயம்'],sad:['Sad','துக்கம்
 const ALB = {all:['All','அனைத்தும்'],fest:['Festivals','பண்டிகைகள்'],kids:['Kids','பிள்ளைகள்'],vbs:['VBS','VBS'],choir:['Choir','பாடகர் குழு'],women:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],drama:['Drama','நாடகம்']};
 const T = {
  home:['Home','முகப்பு'],events:['Events','நிகழ்வுகள்'],prayer:['Prayer','ஜெபம்'],kids:['Kids','சிறுவர்'],more:['More','மேலும்'],
- gallery:['Photos','புகைப்படங்கள்'],bulletin:['Bulletin','வார அறிக்கை'],verse:['Verse','வசனம்'],sermons:['Sermons','பிரசங்கங்கள்'],choir:['Choir','பாடகர் குழு'],vbs:['VBS','VBS'],contact:['Contact','தொடர்பு'],admin:['Admin','நிர்வாகம்'],helper:['Ask the helper','உதவியாளரிடம் கேள்'],
+ facts:['Bible Facts','வேதாகம தகவல்கள்'],d_facts:['Long lives, Bible numbers and lists','நீண்ட ஆயுள், வேதாகம எண்கள், பட்டியல்கள்'], gallery:['Photos','புகைப்படங்கள்'],bulletin:['Bulletin','வார அறிக்கை'],verse:['Verse','வசனம்'],sermons:['Sermons','பிரசங்கங்கள்'],choir:['Choir','பாடகர் குழு'],vbs:['VBS','VBS'],contact:['Contact','தொடர்பு'],admin:['Admin','நிர்வாகம்'],helper:['Ask the helper','உதவியாளரிடம் கேள்'],
  d_gallery:['Church programs and festivals','சபை நிகழ்ச்சிகள், பண்டிகைகள்'],d_bulletin:["This Sunday's order",'இந்த ஞாயிறு ஆராதனை முறை'],d_verse:['Daily verse and verse finder','தினசரி வசனம், வசனத் தேடல்'],d_sermons:['Listen if you missed a service','தவறவிட்ட பிரசங்கங்களைக் கேளுங்கள்'],d_choir:['Practice times and videos','பயிற்சி நேரங்கள், வீடியோக்கள்'],d_vbs:['Summer Bible school','கோடை வேதாகமப் பள்ளி'],d_contact:['Address, phone and map','முகவரி, தொலைபேசி, வரைபடம்'],d_admin:['Post events, photos, notices','நிகழ்வுகள், படங்கள், அறிவிப்புகள் பதிவு'],d_helper:['Ask about services, events and the Bible','ஆராதனை, நிகழ்வுகள், வேதாகமம் பற்றிக் கேளுங்கள்'],d_prayer:['Share and pray together','பகிர்ந்து சேர்ந்து ஜெபிப்போம்'],d_kids:['Songs, quiz, memory verse','பாடல், வினாடி வினா, வசனம்'],
  preview:['Preview: anything you add or tap is saved on this phone only. In the live app it goes to the church Google Sheet, so everyone sees it.','முன்னோட்டம்: நீங்கள் சேர்ப்பவை இந்த போனில் மட்டும் சேமிக்கப்படும். நேரடி செயலியில் சபையின் Google Sheet-க்குச் சென்று அனைவருக்கும் தெரியும்.'],
  times:['Service timings','ஆராதனை நேரங்கள்'],today:["Today's verse",'இன்றைய வசனம்'],next:['Next service','அடுத்த ஆராதனை'],
@@ -1044,14 +1108,14 @@ const PROMPTS = [
  ['Write a VBS invitation','VBS அழைப்பிதழ் எழுத','Write a cheerful WhatsApp invitation for our Vacation Bible School in Tamil and English. Dates: [dates]. Time: [time]. Theme: [theme]. Ages: 4 to 15. Ask parents to register in the church app.'],
  ['Summarise a sermon','பிரசங்கச் சுருக்கம்','Here are my notes from Sunday\'s sermon. Write a 5-line summary in Tamil and English for members who missed it, with the main Bible reference.\n\nNotes: [paste notes]']
 ];
-const ICON = {alerts:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',tour:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01',ourhist:'M3 21h18M5 21V10l7-6 7 6v11M10 21v-5h4v5M12 2v3M10.5 3.5h3',privacy:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',history:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 6v6M9 8h6',tales:'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6zM16 9l1 1 2-2',home:'M3 11 12 3l9 8v10h-6v-6H9v6H3z',events:'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4',bulletin:'M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h4',verse:'M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14',contact:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+const ICON = {facts:'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 4.5v17M9 7h7M9 11h7',alerts:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',tour:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01',ourhist:'M3 21h18M5 21V10l7-6 7 6v11M10 21v-5h4v5M12 2v3M10.5 3.5h3',privacy:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',history:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 6v6M9 8h6',tales:'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6zM16 9l1 1 2-2',home:'M3 11 12 3l9 8v10h-6v-6H9v6H3z',events:'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4',bulletin:'M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h4',verse:'M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14',contact:'M12 22s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
  prayer:'M12 21c-1-3-6-5-6-11a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 6-5 8-6 11z',kids:'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 22v-6l-2-4 5-2h6l5 2-2 4v6',more:'M4 6h16M4 12h16M4 18h16',gallery:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5a1.5 1.5 0 1 0 0-.1',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 54;
-const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts'];
-const PARENT = {alerts:'more',ourhist:'more',privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+const APPVER = 55;
+const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts'];
+const PARENT = {alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
@@ -1193,6 +1257,99 @@ const photoHTML = (list,name) => { const lbPage = name==='drama'?'drama':name===
 let RD=null, rdAuto=false, rdTimer=null;
 const taleList = () => (CHURCH.tales||[]).map(x=>({...x,pages:(x.pages||[]).filter(p=>p&&(p.en||p.src||p.sc))})).filter(x=>x.pages.length);
 const talePic = (p,i) => p.src ? `<img src="${esc(p.src)}" alt="">` : p.sc ? SK.scene(p.sc) : art(i||0);
+/* ---- v55: Bible Facts / வேதாகம தகவல்கள் ---- */
+const FACTS = {
+ pre:[['Adam','ஆதாம்',4004,3074,930],['Seth','சேத்',3874,2962,912],['Enosh','ஏனோஸ்',3769,2864,905],['Kenan','கேனான்',3679,2769,910],['Mahalalel','மகலாலெயேல்',3609,2714,895],['Jared','யாரேத்',3544,2582,962],['Enoch','ஏனோக்கு',3382,3017,365],['Methuselah','மெத்தூசலா',3317,2348,969],['Lamech','லாமேக்கு',3130,2353,777],['Noah','நோவா',2948,1998,950]],
+ post:[['Shem','சேம்',600],['Arphaxad','அர்பக்சாத்',438],['Salah','சாலா',433],['Eber','ஏபேர்',464],['Peleg','பேலேகு',239],['Abraham','ஆபிரகாம்',175],['Isaac','ஈசாக்கு',180],['Jacob','யாக்கோபு',147],['Joseph','யோசேப்பு',110],['Moses','மோசே',120]],
+ disc:[['Simon Peter','சீமோன் பேதுரு','Crucified upside down in Rome','ரோமாபுரியில் தலைகீழாகச் சிலுவையில் அறையப்பட்டார்',0],['Andrew','அந்திரேயா','Crucified on an X-shaped cross in Patras, Greece','கிரேக்கத்தின் பத்ரா நகரில் X வடிவச் சிலுவையில் அறையப்பட்டார்',0],['James son of Zebedee','செபெதேயுவின் குமாரன் யாக்கோபு','Put to death by the sword by King Herod in Jerusalem','எருசலேமில் ஏரோது ராஜாவால் வாளால் கொல்லப்பட்டார்',1],['John','யோவான்','Exiled to Patmos; believed to be the only apostle who died naturally, in old age at Ephesus','பத்மு தீவுக்கு நாடுகடத்தப்பட்டார்; இயற்கையாகவே முதிர்வயதில் எபேசுவில் மரித்த ஒரே அப்போஸ்தலர் என நம்பப்படுகிறது',0],['Philip','பிலிப்பு','Martyred in Hierapolis (modern-day Turkey)','ஹியராப்போலி (இன்றைய துருக்கி) நகரில் இரத்தசாட்சியாக மரித்தார்',0],['Bartholomew','பர்த்தொலொமேயு','Martyred while preaching in Armenia','அர்மீனியாவில் பிரசங்கிக்கும்போது இரத்தசாட்சியாக மரித்தார்',0],['Thomas','தோமா','Brought the Gospel to South India; martyred by a spear near Mylapore, Chennai','தென்னிந்தியாவிற்கு நற்செய்தியைக் கொண்டுவந்தார்; சென்னை மயிலாப்பூர் அருகில் ஈட்டியால் குத்தப்பட்டு இரத்தசாட்சியாக மரித்தார்',0],['Matthew','மத்தேயு','Martyred by the sword while preaching in Ethiopia or Persia','எத்தியோப்பியா அல்லது பெர்சியாவில் பிரசங்கிக்கும்போது வாளால் வெட்டப்பட்டு இரத்தசாட்சியாக மரித்தார்',0],['James son of Alphaeus','அல்பேயுவின் குமாரன் யாக்கோபு','Martyred while preaching in Jerusalem or Egypt','எருசலேம் அல்லது எகிப்தில் பிரசங்கிக்கும்போது இரத்தசாட்சியாக மரித்தார்',0],['Thaddaeus','ததேயு','Martyred while preaching in Persia','பெர்சியாவில் பிரசங்கிக்கும்போது இரத்தசாட்சியாக மரித்தார்',0],['Simon the Zealot','கானானியனாகிய சீமோன்','Martyred while preaching in Persia or near the Black Sea','பெர்சியாவில் அல்லது கருங்கடல் அருகில் பிரசங்கிக்கும்போது இரத்தசாட்சியாக மரித்தார்',0],['Judas Iscariot','யூதாஸ்காரியோத்து','Took his own life after betraying Jesus; replaced by Matthias (Acts 1:26)','இயேசுவைக் காட்டிக்கொடுத்த பின் தற்கொலை செய்துகொண்டார்; இவருக்குப் பதிலாக மத்தியா தெரிந்தெடுக்கப்பட்டார் (அப். 1:26)',1]],
+ fruit:[['❤️','Love','அன்பு'],['😊','Joy','சந்தோஷம்'],['🕊️','Peace','சமாதானம்'],['⏳','Patience','நீடியபொறுமை'],['🤗','Kindness','தயவு'],['🌱','Goodness','நற்குணம்'],['🤝','Faithfulness','விசுவாசம்'],['🌸','Gentleness','சாந்தம்'],['🎯','Self-control','இச்சையடக்கம்']]
+};
+const FT = {
+ h:['Bible Facts','வேதாகம தகவல்கள்'],
+ intro:['Interesting facts from the Bible for the whole family. Tap a topic to explore.','குடும்பம் முழுவதும் மகிழ வேதாகமத்திலிருந்து சுவையான தகவல்கள். ஒரு தலைப்பைத் தொட்டுப் பாருங்கள்.'],
+ all:['All','அனைத்தும்'], cLong:['Longest lives','நீண்ட ஆயுள்'], cGlance:['Bible at a glance','வேதாகமம் ஒரே பார்வையில்'], cPeople:['People & numbers','நபர்கள் & எண்கள்'],
+ longH:['Longest-living people in the Old Testament','பழைய ஏற்பாட்டில் நீண்ட ஆயுள் வாழ்ந்தவர்கள்'],
+ preH:['Before the Great Flood (Genesis 5)','ஜலப்பிரளயத்திற்கு முன் (ஆதியாகமம் 5)'],
+ postH:['After the Great Flood','ஜலப்பிரளயத்திற்குப் பிறகு'],
+ yrs:['years','ஆண்டுகள்'], bc:['BC','கி.மு.'],
+ old:['Oldest person recorded in the Bible','வேதாகமத்தில் குறிப்பிடப்பட்டவர்களில் மிக நீண்ட ஆயுள் வாழ்ந்தவர்'],
+ enoch:['Walked with God and was taken up (Genesis 5:24)','தேவனோடே சஞ்சரித்தார்; தேவன் அவரை எடுத்துக்கொண்டார் (ஆதி. 5:24)'],
+ note:['Approximate dates based on the genealogies in Genesis 5 and a traditional biblical chronology; different chronologies give different calendar years.','தோராயமான தேதிகள்; ஆதியாகமம் 5-ன் வம்ச வரலாறு மற்றும் பாரம்பரிய வேதாகம காலக்கணிப்பின் அடிப்படையில் கணக்கிடப்பட்டவை. வெவ்வேறு காலக்கணிப்புகள் வெவ்வேறு ஆண்டுகளைத் தருகின்றன.'],
+ drop:['Lifespans dropped sharply after the Flood','ஜலப்பிரளயத்திற்குப் பிறகு ஆயுள் வெகுவாகக் குறைந்தது'],
+ glanceH:['The Bible at a glance','வேதாகமம் ஒரே பார்வையில்'],
+ books:['books','புத்தகங்கள்'], otnt:['39 Old Testament + 27 New Testament','பழைய ஏற்பாடு 39 + புதிய ஏற்பாடு 27'],
+ chapters:['chapters','அதிகாரங்கள்'], chaptersS:['in the whole Bible','முழு வேதாகமத்திலும்'],
+ gLongBook:['Longest book','மிக நீண்ட புத்தகம்'], gLongBookV:['Psalms, 150 chapters','சங்கீத புத்தகம், 150 சங்கீதங்கள்'],
+ gLongCh:['Longest chapter','மிக நீண்ட அதிகாரம்'], gLongChV:['Psalm 119, 176 verses','சங்கீதம் 119, 176 வசனங்கள்'],
+ gShortCh:['Shortest chapter','மிகக் குறுகிய அதிகாரம்'], gShortChV:['Psalm 117, 2 verses','சங்கீதம் 117, 2 வசனங்கள்'],
+ gShortV:['Shortest verse','மிகக் குறுகிய வசனம்'], gShortVV:['John 11:35, “Jesus wept.”','யோவான் 11:35, “இயேசு கண்ணீர் விட்டார்.”'],
+ discH:['The 12 disciples of Jesus','இயேசுவின் 12 சீஷர்கள்'], discRef:['Matthew 10:2–4','மத்தேயு 10:2–4'],
+ dBible:['Bible','வேதாகமம்'], dTrad:['Tradition','பாரம்பரியம்'], dNote:['Note: Only the deaths of James (Acts 12:2) and Judas (Matt 27:5) are recorded in the Bible; the rest come from early church tradition.','குறிப்பு: யாக்கோபு (அப். 12:2) மற்றும் யூதாஸ் (மத். 27:5) ஆகியோரின் மரணங்கள் மட்டுமே வேதாகமத்தில் பதிவு செய்யப்பட்டுள்ளன; மற்றவை ஆதித் திருச்சபை வரலாற்று மரபிலிருந்து அறியப்படுகின்றன.'],
+ thomas:['St. Thomas is traditionally remembered for bringing the Gospel to South India.','பரிசுத்த தோமா தென்னிந்தியாவிற்கு நற்செய்தியைக் கொண்டுவந்ததாகப் பாரம்பரியமாக நினைவுகூரப்படுகிறார்.'],
+ fruitH:['The 9 fruits of the Spirit','ஆவியின் 9 கனிகள்'], fruitRef:['Galatians 5:22–23','கலாத்தியர் 5:22–23'],
+ numH:['Memorable Bible numbers & firsts','நினைவில் கொள்ள வேண்டிய வேதாகம எண்களும் முதன்மைகளும்'],
+ n7:['days of Creation','படைப்பின் நாட்கள்'], n10:['Commandments','கற்பனைகள்'], n12:['tribes of Israel','இஸ்ரவேலின் கோத்திரங்கள்'], n40:['days: rain at the Flood, Moses on Sinai, Jesus fasting','நாட்கள்: ஜலப்பிரளய மழை, சீனாயில் மோசே, இயேசுவின் உபவாசம்'],
+ first:['First miracle','முதல் அற்புதம்'], firstV:['Water turned into wine at Cana (John 2)','கானாவூரில் தண்ணீர் திராட்சரசமானது (யோவான் 2)'],
+ four:['In all 4 Gospels','நான்கு சுவிசேஷங்களிலும்'], fourV:['Feeding the 5,000 is the only miracle told in all four Gospels','5,000 பேருக்கு உணவளித்தது நான்கு சுவிசேஷங்களிலும் சொல்லப்பட்ட ஒரே அற்புதம்'],
+ link:['Bible Facts: long lives, Bible numbers and lists ›','வேதாகம தகவல்கள்: நீண்ட ஆயுள், எண்கள், பட்டியல்கள் ›'],
+ linkS:['Methuselah lived 969 years. Discover more!','மெத்தூசலா 969 ஆண்டுகள் வாழ்ந்தார். மேலும் அறியுங்கள்!']
+};
+const ft = k => FT[k][L];
+let factCat='all';
+function ageRow(p, post){
+ const [en,ta]=p, age=post?p[2]:p[4], top=!post&&en==='Methuselah';
+ const dates = post ? '' : '<small>'+p[2]+'–'+p[3]+' '+ft('bc')+'</small>';
+ const extra = en==='Enoch' ? '<small>✨ '+ft('enoch')+'</small>' : top ? '<small>👑 '+ft('old')+'</small>' : '';
+ return '<div class="ageRow'+(post?' post':'')+(top?' top':'')+'"><span class="nm">'+esc(L?ta:en)+dates+extra+'</span><span class="ageBar" aria-hidden="true"><i style="width:'+(age/969*100).toFixed(1)+'%"></i></span><span class="ag" aria-label="'+age+' '+esc(ft('yrs'))+'">'+age+'</span></div>';
+}
+function factText(id, lang){
+ const sv=L; L=lang; const nm = p => lang ? p[1] : p[0]; let out='';
+ if(id==='long') out = '📜 '+ft('longH')+'\n'+ft('preH')+': ' + FACTS.pre.map(p=>nm(p)+' '+p[4]).join(', ') + '.\n👑 '+nm(FACTS.pre[7])+' – '+ft('old')+': 969 '+ft('yrs')+'!\n'+ft('postH')+': ' + FACTS.post.map(p=>nm(p)+' '+p[2]).join(', ') + '.';
+ if(id==='glance') out = '📖 '+ft('glanceH')+': 66 '+ft('books')+' ('+ft('otnt')+'), 1,189 '+ft('chapters')+'. '+ft('gLongBook')+': '+ft('gLongBookV')+'. '+ft('gLongCh')+': '+ft('gLongChV')+'. '+ft('gShortCh')+': '+ft('gShortChV')+'. '+ft('gShortV')+': '+ft('gShortVV');
+ if(id==='disc') out = '✝️ '+ft('discH')+' ('+ft('discRef')+')\n' + FACTS.disc.map((d,i)=>(i+1)+'. '+nm(d)+' – '+(lang?d[3]:d[2])+' ('+ft(d[4]?'dBible':'dTrad')+')').join('\n') + '\n🇮🇳 '+ft('thomas')+'\n'+ft('dNote');
+ if(id==='fruit') out = '🍇 '+ft('fruitH')+' ('+ft('fruitRef')+'): ' + FACTS.fruit.map(nm).join(', ') + '.';
+ if(id==='num') out = '🔢 '+ft('numH')+': 7 '+ft('n7')+'; 10 '+ft('n10')+'; 12 '+ft('n12')+'; 40 '+ft('n40')+'. '+ft('first')+': '+ft('firstV')+'. '+ft('four')+': '+ft('fourV')+'.';
+ L=sv; return out;
+}
+function factWa(id){ return wa(withLink(factText(id,0)+'\n\n'+factText(id,1), 'facts')); }
+function fxActs(id){ return '<div class="fxActs"><button class="btn sm" data-fspeak="'+id+'">'+t('listen')+'</button><a class="btn sm" data-fwa="'+id+'" target="_blank" rel="noopener" href="'+esc(factWa(id))+'">'+t('shareWa')+'</a></div>'; }
+function factSpeak(id){
+ if(id!=='long') return factText(id,L);
+ const nm = p => L ? p[1] : p[0];
+ return ft('longH')+'. '+ft('preH')+'. '+FACTS.pre.map(p=>nm(p)+', '+p[4]).join('. ')+'. '+nm(FACTS.pre[7])+': '+ft('old')+'. '+ft('postH')+'. '+FACTS.post.map(p=>nm(p)+', '+p[2]).join('. ')+'.';
+}
+function drawFacts(){
+ $('tFacts').textContent=ft('h'); $('factsIntro').textContent=ft('intro');
+ $('factChips').setAttribute('aria-label',ft('h'));
+ $('factChips').innerHTML=[['all','all'],['long','cLong'],['glance','cGlance'],['people','cPeople']].map(([k,l])=>'<button class="chip" data-fcat="'+k+'" aria-pressed="'+(k===factCat)+'">'+ft(l)+'</button>').join('');
+ const show = c => factCat==='all' || factCat===c;
+ let h='';
+ if(show('long')) h += '<div class="card" data-fsec="long"><h3 class="fxH" style="margin-top:0">📜 '+ft('longH')+'</h3>'
+  + '<div class="fxHero"><span class="big">969</span><span><b>'+(L?'மெத்தூசலா':'Methuselah')+'</b><small>👑 '+ft('old')+'</small></span></div>'
+  + '<h4 class="fxSub">'+ft('preH')+'</h4>'+FACTS.pre.map(p=>ageRow(p,false)).join('')
+  + '<p class="fxNote">ℹ️ '+ft('note')+'</p>'
+  + '<h4 class="fxSub">'+ft('postH')+'</h4>'+FACTS.post.map(p=>ageRow(p,true)).join('')
+  + '<div class="fxDrop"><span>969</span> › <span>120</span><small style="flex-basis:100%;font-weight:600">📉 '+ft('drop')+'</small></div>'
+  + fxActs('long')+'</div>';
+ if(show('glance')) h += '<div class="card" data-fsec="glance"><h3 class="fxH" style="margin-top:0">📖 '+ft('glanceH')+'</h3>'
+  + '<div class="numGrid"><div><b>66</b>'+ft('books')+'<small>'+ft('otnt')+'</small></div><div><b>1,189</b>'+ft('chapters')+'<small>'+ft('chaptersS')+'</small></div></div>'
+  + '<ul class="fxList"><li><span class="k">📚</span><span><b>'+ft('gLongBook')+':</b> '+ft('gLongBookV')+'</span></li><li><span class="k">📏</span><span><b>'+ft('gLongCh')+':</b> '+ft('gLongChV')+'</span></li><li><span class="k">✂️</span><span><b>'+ft('gShortCh')+':</b> '+ft('gShortChV')+'</span></li><li><span class="k">💧</span><span><b>'+ft('gShortV')+':</b> '+ft('gShortVV')+'</span></li></ul>'
+  + fxActs('glance')+'</div>';
+ if(show('people')){
+  h += '<div class="card" data-fsec="people"><h3 class="fxH" style="margin-top:0">✝️ '+ft('discH')+'</h3><p class="d" style="margin:0">'+ft('discRef')+'</p>'
+   + '<ol class="dcList">'+FACTS.disc.map(d=>'<li class="'+(d[0]==='Thomas'?'tom':'')+'"><b>'+esc(L?d[1]:d[0])+(d[0]==='Thomas'?' 🇮🇳':'')+'</b><span class="dcD">'+esc(L?d[3]:d[2])+' <em class="dcTag '+(d[4]?'bib':'trad')+'">'+(d[4]?'📖 ':'')+esc(ft(d[4]?'dBible':'dTrad'))+'</em></span></li>').join('')+'</ol>'
+   + '<p class="fxNote" style="margin-top:12px">🇮🇳 '+ft('thomas')+'</p><p class="fxNote">'+esc(ft('dNote'))+'</p>'+fxActs('disc')+'</div>';
+  h += '<div class="card" data-fsec="people"><h3 class="fxH" style="margin-top:0">🍇 '+ft('fruitH')+'</h3><p class="d" style="margin:0">'+ft('fruitRef')+'</p>'
+   + '<div class="fruit">'+FACTS.fruit.map(f=>'<span><i aria-hidden="true">'+f[0]+'</i>'+esc(L?f[2]:f[1])+'</span>').join('')+'</div>'+fxActs('fruit')+'</div>';
+  h += '<div class="card" data-fsec="people"><h3 class="fxH" style="margin-top:0">🔢 '+ft('numH')+'</h3>'
+   + '<div class="numGrid"><div><b>7</b>'+ft('n7')+'<small>'+(L?'ஆதியாகமம் 1':'Genesis 1')+'</small></div><div><b>10</b>'+ft('n10')+'<small>'+(L?'யாத்திராகமம் 20':'Exodus 20')+'</small></div><div><b>12</b>'+ft('n12')+'</div><div><b>40</b>'+ft('n40')+'</div></div>'
+   + '<ul class="fxList"><li><span class="k">🍷</span><span><b>'+ft('first')+':</b> '+ft('firstV')+'</span></li><li><span class="k">🍞</span><span><b>'+ft('four')+':</b> '+ft('fourV')+'</span></li></ul>'
+   + fxActs('num')+'</div>';
+ }
+ $('factBody').innerHTML=h;
+ $('vFacts').innerHTML='<span class="fi" aria-hidden="true">📜</span><span><b>'+ft('link')+'</b><small>'+ft('linkS')+'</small></span><span class="arr" aria-hidden="true">›</span>';
+}
+
 function drawTales(){
  $('tTales').textContent = t('tales'); $('talesIntro').textContent = t('talesIn'); $('rdAuto').textContent=t('rdAuto'); $('rdAgain').textContent=t('rdAgain'); $('rdMore').textContent=t('rdMore');
  const done = U.tales||{};
@@ -1439,8 +1596,8 @@ function render(){
  const QW=CHURCH.quizWeek||{}, wk=QW.reset==='on', wks=weekStart(0).getTime();
  $('tLb').textContent = t(wk?'lbWeek':'lb');
  $('lb').innerHTML = [...CHURCH.leaderboard.map(x=>({n:x[0],s:+x[1],sample:!(U.over&&U.over.leaderboard)})),...memberScores().filter(x=>!wk||!x.t||x.t>=wks)].sort((a,b)=>b.s-a.s).slice(0,10).map(x=>`<li><span>${esc(x.n)}${tag(x)}</span><b>${x.s}/5</b></li>`).join('');
- $('kidTiles').innerHTML = tiles(['tales','history','vbs','choir','drama']);
- drawTales(); drawHistory(); drawOurHist();
+ $('kidTiles').innerHTML = tiles(['tales','history','facts','vbs','choir','drama']);
+ drawTales(); drawHistory(); drawOurHist(); drawFacts();
  // vbs
  $('vbsHead').innerHTML = `<h2>${t('vbsh')} ${vs.getFullYear()}${tag(V)}</h2><p style="margin:0;font-size:20px;font-weight:600">${esc(pick(V.theme))}</p><p class="d" style="margin:6px 0 0">${fmtDate(vs)} – ${fmtDate(ve)} · ${fmtTime(V.from)} – ${fmtTime(V.to)}</p>`;
  $('tVSch').textContent = t('vSch'); $('vSch').innerHTML = V.schedule.map(s=>`<li><span class="t">${fmtTime(s[0])}</span><span>${esc(L?s[2]:s[1])}</span></li>`).join('');
@@ -1462,7 +1619,7 @@ function render(){
  const galItems=allPhotos().filter(p=>alb==='all'||p.alb===alb); $('gal').innerHTML = galItems.length ? photoHTML(galItems,'gal') : `<p class="emptyS" style="grid-column:1/-1">${t('noGal')}</p>`;
  // more
  { const tm=themeNow(); $('thm').setAttribute('aria-label',t('thmH')); $('thm').innerHTML=`<h3>${esc(t('thmH'))}</h3><div>${['auto','light','dark'].map(k=>`<button class="chip" data-thm="${k}" aria-pressed="${k===tm}">${esc(t('thm_'+k))}</button>`).join('')}</div><p>${esc(t('thmN_'+tm))}</p>`; }
- $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['alerts','tour','ourhist','history','gallery','women','drama','bulletin','verse','sermons','choir','vbs','contact','privacy','admin']); $('moreNote').textContent = t('moreN');
+ $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['alerts','tour','ourhist','history','facts','gallery','women','drama','bulletin','verse','sermons','choir','vbs','contact','privacy','admin']); $('moreNote').textContent = t('moreN');
  // bulletin
  const B = CHURCH.bulletin, sun = new Date(); sun.setDate(sun.getDate()+((7-sun.getDay())%7));
  $('tBul').innerHTML = esc(t('bul')) + tag(B);
@@ -2022,6 +2179,8 @@ document.addEventListener('click', async e=>{
  if(b.id==='hqGo'){ const Q=HQUIZ[histCh]; if(Object.keys(hqAns).length<Q.length){ $('hqMsg').textContent=t('hqAll'); return; } const sc=Q.filter((q,i)=>hqAns[i]===q[3]).length; U.hq=U.hq||{}; const first=!U.hq[histCh]&&sc===Q.length; if(first){ U.hq[histCh]=1; U.stars=(U.stars||0)+2; persist(); confetti(); } drawHistory(); $('hqMsg').textContent=fill(t('hqRes'),{d:sc,n:Q.length})+(first?' +2 ⭐':''); toast(fill(t('hqRes'),{d:sc,n:Q.length}),sc===Q.length?'ok':'info'); return; }
  if(d.tale!==undefined){ rdOpen(+d.tale); return; }
  if(d.open!==undefined){ openLB(d.open,+d.i); return; }
+ if(d.fcat){ factCat=d.fcat; drawFacts(); return; }
+ if(d.fspeak){ speak(b, factSpeak(d.fspeak)); return; }
  if(d.cpic){ colPic=d.cpic; drawColour(); return; }
  if(d.ccol){ colCol=d.ccol; drawColour(); return; }
  if(d.sshare){ shareSong(+d.sshare); return; }
