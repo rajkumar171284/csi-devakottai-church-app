@@ -116,6 +116,7 @@ section[hidden],[hidden]{display:none!important}
 .btn.fill{background:var(--red);border-color:var(--red);color:#fff}
 .btn.on{background:var(--gold);border-color:var(--gold);color:#3a2300}
 .btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn.sshr{min-height:44px}
 .verse .btn,.vbs .btn{border-color:#fff;color:#fff}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .grid2>.card{margin-top:0}
@@ -287,7 +288,11 @@ textarea{min-height:90px}
 .slide a{color:var(--gold)}
 .lbBar{position:absolute;top:0;right:0;padding:10px}
 .lbBtn{all:unset;cursor:pointer;color:#fff;background:#ffffff26;border-radius:99px;min-width:48px;height:48px;display:grid;place-items:center;font-size:24px}
-.lbNav{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:16px}
+.lbNav{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px}
+.lbCount{position:absolute;top:10px;left:12px;color:#fff;background:#ffffff26;border-radius:99px;min-height:44px;padding:0 16px;display:flex;align-items:center;font:700 17px "Mukta Malar",sans-serif;letter-spacing:.5px}
+.lbCount[hidden],.lbWa[hidden]{display:none}
+.lbWa{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:99px;background:#1f7a3a;color:#fff!important;font:700 16px "Mukta Malar",sans-serif;text-decoration:none;white-space:nowrap}
+.lbWa:focus-visible,.lbBtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .rx{display:flex;gap:8px;flex-wrap:wrap}.slide .rx{justify-content:center}
 .rxb{all:unset;cursor:pointer;padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:15px;min-height:30px;display:inline-flex;align-items:center;gap:6px}
 .rxb[aria-pressed=true]{background:var(--gold);color:#3a2300;border-color:var(--gold)}
@@ -694,7 +699,7 @@ svg.artFb{object-fit:cover}
 <div class="chatPop" id="chatPop" hidden role="dialog" aria-modal="false" aria-label="Church helper"><div class="chatPopTop"><span class="cpAv">⛪</span><div><b id="chatPopT"></b><small id="chatPopS"></small></div><button class="lbBtn" id="chatPopX" aria-label="Close">✕</button></div><div id="chatPopBody"></div></div>
 <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="rdTop"><button class="rdBk" id="rdBk" aria-label="Back">←</button><b><small class="rdCr" id="rdCr"></small><span id="rdT"></span></b><span id="rdN"></span><button class="lbBtn" id="rdX" aria-label="Close">✕</button></div><div class="rdPic" id="rdPic"></div><p class="rdTx" id="rdTx" aria-live="polite"></p><div class="rdDots" id="rdDots" aria-hidden="true"></div><div class="rdNav"><button id="rdPrev" aria-label="Previous page">◀</button><button id="rdRead" class="big" aria-label="Read aloud">🔊</button><button id="rdAuto"></button><button id="rdVoice" aria-label="Change voice">🗣</button><button id="rdNext" class="big" aria-label="Next page">▶</button><button id="rdAgain" hidden></button><button id="rdMore" hidden></button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="lbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view"><div id="lbTrack"></div><div class="lbBar"><button class="lbBtn" id="lbX" aria-label="Close">✕</button></div><div class="lbNav"><button class="lbBtn" id="lbP" aria-label="Previous">‹</button><button class="lbBtn" id="lbN" aria-label="Next">›</button></div></div>
+<div id="lbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view"><div id="lbTrack"></div><div class="lbCount" id="lbC" aria-live="polite" hidden></div><div class="lbBar"><button class="lbBtn" id="lbX" aria-label="Close">✕</button></div><div class="lbNav"><button class="lbBtn" id="lbP" aria-label="Previous">‹</button><a class="lbWa" id="lbWa" target="_blank" rel="noopener" hidden>WhatsApp</a><button class="lbBtn" id="lbN" aria-label="Next">›</button></div></div>
 <script>
 {
 /* ============ LIVE MODE ============
@@ -1026,7 +1031,7 @@ const T = {
  admMenu:['Admin menu','நிர்வாக மெனு'],crumbL:['You are here','நீங்கள் இருக்கும் இடம்'],back:['Back','பின்'],next:['Next','அடுத்து'],stepOf:['Step %d of %n','படி %d / %n'],
  a_church:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],a_send:['Send a notification','அறிவிப்பு அனுப்பு'],a_pend:['Approve prayer requests','ஜெப விண்ணப்பங்களை அனுமதி'],a_regs:['VBS registrations','VBS பதிவுகள்'],
  bulkB:['📷 Add many photos at once','📷 பல படங்களை ஒரே நேரத்தில் சேர்'],bulkF:['Choose photos (you can pick many)','படங்களைத் தேர்வு செய்யவும் (பல படங்கள்)'],bulkN:['%d photos chosen','%d படங்கள் தேர்வு'],newAlb:['＋ New album','＋ புதிய ஆல்பம்'],newAlbN:['New album name, e.g. Christmas 2026','புதிய ஆல்பம் பெயர், எ.கா. கிறிஸ்துமஸ் 2026'],upN:['Uploading %d of %n…','%n-இல் %d பதிவேற்றம்…'],bulkOk:['%d photos added to the gallery','%d படங்கள் சேர்க்கப்பட்டன'],bulkNone:['Choose at least one photo first.','முதலில் ஒரு படத்தையாவது தேர்வு செய்யவும்.'],pickPh:['📷 Choose photo (gallery or camera)','📷 படம் தேர்வு (கேலரி / கேமரா)'],rmPh:['Remove this photo','இந்தப் படத்தை நீக்கு'],welcome:['Welcome','வருக'],g_cover:['Home photo','முகப்புப் படம்'],cvPh:['✎ Change photo','✎ படத்தை மாற்று'],ourhist:['Our church history','நம் ஆலய வரலாறு'],tour:['How to use this app','செயலியைப் பயன்படுத்துவது எப்படி'],d_tour:['A quick 4-step welcome','4 படி எளிய அறிமுகம்'],d_ourhist:['How our church came to be','நம் ஆலயம் உருவான வரலாறு'],ohSrc:['Source','ஆதாரம்'],ohOk:['From a published source','வெளியிடப்பட்ட ஆதாரம்'],ohChk:['To be confirmed by elders','மூப்பர்கள் உறுதிசெய்ய வேண்டும்'],ohAsk:['Do you know our church history? Old photos, the foundation stone, names of past presbyters? Please share them with the presbyter or church office so they can be added here.','நம் ஆலய வரலாறு உங்களுக்குத் தெரியுமா? பழைய படங்கள், அடிக்கல், முன்னாள் போதகர்களின் பெயர்கள்? இங்கே சேர்க்க போதகரிடமோ சபை அலுவலகத்திடமோ பகிருங்கள்.'],g_ourh:['Our church history','நம் ஆலய வரலாறு'],g_high:['Highlights and winners','சிறப்புச் செய்திகள், வெற்றியாளர்கள்'],quizWin:['Quiz winner of the week','இந்த வார வினாடி வினா வெற்றியாளர்'],quizLead:['Quiz leader this week','இந்த வார வினாடி வினா முன்னணி'],quizWinTx:['%n scored %d of 5. Well done!','%n 5-க்கு %d பெற்றார். பாராட்டுகள்!'],lbWeek:['Leaderboard (this week)','மதிப்பெண் பட்டியல் (இந்த வாரம்)'],hk_trophy:['🏆 Winner','🏆 வெற்றி'],hk_crown:['👑 Champion','👑 சாம்பியன்'],hk_star:['⭐ Star','⭐ நட்சத்திரம்'],hk_medal:['🏅 Award','🏅 விருது'],hk_party:['🎉 Celebration','🎉 கொண்டாட்டம்'],onOff_on:['On','ஆம்'],onOff_off:['Off','இல்லை'],highlight:['Highlight','சிறப்பு'],g_news:['Notices and bulletin','அறிவிப்புகள், வார அறிக்கை'],g_events:['Events','நிகழ்வுகள்'],g_media:['Stories and photos','கதைகள், படங்கள்'],g_people:['Birthdays and prayers','பிறந்தநாள், ஜெபங்கள்'],g_kidsA:['Kids and VBS','சிறுவர், VBS'],g_choir:['Choir and sermons','பாடகர் குழு, பிரசங்கங்கள்'],g_womenA:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_dramaA:['Drama corner','நாடகப் பகுதி'],g_more:['Verses, festival theme and footer','வசனங்கள், பண்டிகை தீம், அடிக்குறிப்பு'],
- stWeek:['This week at church','இந்த வாரம் ஆலயத்தில்'],moreVerse:['All verses ›','எல்லா வசனங்களும் ›'],pastEvs:['Past events','முடிந்த நிகழ்வுகள்'],noUpcoming:['No upcoming events right now.','இப்போது வரவிருக்கும் நிகழ்வுகள் இல்லை.'],prSent:['Thank you! Your prayer request was sent. An admin will read it before it is shown.','நன்றி! உங்கள் ஜெப விண்ணப்பம் அனுப்பப்பட்டது. காட்டும் முன் நிர்வாகி படிப்பார்.'],prSaved:['Thank you! Your prayer request was saved on this phone.','நன்றி! உங்கள் ஜெப விண்ணப்பம் இந்தப் போனில் சேமிக்கப்பட்டது.'],prOffline:['No internet. Your prayer request was not sent. Please try again when you are online.','இணையம் இல்லை. உங்கள் ஜெப விண்ணப்பம் அனுப்பப்படவில்லை. இணையம் வந்ததும் மீண்டும் முயற்சிக்கவும்.'],prFail:['Could not send your prayer request. Please try again later.','உங்கள் ஜெப விண்ணப்பத்தை அனுப்ப முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.'],offSaved:['Offline – showing saved content','இணையம் இல்லை – சேமித்த தகவல் காட்டப்படுகிறது'],close:['Close','மூடு'],shareWa:['Share on WhatsApp','WhatsApp-ல் பகிர்'],bulShare:['Sunday bulletin','ஞாயிறு ஆராதனை குறிப்பு'],openInApp:['Open in the church app:','ஆலய செயலியில் பார்க்க:'],delAsk:['Delete this item? Everyone will stop seeing it.','இதை நீக்கவா? இது இனி யாருக்கும் தெரியாது.'],delYes:['Yes, delete','ஆம், நீக்கு'],cancelB:['Cancel','வேண்டாம்'],deleted:['Deleted.','நீக்கப்பட்டது.'],colShare:['Save / Share','சேமி / பகிர்'],colSaved:['Picture saved to your phone.','படம் உங்கள் போனில் சேமிக்கப்பட்டது.'],colShared:['Picture shared.','படம் பகிரப்பட்டது.'],noGal:['No photos here yet. New photos from church events will appear here.','இங்கே இன்னும் படங்கள் இல்லை. ஆலய நிகழ்வுகளின் புதிய படங்கள் இங்கே வரும்.'],noPrL:['No prayer requests yet. You can be the first to share one.','இன்னும் ஜெப விண்ணப்பங்கள் இல்லை. நீங்களே முதலில் பகிரலாம்.'],noDrama:['No dramas yet. Drama news will appear here.','இன்னும் நாடகங்கள் இல்லை. நாடகச் செய்திகள் இங்கே வரும்.'],noSer:['No sermons yet. Sermon recordings will appear here.','இன்னும் பிரசங்கங்கள் இல்லை. பிரசங்கப் பதிவுகள் இங்கே வரும்.'],pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
+ stWeek:['This week at church','இந்த வாரம் ஆலயத்தில்'],moreVerse:['All verses ›','எல்லா வசனங்களும் ›'],pastEvs:['Past events','முடிந்த நிகழ்வுகள்'],noUpcoming:['No upcoming events right now.','இப்போது வரவிருக்கும் நிகழ்வுகள் இல்லை.'],prSent:['Thank you! Your prayer request was sent. An admin will read it before it is shown.','நன்றி! உங்கள் ஜெப விண்ணப்பம் அனுப்பப்பட்டது. காட்டும் முன் நிர்வாகி படிப்பார்.'],prSaved:['Thank you! Your prayer request was saved on this phone.','நன்றி! உங்கள் ஜெப விண்ணப்பம் இந்தப் போனில் சேமிக்கப்பட்டது.'],prOffline:['No internet. Your prayer request was not sent. Please try again when you are online.','இணையம் இல்லை. உங்கள் ஜெப விண்ணப்பம் அனுப்பப்படவில்லை. இணையம் வந்ததும் மீண்டும் முயற்சிக்கவும்.'],prFail:['Could not send your prayer request. Please try again later.','உங்கள் ஜெப விண்ணப்பத்தை அனுப்ப முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.'],offSaved:['Offline – showing saved content','இணையம் இல்லை – சேமித்த தகவல் காட்டப்படுகிறது'],close:['Close','மூடு'],shareWa:['Share on WhatsApp','WhatsApp-ல் பகிர்'],bulShare:['Sunday bulletin','ஞாயிறு ஆராதனை குறிப்பு'],openInApp:['Open in the church app:','ஆலய செயலியில் பார்க்க:'],delAsk:['Delete this item? Everyone will stop seeing it.','இதை நீக்கவா? இது இனி யாருக்கும் தெரியாது.'],delYes:['Yes, delete','ஆம், நீக்கு'],cancelB:['Cancel','வேண்டாம்'],deleted:['Deleted.','நீக்கப்பட்டது.'],colShare:['Save / Share','சேமி / பகிர்'],colSaved:['Picture saved to your phone.','படம் உங்கள் போனில் சேமிக்கப்பட்டது.'],colShared:['Picture shared.','படம் பகிரப்பட்டது.'],noTTS:['Read aloud isn’t supported on this phone.','இந்த போனில் வாசித்துக் காட்டும் வசதி இல்லை.'],recShare:['Share','பகிர்'],recSavedSh:['Sharing isn’t available on this phone, so the recording was saved instead.','இந்த போனில் பகிரும் வசதி இல்லை, எனவே பதிவு சேமிக்கப்பட்டது.'],lbShare:['Share on WhatsApp','WhatsApp-ல் பகிர்'],noGal:['No photos here yet. New photos from church events will appear here.','இங்கே இன்னும் படங்கள் இல்லை. ஆலய நிகழ்வுகளின் புதிய படங்கள் இங்கே வரும்.'],noPrL:['No prayer requests yet. You can be the first to share one.','இன்னும் ஜெப விண்ணப்பங்கள் இல்லை. நீங்களே முதலில் பகிரலாம்.'],noDrama:['No dramas yet. Drama news will appear here.','இன்னும் நாடகங்கள் இல்லை. நாடகச் செய்திகள் இங்கே வரும்.'],noSer:['No sermons yet. Sermon recordings will appear here.','இன்னும் பிரசங்கங்கள் இல்லை. பிரசங்கப் பதிவுகள் இங்கே வரும்.'],pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
  aReg:['VBS registrations (admins only)','VBS பதிவுகள் (நிர்வாகிகளுக்கு மட்டும்)'],noReg:['None yet.','இதுவரை இல்லை.'],reset:['Clear my preview data','முன்னோட்டத் தரவை அழி'],saved:['Saved. Check the app.','சேமிக்கப்பட்டது.'],full:['Phone storage is full; try a smaller photo.','சேமிப்பு நிரம்பியது; சிறிய படம் முயற்சிக்கவும்.'],
  days:[['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி']],
  mon:[['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['ஜன','பிப்','மார்','ஏப்','மே','ஜூன்','ஜூலை','ஆக','செப்','அக்','நவ','டிச']],
@@ -1044,7 +1049,7 @@ const ICON = {alerts:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.9
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 53;
+const APPVER = 54;
 const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts'];
 const PARENT = {alerts:'more',ourhist:'more',privacy:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1084,7 +1089,7 @@ const fill = (s,o) => s.replace('%d',o.d).replace('%n',o.n).replace('%t',o.t);
 const tag = o => o && o.sample ? `<span class="s">${t('sample')}</span>` : '';
 const pick = o => L ? (o.ta||o.en) : o.en;
 const pad = n => String(n).padStart(2,'0');
-const fmtTime = hm => { const [h,m]=hm.split(':').map(Number); const ap = L ? (h<12?'காலை':'மாலை') : (h<12?'AM':'PM'); const h12=((h+11)%12)+1; return L ? `${ap} ${h12}:${pad(m)}` : `${h12}:${pad(m)} ${ap}`; };
+const fmtTime = hm => { const [h,m]=hm.split(':').map(Number); const ap = L ? (h<5?'இரவு':h<12?'காலை':h<16?'மதியம்':h<19?'மாலை':'இரவு') : (h<12?'AM':'PM'); const h12=((h+11)%12)+1; return L ? `${ap} ${h12}:${pad(m)}` : `${h12}:${pad(m)} ${ap}`; };
 const localDate = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
 const midnight = () => { const d=new Date(); d.setHours(0,0,0,0); return d; };
 const weekStart = back => { const d=midnight(); d.setDate(d.getDate()-((d.getDay()+6)%7)-7*back); return d; };
@@ -1181,7 +1186,8 @@ const albList = () => { const o={...ALB}; (CHURCH.albums||[]).forEach(a=>{ if(a&
 const allPhotos = () => [...U.photos.slice().reverse(),...CHURCH.photos];
 const LISTS = {};
 const pid = p => p.id || ('ph-'+String(p.src?p.src.slice(-40):(p.en||'')).replace(/[^A-Za-z0-9]/g,'').slice(-24));
-const photoHTML = (list,name) => { LISTS[name] = list.map(p=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:pick(p),rx:pid(p)})); return list.map((p,i)=>`<figure><button class="phb" data-open="${name}" data-i="${i}" aria-label="${esc(pick(p))}">${p.src?`<img src="${esc(p.src)}" alt="${esc(pick(p))}" loading="lazy">`:art(p.art||0)}</button><figcaption><span>${esc(pick(p))}${tag(p)}</span><a target="_blank" rel="noopener" href="${wa(withLink(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place), name==='drama'?'drama':name==='women'?'women':name==='vbs'?'vbs':'gallery'))}">WhatsApp</a></figcaption></figure>`).join(''); };
+const photoHTML = (list,name) => { const lbPage = name==='drama'?'drama':name==='women'?'women':name==='vbs'?'vbs':'gallery';
+ LISTS[name] = list.map(p=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:pick(p),rx:pid(p),wa:wa(withLink(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place), lbPage))})); return list.map((p,i)=>`<figure><button class="phb" data-open="${name}" data-i="${i}" aria-label="${esc(pick(p))}">${p.src?`<img src="${esc(p.src)}" alt="${esc(pick(p))}" loading="lazy">`:art(p.art||0)}</button><figcaption><span>${esc(pick(p))}${tag(p)}</span><a target="_blank" rel="noopener" href="${wa(withLink(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place), name==='drama'?'drama':name==='women'?'women':name==='vbs'?'vbs':'gallery'))}">WhatsApp</a></figcaption></figure>`).join(''); };
 
 // ---- Story time reader ----
 let RD=null, rdAuto=false, rdTimer=null;
@@ -1230,7 +1236,7 @@ function rdVoice(){
  if(RD){ rdStop(); rdRead(); }
 }
 function rdRead(){
- const S=window.speechSynthesis; if(!S){ if(rdAuto) rdTimer=setTimeout(()=>rdGo(1),6000); return; }
+ const S=window.speechSynthesis; if(!S){ if(rdAuto) rdTimer=setTimeout(()=>rdGo(1),6000); else toast(t('noTTS'),'info'); return; }
  if($('rdRead').classList.contains('on')){ rdStop(); return; }
  S.cancel(); const u=new SpeechSynthesisUtterance(RD.txt); u.lang=L?'ta-IN':'en-IN'; u.rate=.82; u.pitch=1.1;
  const v=pickVoice(); if(v){ u.voice=v; u.lang=v.lang; }
@@ -1346,15 +1352,22 @@ function drawHistory(){
 let speaking = null;
 function note(btn,msg){ let n=btn.parentNode.nextElementSibling; if(!n||!n.classList.contains('say')){ n=document.createElement('p'); n.className='note say'; btn.parentNode.after(n); } n.textContent=msg; }
 function speak(btn, text){
- const S = window.speechSynthesis; if(!S) return;
+ const S = window.speechSynthesis; if(!S || !window.SpeechSynthesisUtterance){ toast(t('noTTS'),'info'); return; }
  if(speaking===btn){ S.cancel(); speaking=null; btn.textContent=t('listen'); return; }
  S.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang = L?'ta-IN':'en-IN'; u.rate = .9;
  const v = pickVoice();
  if(L && !v) note(btn,t('noTa')); else if(!L && !inVoices().length) note(btn,t('noIn'));
  if(v){ u.voice=v; u.lang=v.lang; }
- u.onend = ()=>{ speaking=null; btn.textContent=t('listen'); };
+ u.onend = ()=>{ if(speaking===btn){ speaking=null; btn.textContent=t('listen'); } };
+ u.onerror = e=>{ if(speaking===btn){ speaking=null; btn.textContent=t('listen'); } if(!e || !/cancel|interrupt/.test(e.error||'')) toast(t('noTTS'),'info'); };
  speaking=btn; btn.textContent=t('stop'); S.speak(u);
 }
+/* v54: stop read-aloud when the page changes, so the voice never keeps playing after leaving the Stop button */
+function speakStop(){
+ if(speaking){ speaking.textContent=t('listen'); speaking=null; }
+ if(window.speechSynthesis) speechSynthesis.cancel();
+}
+addEventListener('hashchange',speakStop);
 function certSVG(name){
  const V=CHURCH.vbs, f='font-family="Mukta Malar,sans-serif"';
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560"><rect width="800" height="560" fill="#fffdf6"/><rect x="18" y="18" width="764" height="524" fill="none" stroke="#8a1c2b" stroke-width="10"/><rect x="36" y="36" width="728" height="488" fill="none" stroke="#f2a516" stroke-width="3"/>
@@ -1844,16 +1857,34 @@ document.addEventListener('click',e=>{ const b=e.target.closest('#taBar button')
 const songDB = () => new Promise((res,rej)=>{ try{ const r=indexedDB.open('csi-songs',1); r.onupgradeneeded=()=>r.result.createObjectStore('s',{keyPath:'id'}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } });
 const songTx = async (mode,fn) => { const db=await songDB(); return new Promise((res,rej)=>{ const tx=db.transaction('s',mode), st=tx.objectStore('s'), out=fn(st); tx.oncomplete=()=>res(out&&out.result); tx.onerror=()=>rej(tx.error); }); };
 let mediaRec=null, recT0=0, recTimer=null, songURLs=[];
+/* v54: share a saved practice recording as an audio file; if the phone can't share files, save it instead */
+async function shareSong(id){
+ let x=null; try{ x=((await songTx('readonly',st=>st.getAll()))||[]).find(y=>y.id===id); }catch(e){}
+ if(!x) return;
+ const type=(x.blob.type||'audio/webm').split(';')[0], file=new File([x.blob],'my-song-'+x.id+'.'+x.ext,{type});
+ if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+  try{ await navigator.share({files:[file],title:t('rec')}); return; }catch(err){ if(err && err.name==='AbortError') return; }
+ }
+ const a=document.createElement('a'); a.download=file.name; a.href=URL.createObjectURL(x.blob); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast(t('recSavedSh'),'info');
+}
 async function drawSongs(){ let list=[]; try{ list=(await songTx('readonly',st=>st.getAll()))||[]; }catch(e){}
  songURLs.forEach(u=>URL.revokeObjectURL(u)); songURLs=[];
  $('mySongs').innerHTML = list.sort((a,b)=>b.id-a.id).map(x=>{ const u=URL.createObjectURL(x.blob); songURLs.push(u); const d=new Date(x.id);
-  return `<div class="pr"><b>${fmtDate(d)}, ${fmtTime(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))}</b><audio controls src="${u}"></audio><div class="acts" style="margin-top:6px"><a class="btn sm" href="${u}" download="my-song-${x.id}.${x.ext}">${t('recSave')}</a><button class="btn sm" data-sdel="${x.id}">${t('recDel')}</button></div></div>`; }).join(''); }
+  return `<div class="pr"><b>${fmtDate(d)}, ${fmtTime(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))}</b><audio controls src="${u}"></audio><div class="acts" style="margin-top:6px"><button class="btn sm sshr" data-sshare="${x.id}">${t('recShare')}</button><a class="btn sm" href="${u}" download="my-song-${x.id}.${x.ext}">${t('recSave')}</a><button class="btn sm" data-sdel="${x.id}">${t('recDel')}</button></div></div>`; }).join(''); }
 let LB = null;
+const lbIdx = () => { const tr=$('lbTrack'); return Math.max(0, Math.min(((LISTS[LB&&LB.name]||[]).length||1)-1, Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth)))); };
+function lbUpd(){
+ if(!LB) return; const list=LISTS[LB.name]||[], i=lbIdx(), s=list[i]||{};
+ $('lbC').textContent = (i+1)+' / '+list.length; $('lbC').hidden = list.length<2;
+ const w=$('lbWa'); w.hidden = !s.wa; if(s.wa){ w.href=s.wa; w.setAttribute('aria-label', t('lbShare')+': '+(s.title||'')); }
+}
 function drawLB(){ const list=LISTS[LB.name]||[]; $('lbTrack').innerHTML = list.map(s=>`<div class="slide">${s.media}<h3>${esc(s.title)}</h3>${s.text?`<p>${esc(s.text)}</p>`:''}${s.rx?`<div class="rx">${rxHTML(s.rx)}</div>`:''}</div>`).join(''); const many=list.length>1; $('lbP').hidden=!many; $('lbN').hidden=!many; }
 let lbPushed=false;
-function openLB(name,i){ LB={name}; drawLB(); if(!lbPushed){ history.pushState({lb:1},'',location.href); lbPushed=true; } $('lbox').hidden=false; document.body.style.overflow='hidden'; const tr=$('lbTrack'); requestAnimationFrame(()=>{ tr.scrollLeft = i*tr.clientWidth; }); $('lbX').focus(); }
+function openLB(name,i){ LB={name}; drawLB(); if(!lbPushed){ history.pushState({lb:1},'',location.href); lbPushed=true; } $('lbox').hidden=false; document.body.style.overflow='hidden'; const tr=$('lbTrack'); requestAnimationFrame(()=>{ tr.scrollLeft = i*tr.clientWidth; LB.i=i; lbUpd(); }); LB.i=i; lbUpd(); $('lbX').focus(); }
 function closeLB(){ if(lbPushed){ lbPushed=false; history.back(); return; } lbShut(); }
 function lbShut(){ $('lbox').hidden=true; LB=null; document.body.style.overflow=''; }
+{ let lbTick=0; $('lbTrack').addEventListener('scroll',()=>{ if(lbTick) return; lbTick=requestAnimationFrame(()=>{ lbTick=0; lbUpd(); }); },{passive:true}); }
+addEventListener('resize',()=>{ if(LB) lbUpd(); });
 /* Breadcrumb bar on deeper pages: "← Kids › Story time". Parent = the tab the person came from (or the usual parent when opened from a link). */
 let lastTab=null, crFrom=null, crPage=null, prevHash='';
 const admPaneName = () => admPane.startsWith('g:') ? t(admPane.slice(2)) : ({church:t('a_church'),send:t('a_send'),pend:t('a_pend'),regs:t('a_regs')})[admPane]||'';
@@ -1993,6 +2024,7 @@ document.addEventListener('click', async e=>{
  if(d.open!==undefined){ openLB(d.open,+d.i); return; }
  if(d.cpic){ colPic=d.cpic; drawColour(); return; }
  if(d.ccol){ colCol=d.ccol; drawColour(); return; }
+ if(d.sshare){ shareSong(+d.sshare); return; }
  if(d.sdel){ songTx('readwrite',st=>st.delete(+d.sdel)).then(drawSongs).catch(()=>{}); return; }
  if(d.rx){ const k=d.rx; U.rx[k]=!U.rx[k]; if(LIVE) bump('rx.'+k,U.rx[k]); persist(); document.querySelectorAll('[data-rx]').forEach(x=>{ if(x.dataset.rx===k){ x.setAttribute('aria-pressed',!!U.rx[k]); x.querySelector('span').textContent=rxN(k); } }); return; }
  if(d.sec){ sec=d.sec; editIdx=null; rmAsk=null; drawSec(); return; }
