@@ -44,6 +44,11 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 - ✅ As an admin, I want one button on Home to add many Christmas photos at once; only admins can add them.
 - ✅ As an admin, I want photos I already added to the gallery or stories used in the Christmas show, and to sort them by moment without uploading again.
 
+## New Year promise card
+- ✅ As a family, we want to open one Bible promise from 31 December and keep it for the year.
+- ✅ As a family, we want our name on the card and to share it as a picture on WhatsApp, in Tamil or English.
+- ✅ As an admin, I want to try the card before 31 December, and to edit the promise verses.
+
 ## New look by who is using the phone
 - ✅ As a member, I want the app to ask once who uses this phone, so the bottom menu suits me: Home, Events, Photos, Prayer, All.
 - ✅ As a parent, I want a kids side with its own menu, which only a grown-up can leave.

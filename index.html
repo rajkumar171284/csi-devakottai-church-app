@@ -816,6 +816,28 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
 .agL button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:10px 0;min-height:64px;border-bottom:1px solid var(--line)}.agL button>span{flex:1;min-width:0}.agL b.n{flex:none;background:#c81e3a;color:#fff;border-radius:99px;min-width:26px;line-height:26px;text-align:center;font-size:14px}
 #pend .wish{display:block;padding:14px 0}#pend .wish>div:first-child{font-size:17px}#pend .acts,#pendMp .acts,#pendCm .acts{display:flex;gap:10px;margin-top:12px!important}:is(#pend,#pendMp,#pendCm) .acts .btn{flex:1;min-height:50px;font-size:16px;justify-content:center;text-align:center}
 .snP{border-radius:22px;padding:86px 14px 20px;background:#1b0f1c 50% 12%/cover;margin-bottom:18px}.snP>div{background:#fffffff2;color:#22161a;border-radius:18px;padding:12px 14px;overflow-wrap:anywhere;line-height:1.35}.snP small{display:block;color:#65535a;font-size:14px}.snP b{display:block;font-size:17px}
+/* v63: New Year promise card */
+.prCard,.prDeck{--c1:#8a1c2b;--c2:#1c6a42;--c3:#274a9c}
+.prCard{margin-top:22px;padding:20px 18px;border-radius:22px;background:#1b2550;color:#fff;display:flex;align-items:center;gap:16px}
+.prCard>div{flex:1}.prCard h2{color:#fff;font-size:25px}.prCard p{margin:6px 0 14px;font-size:17px;line-height:1.45}.prCard small{display:block;margin-top:10px;font-size:14px;color:#ffd98a}
+.prFan{flex:none;width:92px;height:112px;position:relative}.prFan i{position:absolute;left:18px;top:12px;width:56px;height:84px;transform-origin:50% 110%}
+.prFan i:nth-child(1){transform:rotate(-17deg)}.prFan i:nth-child(3){transform:rotate(17deg)}
+.prFan i,.prDeck button{border-radius:12px;background:var(--c1);display:grid;place-items:center;box-shadow:inset 0 0 0 3px var(--gold),0 3px 8px #0004;color:var(--gold)}
+.prFan i:nth-child(3n+2),.prDeck button:nth-child(3n+2){background:var(--c2)}.prFan i:nth-child(3n),.prDeck button:nth-child(3n){background:var(--c3)}
+.prFan svg{width:24px}.prDeck svg{width:34px}
+.prDeck{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:460px;margin:18px auto}
+.prDeck button{border:0;cursor:pointer;aspect-ratio:5/7;border-radius:16px;padding:0;font:inherit}
+.prDeck button:nth-child(5){background:var(--c3)}.prDeck button:nth-child(6){background:var(--c1)}.prDeck button:nth-child(4){background:var(--c2)}
+.prDeck button:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
+.prPic{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:18px;background:#1b2550}
+.prOpen:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;align-items:start;max-width:900px}
+.prOpen label{font-size:16px}.prActs{display:grid;gap:10px;margin-top:14px}.prActs .btn{min-height:50px;font-size:17px;white-space:normal}
+.prAdm{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.big .prFan{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .prDeck button{transition:transform .28s ease-in,opacity .28s}.prDeck.go button{opacity:0}.prDeck.go button.on{opacity:1;transform:scale(1.08) rotateY(90deg)}
+ .prPic.turn{animation:prTurn .45s ease-out}@keyframes prTurn{from{transform:perspective(900px) rotateY(-90deg)}}
+}
 #sendForm .seg{margin:0}html[lang=ta] #sendForm .seg{flex-direction:column}
 </style>
 </head>
@@ -872,6 +894,7 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
    </svg>
   </div>
   <div class="simple" id="simple" hidden></div>
+  <div class="prCard" id="prCard" hidden></div>
   <div class="verse todayV" id="todayCard"><h3 id="tToday"></h3><p class="tvTx" id="todayV"></p><div class="row"><button class="btn sm" id="todaySpeak"></button><a class="btn sm" id="todayWa" target="_blank" rel="noopener"></a><a class="tvMore" id="todayMore" href="#verse"></a></div></div>
   <div class="card upNext" id="upNext" hidden></div>
   <div class="hSec" id="weekBox"><div class="hHead"><h2 id="tWeek"></h2><a href="#events" data-seg="svc" id="weekAll"></a></div><ul class="week" id="week"></ul></div>
@@ -966,6 +989,17 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
   <div class="card"><h3 id="tFind"></h3><p class="d" id="findNote" style="margin:0 0 10px"></p><div class="chips" id="topics"></div><div id="found"></div></div>
   <p class="note" id="vNote"></p>
   <a class="card factLink" href="#facts" id="vFacts"></a>
+ </section>
+
+ <section id="promise" hidden>
+  <h2 id="tProm" tabindex="-1" style="outline:none"></h2><p id="prIntro" style="margin-top:-4px"></p><p class="prAdm" id="prAdm" hidden></p>
+  <div class="prDeck" id="prDeck" role="group" hidden></div>
+  <div class="prOpen" id="prOpen" hidden>
+   <img class="prPic" id="prPic" alt="" width="1080" height="1350">
+   <div><label><span id="lPrFam"></span><input id="prFam" maxlength="40" autocomplete="off"></label>
+    <div class="prActs"><button type="button" class="btn fill" id="prShare"></button><button type="button" class="btn" id="prSpeak"></button><button type="button" class="btn" id="prSave"></button><button type="button" class="btn" id="prAgain" hidden></button></div>
+    <p class="note" id="prNote"></p></div>
+  </div>
  </section>
 
  <section id="facts" hidden>
@@ -1284,7 +1318,7 @@ const VERSES = [
  ['Psalm 23:1','சங்கீதம் 23:1','The LORD is my shepherd; I shall not want.','கர்த்தர் என் மேய்ப்பராயிருக்கிறார்; நான் தாழ்ச்சியடையேன்.','need'],
  ['Philippians 4:13','பிலிப்பியர் 4:13','I can do all things through Christ which strengtheneth me.','என்னைப் பெலப்படுத்துகிற கிறிஸ்துவினாலே எல்லாவற்றையுஞ்செய்ய எனக்குப் பெலனுண்டு.','strength exam'],
  ['Matthew 11:28','மத்தேயு 11:28','Come unto me, all ye that labour and are heavy laden, and I will give you rest.','வருத்தப்பட்டுப் பாரஞ்சுமக்கிறவர்களே! நீங்கள் எல்லாரும் என்னிடத்தில் வாருங்கள்; நான் உங்களுக்கு இளைப்பாறுதல் தருவேன்.','tired sad'],
- ['Psalm 46:1','சங்கீதம் 46:1','God is our refuge and strength, a very present help in trouble.','தேவன் நமக்கு அடைக்கலமும் பெலனுமானவர்; ஆபத்துக்காலத்தில் அநுகூலமான துணையுமானவர்.','trouble strength'],
+ ['Psalm 46:1','சங்கீதம் 46:1','God is our refuge and strength, a very present help in trouble.','தேவன் நமக்கு அடைக்கலமும் பெலனும், ஆபத்துக்காலத்தில் அநுகூலமான துணையுமானவர்.','trouble strength'],
  ['Isaiah 41:10','ஏசாயா 41:10','Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.','நீ பயப்படாதே, நான் உன்னுடனே இருக்கிறேன்; திகையாதே, நான் உன் தேவன்; நான் உன்னைப் பலப்படுத்தி உனக்குச் சகாயம்பண்ணுவேன்; என் நீதியின் வலதுகரத்தினால் உன்னைத் தாங்குவேன்.','fear exam'],
  ['Psalm 119:105','சங்கீதம் 119:105','Thy word is a lamp unto my feet, and a light unto my path.','உம்முடைய வசனம் என் கால்களுக்குத் தீபமும், என் பாதைக்கு வெளிச்சமுமாயிருக்கிறது.','guide'],
  ['Romans 8:28','ரோமர் 8:28','And we know that all things work together for good to them that love God, to them who are the called according to his purpose.','அன்றியும், அவருடைய தீர்மானத்தின்படி அழைக்கப்பட்டவர்களாய் தேவனிடத்தில் அன்புகூருகிறவர்களுக்குச் சகலமும் நன்மைக்கேதுவாக நடக்கிறதென்று அறிந்திருக்கிறோம்.','hope sad'],
@@ -1292,6 +1326,27 @@ const VERSES = [
  ['John 14:6','யோவான் 14:6','Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.','இயேசு அவனை நோக்கி: நானே வழியும் சத்தியமும் ஜீவனுமாயிருக்கிறேன்; என்னாலேயல்லாமல் ஒருவனும் பிதாவினிடத்தில் வரான்.','guide'],
  ['Matthew 6:33','மத்தேயு 6:33','But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.','முதலாவது தேவனுடைய ராஜ்யத்தையும் அவருடைய நீதியையும் தேடுங்கள்; அப்பொழுது இவைகளெல்லாம் உங்களுக்குக் கூடக் கொடுக்கப்படும்.','need'],
  ['Psalm 121:1-2','சங்கீதம் 121:1-2','I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth.','எனக்கு ஒத்தாசை வரும் பர்வதங்களுக்கு நேராக என் கண்களை ஏறெடுக்கிறேன். வானத்தையும் பூமியையும் உண்டாக்கின கர்த்தரிடத்திலிருந்து எனக்கு ஒத்தாசை வரும்.','trouble travel']
+];
+/* v63: New Year promise verses. Tamil checked word for word against the published Bible Society of India (O.V.) text, English against the KJV. */
+const PROMISES = [
+ ['Psalm 65:11','சங்கீதம் 65:11','Thou crownest the year with thy goodness; and thy paths drop fatness.','வருஷத்தை உம்முடைய நன்மையால் முடிசூட்டுகிறீர்; உமது பாதைகள் நெய்யாய்ப் பொழிகிறது.'],
+ ['Psalm 121:8','சங்கீதம் 121:8','The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore.','கர்த்தர் உன் போக்கையும் உன் வரத்தையும் இதுமுதற்கொண்டு என்றைக்குங் காப்பார்.'],
+ ['Psalm 121:7','சங்கீதம் 121:7','The LORD shall preserve thee from all evil: he shall preserve thy soul.','கர்த்தர் உன்னை எல்லாத் தீங்குக்கும் விலக்கிக் காப்பார்; அவர் உன் ஆத்துமாவைக் காப்பார்.'],
+ ['Psalm 121:5','சங்கீதம் 121:5','The LORD is thy keeper: the LORD is thy shade upon thy right hand.','கர்த்தர் உன்னைக் காக்கிறவர்; கர்த்தர் உன் வலது பக்கத்திலே உனக்கு நிழலாயிருக்கிறார்.'],
+ ['Psalm 23:1','சங்கீதம் 23:1','The LORD is my shepherd; I shall not want.','கர்த்தர் என் மேய்ப்பராயிருக்கிறார்; நான் தாழ்ச்சியடையேன்.'],
+ ['Philippians 4:19','பிலிப்பியர் 4:19','But my God shall supply all your need according to his riches in glory by Christ Jesus.','என் தேவன் தம்முடைய ஐசுவரியத்தின்படி உங்கள் குறைவையெல்லாம் கிறிஸ்து இயேசுவுக்குள் மகிமையிலே நிறைவாக்குவார்.'],
+ ['Exodus 33:14','யாத்திராகமம் 33:14','And he said, My presence shall go with thee, and I will give thee rest.','அதற்கு அவர்: என் சமுகம் உனக்கு முன்பாகச் செல்லும், நான் உனக்கு இளைப்பாறுதல் தருவேன் என்றார்.'],
+ ['Psalm 32:8','சங்கீதம் 32:8','I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.','நான் உனக்குப் போதித்து, நீ நடக்கவேண்டிய வழியை உனக்குக் காட்டுவேன்; உன்மேல் என் கண்ணை வைத்து, உனக்கு ஆலோசனை சொல்லுவேன்.'],
+ ['Psalm 37:5','சங்கீதம் 37:5','Commit thy way unto the LORD; trust also in him; and he shall bring it to pass.','உன் வழியைக் கர்த்தருக்கு ஒப்புவித்து, அவர்மேல் நம்பிக்கையாயிரு; அவரே காரியத்தை வாய்க்கப்பண்ணுவார்.'],
+ ['Proverbs 3:6','நீதிமொழிகள் 3:6','In all thy ways acknowledge him, and he shall direct thy paths.','உன் வழிகளிலெல்லாம் அவரை நினைத்துக்கொள்; அப்பொழுது அவர் உன் பாதைகளைச் செவ்வைப்படுத்துவார்.'],
+ ['Psalm 46:1','சங்கீதம் 46:1','God is our refuge and strength, a very present help in trouble.','தேவன் நமக்கு அடைக்கலமும் பெலனும், ஆபத்துக்காலத்தில் அநுகூலமான துணையுமானவர்.'],
+ ['Psalm 91:11','சங்கீதம் 91:11','For he shall give his angels charge over thee, to keep thee in all thy ways.','உன் வழிகளிலெல்லாம் உன்னைக் காக்கும்படி, உனக்காகத் தம்முடைய தூதர்களுக்குக் கட்டளையிடுவார்.'],
+ ['Psalm 29:11','சங்கீதம் 29:11','The LORD will give strength unto his people; the LORD will bless his people with peace.','கர்த்தர் தமது ஜனத்திற்குப் பெலன்கொடுப்பார்; கர்த்தர் தமது ஜனத்திற்குச் சமாதானம் அருளி, அவர்களை ஆசீர்வதிப்பார்.'],
+ ['Psalm 145:18','சங்கீதம் 145:18','The LORD is nigh unto all them that call upon him, to all that call upon him in truth.','தம்மை நோக்கிக் கூப்பிடுகிற யாவருக்கும், உண்மையாய்த் தம்மை நோக்கிக் கூப்பிடுகிற யாவருக்கும், கர்த்தர் சமீபமாயிருக்கிறார்.'],
+ ['John 14:18','யோவான் 14:18','I will not leave you comfortless: I will come to you.','நான் உங்களைத் திக்கற்றவர்களாக விடேன், உங்களிடத்தில் வருவேன்.'],
+ ['2 Thessalonians 3:3','2 தெசலோனிக்கேயர் 3:3','But the Lord is faithful, who shall stablish you, and keep you from evil.','கர்த்தரோ உண்மையுள்ளவர், அவர் உங்களை ஸ்திரப்படுத்தி, தீமையினின்று விலக்கிக் காத்துக்கொள்ளுவார்.'],
+ ['Matthew 11:28','மத்தேயு 11:28','Come unto me, all ye that labour and are heavy laden, and I will give you rest.','வருத்தப்பட்டுப் பாரஞ்சுமக்கிறவர்களே! நீங்கள் எல்லாரும் என்னிடத்தில் வாருங்கள்; நான் உங்களுக்கு இளைப்பாறுதல் தருவேன்.'],
+ ['Lamentations 3:25','புலம்பல் 3:25','The LORD is good unto them that wait for him, to the soul that seeketh him.','தமக்குக் காத்திருக்கிறவர்களுக்கும் தம்மைத் தேடுகிற ஆத்துமாவுக்கும் கர்த்தர் நல்லவர்.']
 ];
 const TOPICS = {fear:['Afraid','பயம்'],sad:['Sad','துக்கம்'],tired:['Tired, worried','சோர்வு, கவலை'],exam:['Exams','தேர்வு'],strength:['Need strength','பெலன் வேண்டும்'],trouble:['In trouble','ஆபத்து'],guide:['Need guidance','வழிகாட்டுதல்'],need:['Needs, money','தேவைகள்'],love:["God's love",'தேவ அன்பு'],hope:['Hope','நம்பிக்கை'],travel:['Travelling','பயணம்']};
 const ALB = {all:['All','அனைத்தும்'],fest:['Festivals','பண்டிகைகள்'],kids:['Kids','பிள்ளைகள்'],vbs:['VBS','VBS'],choir:['Choir','பாடகர் குழு'],women:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],drama:['Drama','நாடகம்']};
@@ -1461,9 +1516,9 @@ Object.assign(T,{desk:['Today','இன்று'],waitN:['%d things are waiting'
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 62;
-const PAGES = ['home','events','gallery','kids','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts'];
-const PARENT = {kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+const APPVER = 63;
+const PAGES = ['home','events','gallery','kids','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise'];
+const PARENT = {promise:'home',kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
@@ -1480,6 +1535,7 @@ const clone = x => JSON.parse(JSON.stringify(x));
 const getP = (o,p) => String(p).split('.').reduce((a,k)=>a==null?a:a[k],o);
 const setP = (o,p,v) => { const ks=String(p).split('.'); let a=o; ks.slice(0,-1).forEach((k,i)=>{ if(a[k]==null) a[k]=/^\d+$/.test(ks[i+1])?[]:{}; a=a[k]; }); a[ks[ks.length-1]]=v; };
 CHURCH.verses = VERSES;
+CHURCH.promises = PROMISES;
 CHURCH.memory = {ref:'Psalm 119:105',refta:'சங்கீதம் 119:105',en:VERSES[6][2],ta:VERSES[6][3]};
 const PRISTINE = clone(CHURCH);
 const applyChurch = () => { for(const k in PRISTINE) CHURCH[k]=clone(PRISTINE[k]); Object.assign(CHURCH, clone(U.church||{})); if(U.services) CHURCH.services=clone(U.services); for(const [p,v] of Object.entries(U.over||{})) setP(CHURCH,p,clone(v)); if(LIVE && !admin && !SHOW_SAMPLES) hideSamples(); };
@@ -2151,7 +2207,7 @@ function render(){
  drawAlerts();
  if(load('notiOn',false) && window.Notification && Notification.permission==='granted') $('notiMsg').textContent = t('notiDone');
  $('tSend').textContent = t('sendT'); $('lSendT').textContent = t('sendTitle'); $('lSendB').textContent = t('sendBody'); $('lSendL').textContent = t('sendLink'); $('sendGo').textContent = t('sendGo');
- const keepL=$('sendL').value; $('sendL').innerHTML = ['home','events','bulletin','prayer','kids','vbs','gallery','sermons'].map(k=>`<option value="${k}">${t(k)}</option>`).join(''); if(keepL) $('sendL').value=keepL;
+ const keepL=$('sendL').value; $('sendL').innerHTML = ['home','events','bulletin','prayer','promise','kids','vbs','gallery','sermons'].map(k=>`<option value="${k}">${t(k)}</option>`).join(''); if(keepL) $('sendL').value=keepL;
  if(!(LIVE && FIREBASE.apiKey)) $('sendMsg').textContent = t('sendOff'); $('howT').textContent = t('howT'); $('howL').innerHTML = T.how[L].map(x=>`<li>${esc(x)}</li>`).join('');
  $('howInst').hidden = !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
  $('tTimes').textContent = t('times');
@@ -2310,6 +2366,7 @@ const SEC = [
  {id:'wmeet',path:'women.meetings',l:["Women's Fellowship: meetings",'பெண்கள் ஐக்கியம்: கூட்டங்கள்'],f:[F('d','day','Day','நாள்'),F('t','time','Time','நேரம்'),...P('en','ta','Meeting','கூட்டம்')]},
  {id:'wroles',path:'women.roles',l:["Women's Fellowship: roles",'பெண்கள் ஐக்கியம்: பொறுப்புகள்'],f:[...P(0,1,'Role','பொறுப்பு'),F(2,'text','Name','பெயர்')]},
  {id:'drama',path:'drama',l:['Drama corner','நாடகப் பகுதி'],f:[DATE,TIME,F('src','img','Photo (optional)','படம் (விருப்பம்)'),...P('en','ta','Drama title','நாடகத் தலைப்பு'),F('group','sel','Who performs','நடிப்பவர்கள்',()=>['kids','youth','women','adults'].map(k=>[k,t('g_'+k)])),...P('den','dta','About the drama','நாடகம் பற்றி','area'),F('cast','area','Cast (one per line)','நடிகர்கள் (வரிக்கு ஒருவர்)'),F('practice','text','Practice times','பயிற்சி நேரங்கள்'),F('script','url','Script link (Google Drive)','ஸ்கிரிப்ட் இணைப்பு (Google Drive)'),F('video','url','Video link (YouTube)','வீடியோ இணைப்பு (YouTube)')]},
+ {id:'promises',path:'promises',l:['New Year promise verses','புத்தாண்டு வாக்குத்தத்த வசனங்கள்'],f:[...P(0,1,'Reference','குறிப்பு'),...P(2,3,'Verse','வசனம்','area')]},
  {id:'verses',path:'verses',l:['Daily verses','தினசரி வசனங்கள்'],f:[...P(0,1,'Reference','குறிப்பு'),...P(2,3,'Verse','வசனம்','area'),F(4,'text','Topics: '+Object.keys(TOPICS).join(' '),'தலைப்புகள்: '+Object.keys(TOPICS).join(' '))]}
 ];
 let sec = 'events', editIdx = null, rmAsk = null;
@@ -2348,7 +2405,7 @@ function initSteps(form){
 let toastT=null;
 function toast(msg,kind){ const el=$('toast'); el.className='toast '+(kind||'ok'); el.textContent=(kind==='err'?'⚠ ':kind==='info'?'':'✓ ')+msg; void el.offsetWidth; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),kind==='info'?6000:3000); }
 const amsg = (msg,kind) => { $('aMsg').textContent=msg; toast(msg,kind); };
-const AGROUPS = [['g_cover',['cover'],'home'],['g_high',['highlights','quizweek'],'star'],['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['photos','albums','stories'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['tales','songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_ourh',['ourabout','ourtime'],'ourhist'],['g_more',['verses','festival','footer'],'verse']];
+const AGROUPS = [['g_cover',['cover'],'home'],['g_high',['highlights','quizweek'],'star'],['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['photos','albums','stories'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['tales','songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_ourh',['ourabout','ourtime'],'ourhist'],['g_more',['verses','promises','festival','footer'],'verse']];
 let admPane='menu';
 const TOOLS = [['tg1','#a52437',[['g:g_news','g_news','bulletin'],['g:g_events','g_events','events'],['g:g_choir','g_choir','choir'],['g:g_more','g_more','verse']]],
  ['tg2','#1c7a4a',[['g:g_people','g_people','people'],['g:g_womenA','g_womenA','women'],['g:g_dramaA','g_dramaA','drama'],['regs','a_regs','vbs']]],
@@ -2513,7 +2570,7 @@ function renderExtras(){
   ${x.src?`<button class="evph" data-open="dramas" data-i="${i}" aria-label="${esc(pick(x))}"><img src="${esc(x.src)}" alt="" loading="lazy"></button>`:''}<p>${esc(L?(x.dta||x.den||''):(x.den||''))}</p><div class="grid2" style="gap:12px"><div><b>${t('cast')}</b><p style="white-space:pre-line;margin:4px 0 0">${esc(x.cast||'')}</p></div><div><b>${t('practice')}</b><p style="margin:4px 0 0">${esc(x.practice||'')}</p></div></div>
   <div class="acts">${x.script?`<a class="btn sm fill" href="${esc(x.script)}" target="_blank" rel="noopener">${t('script')}</a>`:''}${x.video?`<a class="btn sm" href="${esc(x.video)}" target="_blank" rel="noopener">${t('watch')}</a>`:''}<span class="rx">${rxHTML('dr-'+x.id)}</span>${d>=today&&x.date?`<a class="btn sm" download="${esc(icsName(x.date,pick(x)))}" href="${icsHref(x.date,x.time,pick(x),L?(x.dta||x.den||''):(x.den||''))}">${t('remind')}</a>`:''}<a class="btn sm" target="_blank" rel="noopener" href="${wa(withLink(`🎭 *${pick(x)}*\n${fmtDate(d)}, ${d.getFullYear()}, ${fmtTime(x.time)} · ${t('g_'+(x.group||'adults'))}${(L?(x.dta||x.den||''):(x.den||''))?'\n'+(L?(x.dta||x.den||''):(x.den||'')):''}\n(${pick(CHURCH.name)}, ${pick(CHURCH.place)})`,'drama'))}">${t('shareWa')}</a></div></div>`; }).join('') || `<p class="emptyS">${t('noDrama')}</p>`;
  $('dGal').innerHTML = photoHTML(allPhotos().filter(p=>p.alb==='drama'),'drama');
- drawXmas();
+ drawXmas(); drawPromise();
  // festival
  const fe=festNow(), FM=(CHURCH.festival||{}).msg||{};
  document.documentElement.classList.remove('th-christmas','th-easter','th-harvest'); if(fe) document.documentElement.classList.add('th-'+fe);
@@ -2527,6 +2584,84 @@ function renderExtras(){
  if(!$('lbox').hidden && LB) drawLB();
  requestAnimationFrame(()=>{ $('stories').scrollLeft=keepX.stories; $('highs').scrollLeft=keepX.highs; });
 }
+/* v63: New Year promise card. Each phone opens one verse from 31 December and keeps it for the year. Nothing is sent anywhere. */
+const PROM_FIRST = 2027; // the first year with promise cards
+Object.assign(T,{promise:['New Year promise','புத்தாண்டு வாக்குத்தத்தம்'],d_promise:['One Bible promise for your family','உங்கள் குடும்பத்துக்கு ஒரு வேத வசனம்'],k_promise:['new year promise verse card blessing','புத்தாண்டு வாக்குத்தத்த வசனம் அட்டை'],
+ prH:['Our promise for %d','%d வாக்குத்தத்தம்'],prCD:['Open one Bible promise with your family.','குடும்பமாக ஒரு வேத வாக்குத்தத்தத்தைத் திறங்கள்.'],prCB:['Open our promise','வாக்குத்தத்தத்தைத் திற'],prCS:['See and share our card','அட்டையைப் பார்த்துப் பகிர்'],
+ prPick:['Pray together, then tap one card. It will be your family\'s promise for the whole year.','சேர்ந்து ஜெபித்து, ஒரு அட்டையைத் தொடுங்கள். அது ஆண்டு முழுவதும் உங்கள் குடும்பத்தின் வாக்குத்தத்தம்.'],prGot:['Keep this promise through the year. You can come back to it any time.','இந்த வாக்குத்தத்தத்தை ஆண்டு முழுவதும் நினைத்துக்கொள்ளுங்கள். எப்போது வேண்டுமானாலும் இங்கே பார்க்கலாம்.'],
+ prWait:['The promise cards open on 31 December. Please come back then with your family.','வாக்குத்தத்த அட்டைகள் டிசம்பர் 31 அன்று திறக்கும். அன்று குடும்பமாக வாருங்கள்.'],prAdmN:['Members can open their cards from 31 December. You are an admin, so you can try it now. This try is not kept.','உறுப்பினர்கள் டிசம்பர் 31 முதல் திறக்கலாம். நீங்கள் நிர்வாகி என்பதால் இப்போதே முயற்சிக்கலாம். இந்த முயற்சி சேமிக்கப்படாது.'],prAdmH:['Only admins see this now. Members see it from 31 December.','இப்போது நிர்வாகிகளுக்கு மட்டுமே தெரியும். உறுப்பினர்களுக்கு டிசம்பர் 31 முதல் தெரியும்.'],
+ prCardN:['Card %d','அட்டை %d'],prFamL:['Your family name, to print on the card (optional)','அட்டையில் அச்சிட உங்கள் குடும்பப் பெயர் (விருப்பம்)'],prFamP:['For example: Arul family','எ.கா. அருள் குடும்பத்தார்'],prShareB:['Share our card','அட்டையைப் பகிர்'],prSaveB:['Save the picture','படத்தைச் சேமி'],prAgainB:['Try another card','வேறு அட்டையை முயற்சி'],
+ prWish:['Happy New Year','புத்தாண்டு வாழ்த்துகள்'],prSrc:['Tamil Bible text: Bible Society of India (O.V.). English: King James Version.','தமிழ் வேத வசனம்: இந்திய வேதாகம சங்கம் (பழைய பதிப்பு). ஆங்கிலம்: கிங் ஜேம்ஸ் பதிப்பு.'],prFail:['The picture could not be made on this phone. Please try again.','இந்த ஃபோனில் படத்தை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.']});
+ICON.promise='M7 3h13v15H7zM7 6H4v15h13v-3M13.5 7v7M11 9.5h5';
+let prTry=null, prBlob=null, prSig='', prBusy=false, prFlip=false, prT=null;
+const prYear = () => { const n=new Date(), y=n.getFullYear(); return n.getMonth()===11&&n.getDate()===31 ? y+1 : y; };
+const prIsOpen = () => prYear()>=PROM_FIRST;
+const prYr = () => Math.max(prYear(),PROM_FIRST);
+const prList = () => (CHURCH.promises||[]).filter(v=>v&&(v[2]||v[3]));
+/* The verse this phone opened; if an admin has since corrected its words, the corrected words are shown. */
+function prMine(){ const s=prIsOpen()?load('promise',null):prTry; if(!s||s.y!==prYr()||!s.v) return null; return prList().find(v=>v[0]===s.v[0])||s.v; }
+const prTx = v => L ? [v[3]||v[2],v[1]||v[0]] : [v[2]||v[3],v[0]||v[1]];
+function drawPromise(){
+ const y=prYr(), open=prIsOpen(), mine=prMine(), any=prList().length>0||!!mine, n=new Date(), H=fill(t('prH'),{d:y});
+ const season = (n.getMonth()===11&&n.getDate()===31) || (n.getMonth()===0&&n.getDate()<=15), can=open||admin, cross=`<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M9.5 0h5v9H24v5h-9.5v20h-5V14H0V9h9.5z" fill="currentColor"/></svg>`;
+ // Home
+ $('prCard').hidden = !any || !(open&&season || admin&&!open);
+ if(!$('prCard').hidden) $('prCard').innerHTML = `<div><h2>${esc(H)}</h2><p>${esc(mine?`“${prTx(mine)[0]}” ${prTx(mine)[1]}`:t('prCD'))}</p><a class="btn gold" href="#promise">${t(mine?'prCS':'prCB')}</a>${open?'':`<small>${esc(t('prAdmH'))}</small>`}</div>${mine?'':`<span class="prFan" aria-hidden="true"><i></i><i></i><i>${cross}</i></span>`}`;
+ // the page
+ $('tProm').textContent=H; $('prIntro').textContent=t(!can||!any?'prWait':mine?'prGot':'prPick');
+ $('prAdm').hidden=open||!admin; $('prAdm').textContent=t('prAdmN');
+ $('prDeck').hidden=!can||!!mine||!any; $('prDeck').setAttribute('aria-label',H);
+ if(!prBusy && !$('prDeck').hidden && $('prDeck').dataset.l!==String(L)){ $('prDeck').dataset.l=L; $('prDeck').innerHTML=[1,2,3,4,5,6].map(i=>`<button type="button" data-prom="${i}" aria-label="${esc(fill(t('prCardN'),{d:i}))}">${cross}</button>`).join(''); }
+ $('prOpen').hidden=!mine; if(!mine) return;
+ $('lPrFam').textContent=t('prFamL'); $('prFam').placeholder=t('prFamP'); if(document.activeElement!==$('prFam')) $('prFam').value=load('promFam','');
+ $('prShare').textContent=t('prShareB'); if(speaking!==$('prSpeak')) $('prSpeak').textContent=t('listen'); $('prSave').textContent=t('prSaveB'); $('prAgain').textContent=t('prAgainB'); $('prAgain').hidden=open; $('prNote').textContent=t('prSrc');
+ if(crPage==='promise') prPaint(mine);
+}
+/* Draws the card as one picture (1080 x 1350): the picture on the page is the same one that is shared. */
+async function prPaint(v){
+ const fam=load('promFam',''), [tx,ref]=prTx(v), y=prYr(), sig=JSON.stringify([L,tx,ref,fam,y,pick(CHURCH.name),pick(CHURCH.place)]); if(sig===prSig) return;
+ prSig=sig; prBlob=null; $('prShare').disabled=$('prSave').disabled=true; $('prPic').alt=`${fill(t('prH'),{d:y})}. ${tx} ${ref}${fam?'. '+fam:''}`;
+ try{
+  const HF=`'Baloo Thambi 2','Mukta Malar',sans-serif`, BF=`'Mukta Malar',sans-serif`, foot=`${pick(CHURCH.name)}, ${pick(CHURCH.place)}`, wish=t('prWish');
+  const ph=new Image(); ph.src='church.jpg';
+  const ready=Promise.allSettled([ph.decode(),document.fonts.load(`800 60px ${HF}`,y+wish),document.fonts.load(`700 60px ${HF}`,tx+ref+fam),document.fonts.load(`600 34px ${BF}`,foot)]);
+  await Promise.race([ready,new Promise(r=>setTimeout(r,5000))]); if(sig!==prSig) return; // on a slow network the card is made without waiting for the fonts
+  const W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  g.fillStyle='#161d42'; g.fillRect(0,0,W,H);
+  if(ph.complete&&ph.naturalWidth) g.drawImage(ph,0,-20,W,W*ph.naturalHeight/ph.naturalWidth);
+  const f=g.createLinearGradient(0,250,0,700); f.addColorStop(0,'rgba(22,29,66,0)'); f.addColorStop(.55,'rgba(22,29,66,.82)'); f.addColorStop(1,'#161d42'); g.fillStyle=f; g.fillRect(0,250,W,H-250);
+  g.textAlign='center'; g.textBaseline='alphabetic';
+  const one=(s,x0,yy,font,size,max,col)=>{ let z=size; do{ g.font=font(z); }while(g.measureText(s).width>max && (z-=2)>18); g.fillStyle=col; g.fillText(s,x0,yy); };
+  one(wish,W/2,560,z=>`700 ${z}px ${HF}`,54,900,'#ffffff');
+  one(String(y),W/2,706,z=>`800 ${z}px ${HF}`,170,900,'#f2a516');
+  // the verse: as large as fits between the year and the reference
+  const top=752, bottom=fam?1100:1140, words=`“${tx}”`.split(/\s+/); let z=66, lines, lh;
+  for(;;z-=2){ g.font=`700 ${z}px ${HF}`; lines=[]; let ln='', wide=false;
+   for(const w of words){ const nx=ln?ln+' '+w:w; if(g.measureText(nx).width<=920) ln=nx; else { if(ln) lines.push(ln); ln=w; if(g.measureText(w).width>920) wide=true; } }
+   lines.push(ln); lh=z*1.36; if((!wide && lines.length*lh<=bottom-top) || z<=26) break; }
+  g.fillStyle='#ffffff'; const y0=top+(bottom-top-lines.length*lh)/2+z; lines.forEach((s,i)=>g.fillText(s,W/2,y0+i*lh));
+  one(ref,W/2,bottom+62,z=>`700 ${z}px ${HF}`,46,900,'#ffd98a');
+  if(fam) one(fam,W/2,1232,z=>`700 ${z}px ${HF}`,44,900,'#ffffff');
+  one(foot,W/2,1302,z=>`600 ${z}px ${BF}`,32,940,'#d5daf2');
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)); if(sig!==prSig) return; if(!blob) throw 0;
+  const old=$('prPic').src; $('prPic').src=URL.createObjectURL(blob); if(old.startsWith('blob:')) URL.revokeObjectURL(old);
+  if(prFlip){ prFlip=false; const im=$('prPic'); await im.decode().catch(()=>{}); im.classList.remove('turn'); void im.offsetWidth; im.classList.add('turn'); } // the card turns over once its picture is ready
+  prBlob=blob; $('prShare').disabled=$('prSave').disabled=false;
+ }catch(err){ if(sig===prSig){ prSig=''; toast(t('prFail'),'err'); } }
+}
+function prSavePic(){ const a=document.createElement('a'); a.download=`CSI-promise-${prYr()}.jpg`; a.href=URL.createObjectURL(prBlob); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast(t('colSaved')); }
+$('prDeck').addEventListener('click',e=>{ const b=e.target.closest('[data-prom]'), A=prList(); if(!b||prBusy||!A.length||prMine()) return;
+ const s={y:prYr(),v:A[Math.floor(Math.random()*A.length)]}, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ prBusy=true; b.classList.add('on'); $('prDeck').classList.add('go');
+ setTimeout(()=>{ prBusy=false; if(prIsOpen()) save('promise',s); else prTry=s; $('prDeck').classList.remove('go'); b.classList.remove('on'); prFlip=true; drawPromise(); scrollTo(0,0); $('tProm').focus({preventScroll:true}); },still?0:300); });
+$('prFam').addEventListener('input',()=>{ save('promFam',$('prFam').value.trim()); prBlob=null; $('prShare').disabled=$('prSave').disabled=true; prSig=''; clearTimeout(prT); prT=setTimeout(()=>{ const m=prMine(); if(m) prPaint(m); },450); });
+$('prSpeak').onclick = e=>{ const m=prMine(); if(m) speak(e.currentTarget,prTx(m).join(' ')); };
+$('prSave').onclick = ()=>{ if(prBlob) prSavePic(); };
+$('prAgain').onclick = ()=>{ prTry=null; prSig=''; speakStop(); drawPromise(); };
+$('prShare').onclick = async ()=>{ const m=prMine(); if(!m||!prBlob) return;
+ const [tx,ref]=prTx(m), text=withLink(`*${fill(t('prH'),{d:prYr()})}*\n“${tx}” – ${ref}`,'promise'), file=new File([prBlob],`CSI-promise-${prYr()}.jpg`,{type:'image/jpeg'});
+ if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],text}); return; }catch(err){ if(err && err.name==='AbortError') return; } }
+ prSavePic(); window.open(wa(text),'_blank','noopener'); };
 /* v57: Christmas photo card on Home. Members see it once it has photos; admins also see it empty, with the add button. */
 const xmCount = n => n===1 ? t('xmCount1') : fill(t('xmCount'),{d:n});
 let xmList=[], xmI=0, xmSig='', xmPaused=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -2801,7 +2936,7 @@ function drawSeg(){
  $('svcCard').hidden=cur!=='svc'; $('evList').hidden=$('evNote').hidden=cur!=='ev';
 }
 /* All: every page in groups, with a search box (English or Tamil) */
-const ALLG = [['ag1','#a52437',['bulletin','verse','sermons','facts']],['ag2','#1c7a4a',['women','choir','drama','vbs']],['ag3','#2556b8',['contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
+const ALLG = [['ag1','#a52437',['bulletin','verse','promise','sermons','facts']],['ag2','#1c7a4a',['women','choir','drama','vbs']],['ag3','#2556b8',['contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
 function drawAll(){
  const q=$('allQ').value.trim().toLowerCase(), words=p=>[...(T[p]||[]),...(T['d_'+p]||[]),...(T['k_'+p]||[])].join(' ').toLowerCase();
  const pages=BIG?[['ag0','#a52437',['gallery']],...ALLG]:ALLG;
@@ -2881,10 +3016,11 @@ function show(){
  crPage=p; const tab = TB.includes(p) ? p : crFrom;
  PAGES.forEach(x=>$(x).hidden = x!==pg);
  if(pg==='kids') kidsView(p);
+ if(p==='promise') drawPromise();
  $('fest').hidden = p!=='home' || !festNow() || !!(CHURCH.cover||{}).src; // v58: the greeting is on Home only, so other pages start with their own content
  drawCrumb();
  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.hash==='#'+tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
- $('chatFab').hidden = pg==='admin' || kid || !$('chatPop').hidden; $('foot').hidden = kid; document.title = p===TB[0] ? 'CSI Church Devakottai' : `${t(p)} · CSI Church Devakottai`;
+ $('chatFab').hidden = pg==='admin' || p==='promise' || kid || !$('chatPop').hidden; $('foot').hidden = kid; document.title = p===TB[0] ? 'CSI Church Devakottai' : `${t(p)} · CSI Church Devakottai`;
 }
 let chatPushed=false;
 function chatPop(open){
@@ -2895,7 +3031,7 @@ function chatPop(open){
 function chatPopNow(open){
  const card=$('chatCard');
  if(open){ $('chatPop').hidden=false; $('chatFab').hidden=true; document.body.classList.add('chatOpen'); $('chatPopT').textContent=t('helph'); $('chatPopS').textContent=t('popS'); drawChat(); setTimeout(()=>{ if(window.matchMedia&&matchMedia('(min-width:701px)').matches) $('chatQ').focus(); },50); }
- else { $('chatPop').hidden=true; document.body.classList.remove('chatOpen'); $('chatFab').hidden = modeNow()==='kids' || (ALIAS[crPage]||crPage)==='admin'; }
+ else { $('chatPop').hidden=true; document.body.classList.remove('chatOpen'); $('chatFab').hidden = modeNow()==='kids' || crPage==='promise' || (ALIAS[crPage]||crPage)==='admin'; }
 }
 const setL = x => { L=x; save('lang',x?'ta':'en'); render(); notiPush(); };
 $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
