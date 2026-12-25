@@ -64,6 +64,8 @@ From now on, stay signed in to **this** church account for every step below.
 | **counts** tab ("I'm coming", "Praying" numbers) | Everyone, as numbers only |
 | **pending_prayers** tab | Admins only, until an admin approves a request |
 | **vbs_registrations** tab (children's names, parents' phone numbers) | **Admins only. Never sent to members.** |
+| **pending_comments**, **pending_posts** tabs and the "CSI Church App Waiting Photos" Drive folder | Admins only, until an admin approves them. Photos that are not approved go to the Drive bin |
+| **comments**, **posts** tabs | Everyone, after an admin approves |
 | **quiz_scores** tab | Top 10 names and scores appear on the leaderboard |
 
 Photos go into a Drive folder called "CSI Church App Photos". Each photo can be seen by anyone with its link, which the app needs in order to show it.
@@ -73,6 +75,21 @@ Google gives a free account 15 GB, which is thousands of phone photos.
 
 If you ever edit Code.gs, for example to change the password, click **Deploy → Manage deployments → ✏️ Edit**.
 Set Version to **New version**, then click **Deploy**. The app link stays the same.
+
+## Updating to a newer Code.gs
+
+1. Open the church Google Sheet → **Extensions → Apps Script**.
+2. Near the top, copy your password from the line `const ADMIN_PASSWORD = '...'` and keep it somewhere safe.
+3. Select all the text, delete it, and paste the whole new **Code.gs**.
+4. Put your password back in the same line, then click 💾 **Save**.
+5. Choose **setup** in the box at the top, click **▶ Run**, and allow it if Google asks.
+6. Click **Deploy → Manage deployments → ✏️ Edit**, set Version to **New version**, then click **Deploy**.
+
+## Photos tab: member posts and comments
+
+Members can post a thought with up to 3 photos, and comment on photos. Nothing is shown to others until an admin approves it in
+**More → Admin → Approve posts and comments**. An admin can also remove a post or comment later. What an admin posts shows at once.
+To stop misuse, one phone can send 5 posts and 30 comments a day, and the whole church 40 posts and 300 comments a day.
 
 ---
 

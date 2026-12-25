@@ -1,13 +1,49 @@
 // Keeps the app working offline. Change the version when you update the app.
 const CACHE = 'csi-devakottai-v59';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './church.jpg'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
+// Church photos and fonts have their own store, so they stay on the phone when the app is updated.
+const MEDIA = 'csi-devakottai-media', MEDIA_MAX = 150;
+const SLOW = 4000; // on a very slow network, open the saved copy after 4 seconds
+
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'no-cache' }))))); self.skipWaiting(); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== MEDIA).map(k => caches.delete(k))))); self.clients.claim(); });
+
+// The app's own files: newest from the server; the saved copy if there is no internet or it is too slow.
+async function own(e) {
+  const cache = await caches.open(CACHE), nav = e.request.mode === 'navigate';
+  const saved = () => cache.match(e.request, { ignoreSearch: true }).then(r => r || (nav ? cache.match('./index.html') : undefined));
+  // "no-cache" asks the server for the newest copy (skips the browser's 10-minute cache)
+  const net = fetch(new Request(e.request.url, { cache: 'no-cache', credentials: 'same-origin' })).then(async r => { if (r.ok) await cache.put(e.request, r.clone()); return r; });
+  e.waitUntil(net.catch(() => {}));
+  const slow = new Promise(res => setTimeout(() => res(null), SLOW));
+  try {
+    const r = await Promise.race([net, slow]);
+    if (r && (r.ok || r.status === 404)) return r;
+    return (await saved()) || r || (await net);
+  } catch (err) { return (await saved()) || Response.error(); }
+}
+
+// Photos and fonts: show the saved copy at once and refresh it in the background.
+async function media(e) {
+  const cache = await caches.open(MEDIA), have = await cache.match(e.request);
+  const net = fetch(e.request).then(async r => {
+    if (r.ok || r.type === 'opaque') {
+      await cache.put(e.request, r.clone());
+      const ks = await cache.keys();
+      if (ks.length > MEDIA_MAX) await Promise.all(ks.slice(0, ks.length - MEDIA_MAX).map(k => cache.delete(k)));
+    }
+    return r;
+  });
+  if (have) { e.waitUntil(net.catch(() => {})); return have; }
+  return net;
+}
+
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  const same = new URL(e.request.url).origin === location.origin;
-  // Always ask the server for the newest copy of the app's own files (skip the browser's 10-minute cache).
-  e.respondWith(fetch(same ? new Request(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }) : e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request)));
+  const u = new URL(e.request.url);
+  if (u.origin === location.origin) e.respondWith(own(e));
+  else if (e.request.destination === 'image' || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(media(e));
+  // Everything else (the church sheet, with the admin password and prayer requests) goes straight to the internet and is never stored here.
 });
 
 // Phone notifications sent by church admins (Firebase Cloud Messaging).
