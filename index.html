@@ -580,6 +580,15 @@ svg.artFb{object-fit:cover}
 .xmStage + .chips + .xmAdd{display:block}
 .gal .momH{grid-column:1/-1;margin:10px 0 0;font-size:22px;scroll-margin-top:150px}
 #bulkF{scroll-margin-top:150px}
+#bulkF .pick{max-width:100%;box-sizing:border-box;white-space:normal}
+.xmSort{margin-top:16px;padding-top:14px;border-top:1px solid #ffffff40}
+.xmSort h3{margin:0 0 4px;color:#fff}.xm .xmQ{margin:14px 0 0;font-weight:700}
+.xmPick{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;max-height:260px;overflow-y:auto;padding:3px;margin-bottom:10px}
+.xmPick button{all:unset;cursor:pointer;position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden}
+.xmPick img{width:100%;height:100%;object-fit:cover;display:block}
+.xmPick button[aria-pressed=true]{outline:3px solid var(--gold)}
+.xmPick button[aria-pressed=true]::after{content:'✓';position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#2b1700;display:grid;place-items:center;font-weight:800}
+.xmPick button:focus-visible{outline:3px solid #fff}
 .gal .momH:first-child{margin-top:0}
 .gal .momH small{font-size:15px;font-weight:400;color:var(--mute)}
 </style>
@@ -1120,7 +1129,7 @@ const T = {
  fm_auto:['Automatic by date','தேதிப்படி தானாக'],fm_none:['No theme','தீம் இல்லை'],fm_christmas:['Christmas','கிறிஸ்துமஸ்'],fm_easter:['Easter','ஈஸ்டர்'],fm_harvest:['Pongal / harvest','பொங்கல் / அறுவடை'],
  admMenu:['Admin menu','நிர்வாக மெனு'],crumbL:['You are here','நீங்கள் இருக்கும் இடம்'],back:['Back','பின்'],next:['Next','அடுத்து'],stepOf:['Step %d of %n','படி %d / %n'],
  a_church:['Church details and service times','ஆலய விவரங்கள், ஆராதனை நேரங்கள்'],a_send:['Send a notification','அறிவிப்பு அனுப்பு'],a_pend:['Approve prayer requests','ஜெப விண்ணப்பங்களை அனுமதி'],a_regs:['VBS registrations','VBS பதிவுகள்'],
- xmH:['%n photos','%n படங்கள்'],xmCount:['%d photos','%d படங்கள்'],xmCount1:['1 photo','1 படம்'],xmAll:['See all photos','எல்லா படங்களும்'],xmAdd:['＋ Add Christmas photos','＋ கிறிஸ்துமஸ் படங்களைச் சேர்'],xmNone:['Only admins see this until the first photo is added.','முதல் படம் சேர்க்கும் வரை இது நிர்வாகிகளுக்கு மட்டுமே தெரியும்.'],xmMom:['Which part of Christmas?','கிறிஸ்துமஸின் எந்த நிகழ்ச்சி?'],xmPickM:['Choose…','தேர்வு செய்யவும்…'],xmNeedM:['Choose which part of Christmas these photos are from.','இந்தப் படங்கள் எந்த நிகழ்ச்சி என்று தேர்வு செய்யவும்.'],xmPause:['Pause the photo show','படக்காட்சியை நிறுத்து'],xmPlay:['Play the photo show','படக்காட்சியை இயக்கு'],
+ xmH:['%n photos','%n படங்கள்'],xmCount:['%d photos','%d படங்கள்'],xmCount1:['1 photo','1 படம்'],xmAll:['See all photos','எல்லா படங்களும்'],xmAdd:['＋ Add Christmas photos','＋ கிறிஸ்துமஸ் படங்களைச் சேர்'],xmNone:['Only admins see this until the first photo is added.','முதல் படம் சேர்க்கும் வரை இது நிர்வாகிகளுக்கு மட்டுமே தெரியும்.'],xmMom:['Which part of Christmas?','கிறிஸ்துமஸின் எந்த நிகழ்ச்சி?'],xmPickM:['Choose…','தேர்வு செய்யவும்…'],xmNeedM:['Choose which part of Christmas these photos are from.','இந்தப் படங்கள் எந்த நிகழ்ச்சி என்று தேர்வு செய்யவும்.'],xmSortH:['Photos you already added','நீங்கள் ஏற்கெனவே சேர்த்த படங்கள்'],xmSortD:['No need to upload again. Tap the photos, then tap the part of Christmas they show.','மீண்டும் பதிவேற்ற வேண்டாம். படங்களைத் தொட்டு, பிறகு அவை எந்த நிகழ்ச்சி என்று தொடவும்.'],xmSelAll:['Select all','அனைத்தையும் தேர்வு செய்'],xmPick0:['Tap at least one photo first.','முதலில் ஒரு படத்தையாவது தொடவும்.'],xmPause:['Pause the photo show','படக்காட்சியை நிறுத்து'],xmPlay:['Play the photo show','படக்காட்சியை இயக்கு'],
  bulkRoom:['The photo list is almost full. There is room for %d more.','புகைப்படப் பட்டியல் நிரம்பப் போகிறது. இன்னும் %d படங்களுக்கே இடம் உள்ளது.'],bulkPart:['%d of %n photos were saved. Check the internet, then add the rest again.','%n-இல் %d படங்கள் சேமிக்கப்பட்டன. இணையத்தைச் சரிபார்த்து மீதியைச் சேர்க்கவும்.'],
  bulkB:['📷 Add many photos at once','📷 பல படங்களை ஒரே நேரத்தில் சேர்'],bulkF:['Choose photos (you can pick many)','படங்களைத் தேர்வு செய்யவும் (பல படங்கள்)'],bulkN:['%d photos chosen','%d படங்கள் தேர்வு'],newAlb:['＋ New album','＋ புதிய ஆல்பம்'],newAlbN:['New album name, e.g. Christmas 2026','புதிய ஆல்பம் பெயர், எ.கா. கிறிஸ்துமஸ் 2026'],upN:['Uploading %d of %n…','%n-இல் %d பதிவேற்றம்…'],bulkOk:['%d photos added to the gallery','%d படங்கள் சேர்க்கப்பட்டன'],bulkNone:['Choose at least one photo first.','முதலில் ஒரு படத்தையாவது தேர்வு செய்யவும்.'],pickPh:['📷 Choose photo (gallery or camera)','📷 படம் தேர்வு (கேலரி / கேமரா)'],rmPh:['Remove this photo','இந்தப் படத்தை நீக்கு'],welcome:['Welcome','வருக'],g_cover:['Home photo','முகப்புப் படம்'],cvPh:['✎ Change photo','✎ படத்தை மாற்று'],ourhist:['Our church history','நம் ஆலய வரலாறு'],tour:['How to use this app','செயலியைப் பயன்படுத்துவது எப்படி'],d_tour:['A quick 4-step welcome','4 படி எளிய அறிமுகம்'],d_ourhist:['How our church came to be','நம் ஆலயம் உருவான வரலாறு'],ohSrc:['Source','ஆதாரம்'],ohOk:['From a published source','வெளியிடப்பட்ட ஆதாரம்'],ohChk:['To be confirmed by elders','மூப்பர்கள் உறுதிசெய்ய வேண்டும்'],ohAsk:['Do you know our church history? Old photos, the foundation stone, names of past presbyters? Please share them with the presbyter or church office so they can be added here.','நம் ஆலய வரலாறு உங்களுக்குத் தெரியுமா? பழைய படங்கள், அடிக்கல், முன்னாள் போதகர்களின் பெயர்கள்? இங்கே சேர்க்க போதகரிடமோ சபை அலுவலகத்திடமோ பகிருங்கள்.'],g_ourh:['Our church history','நம் ஆலய வரலாறு'],g_high:['Highlights and winners','சிறப்புச் செய்திகள், வெற்றியாளர்கள்'],quizWin:['Quiz winner of the week','இந்த வார வினாடி வினா வெற்றியாளர்'],quizLead:['Quiz leader this week','இந்த வார வினாடி வினா முன்னணி'],quizWinTx:['%n scored %d of 5. Well done!','%n 5-க்கு %d பெற்றார். பாராட்டுகள்!'],lbWeek:['Leaderboard (this week)','மதிப்பெண் பட்டியல் (இந்த வாரம்)'],hk_trophy:['🏆 Winner','🏆 வெற்றி'],hk_crown:['👑 Champion','👑 சாம்பியன்'],hk_star:['⭐ Star','⭐ நட்சத்திரம்'],hk_medal:['🏅 Award','🏅 விருது'],hk_party:['🎉 Celebration','🎉 கொண்டாட்டம்'],onOff_on:['On','ஆம்'],onOff_off:['Off','இல்லை'],highlight:['Highlight','சிறப்பு'],g_news:['Notices and bulletin','அறிவிப்புகள், வார அறிக்கை'],g_events:['Events','நிகழ்வுகள்'],g_media:['Stories and photos','கதைகள், படங்கள்'],g_people:['Birthdays and prayers','பிறந்தநாள், ஜெபங்கள்'],g_kidsA:['Kids and VBS','சிறுவர், VBS'],g_choir:['Choir and sermons','பாடகர் குழு, பிரசங்கங்கள்'],g_womenA:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],g_dramaA:['Drama corner','நாடகப் பகுதி'],g_more:['Verses, festival theme and footer','வசனங்கள், பண்டிகை தீம், அடிக்குறிப்பு'],
  stWeek:['This week at church','இந்த வாரம் ஆலயத்தில்'],moreVerse:['All verses ›','எல்லா வசனங்களும் ›'],pastEvs:['Past events','முடிந்த நிகழ்வுகள்'],noUpcoming:['No upcoming events right now.','இப்போது வரவிருக்கும் நிகழ்வுகள் இல்லை.'],prSent:['Thank you! Your prayer request was sent. An admin will read it before it is shown.','நன்றி! உங்கள் ஜெப விண்ணப்பம் அனுப்பப்பட்டது. காட்டும் முன் நிர்வாகி படிப்பார்.'],prSaved:['Thank you! Your prayer request was saved on this phone.','நன்றி! உங்கள் ஜெப விண்ணப்பம் இந்தப் போனில் சேமிக்கப்பட்டது.'],prOffline:['No internet. Your prayer request was not sent. Please try again when you are online.','இணையம் இல்லை. உங்கள் ஜெப விண்ணப்பம் அனுப்பப்படவில்லை. இணையம் வந்ததும் மீண்டும் முயற்சிக்கவும்.'],prFail:['Could not send your prayer request. Please try again later.','உங்கள் ஜெப விண்ணப்பத்தை அனுப்ப முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.'],offSaved:['Offline – showing saved content','இணையம் இல்லை – சேமித்த தகவல் காட்டப்படுகிறது'],close:['Close','மூடு'],shareWa:['Share on WhatsApp','WhatsApp-ல் பகிர்'],bulShare:['Sunday bulletin','ஞாயிறு ஆராதனை குறிப்பு'],openInApp:['Open in the church app:','ஆலய செயலியில் பார்க்க:'],delAsk:['Delete this item? Everyone will stop seeing it.','இதை நீக்கவா? இது இனி யாருக்கும் தெரியாது.'],delYes:['Yes, delete','ஆம், நீக்கு'],cancelB:['Cancel','வேண்டாம்'],deleted:['Deleted.','நீக்கப்பட்டது.'],colShare:['Save / Share','சேமி / பகிர்'],colSaved:['Picture saved to your phone.','படம் உங்கள் போனில் சேமிக்கப்பட்டது.'],colShared:['Picture shared.','படம் பகிரப்பட்டது.'],noTTS:['Read aloud isn’t supported on this phone.','இந்த போனில் வாசித்துக் காட்டும் வசதி இல்லை.'],recShare:['Share','பகிர்'],recSavedSh:['Sharing isn’t available on this phone, so the recording was saved instead.','இந்த போனில் பகிரும் வசதி இல்லை, எனவே பதிவு சேமிக்கப்பட்டது.'],lbShare:['Share on WhatsApp','WhatsApp-ல் பகிர்'],noGal:['No photos here yet. New photos from church events will appear here.','இங்கே இன்னும் படங்கள் இல்லை. ஆலய நிகழ்வுகளின் புதிய படங்கள் இங்கே வரும்.'],noPrL:['No prayer requests yet. You can be the first to share one.','இன்னும் ஜெப விண்ணப்பங்கள் இல்லை. நீங்களே முதலில் பகிரலாம்.'],noDrama:['No dramas yet. Drama news will appear here.','இன்னும் நாடகங்கள் இல்லை. நாடகச் செய்திகள் இங்கே வரும்.'],noSer:['No sermons yet. Sermon recordings will appear here.','இன்னும் பிரசங்கங்கள் இல்லை. பிரசங்கப் பதிவுகள் இங்கே வரும்.'],pending:['waiting for approval','அனுமதிக்காகக் காத்திருக்கிறது'],pend:['Prayer requests waiting for approval','அனுமதிக்குக் காத்திருக்கும் ஜெப விண்ணப்பங்கள்'],noPend:['None waiting.','எதுவும் இல்லை.'],appr:['Approve','அனுமதி'],man:['Manage app content','செயலி உள்ளடக்கத்தை நிர்வகி'],manN:['Pick a section, then add, edit or delete. Everything members see in the app can be changed here.','ஒரு பகுதியைத் தேர்ந்தெடுத்து சேர்க்க, திருத்த, நீக்கலாம். செயலியில் உள்ள அனைத்தையும் இங்கே மாற்றலாம்.'],edit:['Edit','திருத்து'],addNew:['Add new','புதிதாகச் சேர்'],saveB:['Save','சேமி'],cancel:['Cancel','ரத்து'],empty:['Nothing here yet.','இன்னும் எதுவும் இல்லை.'],
@@ -1280,11 +1289,26 @@ function gcal(e){ const [y,m,d]=e.date.split('-'), [h,mi]=e.time.split(':').map(
 const MOMENTS = {carol:['Carols','கேரல்'],night:['Midnight service','நள்ளிரவு ஆராதனை'],day:['Christmas Day','கிறிஸ்துமஸ் தினம்'],kids:["Kids' programme",'சிறுவர் நிகழ்ச்சி'],more:['More Christmas photos','மேலும் கிறிஸ்துமஸ் படங்கள்']};
 const isXmasName = s => /christmas|x-?mas|கிறிஸ்(து)?மஸ்/i.test(s||'');
 const isXmasAlb = id => { const a=(CHURCH.albums||[]).find(x=>x&&x.id===id); return !!a && (isXmasName(a.en)||isXmasName(a.ta)); };
-const momOf = p => MOMENTS[p.m] ? p.m : 'more';
+/* The moment chosen by the admin, else a guess from the caption. */
+const xmText = p => [p.en,p.ta,p.ten,p.tta].filter(Boolean).join(' ');
+const momOf = p => { if(MOMENTS[p.m]) return p.m; const x=xmText(p); return /carol|கேரல்/i.test(x)?'carol':/midnight|christmas eve|நள்ளிரவு/i.test(x)?'night':/kids|child|sunday school|சிறுவர்|பிள்ளை|ஞாயிறு பள்ளி/i.test(x)?'kids':/christmas day|கிறிஸ்துமஸ் தினம்/i.test(x)?'day':'more'; };
 /* The Christmas we are in now (1 Dec to 6 Jan), or 0 for the rest of the year. */
 const xmasYear = () => { const n=new Date(), m=n.getMonth()+1; return m===12 ? n.getFullYear() : (m===1&&n.getDate()<=6) ? n.getFullYear()-1 : 0; };
 /* This Christmas's album: the one with the year in its name, else one with no year at all. */
-const xmasAlbum = () => { const y=xmasYear(); if(!y) return null; const as=(CHURCH.albums||[]).filter(a=>a&&isXmasAlb(a.id)), nm=a=>`${a.en||''} ${a.ta||''}`; return as.find(a=>nm(a).includes(y)) || as.find(a=>!/\d{4}/.test(nm(a))) || null; };
+const xmasSaved = () => { const y=xmasYear(); if(!y) return null; const as=(CHURCH.albums||[]).filter(a=>a&&isXmasAlb(a.id)), nm=a=>`${a.en||''} ${a.ta||''}`; return as.find(a=>nm(a).includes(y)) || as.find(a=>!/\d{4}/.test(nm(a))) || null; };
+/* Photos already added this season, in the gallery or as Home stories. Ids made in Admin hold the time they were added; edited sample items have no time, so any year in their text decides. */
+const xmSeason = () => { const y=xmasYear(); if(!y) return []; const from=new Date(y,11,1).getTime();
+ const now = p => { if(!p||!p.src||p.sample) return false; const ts=(/^[ap](\d{13})/.exec(p.id||'')||[])[1], yrs=xmText(p).match(/\b20\d\d\b/g); return ts ? +ts>=from : !yrs||yrs.includes(String(y)); };
+ return [...allPhotos().filter(now), ...(CHURCH.stories||[]).filter(now).map(x=>({...x,id:'sx'+x.id,story:1}))]; };
+const xmSrcOnce = list => { const seen=new Set(); return list.filter(p=>!seen.has(p.src)&&seen.add(p.src)); };
+const xmAuto = () => xmSeason().filter(p=>isXmasName(xmText(p))||/carol|கேரல்/i.test(xmText(p)));
+/* The saved album, or a stand-in while the only Christmas photos are ones found by their captions. */
+const xmasNew = y => ({id:'xm'+y,en:'Christmas '+y,ta:'கிறிஸ்துமஸ் '+y});
+const xmasAlbum = () => xmasSaved() || (xmasYear() && (allPhotos().some(p=>p.xm===xmasYear())||xmAuto().length) ? xmasNew(xmasYear()) : null);
+/* All photos of a Christmas album: filed in it, tagged with its year (p.xm), or, for this Christmas, found by caption. */
+const xmPhotos = a => { const cur=xmasAlbum(), mine=cur&&cur.id===a.id, y=mine?xmasYear():+((/\d{4}/.exec(`${a.en} ${a.ta}`)||[])[0]||0); return xmSrcOnce([...allPhotos().filter(p=>p.alb===a.id||(y&&p.xm===y)),...(mine?xmAuto():[])]); };
+/* For admins: this season's photos that still have no moment chosen. */
+const xmLoose = () => { const y=xmasYear(), a=xmasSaved(); if(!y) return []; const done=new Set(allPhotos().filter(p=>MOMENTS[p.m]).map(p=>p.src)); return xmSrcOnce([...(a?allPhotos().filter(p=>p.alb===a.id&&p.src):[]),...xmSeason()]).filter(p=>!done.has(p.src)); };
 const byMoment = list => Object.keys(MOMENTS).flatMap(k=>list.filter(p=>momOf(p)===k));
 const albList = () => { const o={...ALB}; (CHURCH.albums||[]).forEach(a=>{ if(a&&a.id) o[a.id]=[a.en,a.ta||a.en]; }); return o; };
 const allPhotos = () => [...U.photos.slice().reverse(),...CHURCH.photos];
@@ -1656,8 +1680,8 @@ function render(){
  $('vids').innerHTML = CHURCH.choir.videos.length ? CHURCH.choir.videos.map(v=>`<p><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(pick(v))}</a></p>`).join('') : `<p class="d" style="margin:0">${t('noVid')}</p>`;
  // gallery
  $('tGal').textContent = t('galh');
- const AL=albList(); const xa=xmasAlbum(), AK=Object.keys(AL); if(xa){ AK.splice(AK.indexOf(xa.id),1); AK.splice(1,0,xa.id); } $('galF').innerHTML = AK.map(k=>`<button class="chip" data-alb="${k}" aria-pressed="${k===alb}">${esc(AL[k][L])}</button>`).join('');
- const xmA=isXmasAlb(alb), galRaw=allPhotos().filter(p=>alb==='all'||p.alb===alb), galItems=xmA?byMoment(galRaw):galRaw;
+ const AL=albList(); const xa=xmasAlbum(); if(xa&&!AL[xa.id]) AL[xa.id]=[xa.en,xa.ta]; const AK=Object.keys(AL); if(xa){ AK.splice(AK.indexOf(xa.id),1); AK.splice(1,0,xa.id); } $('galF').innerHTML = AK.map(k=>`<button class="chip" data-alb="${k}" aria-pressed="${k===alb}">${esc(AL[k][L])}</button>`).join('');
+ const xmAl=xa&&xa.id===alb?xa:isXmasAlb(alb)?CHURCH.albums.find(a=>a.id===alb):null, galItems=xmAl?byMoment(xmPhotos(xmAl)):allPhotos().filter(p=>alb==='all'||p.alb===alb), xmA=xmAl&&new Set(galItems.map(momOf)).size>1;
  const momHead=(p,i)=>{ const k=momOf(p); return i&&momOf(galItems[i-1])===k ? '' : `<h3 class="momH" id="mom-${k}">${esc(MOMENTS[k][L])} <small>${xmCount(galItems.filter(x=>momOf(x)===k).length)}</small></h3>`; };
  $('gal').innerHTML = galItems.length ? photoHTML(galItems,'gal',xmA?momHead:null) : `<p class="emptyS" style="grid-column:1/-1">${t('noGal')}</p>`;
  // more
@@ -1818,7 +1842,7 @@ function drawSec(){
  if(S.single){ $('secBody').innerHTML = formHTML(S,getP(CHURCH,S.path),'s'); $('secBody').querySelectorAll('form.steps').forEach(initSteps); return; }
  const arr = getP(CHURCH,S.path)||[];
  const sum = it => { const img=S.f.find(f=>f.ty==='img'); return (img&&getP(it,img.k)?`<img src="${esc(getP(it,img.k))}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline-end:8px">`:'') + (S.f.filter(f=>!['img','area'].includes(f.ty)).slice(0,3).map(f=>fmtVal(f,getP(it,f.k))).filter(Boolean).join(' · ') || (x=>x.length>90?x.slice(0,90)+'…':x)(String(getP(it,(S.f.find(f=>f.ty==='area')||{}).k)||''))); };
- const bulk = S.id==='photos' ? (()=>{ const AL=albList(), xy=xmasYear(), xa=xmasAlbum(), dflt=xa?xa.id:xy?'__xmas':'__new'; return `<form id="bulkF" class="card" ${editIdx==='bulk'?'':'hidden'} style="margin:0 0 12px"><div class="imgf">${t('bulkF')}<label class="btn pick"><input type="file" accept="image/*" multiple id="bulkFiles">${t('pickPh')}</label><span class="d" id="bulkCount"></span><div class="gal" id="bulkPv" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))"></div></div><label>${t('alb')}<select id="bulkAlb">${Object.keys(AL).filter(k=>k!=='all').map(k=>`<option value="${esc(k)}"${k===dflt?' selected':''}>${esc(AL[k][L])}</option>`).join('')}${xy&&!xa?`<option value="__xmas" selected>${t('fm_christmas')} ${xy}</option>`:''}<option value="__new"${dflt==='__new'?' selected':''}>${t('newAlb')}</option></select></label><label id="bulkMomL"${dflt==='__new'?' hidden':''}>${t('xmMom')}<select id="bulkMom"><option value="">${t('xmPickM')}</option>${Object.keys(MOMENTS).map(k=>`<option value="${k}">${esc(MOMENTS[k][L])}</option>`).join('')}</select></label><div class="f2" id="bulkNew"${dflt==='__new'?'':' hidden'}><label>${t('newAlbN')}<input id="bulkNEn"></label><label>${t('newAlbN').split(',')[0]} (தமிழ்)<input id="bulkNTa"></label></div><label>${t('cap')}<input id="bulkCap"></label><div class="stepnav"><button class="btn fill" id="bulkGo">${t('saveB')}</button><button type="button" class="btn" data-ed="-2">${t('cancel')}</button></div></form>`; })() : '';
+ const bulk = S.id==='photos' ? (()=>{ const AL=albList(), xy=xmasYear(), xa=xmasSaved(), dflt=xa?xa.id:xy?'__xmas':'__new'; return `<form id="bulkF" class="card" ${editIdx==='bulk'?'':'hidden'} style="margin:0 0 12px"><div class="imgf">${t('bulkF')}<label class="btn pick"><input type="file" accept="image/*" multiple id="bulkFiles">${t('pickPh')}</label><span class="d" id="bulkCount"></span><div class="gal" id="bulkPv" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))"></div></div><label>${t('alb')}<select id="bulkAlb">${Object.keys(AL).filter(k=>k!=='all').map(k=>`<option value="${esc(k)}"${k===dflt?' selected':''}>${esc(AL[k][L])}</option>`).join('')}${xy&&!xa?`<option value="__xmas" selected>${t('fm_christmas')} ${xy}</option>`:''}<option value="__new"${dflt==='__new'?' selected':''}>${t('newAlb')}</option></select></label><label id="bulkMomL"${dflt==='__new'?' hidden':''}>${t('xmMom')}<select id="bulkMom"><option value="">${t('xmPickM')}</option>${Object.keys(MOMENTS).map(k=>`<option value="${k}">${esc(MOMENTS[k][L])}</option>`).join('')}</select></label><div class="f2" id="bulkNew"${dflt==='__new'?'':' hidden'}><label>${t('newAlbN')}<input id="bulkNEn"></label><label>${t('newAlbN').split(',')[0]} (தமிழ்)<input id="bulkNTa"></label></div><label>${t('cap')}<input id="bulkCap"></label><div class="stepnav"><button class="btn fill" id="bulkGo">${t('saveB')}</button><button type="button" class="btn" data-ed="-2">${t('cancel')}</button></div></form>`; })() : '';
  $('secBody').innerHTML = `<div class="acts" style="margin:0 0 6px"><button class="btn sm fill" data-ed="-1">${t('addNew')}</button>${S.id==='photos'?`<button class="btn sm fill" data-bulk="1">${t('bulkB')}</button>`:''}</div>` + bulk + (editIdx===-1?formHTML(S,null,-1):'') +
   (arr.length ? arr.map((it,i)=>`<div class="wish"><div>${sum(it)||esc(String(it[0]||''))}${tag(it)}</div><div class="acts" style="margin:0;flex:none"><button class="btn sm" data-ed="${i}">${t('edit')}</button><button class="btn sm" data-rm="${i}">${t('svcDel')}</button></div></div>${rmAsk===i?`<div class="rmAsk" role="alertdialog"><span>${t('delAsk')}</span><button class="btn sm fill" data-rmyes="${i}">${t('delYes')}</button><button class="btn sm" data-rmno="1">${t('cancelB')}</button></div>`:''}${editIdx===i?formHTML(S,it,i):''}`).join('') : `<p class="d">${t('empty')}</p>`);
  $('secBody').querySelectorAll('form.steps').forEach(initSteps);
@@ -1843,6 +1867,8 @@ document.addEventListener('change',e=>{ const el=e.target;
 });
 /* Is the album chosen in the bulk form a Christmas album (existing, this year's, or a new one named so)? */
 const bulkIsXmas = () => { const v=$('bulkAlb').value; return v==='__xmas' || (v==='__new' ? isXmasName($('bulkNEn').value)||isXmasName($('bulkNTa').value) : isXmasAlb(v)); };
+/* Makes this year's Christmas album if there is none yet; returns its id. */
+function xmEnsure(){ let a=xmasSaved(); if(!a){ a=xmasNew(xmasYear()||new Date().getFullYear()); CHURCH.albums=[...(CHURCH.albums||[]),a]; commit('albums'); } return a.id; }
 const bulkMomSync = () => { $('bulkMomL').hidden = !bulkIsXmas(); };
 document.addEventListener('input',e=>{ if(e.target.id==='bulkNEn'||e.target.id==='bulkNTa') bulkMomSync(); });
 document.addEventListener('submit', async e=>{
@@ -1852,7 +1878,7 @@ document.addEventListener('submit', async e=>{
  if(bulkIsXmas()&&!mom){ amsg(t('xmNeedM'),'err'); $('bulkMom').focus(); return; }
  // the photo list lives in one Google Sheet cell (49,000 characters, about 230 per photo): stop before uploading more than fits
  if(LIVE){ const room=Math.max(0,Math.floor((48500-JSON.stringify(CHURCH.photos||[]).length)/(230+cap.length*2))); if(fs.length>room){ amsg(fill(t('bulkRoom'),{d:room}),'err'); return; } }
- if(alb==='__xmas'){ const y=xmasYear()||new Date().getFullYear(); alb='xm'+y; if(!(CHURCH.albums||[]).some(a=>a.id===alb)){ CHURCH.albums=[...(CHURCH.albums||[]),{id:alb,en:'Christmas '+y,ta:'கிறிஸ்துமஸ் '+y}]; commit('albums'); } }
+ if(alb==='__xmas') alb=xmEnsure();
  if(alb==='__new'){ const en=$('bulkNEn').value.trim(); if(!en){ amsg(t('newAlbN'),'err'); $('bulkNEn').focus(); return; }
   alb='al'+Date.now(); CHURCH.albums=[...(CHURCH.albums||[]),{id:alb,en,ta:$('bulkNTa').value.trim()||en}]; commit('albums'); }
  const AL=albList(), nm=mom?MOMENTS[mom]:AL[alb]||['',''], go=$('bulkGo'); go.disabled=true;
@@ -1949,12 +1975,12 @@ function renderExtras(){
 const xmCount = n => n===1 ? t('xmCount1') : fill(t('xmCount'),{d:n});
 let xmList=[], xmI=0, xmSig='', xmPaused=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function drawXmas(){
- const y=xmasYear(), a=xmasAlbum(), all=a?byMoment(allPhotos().filter(p=>p.alb===a.id&&p.src)):[], el=$('xmCard');
+ const y=xmasYear(), a=xmasAlbum(), all=a?byMoment(xmPhotos(a).filter(p=>p.src)):[], loose=admin?xmLoose():[], el=$('xmCard');
  el.hidden = !y || (!all.length && !admin);
- const sig = el.hidden ? '' : JSON.stringify([L,admin,a,all.map(p=>[p.src,p.en,p.ta,p.m])]);
+ const sig = el.hidden ? '' : JSON.stringify([L,admin,a,all.map(p=>[p.src,p.en,p.ta,p.m]),loose.map(p=>p.src)]);
  if(sig===xmSig) return; xmSig=sig;
  if(el.hidden){ el.innerHTML=''; xmList=[]; return; }
- const name = a ? pick(a) : `${t('fm_christmas')} ${y}`, add = admin?`<button type="button" class="btn xmAdd" data-xadd="1">${t('xmAdd')}</button>`:'';
+ const name = a ? pick(a) : `${t('fm_christmas')} ${y}`, add = admin?`<button type="button" class="btn xmAdd" data-xadd="1">${t('xmAdd')}</button>${xmSortHTML(loose)}`:'';
  const head = `<div class="xmH"><h2>🎄 ${esc(fill(t('xmH'),{n:name}))}</h2>${all.length?`<span>${xmCount(all.length)}</span>`:''}</div>`;
  if(!all.length){ xmList=[]; el.innerHTML = head+`<p>${t('xmNone')}</p>`+add; return; }
  // up to 12 photos for the show, taking turns between the moments
@@ -1962,15 +1988,26 @@ function drawXmas(){
  for(let i=0;xmList.length<Math.min(12,all.length);i++) groups.forEach(g=>{ if(g[i]&&xmList.length<12) xmList.push(g[i]); });
  xmI=0;
  el.innerHTML = head + `<div class="xmStage"><button type="button" class="xmShow" data-xalb="${esc(a.id)}"><img alt=""><img alt=""><span class="xmCap"></span></button>${xmList.length>1?'<button type="button" class="xmPause" data-xpause="1"></button>':''}</div>`
-  + `<div class="chips"><button type="button" class="chip all" data-xalb="${esc(a.id)}">${t('xmAll')}</button>${groups.map(g=>`<button type="button" class="chip" data-xalb="${esc(a.id)}" data-xm="${momOf(g[0])}">${esc(MOMENTS[momOf(g[0])][L])} · ${g.length}</button>`).join('')}</div>` + add;
+  + `<div class="chips"><button type="button" class="chip all" data-xalb="${esc(a.id)}">${t('xmAll')}</button>${groups.length<2?'':groups.map(g=>`<button type="button" class="chip" data-xalb="${esc(a.id)}" data-xm="${momOf(g[0])}">${esc(MOMENTS[momOf(g[0])][L])} · ${g.length}</button>`).join('')}</div>` + add;
  xmPauseUI(); xmShow(0);
+}
+/* Admin: sort photos that are already in the app (gallery or stories) into the album, without uploading them again. */
+function xmSortHTML(loose){ if(!loose.length) return '';
+ return `<div class="xmSort"><h3>${esc(t('xmSortH'))}</h3><p>${esc(t('xmSortD'))}</p><div class="xmPick">${loose.slice(0,60).map(p=>`<button type="button" data-xpick="${esc(p.src)}" aria-pressed="false" aria-label="${esc(pick(p)||t('gallery'))}"><img src="${esc(p.src)}" alt="" loading="lazy"></button>`).join('')}</div><button type="button" class="chip" data-xpall="1">${t('xmSelAll')}</button><p class="xmQ">${esc(t('xmMom'))}</p><div class="chips">${Object.keys(MOMENTS).map(k=>`<button type="button" class="chip" data-xput="${k}">${esc(MOMENTS[k][L])}</button>`).join('')}</div></div>`; }
+function xmPut(m){
+ const src=new Set([...document.querySelectorAll('[data-xpick][aria-pressed=true]')].map(b=>b.dataset.xpick)); if(!src.size){ toast(t('xmPick0'),'err'); return; }
+ const y=xmasYear(), chosen=xmLoose().filter(p=>src.has(p.src)); xmEnsure();
+ // gallery photos stay in their own album and get tagged; a story's photo is also listed in the gallery, so it stays after the story is removed
+ const add=chosen.filter(p=>p.story).map(p=>({id:p.id,src:p.src,en:p.en||MOMENTS[m][0],ta:p.ta||p.en||MOMENTS[m][1],alb:xmasSaved().id,xm:y,m}));
+ CHURCH.photos=[...add,...(CHURCH.photos||[]).map(p=>src.has(p.src)?{...p,xm:y,m}:p)];
+ const ok=commit('photos'); render(); done(ok);
 }
 function xmPauseUI(){ const b=document.querySelector('.xmPause'); if(!b) return; b.textContent=xmPaused?'▶':'⏸'; b.setAttribute('aria-label',t(xmPaused?'xmPlay':'xmPause')); }
 /* Shows photo i once it has loaded; a photo that can't load is skipped. */
 function xmShow(i){
  const p=xmList[i], box=document.querySelector('.xmShow'); if(!p||!box) return;
  const [on,off]=box.querySelector('img.on')===box.children[1]?[box.children[1],box.children[0]]:[box.children[0],box.children[1]];
- off.onload=()=>{ if(xmList[i]!==p) return; xmI=i; off.classList.add('on'); on.classList.remove('on'); const c=pick(p), m=MOMENTS[momOf(p)][L]; box.querySelector('.xmCap').textContent = c&&c!==m ? `${m} · ${c}` : m; box.setAttribute('aria-label',`${t('xmAll')}: ${c||m}`); };
+ off.onload=()=>{ if(xmList[i]!==p) return; xmI=i; off.classList.add('on'); on.classList.remove('on'); const c=pick(p), m=MOMENTS[momOf(p)][L]; box.querySelector('.xmCap').textContent = momOf(p)==='more' ? c||m : c&&c!==m&&!isXmasName(c) ? `${m} · ${c}` : m; box.setAttribute('aria-label',`${t('xmAll')}: ${c||m}`); };
  off.onerror=()=>{ if(xmList[i]!==p) return; xmList.splice(i,1); if(xmList.length) xmShow(i%xmList.length); };
  off.src=p.src;
 }
@@ -2271,6 +2308,9 @@ document.addEventListener('click', async e=>{
  if(d.sdel){ songTx('readwrite',st=>st.delete(+d.sdel)).then(drawSongs).catch(()=>{}); return; }
  if(d.rx){ const k=d.rx; U.rx[k]=!U.rx[k]; if(LIVE) bump('rx.'+k,U.rx[k]); persist(); document.querySelectorAll('[data-rx]').forEach(x=>{ if(x.dataset.rx===k){ x.setAttribute('aria-pressed',!!U.rx[k]); x.querySelector('span').textContent=rxN(k); } }); return; }
  if(d.sec){ sec=d.sec; editIdx=null; rmAsk=null; drawSec(); return; }
+ if(d.xpick){ b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'); return; }
+ if(d.xpall){ const bs=[...document.querySelectorAll('[data-xpick]')], on=bs.some(x=>x.getAttribute('aria-pressed')!=='true'); bs.forEach(x=>x.setAttribute('aria-pressed',on)); return; }
+ if(d.xput){ xmPut(d.xput); return; }
  if(d.xpause){ xmPaused=!xmPaused; xmPauseUI(); return; }
  if(d.xalb){ xmOpen(d.xalb,d.xm); return; }
  if(d.xadd){ admPane='g:g_media'; sec='photos'; editIdx='bulk'; rmAsk=null; drawAdmin(); drawSec(); location.hash='#admin'; setTimeout(()=>{ const f=$('bulkF'); if(f) f.scrollIntoView({block:'start'}); },120); return; }
