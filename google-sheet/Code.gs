@@ -13,7 +13,8 @@ const CHAT_DAILY_LIMIT = 400;   // most chat questions per day for the whole chu
 
 /* ---------- nothing below needs changing ---------- */
 const SHEETS = {
-  data: ['key', 'value', 'updated'],                 // app content (shown to everyone)
+  data: ['key', 'value', 'updated', 'value, part 2', 'part 3', 'part 4', 'part 5'], // app content (shown to everyone); a long list, such as the photos, goes on in the parts
+  history: ['id', 'time', 'what', 'part of the app', 'title', 'how many', 'before', 'after', 'place in list', 'put back'], // what admins changed (admins only)
   counts: ['key', 'count'],                          // "I'm coming" and "Praying" taps
   pending_prayers: ['id', 'time', 'name', 'request', 'phone id'],// waits for admin approval
   vbs_registrations: ['time', 'child', 'age', 'parent phone'], // PRIVATE: never sent to members
@@ -44,15 +45,134 @@ function isAdmin_(k) { return k && String(k) === ADMIN_PASSWORD && ADMIN_PASSWOR
 
 function setData_(key, value) {
   const sh = sheet_('data'), vals = sh.getDataRange().getValues();
-  const json = JSON.stringify(value);
-  if (json.length > 49000) throw new Error('Too large for one cell: ' + key);
-  for (let i = 1; i < vals.length; i++) if (vals[i][0] === key) { sh.getRange(i + 1, 2, 1, 2).setValues([[json, new Date()]]); return; }
-  sh.appendRow([key, json, new Date()]);
+  const parts = split_(JSON.stringify(value));
+  if (parts.length > PARTS) throw new Error('The list is full: ' + key);
+  const row = [parts[0], new Date()]; for (let i = 1; i < PARTS; i++) row.push(parts[i] ? '|' + parts[i] : ''); // one write, so a list is never half saved
+  for (let i = 1; i < vals.length; i++) if (vals[i][0] === key) { sh.getRange(i + 1, 2, 1, row.length).setValues([row]); return; }
+  sh.appendRow([key].concat(row));
 }
+/* A Sheet cell holds 50,000 characters, so a longer list goes on in the next cells of its row. Each next cell starts with | so that
+   the Sheet never reads it as a formula or a number. A cut is never made after a space or inside an emoji. */
+const CELL = 49000, PARTS = 5;
+function split_(json) {
+  const out = [];
+  for (let i = 0; i < json.length;) {
+    let e = Math.min(json.length, i + CELL);
+    while (e < json.length && e > i + 1 && /[\s\uD800-\uDBFF]/.test(json[e - 1])) e--;
+    out.push(json.slice(i, e)); i = e;
+  }
+  return out;
+}
+const join_ = r => String(r[1]) + r.slice(3).map(String).filter(x => x[0] === '|').map(x => x.slice(1)).join('');
 function getData_() {
   const o = {};
-  rows_('data').forEach(r => { if (r[0]) { try { o[r[0]] = JSON.parse(r[1]); } catch (e) {} } });
+  rows_('data').forEach(r => { if (r[0]) { try { o[r[0]] = JSON.parse(join_(r)); } catch (e) {} } });
   return o;
+}
+
+/* ---------- History of admin changes ----------
+   One row for each save (one for each deleted item, so each can be put back). All admins share one password, so it can't say who.
+   Rows are kept for a year. What members wrote (prayers, comments, posts) is wiped from the history after 30 days, like the Drive bin. */
+const HIST_DAYS = 365, HIST_MEMBER_DAYS = 30, HIST_MEMBER = ['prayers', 'm.prayers', 'm.comments', 'm.posts'];
+const dataKey_ = path => path === 'church' || path === 'services' ? path : 'over.' + path;
+const title_ = x => { // [English, Tamil]
+  if (x == null || typeof x !== 'object') return [String(x == null ? '' : x), ''];
+  const w = Array.isArray(x) ? x.filter(v => typeof v === 'string' && v && !/^\d\d:\d\d$/.test(v)) : [x.en || x.name || x.ref || x.n || x.ta || x.x, x.ta || x.refta];
+  return [0, 1].map(i => typeof w[i] === 'string' ? w[i].slice(0, 120) : '');
+};
+
+/* Compares a section before and after a save. Items are matched by their id; items without one by their content. */
+function diff_(before, after) {
+  const J = x => JSON.stringify(x, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((o, n) => { if (n !== 'sample') o[n] = v[n]; return o; }, {}) : v); // the order of the fields and the "sample" mark are not changes
+  const d = { add: [], change: [], del: [] };
+  if (!Array.isArray(after)) { if (J(before) !== J(after)) d.change.push([before == null ? null : before, after]); return d; }
+  const B = Array.isArray(before) ? before : [], idOf = x => x && !Array.isArray(x) && x.id != null ? 'i' + x.id : '', key = x => idOf(x) || 'j' + J(x), at = {};
+  B.forEach((x, i) => { const k = key(x); (at[k] = at[k] || []).push(i); });
+  let fresh = [];
+  after.forEach(x => { const l = at[key(x)]; if (!l || !l.length) { fresh.push(x); return; } const o = B[l.shift()]; if (J(o) !== J(x)) d.change.push([o, x]); });
+  let gone = [].concat(...Object.keys(at).map(k => at[k])).sort((x, y) => x - y);
+  if (B.length === after.length && gone.length === fresh.length && !gone.some(i => idOf(B[i])) && !fresh.some(idOf)) { // same length, no ids: these were edited
+    gone.forEach((i, n) => d.change.push([B[i], fresh[n]])); gone = []; fresh = [];
+  }
+  d.add = fresh; d.del = gone.map(i => ({ i, x: B[i] })); return d;
+}
+
+/* list: [{ w: what, p: part, n: how many, o: before, a: after, i: place }]. The change itself is already saved, so a problem here must never stop it. */
+function hist_(list) {
+  try {
+    if (!list.length) return;
+    const now = new Date(), txt = v => { const j = v == null ? '' : JSON.stringify(v); return j.length > CELL ? '' : j; };
+    const rows = list.map((h, k) => ['h' + now.getTime() + 'r' + Math.floor(Math.random() * 900 + 100) + '-' + k, now, h.w, h.p, word_(h.t || title_(h.o && h.w !== 'change' ? h.o : h.a)[0]), h.n || 1, txt(h.o), txt(h.a), h.i == null ? '' : h.i, '']);
+    const sh = sheet_('history'), from = sh.getLastRow() + 1, need = from + rows.length - 1 - sh.getMaxRows();
+    if (need > 0) sh.insertRowsAfter(sh.getMaxRows(), need);
+    sh.getRange(from, 1, rows.length, rows[0].length).setValues(rows);
+  } catch (err) { console.log('history: ' + err); }
+}
+function histSave_(path, before, after) {
+  if (/\.sample$/.test(path)) return; // only the "sample" mark
+  try {
+    const d = diff_(before, after), out = [], few = l => l.slice(0, 5).map(title_);
+    if (d.add.length) out.push(d.add.length === 1 ? { w: 'add', p: path, a: d.add[0] } : { w: 'add', p: path, n: d.add.length, t: title_(d.add[0])[0], a: few(d.add) });
+    if (d.change.length) out.push(d.change.length === 1 ? { w: 'change', p: path, o: d.change[0][0], a: d.change[0][1] } : { w: 'change', p: path, n: d.change.length, t: title_(d.change[0][1])[0], a: few(d.change.map(c => c[1])) });
+    d.del.forEach(g => out.push({ w: 'delete', p: path, o: g.x, i: g.i }));
+    hist_(out);
+  } catch (err) { console.log('history: ' + err); }
+}
+/* A member's prayer, comment or post: name and words for the app; the whole row stays in the Sheet so it can be put back. */
+const memberOf_ = (tab, r) => /comments$/.test(tab) ? { n: String(r[3]), x: String(r[4]) } : /posts$/.test(tab) ? { n: String(r[2]), x: String(r[3]), k: files_(r[4]).length } : { n: String(r[2]), x: String(r[3]) };
+function histMember_(what, part, tab, row) {
+  const m = memberOf_(tab, row), t = m.x.slice(0, 120);
+  hist_([what === 'delete' || what === 'reject' ? { w: what, p: part, t, o: { tab, row } } : { w: what, p: part, t, a: m }]);
+}
+
+/* Admins: the newest changes, 40 at a time. before = id of the last row already shown; only = 'del' for deleted items. */
+function histList_(b) {
+  const parse = s => { try { return s === '' ? null : JSON.parse(s); } catch (e) { return null; } };
+  let rs = rows_('history').filter(r => r[0]).reverse();
+  if (b.only === 'del') rs = rs.filter(r => r[2] === 'delete' || r[2] === 'reject');
+  if (b.before) { const i = rs.findIndex(r => String(r[0]) === String(b.before)); rs = i < 0 ? [] : rs.slice(i + 1); }
+  return { ok: true, more: rs.length > 40, rows: rs.slice(0, 40).map(r => {
+    let o = parse(r[6]); const gone = (r[2] === 'delete' || r[2] === 'reject') && o !== null;
+    if (o && o.tab) o = memberOf_(o.tab, o.row); // never sends the phone's code
+    return { id: String(r[0]), t: ms_(r[1]), w: String(r[2]), p: String(r[3]), s: String(r[4]), n: Number(r[5]) || 1, o, a: parse(r[7]), back: r[9] ? 2 : gone ? 1 : 0 };
+  }) };
+}
+
+/* Puts a deleted item back where it was. Called with the lock held. */
+function histBack_(id) {
+  const f = findRow_('history', id); if (!f) return { ok: false, error: 'not found' };
+  const r = f.row, part = String(r[3]); if (r[9]) return { ok: true };
+  if ((r[2] !== 'delete' && r[2] !== 'reject') || r[6] === '') return { ok: false, error: 'gone' };
+  const old = JSON.parse(r[6]);
+  if (old && old.tab) {
+    if (!findRow_(old.tab, old.row[0])) {
+      if (/posts$/.test(old.tab)) {
+        const ids = files_(old.row[4]);
+        try { const fs = ids.map(x => DriveApp.getFileById(x)); fs.forEach(x => x.setTrashed(false)); } catch (err) { console.log('put back: ' + err); return { ok: false, error: 'gone' }; } // Google empties the bin after 30 days
+        if (old.tab === 'posts') sharePhotos_(ids);
+      }
+      sheet_(old.tab).appendRow(old.row.map((v, i) => i === 1 ? new Date(v) : typeof v === 'string' ? word_(v) : v));
+    }
+    histMember_('back', part, old.tab, old.row);
+  } else {
+    const k = dataKey_(part), list = getData_()[k]; if (!Array.isArray(list)) return { ok: false, error: 'not found' };
+    const same = x => old && !Array.isArray(old) && old.id != null ? x && String(x.id) === String(old.id) : JSON.stringify(x) === JSON.stringify(old);
+    if (!list.some(same)) { list.splice(Math.min(Number(r[8]) || 0, list.length), 0, old); setData_(k, list); }
+    hist_([{ w: 'back', p: part, a: old }]);
+  }
+  sheet_('history').getRange(f.at, 10).setValue('yes');
+  return { ok: true };
+}
+
+/* Every night: wipes what members wrote after 30 days, and removes rows older than a year. */
+function histTrim_(now) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = sheet_('history'), rs = rows_('history'), age = r => (now.getTime() - ms_(r[1])) / 864e5;
+    rs.forEach((r, i) => { if (HIST_MEMBER.indexOf(String(r[3])) >= 0 && age(r) > HIST_MEMBER_DAYS && (r[4] !== '' || r[6] !== '' || r[7] !== '')) { sh.getRange(i + 2, 5).setValue(''); sh.getRange(i + 2, 7, 1, 2).setValues([['', '']]); } });
+    let n = 0; while (n < rs.length && age(rs[n]) > HIST_DAYS) n++;
+    if (n) { if (n === rs.length) sh.appendRow(['', now]); sh.deleteRows(2, n); } // a Sheet can't lose all its unfrozen rows
+  } finally { lock.releaseLock(); }
 }
 
 /* ---------- Photos tab: comments and member posts ---------- */
@@ -94,7 +214,7 @@ function memberPost_(b) {
   lock.waitLock(20000);
   try {
     const row = [id, now, word_(name), word_(text), ids.join(',')];
-    if (adm) { sheet_('posts').appendRow(row); return { ok: true, id, post: post_([id, now, name, text, ids.join(',')]) }; }
+    if (adm) { sheet_('posts').appendRow(row); histMember_('add', 'm.posts', 'posts', [id, now, name, text, ids.join(',')]); return { ok: true, id, post: post_([id, now, name, text, ids.join(',')]) }; }
     sheet_('pending_posts').appendRow(row.concat(pid));
     try { queue_('pendcm', 1); } catch (err) { console.log(err); }
     return { ok: true, id };
@@ -123,6 +243,7 @@ function doGet(e) {
   if (p.key !== undefined) {
     res.admin = isAdmin_(p.key);
     if (res.admin) {
+      res.hist = 1; res.room = CELL * PARTS; // tells the app that this script keeps a history, and how long one list may be
       res.pending = rows_('pending_prayers').map(r => ({ id: String(r[0]), name: String(r[2]), en: String(r[3]), ta: String(r[3]) }));
       res.pendingComments = rows_('pending_comments').map(r => comment_(r.slice(0, 5)));
       res.pendingPosts = rows_('pending_posts').map(r => ({ id: String(r[0]), t: ms_(r[1]), n: String(r[2]), x: String(r[3]), k: files_(r[4]).length }));
@@ -138,6 +259,7 @@ function doPost(e) {
   if (pre.action === 'tr') { try { return out_(isAdmin_(pre.key) ? translate_(pre) : { ok: false, error: 'wrong password' }); } catch (err) { return out_({ ok: false, error: String(err) }); } }
   if (pre.action === 'chat') { try { return out_(chat_(pre)); } catch (err) { return out_({ ok: false, error: String(err) }); } } // no lock: AI replies take a few seconds
   if (pre.action === 'mpost') { try { return out_(memberPost_(pre)); } catch (err) { return out_({ ok: false, error: String(err) }); } } // saves photos first, then locks
+  if (pre.action === 'history') { try { return out_(isAdmin_(pre.key) ? histList_(pre) : { ok: false, error: 'wrong password' }); } catch (err) { return out_({ ok: false, error: String(err) }); } }
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const b = pre;
@@ -153,7 +275,7 @@ function doPost(e) {
         const text = clip(b.text, 300).trim(), photo = clip(b.photo, 60), name = clip(b.name, 40).trim(), adm = isAdmin_(b.key), now = new Date();
         if (!text || !/^[\w-]+$/.test(photo)) return out_({ ok: false, error: 'empty' });
         const id = 'c' + now.getTime() + 'r' + Math.floor(Math.random() * 900 + 100);
-        if (adm) { sheet_('comments').appendRow([id, now, photo, word_(name), word_(text), 'yes']); return out_({ ok: true, id, live: true }); }
+        if (adm) { sheet_('comments').appendRow([id, now, photo, word_(name), word_(text), 'yes']); histMember_('add', 'm.comments', 'comments', [id, now, photo, name, text]); return out_({ ok: true, id, live: true }); }
         if (rows_('pending_comments').length >= 300 || !quota_('comments', b.pid, 30, 300)) return out_({ ok: false, error: 'busy' });
         sheet_('pending_comments').appendRow([id, now, photo, word_(name), word_(text), clip(b.pid, 40)]);
         try { queue_('pendcm', 1); } catch (err) { console.log(err); }
@@ -191,9 +313,10 @@ function doPost(e) {
     if (!isAdmin_(b.key)) return out_({ ok: false, error: 'wrong password' });
     switch (b.action) {
       case 'save': {
-        const k = b.path === 'church' || b.path === 'services' ? b.path : 'over.' + clip(b.path, 80);
+        const k = dataKey_(clip(b.path, 80));
         const before = getData_()[k];
         setData_(k, b.value);
+        histSave_(clip(b.path, 80), before === undefined ? b.was : before, b.value); // first save of a section: the app sends what it showed until now
         try { autoNews_(clip(b.path, 80), before, b.value, b.news); } catch (err) { console.log('auto news: ' + err); }
         return out_({ ok: true });
       }
@@ -204,12 +327,13 @@ function doPost(e) {
         file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
         return out_({ ok: true, url: 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w1200' });
       }
+      case 'hist_back': return out_(histBack_(b.id));
       case 'notify': return out_(notify_(clip(b.title, 60), clip(b.body, 200), clip(b.link, 100) || './', clip(b.aud, 10)));
       case 'cm_approve': case 'cm_reject': case 'cm_delete': {
         const from = b.action === 'cm_delete' ? 'comments' : 'pending_comments', f = findRow_(from, b.id);
         if (!f) return out_({ ok: true });
         if (b.action === 'cm_approve') sheet_('comments').appendRow([f.row[0], f.row[1], f.row[2], word_(String(f.row[3])), word_(String(f.row[4])), '']);
-        sheet_(from).deleteRow(f.at); return out_({ ok: true });
+        sheet_(from).deleteRow(f.at); histMember_(b.action.slice(3), 'm.comments', from, f.row); return out_({ ok: true });
       }
       case 'mp_photos': { // a waiting post's private photos, only for admins
         const f = findRow_('pending_posts', b.id); if (!f) return out_({ ok: false, error: 'not found' });
@@ -220,7 +344,7 @@ function doPost(e) {
         const ids = files_(f.row[4]), r = f.row;
         if (b.action === 'mp_approve') { sharePhotos_(ids); sheet_('posts').appendRow([r[0], r[1], word_(String(r[2])), word_(String(r[3])), r[4]]); }
         else binPhotos_(ids);
-        sheet_(from).deleteRow(f.at); return out_(b.action === 'mp_approve' ? { ok: true, post: post_(r) } : { ok: true });
+        sheet_(from).deleteRow(f.at); histMember_(b.action.slice(3), 'm.posts', from, r); return out_(b.action === 'mp_approve' ? { ok: true, post: post_(r) } : { ok: true });
       }
       case 'approve': case 'reject': {
         const sh = sheet_('pending_prayers'), vals = sh.getDataRange().getValues();
@@ -235,7 +359,7 @@ function doPost(e) {
               try { push_(r => r[4] === pid && wants_(r, 'prayer'), { en: ['🙏 Your prayer request is on the prayer list', 'The church is praying with you.'], ta: ['🙏 உங்கள் ஜெப விண்ணப்பம் ஜெபப் பட்டியலில் சேர்க்கப்பட்டது', 'சபை உங்களோடு சேர்ந்து ஜெபிக்கிறது.'] }, './#prayer', 'pr-ok'); } catch (err) { console.log(err); }
             }
           }
-          sh.deleteRow(i + 1); break;
+          sh.deleteRow(i + 1); histMember_(b.action, 'm.prayers', 'pending_prayers', vals[i]); break;
         }
         return out_({ ok: true });
       }
@@ -405,6 +529,7 @@ function autoAlerts() {
   const now = new Date(), h = Number(Utilities.formatDate(now, TZ, 'H')), dow = Number(Utilities.formatDate(now, TZ, 'u')), today = ymd_(now);
   const P = PropertiesService.getScriptProperties();
   const job = (name, due, fn) => { if (!due || P.getProperty('ran.' + name) === today) return; P.setProperty('ran.' + name, today); try { fn(now); } catch (e) { console.log(name + ': ' + e); } };
+  job('hist', h >= 2 && h < 5, histTrim_);                    // at night: tidies the history of changes
   job('bday', h >= 7 && h < 10, birthdays_);                 // every morning, 7 AM
   job('sunday', dow === 6 && h >= 18 && h < 21, sundayReminder_); // Saturday, 6 PM
   job('rsvp', h >= 17 && h < 20, rsvpReminders_);            // every evening, 5 PM, for tomorrow's events
