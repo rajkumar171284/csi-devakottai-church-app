@@ -773,15 +773,15 @@ img.lit{filter:brightness(1.35) contrast(.95)}
 .nvBox .cmHd h3{font-size:27px;margin:0}.nvBox .cmHd button{width:48px;height:48px;background:var(--card)}
 .nvB{overflow:auto;overscroll-behavior:contain;padding:8px 18px calc(24px + env(safe-area-inset-bottom))}
 .nvTop{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:14px}
-.nvTop a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:96px;box-sizing:border-box;padding:14px 16px;border-radius:22px;color:#fff;background:#a52437;text-decoration:none;font:800 21px/1.2 'Baloo Thambi 2',sans-serif;overflow-wrap:anywhere}.nvTop svg{width:30px;height:30px}
+.nvTop a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:96px;box-sizing:border-box;padding:14px 16px;border-radius:22px;color:#fff;background:var(--red);text-decoration:none;font:800 21px/1.2 'Baloo Thambi 2',sans-serif;overflow-wrap:anywhere}.nvTop svg{width:30px;height:30px}
 .nvTop a:first-child:nth-last-child(3),.nvTop a:first-child:nth-last-child(3)~a{font-size:18px;padding:14px 12px}html[lang=ta] .nvTop a:first-child:nth-last-child(3),html[lang=ta] .nvTop a:first-child:nth-last-child(3)~a{font-size:13.5px;padding:14px 9px}
 .big .nvTop{grid-auto-flow:row}.big .nvTop a,html[lang=ta].big .nvTop a,html[lang=ta].big .nvTop a:first-child:nth-last-child(3)~a,html[lang=ta].big .nvTop a:first-child:nth-last-child(3){flex-direction:row;justify-content:flex-start;align-items:center;min-height:62px;font-size:20px;padding:10px 16px}
 :root[data-mode=youth] .nvB .thm{display:none}
 @media(max-width:345px){html[lang=ta]:not(.big) .nvG a{font-size:13px;letter-spacing:-.4px}html[lang=ta]:not(.big) .nvTop a:first-child:nth-last-child(3),html[lang=ta]:not(.big) .nvTop a:first-child:nth-last-child(3)~a{font-size:12.5px;padding:14px 7px}}
-.nvTop a:nth-child(2){background:#1c7a4a}.nvTop a:nth-child(3){background:#2556b8}
+:root[data-mode=youth] .nvTop a{background:#ffb03a;color:#241600}
 .nvG{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px 6px}
 .nvG a{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 2px;border-radius:18px;color:var(--ink);text-decoration:none;text-align:center;font-weight:600;font-size:15px;line-height:1.25;min-width:0;overflow-wrap:break-word}
-.nvG i{width:58px;height:58px;border-radius:20px;color:#fff;display:grid;place-items:center;flex:none}.nvG svg{width:29px;height:29px}
+.nvG i{width:58px;height:58px;border-radius:20px;background:color-mix(in srgb,var(--red2) 13%,var(--bg));color:var(--red2);display:grid;place-items:center;flex:none}.nvG svg{width:29px;height:29px}
 .nvG a>span{max-width:100%}.nvB .agH{margin:22px 0 6px}html[lang=ta] .nvG a{font-size:14px}
 .big .nvBox .cmCard{height:calc((100dvh - 44px - env(safe-area-inset-top))/1.15)}.big .nvG{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.big .nvG a{font-size:16.5px}
 .nvBox :is(a,button):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -1688,7 +1688,7 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.more='M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z';ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 74;
+const APPVER = 75;
 const PAGES = ['home','events','gallery','kids','youth','prayer','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns'];
 const PARENT = {promise:'home',bible:'home',notes:'home',hymns:'home',youth:'home',ychal:'youth',ymake:'youth',yev:'youth',kids:'home',gallery:'home',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'home',alerts:'home',ourhist:'home',privacy:'home',facts:'home',tales:'kids',history:'kids',women:'home',drama:'home',bulletin:'events',verse:'home',sermons:'home',contact:'home',admin:'home',helper:'home',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3282,14 +3282,14 @@ function drawSeg(){
  $('svcCard').hidden=cur!=='svc'; $('evList').hidden=$('evNote').hidden=cur!=='ev';
 }
 /* Menu: every page in groups, in a large panel, with a search box (English or Tamil) */
-const ALLG = [['ag1','#a52437',['bible','hymns','notes','bulletin','verse','promise','sermons','facts']],['ag2','#1c7a4a',['youth','women','choir','drama','vbs']],['ag3','#2556b8',['events','prayer','gallery','contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
+const ALLG = [['ag1',['bible','hymns','notes','bulletin','verse','promise','sermons','facts']],['ag2',['youth','women','choir','drama','vbs']],['ag3',['events','prayer','gallery','contact','ourhist','history']],['ag4',['kids','tales']],['ag5',['alerts','tour','privacy','admin']]];
 const nvTops = () => modeNow()==='youth' ? ['yev','gallery','hymns'] : BIG ? ['events','prayer','gallery'] : ['events','prayer'];
 function drawAll(){
  const q=$('allQ').value.trim().toLowerCase(), words=p=>[...(T[p]||[]),...(T['d_'+p]||[]),...(T['k_'+p]||[])].join(' ').toLowerCase(), top=nvTops(), y=modeNow()==='youth';
  // Without a search, pages that are on the bottom menu or in the big buttons are not listed again.
  const skip=q?[]:[...tabsNow(),...top,...(y?['events']:[])];
  $('allList').innerHTML = (q?'':`<div class="nvTop">${top.map(p=>`<a href="#${p}">${icon(p==='hymns'?'choir':p)}<span>${p==='hymns'?t('songsT'):t(p)}</span></a>`).join('')}</div>`) +
-  (ALLG.map(g=>[g[0],g[1],g[2].filter(p=>!skip.includes(p)&&(!q||words(p).includes(q)))]).filter(g=>g[2].length).map(g=>`<h4 class="agH">${t(g[0])}</h4><div class="nvG">${g[2].map(p=>`<a href="#${p}"><i style="background:${g[1]}">${icon(p)}</i><span>${t(T['nv_'+p]?'nv_'+p:p)}</span></a>`).join('')}</div>`).join('') || `<p class="emptyS">${t('allNo')}</p>`);
+  (ALLG.map(g=>[g[0],g[1].filter(p=>!skip.includes(p)&&(!q||words(p).includes(q)))]).filter(g=>g[1].length).map(g=>`<h4 class="agH">${t(g[0])}</h4><div class="nvG">${g[1].map(p=>`<a href="#${p}"><i>${icon(p)}</i><span>${t(T['nv_'+p]?'nv_'+p:p)}</span></a>`).join('')}</div>`).join('') || `<p class="emptyS">${t('allNo')}</p>`);
 }
 function nvOpen(){ if(shOn) return; $('allQ').value=''; drawAll(); shOpen('nvBox'); $('nvB').scrollTop=0; }
 $('nvX').onclick = shClose;
