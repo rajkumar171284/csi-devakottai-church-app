@@ -870,6 +870,16 @@ html[lang=ta] .yc .yt{font-size:23px;line-height:1.3}html[lang=ta] .yc .yt.md{fo
 html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:break-word}
 @media(max-width:345px){html[lang=ta] .yc .yt{font-size:20px}html[lang=ta] .yc .yt.md{font-size:17.5px}html[lang=ta] .yc .yt.sm{font-size:15.5px}.yc{padding:20px 18px}}
 @media(prefers-reduced-motion:reduce){.yRow{scroll-behavior:auto}}
+
+/* v66: zoom in the full-screen photo */
+.lbBar{display:flex;gap:8px;z-index:3}
+#lbZ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#lbZ[aria-pressed=true] .zp{display:none}
+#lbTrack,.slide{touch-action:pan-x pan-y}
+.slide>img,.slide>svg{cursor:zoom-in;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+#lbox.zoomed #lbTrack{overflow:hidden;touch-action:none}#lbox.zoomed .slide{overflow:hidden;touch-action:none}
+#lbox.zoomed .slide>img,#lbox.zoomed .slide>svg{cursor:grab;position:relative;z-index:2;will-change:transform;border-radius:0}
+#lbox.zoomed .slide>:not(img):not(svg),#lbox.zoomed .lbNav,#lbox.zoomed .lbCount{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.slide>.zAnim{transition:transform .2s ease-out}}
 </style>
 </head>
 <body>
@@ -1103,7 +1113,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 <div class="cmBox mSheet" id="mdBox" hidden role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="cmCard"><div class="cmHd"><h3 id="mdT"></h3><button type="button" id="mdX">✕</button></div><div class="mdBody" id="mdBody"></div></div></div>
 <div class="who" id="who" hidden role="dialog" aria-modal="true" aria-labelledby="whoT"><div class="whoIn"><div class="whoPic" id="whoPic"></div><div class="whoL" id="whoL"></div><h2 id="whoT"></h2><p id="whoP"></p><div id="whoB"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div id="lbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view"><div id="lbTrack"></div><div class="lbCount" id="lbC" aria-live="polite" hidden></div><div class="lbBar"><button class="lbBtn" id="lbX" aria-label="Close">✕</button></div><div class="lbNav"><button class="lbBtn" id="lbP" aria-label="Previous">‹</button><a class="lbWa" id="lbWa" target="_blank" rel="noopener" hidden>WhatsApp</a><button class="lbBtn" id="lbN" aria-label="Next">›</button></div></div>
+<div id="lbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view"><div id="lbTrack"></div><div class="lbCount" id="lbC" aria-live="polite" hidden></div><div class="lbBar"><button class="lbBtn" id="lbZ" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/><path class="zp" d="M10.5 7.5v6"/></svg></button><button class="lbBtn" id="lbX" aria-label="Close">✕</button></div><div class="lbNav"><button class="lbBtn" id="lbP" aria-label="Previous">‹</button><a class="lbWa" id="lbWa" target="_blank" rel="noopener" hidden>WhatsApp</a><button class="lbBtn" id="lbN" aria-label="Next">›</button></div></div>
 <script>
 {
 /* ============ LIVE MODE ============
@@ -1465,7 +1475,7 @@ const T = {
  todayW:['Today','இன்று'],tomorrow:['Tomorrow','நாளை']
 };
 /* v59: words for the Photos tab */
-Object.assign(T,{shGet:['Getting the photo…','படம் எடுக்கப்படுகிறது…'],shAgain:['The photo is ready. Tap Share again.','படம் தயார். மீண்டும் பகிர் என்பதைத் தொடவும்.'],a_cm:["Approve posts and comments","பதிவுகள், கருத்துகளை அனுமதி"],
+Object.assign(T,{zIn:['Zoom in','பெரிதாக்கு'],zOut:['Zoom out','சிறிதாக்கு'],shGet:['Getting the photo…','படம் எடுக்கப்படுகிறது…'],shAgain:['The photo is ready. Tap Share again.','படம் தயார். மீண்டும் பகிர் என்பதைத் தொடவும்.'],a_cm:["Approve posts and comments","பதிவுகள், கருத்துகளை அனுமதி"],
  memAlb:["From members", "உறுப்பினர்கள்"],
  phv_feed:["Feed", "பதிவுகள்"],
  phv_grid:["Grid", "கட்டம்"],
@@ -1556,7 +1566,7 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 65;
+const APPVER = 66;
 const PAGES = ['home','events','gallery','kids','youth','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise'];
 const PARENT = {promise:'home',youth:'more',ychal:'youth',ymake:'youth',yev:'youth',kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2612,7 +2622,7 @@ document.addEventListener('submit', async e=>{
  CHURCH.photos=[...items,...(CHURCH.photos||[])]; const ok=commit('photos',items.length,failed?fill(t('bulkPart'),{d:items.length,n:fs.length}):''); editIdx=null; render();
  if(!LIVE) toast(ok?fill(t('bulkOk'),{d:items.length}):t('full'),ok?'ok':'err');
 });
-const readImg = f => new Promise(res=>{ const img=new Image(), url=URL.createObjectURL(f); img.onload=()=>{ const k=Math.min(1,1200/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',.75)); }; img.onerror=()=>res(''); img.src=url; });
+const readImg = f => new Promise(res=>{ const img=new Image(), url=URL.createObjectURL(f); img.onload=()=>{ const k=Math.min(1,(LIVE?1600:1200)/Math.max(img.width,img.height)), c=document.createElement('canvas'); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',.75)); }; img.onerror=()=>res(''); img.src=url; });
 document.addEventListener('submit', async e=>{
  const fm=e.target; if(!fm.classList.contains('edf')) return; e.preventDefault();
  const S=SEC.find(x=>x.id===sec), idx=fm.dataset.idx, arr=getP(CHURCH,S.path)||[];
@@ -2955,7 +2965,7 @@ async function drawSongs(){ let list=[]; try{ list=(await songTx('readonly',st=>
 let LB = null;
 const lbIdx = () => { const tr=$('lbTrack'); return Math.max(0, Math.min(((LISTS[LB&&LB.name]||[]).length||1)-1, Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth)))); };
 function lbUpd(){
- if(!LB) return; const list=LISTS[LB.name]||[], i=lbIdx(), s=list[i]||{};
+ if(!LB) return; const list=LISTS[LB.name]||[], i=lbIdx(), s=list[i]||{}; if(Z.el&&Z.el!==zPic(i)) zReset(); zBtn();
  $('lbC').textContent = (i+1)+' / '+list.length; $('lbC').hidden = list.length<2;
  const w=$('lbWa'); w.hidden = !s.wa; if(s.wa){ w.href=s.wa; if(s.share) w.dataset.share=s.share; else delete w.dataset.share; w.setAttribute('aria-label', t('lbShare')+': '+(s.title||'')); }
 }
@@ -2963,9 +2973,46 @@ function drawLB(){ const list=LISTS[LB.name]||[]; $('lbTrack').innerHTML = list.
 let lbPushed=false;
 function openLB(name,i){ LB={name}; drawLB(); if(!lbPushed){ history.pushState({lb:1},'',location.href); lbPushed=true; } $('lbox').hidden=false; document.body.style.overflow='hidden'; const tr=$('lbTrack'); requestAnimationFrame(()=>{ tr.scrollLeft = i*tr.clientWidth; LB.i=i; lbUpd(); }); LB.i=i; lbUpd(); $('lbX').focus(); }
 function closeLB(){ if(lbPushed){ lbPushed=false; history.back(); return; } lbShut(); }
-function lbShut(){ $('lbox').hidden=true; LB=null; document.body.style.overflow=''; }
+function lbShut(){ zReset(); $('lbox').hidden=true; LB=null; document.body.style.overflow=''; }
 { let lbTick=0; $('lbTrack').addEventListener('scroll',()=>{ if(lbTick) return; lbTick=requestAnimationFrame(()=>{ lbTick=0; lbUpd(); }); },{passive:true}); }
-addEventListener('resize',()=>{ if(LB) lbUpd(); });
+addEventListener('resize',()=>{ if(LB){ zReset(); lbUpd(); } });
+/* v66: zoom. Two fingers, a double tap, or the magnifier button; drag to move around; it goes back to normal on the next photo.
+   In the Photos feed two taps mean Like, so there only two fingers zoom: they open the photo full screen and carry on. */
+const Z = {el:null,s:1,x:0,y:0,cx:0,cy:0,w:0,h:0}, ZMAX = 5; let zP=null, zTap=null, zTouch=0;
+const zPic = i => { const s=$('lbTrack').children[i===undefined?lbIdx():i]; return s&&s.querySelector(':scope>img,:scope>svg'); };
+function zBase(el){ if(Z.el===el) return; zReset(); const r=el.getBoundingClientRect(); Object.assign(Z,{el,cx:r.left+r.width/2,cy:r.top+r.height/2,w:r.width,h:r.height}); }
+function zSet(s,x,y,anim){ const el=Z.el; if(!el) return; Z.s=Math.min(ZMAX,Math.max(1,s));
+ const lim=(v,c,size,view)=>{ const m=(size*Z.s-view)/2, o=c-view/2; return m<=0||Z.s<=1 ? 0 : Math.min(m-o,Math.max(-m-o,v)); };
+ Z.x=lim(x,Z.cx,Z.w,innerWidth); Z.y=lim(y,Z.cy,Z.h,innerHeight);
+ el.classList.toggle('zAnim',!!anim); el.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`; $('lbox').classList.toggle('zoomed',Z.s>1); zBtn(); if(Z.s>1) zSharp(el); }
+/* Zooms to s and keeps the spot of the photo at (px,py) under the finger. */
+function zAt(el,s,px,py){ zBase(el); const k=Math.min(ZMAX,Math.max(1,s))/Z.s; zSet(s,px-Z.cx-(px-Z.cx-Z.x)*k,py-Z.cy-(py-Z.cy-Z.y)*k,true); if(Z.s<=1) zReset(); }
+function zReset(){ const el=Z.el; Z.el=null; Z.s=1; Z.x=Z.y=0; zP=null; if(el) el.style.transform=''; $('lbox').classList.remove('zoomed'); zBtn(); }
+function zBtn(){ const b=$('lbZ'), on=Z.s>1; b.hidden=!LB||!zPic(); b.setAttribute('aria-pressed',on); b.setAttribute('aria-label',t(on?'zOut':'zIn')); }
+/* Photos saved larger than the usual 1200 pixels are fetched once more in full size for zooming. */
+function zSharp(el){ if(el.tagName!=='IMG'||el.dataset.big||Math.max(el.naturalWidth,el.naturalHeight)<1200) return; el.dataset.big='1'; const u=el.src.replace(/(drive\.google\.com\/thumbnail\?.*sz=w)1200$/,'$12000'); if(u===el.src) return; const im=new Image(); im.onload=()=>{ if(el.isConnected) el.src=u; }; im.src=u; }
+$('lbZ').onclick = ()=>{ const el=zPic(); if(!el) return; if(Z.s>1){ zAt(el,1,Z.cx,Z.cy); } else { const r=el.getBoundingClientRect(); zAt(el,2.5,r.left+r.width/2,r.top+r.height/2); } };
+const zMid = ts => ({x:(ts[0].clientX+ts[1].clientX)/2,y:(ts[0].clientY+ts[1].clientY)/2,d:Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY)||1});
+function zGrab(ts){ zP = ts.length===2 ? {n:2,m:zMid(ts),s:Z.s,x:Z.x,y:Z.y} : {n:1,m:{x:ts[0].clientX,y:ts[0].clientY},x:Z.x,y:Z.y}; }
+document.addEventListener('touchstart',e=>{ const ts=e.touches; zTouch=Date.now(); if(shOn) return;
+ if(!LB){ const b=ts.length===2&&e.target.closest&&e.target.closest('.pSl'); if(b){ clearTimeout(tapT); tapT=null; zP={feed:+b.dataset.pslide,m:zMid(ts)}; if(e.cancelable) e.preventDefault(); } return; }
+ if(!$('lbTrack').contains(e.target)) return;
+ if(ts.length===2){ const el=zPic(); if(!el) return; if(e.cancelable) e.preventDefault(); zTap=null; zBase(el); zGrab(ts); }
+ else if(ts.length===1&&Z.s>1) zGrab(ts); },{passive:false});
+document.addEventListener('touchmove',e=>{ if(!zP) return; const ts=e.touches; if(e.cancelable) e.preventDefault();
+ if(zP.feed!==undefined){ if(ts.length!==2) return; const m=zMid(ts); if(m.d/zP.m.d<1.08) return; const i=zP.feed; openLB('gal',i); $('lbTrack').scrollLeft=i*$('lbTrack').clientWidth; const el=zPic(i); if(!el){ zP=null; return; } zBase(el); zGrab(ts); return; }
+ if(!Z.el) return;
+ if(zP.n===2&&ts.length===2){ const m=zMid(ts), s=Math.min(ZMAX,Math.max(1,zP.s*m.d/zP.m.d)), k=s/zP.s; zSet(s,m.x-Z.cx-(zP.m.x-Z.cx-zP.x)*k,m.y-Z.cy-(zP.m.y-Z.cy-zP.y)*k); }
+ else if(zP.n===1&&ts.length===1) zSet(Z.s,zP.x+ts[0].clientX-zP.m.x,zP.y+ts[0].clientY-zP.m.y); },{passive:false});
+const zEnd = e=>{ zTouch=Date.now(); const was=zP; if(zP){ if(e.touches.length===1&&Z.s>1) zGrab(e.touches); else if(!e.touches.length){ zP=null; if(Z.el&&Z.s<1.08) zReset(); } }
+ if(!LB||e.type!=='touchend'||e.touches.length||e.changedTouches.length!==1) return;
+ const c=e.changedTouches[0], el=zPic(), now=Date.now(); if(!el||e.target!==el&&!el.contains(e.target)||(was&&was.n===2)||(was&&Math.hypot(c.clientX-was.m.x,c.clientY-was.m.y)>10)){ zTap=null; return; }
+ if(zTap&&now-zTap.t<320&&Math.hypot(c.clientX-zTap.x,c.clientY-zTap.y)<30){ zTap=null; if(e.cancelable) e.preventDefault(); zAt(el,Z.s>1?1:2.5,c.clientX,c.clientY); } else zTap={t:now,x:c.clientX,y:c.clientY}; };
+document.addEventListener('touchend',zEnd,{passive:false}); document.addEventListener('touchcancel',zEnd);
+/* Mouse: double click, drag, and Ctrl + wheel or a trackpad pinch. */
+$('lbTrack').addEventListener('dblclick',e=>{ const el=zPic(); if(Date.now()-zTouch<800||!el||e.target!==el&&!el.contains(e.target)) return; zAt(el,Z.s>1?1:2.5,e.clientX,e.clientY); });
+$('lbTrack').addEventListener('wheel',e=>{ const el=zPic(); if(!e.ctrlKey||!el) return; e.preventDefault(); zAt(el,Z.s*Math.exp(-e.deltaY/200),e.clientX,e.clientY); },{passive:false});
+$('lbTrack').addEventListener('mousedown',e=>{ if(Z.s<=1||e.button) return; e.preventDefault(); const x=e.clientX-Z.x, y=e.clientY-Z.y, mv=ev=>zSet(Z.s,ev.clientX-x,ev.clientY-y); addEventListener('mousemove',mv); addEventListener('mouseup',()=>removeEventListener('mousemove',mv),{once:true}); });
 /* ==== v60: who is using the phone, bottom menus, new Home ==== */
 const KSCENE = SK.scene(['field',['rainbow',150,196,.9],['sun',340,48,.75],['ark',150,198,.8],['tree',338,216,.9],['sheep',262,236,1],['flowers',14,244,.7]]);
 const MODES = {youth:['ychal','#ffb03a'],member:['people','#a52437'],kids:['star','#14699f'],admin:['admin','#3a4391']};
@@ -3302,8 +3349,8 @@ $('micBtn').onclick = ()=>{
  try{ recog.start(); $('micBtn').classList.add('on'); $('micBtn').textContent=t('micOn'); $('micMsg').textContent=''; }catch(e){ recog=null; $('micMsg').textContent=t('micErr'); }
 };
 drawSongs();
-$('lbP').onclick = ()=>$('lbTrack').scrollBy({left:-$('lbTrack').clientWidth,behavior:'smooth'});
-$('lbN').onclick = ()=>$('lbTrack').scrollBy({left:$('lbTrack').clientWidth,behavior:'smooth'});
+$('lbP').onclick = ()=>zReset()||$('lbTrack').scrollBy({left:-$('lbTrack').clientWidth,behavior:'smooth'});
+$('lbN').onclick = ()=>zReset()||$('lbTrack').scrollBy({left:$('lbTrack').clientWidth,behavior:'smooth'});
 addEventListener('keydown',e=>{ if(!$('reader').hidden){ if(e.key==='Escape') rdClose(); if(e.key==='ArrowRight') rdGo(1); if(e.key==='ArrowLeft') rdGo(-1); return; } if($('lbox').hidden) return; if(e.key==='Escape') closeLB(); if(e.key==='ArrowRight') $('lbN').click(); if(e.key==='ArrowLeft') $('lbP').click(); });
 $('memGot').onclick = ()=>{ if(U.memWeek===weekKey()) return; U.memWeek=weekKey(); U.stars=(U.stars||0)+2; persist(); render(); confetti(); hop(); };
 $('bBig').onclick = ()=>{ BIG=!BIG; save('big',BIG); render(); };
