@@ -591,6 +591,78 @@ svg.artFb{object-fit:cover}
 .xmPick button:focus-visible{outline:3px solid #fff}
 .gal .momH:first-child{margin-top:0}
 .gal .momH small{font-size:15px;font-weight:400;color:var(--mute)}
+
+/* v59: Photos tab: feed, grid, comments sheet */
+#gallery{max-width:1000px;margin-inline:auto}
+.galTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.galTop h2{margin:0}
+.galV{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);flex:none}
+.galV button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;font-weight:600;font-size:15px;color:var(--mute)}
+.galV button[aria-pressed=true]{background:var(--red);color:#fff}
+.galV svg,.pBtn svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.galV svg{width:20px;height:20px}
+#gallery .stories{margin:0 0 14px}#gallery .stories .ring{width:72px;height:72px;background:var(--line)}
+#gallery .story{width:84px}#gallery .story[aria-pressed=true]{font-weight:700}#gallery .story[aria-pressed=true] .ring{background:conic-gradient(var(--gold),var(--red),var(--gold))}
+.galAdm{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.galAdm:empty{display:none}.galAdm p{margin:0;flex:1 1 100%}
+.fpost{max-width:560px;margin:0 auto 22px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding-bottom:12px;scroll-margin-top:150px}
+.fpost header{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.fpost header div{flex:1;line-height:1.25}.fpost header b{display:block;font-size:16px}.fpost header small{color:var(--mute);font-size:14px}
+.pAv{width:40px;height:40px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}
+.pEdit{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:18px;color:var(--red2)}
+.pMedia{position:relative;background:#120b0d}
+.pTrack{--ar:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;aspect-ratio:var(--ar)}
+.pTrack::-webkit-scrollbar{display:none}
+.pSl{all:unset;cursor:pointer;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:block;height:100%;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
+.pSl img,.pSl svg{display:block;width:100%;height:100%;object-fit:cover}.pSl img.whole{object-fit:contain}
+.pSl:focus-visible,.pBtn:focus-visible,.pAll:focus-visible,.pAdd:focus-visible,.pEdit:focus-visible,.galV button:focus-visible,.pGrid button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.pCt{position:absolute;top:12px;right:12px;background:#000a;color:#fff;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;pointer-events:none}
+.pAr{all:unset;cursor:pointer;position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;font-size:26px;line-height:1}
+.pAr.l{left:8px}.pAr.r{right:8px}.pAr:focus-visible{outline:3px solid var(--gold)}
+@media(hover:none){.pAr{display:none}}
+.pBurst{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.pBurst svg{width:110px;height:110px;fill:#fff;filter:drop-shadow(0 4px 14px #0008)}
+@media(prefers-reduced-motion:no-preference){.pBurst svg{animation:pBurst .8s ease-out both}.pLike[aria-pressed=true] svg{animation:pPop .3s ease-out}
+ @keyframes pBurst{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}45%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}@keyframes pPop{50%{transform:scale(1.3)}}}
+.pActs{display:flex;padding:4px 6px}
+.pBtn{all:unset;cursor:pointer;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 6px;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
+.pLike[aria-pressed=true]{color:light-dark(#c81e3a,#ff6b81)}.pLike[aria-pressed=true] svg{fill:currentColor}
+.pCap,.pC,.pN{margin:0;padding:0 16px;overflow-wrap:anywhere}.pN{font-weight:700}.pCap{font-size:17px;margin-bottom:2px}.pC{font-size:15px}
+.pAll,.pAdd{all:unset;cursor:pointer;display:flex;align-items:center;box-sizing:border-box;min-height:44px;padding:0 16px;color:var(--mute);font-size:15px}
+.pAdd{margin:8px 14px 0;width:calc(100% - 28px);border:1px solid var(--line);border-radius:99px;background:var(--bg)}
+.pCapF{display:grid;gap:10px;padding:6px 16px 12px}
+.pGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.pGrid button{all:unset;cursor:pointer;aspect-ratio:1;overflow:hidden;background:var(--line)}
+.pGrid img,.pGrid svg{display:block;width:100%;height:100%;object-fit:cover}
+.pGrid .momH{grid-column:1/-1;margin:14px 0 6px;font-size:20px;scroll-margin-top:150px}.pGrid .momH:first-child{margin-top:0}.pGrid .momH small{font-size:15px;font-weight:400;color:var(--mute)}
+@media(min-width:701px){.pGrid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.fpost{margin-inline:calc(-1*max(3vw,16px));border-inline:0;border-radius:0}}
+.slide .pActs{padding:0;gap:4px}.slide .pBtn{color:#fff;padding:0 16px}.slide .pLike[aria-pressed=true]{color:#ff6b81}.slide .lbSt{font-size:15px}
+.cmBox{position:fixed;inset:0;z-index:75;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.cmCard{width:min(560px,100%);max-height:min(85dvh,720px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0}
+@media(min-width:701px){.cmBox{align-items:center}.cmCard{border-radius:20px}}
+@media(prefers-reduced-motion:no-preference){.cmCard{animation:popIn .2s ease-out}}
+.cmHd{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;border-bottom:1px solid var(--line)}
+.cmHd button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font-size:20px}.cmHd button:focus-visible{outline:3px solid var(--gold)}
+#cmList{flex:1;overflow-y:auto;padding:14px 18px;display:grid;gap:14px;align-content:start;overscroll-behavior:contain;min-height:110px}
+.cmI{display:flex;gap:10px;align-items:flex-start}.cmI>div{flex:1}.cmI p{margin:0;overflow-wrap:anywhere;line-height:1.45}.cmI small{color:var(--mute);font-size:14px}
+.cmI.wait{opacity:.75}.cmAv{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.cmA{font-style:normal;font-size:13px;font-weight:600;background:var(--gold);color:#2b1700;border-radius:99px;padding:1px 8px;margin-inline-start:6px}
+#cmF{display:grid;gap:8px;padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#cmF label{font-size:14px;margin:0}#cmTx{min-height:52px;height:60px}
+.cmSend{display:flex;gap:12px;align-items:center}.cmSend p{margin:0;flex:1;font-size:14px;line-height:1.35}
+.big .cmCard,.big .slide .pActs{zoom:1.15}
+.cmP{display:flex;gap:10px;align-items:center}.cmP img{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none}
+.galNew{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;width:100%;max-width:560px;min-height:52px;margin:0 auto 16px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--mute);font-size:16px}
+.galNew:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fpost .cmAv{width:40px;height:40px}.fpost.wait{border-style:dashed}.pCap,.pThought,.mpTx{white-space:pre-line}
+.pThought{margin:0;padding:4px 16px 10px;font-size:17px;overflow-wrap:anywhere}
+.pThought.short{padding:44px 24px;min-height:200px;display:grid;place-items:center;text-align:center;background:var(--red);color:#fff;font:700 24px/1.4 'Baloo Thambi 2','Mukta Malar',sans-serif}
+body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));bottom:auto}
+@media(max-width:560px){:lang(ta) .galV span,.big .galV span{display:none}:lang(ta) .tabs a{font-size:11.5px;letter-spacing:-.3px}}
+.mpForm{display:grid;gap:12px;padding:14px 18px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+.mpPv{display:flex;gap:8px}.mpPv:empty{display:none}.mpPv div{position:relative;flex:0 0 calc(33.3% - 6px);aspect-ratio:1}.mpPv img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.mpPv button{all:unset;cursor:pointer;position:absolute;top:2px;right:2px;width:44px;height:44px;display:grid;place-items:center;background:#000b;color:#fff;border-radius:50%}
+.mpI{padding:14px 0;border-top:1px solid var(--line)}.mpI:first-child{border-top:0;padding-top:0}.mpI p{margin:0;overflow-wrap:anywhere}
+.mpSee{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px;margin-top:8px}.mpSee img{width:100%;max-height:420px;object-fit:contain;background:#120b0d;border-radius:10px}
 </style>
 </head>
 <body>
@@ -716,7 +788,7 @@ svg.artFb{object-fit:cover}
 
  <section id="drama" hidden><h2 id="tDrama"></h2><p id="dIntro" style="margin-top:-4px"></p><div id="dList"></div><div class="card"><h3 id="tDPh"></h3><div class="gal" id="dGal"></div></div></section>
 
- <section id="gallery" hidden><h2 id="tGal"></h2><div class="chips" id="galF" style="margin-bottom:16px"></div><div class="gal" id="gal"></div></section>
+ <section id="gallery" hidden><div class="galTop"><h2 id="tGal"></h2><div class="galV" id="galV" role="group"></div></div><div class="galAdm" id="galAdm"></div><div class="stories" id="galF"></div><button type="button" class="galNew" id="galNew" hidden></button><div id="gal"></div></section>
 
  <section id="more" hidden><h2 id="tMore"></h2><div class="thm" id="thm" role="group"></div><div class="tiles" id="moreTiles" style="margin-top:0"></div><p class="note" id="moreNote"></p></section>
 
@@ -786,6 +858,7 @@ svg.artFb{object-fit:cover}
     <button class="btn fill" id="aChGo"></button></form></div>
    <div class="card" id="sendCard" data-pane="send" style="margin-top:0"><h3 id="tSend"></h3><form id="sendForm"><label><span id="lSendT"></span><input id="sendT" maxlength="60" required></label><label><span id="lSendB"></span><textarea id="sendB" maxlength="200" required></textarea></label><label><span id="lSendL"></span><select id="sendL"></select></label><label><span id="lSendA"></span><select id="sendA"></select></label><button class="btn fill" id="sendGo"></button></form><p class="note" id="sendMsg"></p><p class="note" id="sendAuto"></p></div>
    <div class="card" data-pane="pend" style="margin-top:0"><h3 id="tPend"></h3><div id="pend"></div></div>
+   <div data-pane="cm"><div class="card" style="margin-top:0"><h3 id="tPendMp"></h3><div id="pendMp"></div></div><div class="card"><h3 id="tPendCm"></h3><div id="pendCm"></div></div></div>
    <div class="card" data-pane="content" style="margin-top:0"><h3 id="tMan"></h3><p class="d" id="manN" style="margin:0 0 10px"></p><div class="chips" id="secChips"></div><div id="secBody" style="margin-top:14px"></div></div>
    <div class="card" data-pane="regs" style="margin-top:0"><h3 id="tAReg"></h3><div id="aReg"></div><div class="row"><button class="btn sm" id="aReset"></button></div></div>
    <p class="note" id="aMsg" hidden></p>
@@ -797,6 +870,8 @@ svg.artFb{object-fit:cover}
 <button class="chatFab" id="chatFab" aria-label="Ask the helper"><span>💬</span><b id="chatFabL"></b></button>
 <div class="chatPop" id="chatPop" hidden role="dialog" aria-modal="false" aria-label="Church helper"><div class="chatPopTop"><span class="cpAv">⛪</span><div><b id="chatPopT"></b><small id="chatPopS"></small></div><button class="lbBtn" id="chatPopX" aria-label="Close">✕</button></div><div id="chatPopBody"></div></div>
 <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="rdTop"><button class="rdBk" id="rdBk" aria-label="Back">←</button><b><small class="rdCr" id="rdCr"></small><span id="rdT"></span></b><span id="rdN"></span><button class="lbBtn" id="rdX" aria-label="Close">✕</button></div><div class="rdPic" id="rdPic"></div><p class="rdTx" id="rdTx" aria-live="polite"></p><div class="rdDots" id="rdDots" aria-hidden="true"></div><div class="rdNav"><button id="rdPrev" aria-label="Previous page">◀</button><button id="rdRead" class="big" aria-label="Read aloud">🔊</button><button id="rdAuto"></button><button id="rdVoice" aria-label="Change voice">🗣</button><button id="rdNext" class="big" aria-label="Next page">▶</button><button id="rdAgain" hidden></button><button id="rdMore" hidden></button></div></div>
+<div class="cmBox" id="cmBox" hidden role="dialog" aria-modal="true" aria-labelledby="cmT"><div class="cmCard"><div class="cmHd"><h3 id="cmT"></h3><button type="button" id="cmX">✕</button></div><div id="cmList" aria-live="polite"></div><form id="cmF"><label><span id="lCmN"></span><input id="cmN" maxlength="40" autocomplete="name"></label><label><span id="lCmX"></span><textarea id="cmTx" maxlength="300" required></textarea></label><div class="cmSend"><p class="d" id="cmNote"></p><button class="btn fill" id="cmGo"></button></div></form></div></div>
+<div class="cmBox" id="mpBox" hidden role="dialog" aria-modal="true" aria-labelledby="mpT"><div class="cmCard"><div class="cmHd"><h3 id="mpT"></h3><button type="button" id="mpX">✕</button></div><form class="mpForm" id="mpF"><label><span id="lMpN"></span><input id="mpN" maxlength="40" autocomplete="name"></label><label><span id="lMpX"></span><textarea id="mpTx" maxlength="800"></textarea></label><div class="mpPv" id="mpPv"></div><div class="imgf" id="mpPickB"><label class="btn pick"><input type="file" accept="image/*" multiple id="mpFile"><span id="mpPickL"></span></label></div><label class="chk" id="mpOkBox" hidden><input type="checkbox" id="mpOk"><span id="lMpOk"></span></label><p class="d" id="mpNote" style="margin:0"></p><button class="btn fill" id="mpGo"></button></form></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="lbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view"><div id="lbTrack"></div><div class="lbCount" id="lbC" aria-live="polite" hidden></div><div class="lbBar"><button class="lbBtn" id="lbX" aria-label="Close">✕</button></div><div class="lbNav"><button class="lbBtn" id="lbP" aria-label="Previous">‹</button><a class="lbWa" id="lbWa" target="_blank" rel="noopener" hidden>WhatsApp</a><button class="lbBtn" id="lbN" aria-label="Next">›</button></div></div>
 <script>
@@ -1059,7 +1134,7 @@ const TOPICS = {fear:['Afraid','பயம்'],sad:['Sad','துக்கம்
 const ALB = {all:['All','அனைத்தும்'],fest:['Festivals','பண்டிகைகள்'],kids:['Kids','பிள்ளைகள்'],vbs:['VBS','VBS'],choir:['Choir','பாடகர் குழு'],women:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],drama:['Drama','நாடகம்']};
 const T = {
  home:['Home','முகப்பு'],events:['Events','நிகழ்வுகள்'],prayer:['Prayer','ஜெபம்'],kids:['Kids','சிறுவர்'],more:['More','மேலும்'],
- facts:['Bible Facts','வேதாகம தகவல்கள்'],d_facts:['Long lives, Bible numbers and lists','நீண்ட ஆயுள், வேதாகம எண்கள், பட்டியல்கள்'], gallery:['Photos','புகைப்படங்கள்'],bulletin:['Bulletin','வார அறிக்கை'],verse:['Verse','வசனம்'],sermons:['Sermons','பிரசங்கங்கள்'],choir:['Choir','பாடகர் குழு'],vbs:['VBS','VBS'],contact:['Contact','தொடர்பு'],admin:['Admin','நிர்வாகம்'],helper:['Ask the helper','உதவியாளரிடம் கேள்'],
+ facts:['Bible Facts','வேதாகம தகவல்கள்'],d_facts:['Long lives, Bible numbers and lists','நீண்ட ஆயுள், வேதாகம எண்கள், பட்டியல்கள்'], gallery:['Photos','படங்கள்'],bulletin:['Bulletin','வார அறிக்கை'],verse:['Verse','வசனம்'],sermons:['Sermons','பிரசங்கங்கள்'],choir:['Choir','பாடகர் குழு'],vbs:['VBS','VBS'],contact:['Contact','தொடர்பு'],admin:['Admin','நிர்வாகம்'],helper:['Ask the helper','உதவியாளரிடம் கேள்'],
  d_gallery:['Church programs and festivals','சபை நிகழ்ச்சிகள், பண்டிகைகள்'],d_bulletin:["This Sunday's order",'இந்த ஞாயிறு ஆராதனை முறை'],d_verse:['Daily verse and verse finder','தினசரி வசனம், வசனத் தேடல்'],d_sermons:['Listen if you missed a service','தவறவிட்ட பிரசங்கங்களைக் கேளுங்கள்'],d_choir:['Practice times and videos','பயிற்சி நேரங்கள், வீடியோக்கள்'],d_vbs:['Summer Bible school','கோடை வேதாகமப் பள்ளி'],d_contact:['Address, phone and map','முகவரி, தொலைபேசி, வரைபடம்'],d_admin:['Post events, photos, notices','நிகழ்வுகள், படங்கள், அறிவிப்புகள் பதிவு'],d_helper:['Ask about services, events and the Bible','ஆராதனை, நிகழ்வுகள், வேதாகமம் பற்றிக் கேளுங்கள்'],d_prayer:['Share and pray together','பகிர்ந்து சேர்ந்து ஜெபிப்போம்'],d_kids:['Songs, quiz, memory verse','பாடல், வினாடி வினா, வசனம்'],
  preview:['Preview: anything you add or tap is saved on this phone only. In the live app it goes to the church Google Sheet, so everyone sees it.','முன்னோட்டம்: நீங்கள் சேர்ப்பவை இந்த போனில் மட்டும் சேமிக்கப்படும். நேரடி செயலியில் சபையின் Google Sheet-க்குச் சென்று அனைவருக்கும் தெரியும்.'],
  times:['Service timings','ஆராதனை நேரங்கள்'],today:["Today's verse",'இன்றைய வசனம்'],next:['Next service','அடுத்த ஆராதனை'],
@@ -1138,6 +1213,59 @@ const T = {
  mon:[['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['ஜன','பிப்','மார்','ஏப்','மே','ஜூன்','ஜூலை','ஆக','செப்','அக்','நவ','டிச']],
  todayW:['Today','இன்று'],tomorrow:['Tomorrow','நாளை']
 };
+/* v59: words for the Photos tab */
+Object.assign(T,{a_cm:["Approve posts and comments","பதிவுகள், கருத்துகளை அனுமதி"],
+ memAlb:["From members", "உறுப்பினர்கள்"],
+ phv_feed:["Feed", "பதிவுகள்"],
+ phv_grid:["Grid", "கட்டம்"],
+ like:["Like", "விருப்பம்"],
+ cmB:["Comment", "கருத்து"],
+ shareB:["Share", "பகிர்"],
+ like0:["Be the first to like this", "முதலில் நீங்கள் விரும்புங்கள்"],
+ like1:["1 like", "1 விருப்பம்"],
+ likeN:["%d likes", "%d விருப்பங்கள்"],
+ cm1:["1 comment", "1 கருத்து"],
+ cmN:["%d comments", "%d கருத்துகள்"],
+ cmAll:["See all %d comments", "எல்லா %d கருத்துகளையும் காண்க"],
+ cmH:["Comments", "கருத்துகள்"],
+ cmPh:["Add a comment…", "கருத்து எழுதுங்கள்…"],
+ cmNone:["No comments yet. Write the first one.", "இன்னும் கருத்துகள் இல்லை. முதல் கருத்தை எழுதுங்கள்."],
+ cmName:["Your name (optional)", "உங்கள் பெயர் (விருப்பம்)"],
+ cmYour:["Your comment", "உங்கள் கருத்து"],
+ cmGo:["Send", "அனுப்பு"],
+ cmNote:["An admin reads each comment before others see it.", "மற்றவர்கள் பார்க்கும் முன் ஒவ்வொரு கருத்தையும் நிர்வாகி படிப்பார்."],
+ cmNoteA:["You are logged in as admin, so this shows at once.", "நீங்கள் நிர்வாகியாக உள்ளதால் இது உடனே தெரியும்."],
+ cmSent:["Thank you! An admin will read your comment first.", "நன்றி! நிர்வாகி முதலில் உங்கள் கருத்தைப் படிப்பார்."],
+ cmLive:["Now everyone can see it.", "இப்போது அனைவரும் பார்க்கலாம்."],
+ cmGone:["Removed.", "நீக்கப்பட்டது."],
+ cmWait:["waiting for an admin", "நிர்வாகியின் அனுமதிக்காக"],
+ cmAdm:["Church", "சபை"],
+ member:["A church member", "சபை உறுப்பினர்"],
+ cmOff:["No internet. It was not sent. Please try again.", "இணையம் இல்லை. அனுப்பப்படவில்லை. மீண்டும் முயற்சிக்கவும்."],
+ cmBusy:["That is the most we can take for today. Please try again tomorrow.", "இன்றைய அளவு முடிந்தது. நாளை மீண்டும் முயற்சிக்கவும்."],
+ cmFail:["Could not send your comment. Please try again later.", "உங்கள் கருத்தை அனுப்ப முடியவில்லை. பிறகு முயற்சிக்கவும்."],
+ cmOld:["To turn on comments and member posts, put the new Code.gs in the church Google Sheet.", "கருத்துகளையும் உறுப்பினர் பதிவுகளையும் இயக்க, புதிய Code.gs-ஐ சபை Google Sheet-ல் சேர்க்கவும்."],
+ mpNew:["Share a photo or thought…", "படம், எண்ணம் பகிருங்கள்…"],
+ mpText:["Your thoughts", "உங்கள் எண்ணம்"],
+ mpPick:["📷 Add photos (up to 3)", "📷 படங்களைச் சேர் (3 வரை)"],
+ mpOkL:["The people in these photos (or their parents) are happy for them to be shared.", "படங்களில் உள்ளவர்கள் (அல்லது பெற்றோர்) பகிர ஒப்புக்கொண்டுள்ளனர்."],
+ mpGo:["Send to admin", "நிர்வாகிக்கு அனுப்பு"],
+ mpGoA:["Post", "பதிவிடு"],
+ mpNote:["Only admins see this until one of them approves it.", "நிர்வாகி அனுமதிக்கும் வரை இதை நிர்வாகிகள் மட்டுமே பார்ப்பார்கள்."],
+ mpSent:["Thank you! An admin will check it before others see it.", "நன்றி! மற்றவர்கள் பார்க்கும் முன் நிர்வாகி சரிபார்ப்பார்."],
+ mpWait:["Waiting for an admin to approve", "நிர்வாகியின் அனுமதிக்காகக் காத்திருக்கிறது"],
+ mpSending:["Sending…", "அனுப்புகிறது…"],
+ mpFail:["Could not send your post. Please try again later.", "உங்கள் பதிவை அனுப்ப முடியவில்லை. பிறகு முயற்சிக்கவும்."],
+ mpNone:["Write something or add a photo first.", "முதலில் ஏதாவது எழுதுங்கள் அல்லது படம் சேருங்கள்."],
+ mpMax:["You can add up to %d photos.", "%d படங்கள் வரை சேர்க்கலாம்."],
+ mpBad:["That photo could not be opened.", "அந்தப் படத்தைத் திறக்க முடியவில்லை."],
+ mpH:["Photos and thoughts from members", "உறுப்பினர்களின் படங்கள், எண்ணங்கள்"],
+ mpShowB:["Show photos", "படங்களைக் காட்டு"],
+ capEd:["Change the caption", "தலைப்பை மாற்று"],
+ agoNow:["just now", "இப்போது"],
+ agoM:["%d min ago", "%d நிமிடம் முன்"],
+ agoH:["%d h ago", "%d மணி நேரம் முன்"],
+ agoD:["%d d ago", "%d நாள் முன்"]});
 const PROMPTS = [
  ['Translate a notice into Tamil','அறிவிப்பை தமிழில் மொழிபெயர்க்க','Translate this church notice into simple, respectful Tamil for our CSI church WhatsApp group. Keep dates, times and names unchanged. Give the Tamil first, then the English.\n\nNotice: [paste notice here]'],
  ['Make a Bible quiz for kids','சிறுவர் வினாடி வினா உருவாக்க','Make 5 easy Bible quiz questions for children aged [8-12] on [topic, e.g. the life of Joseph]. Give each question in Tamil and English, with 3 options and the correct answer. Use the Bible Society of India Tamil names for people and places.'],
@@ -1149,10 +1277,10 @@ const ICON = {facts:'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM
  prayer:'M12 21c-1-3-6-5-6-11a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 6-5 8-6 11z',kids:'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 22v-6l-2-4 5-2h6l5 2-2 4v6',more:'M4 6h16M4 12h16M4 18h16',gallery:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5a1.5 1.5 0 1 0 0-.1',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
-const TABS = ['home','events','kids','prayer','more'];
-const APPVER = 57;
-const PAGES = [...TABS,'tales','history','women','drama','gallery','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts'];
-const PARENT = {alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',gallery:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+const TABS = ['home','events','gallery','kids','prayer','more'];
+const APPVER = 59;
+const PAGES = [...TABS,'tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts'];
+const PARENT = {alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
@@ -1177,7 +1305,7 @@ const post = body => fetch(API,{method:'POST',headers:{'Content-Type':'text/plai
 const useServer = d => { if(!d) return; SRV=d; U.church=d.church; U.services=d.services; U.over=d.over||{}; applyChurch(); };
 const cntOf = k => (SRV&&SRV.counts&&SRV.counts[k])||0;
 const bump = (k,on) => { if(!SRV) return; SRV.counts=SRV.counts||{}; SRV.counts[k]=Math.max(0,cntOf(k)+(on?1:-1)); post({action:'count',id:k,delta:on?1:-1,pid:PID}); };
-function refresh(){ if(!LIVE) return Promise.resolve(); lastRefresh=Date.now(); return fetch(API+(admin?'?key='+encodeURIComponent(ADMINKEY):'')).then(r=>r.json()).then(d=>{ setOffline(false); if(d.ok){ if(admin){ if(d.admin) ADMIN=d; else { adminOut(); toast(t('pwBad'),'err'); } } const pub={...d}; delete pub.pending; delete pub.regs; save('srvCache',pub); useServer(pub); render(); } }).catch(()=>{ setOffline(true); }); }
+function refresh(){ if(!LIVE) return Promise.resolve(); lastRefresh=Date.now(); return fetch(API+(admin?'?key='+encodeURIComponent(ADMINKEY):'')).then(r=>r.json()).then(d=>{ setOffline(false); if(d.ok){ if(admin){ if(d.admin) ADMIN=d; else { adminOut(); toast(t('pwBad'),'err'); } } const pub={...d}; delete pub.pending; delete pub.regs; delete pub.pendingComments; delete pub.pendingPosts; save('srvCache',pub); useServer(pub); render(); } }).catch(()=>{ setOffline(true); }); }
 /* v53: offline notice + refresh when the app is opened again */
 var lastRefresh=0;
 function setOffline(on){ const b=$('offBar'); if(!b) return; $('offTxt').textContent=t('offSaved'); $('offX').setAttribute('aria-label',t('close')); b.hidden=!on; }
@@ -1246,7 +1374,7 @@ function chatFacts(){
   'Upcoming events:', ...(ev.length?ev:['- none listed']), 'This week\'s notices:', ...(notices.length?notices:['- none']), 'Sunday readings:', ...reads,
   'Highlights:', ...(hl.length?hl:['- none']), V.start?`VBS (Vacation Bible School): ${V.start} to ${V.end}, ${V.from}-${V.to}, theme "${V.theme?V.theme.en:''}". Register in the app on the VBS page (Kids tab).`:'',
   'Our church history (only these facts are confirmed; anything marked unconfirmed is not known yet):', ...(C.ourtime||[]).map(h=>`- ${h.year}: ${h.en}. ${h.den||''}${h.ok==='y'?'':' [unconfirmed]'}`),
-  'App pages: Home, Events, Kids (story time, quiz, VBS, Bible lands and history), Prayer (send a prayer request), More (photos, sermons, choir, bulletin, contact).'].join('\n');
+  'App pages: Home, Events, Kids (story time, quiz, VBS, Bible lands and history), Prayer (send a prayer request), Photos (church photos, likes, comments, members can share a photo or thought), More (sermons, choir, bulletin, contact).'].join('\n');
 }
 function chatLocal(q){
  q=(q||'').toLowerCase(); const out=[];
@@ -1317,6 +1445,189 @@ const pid = p => p.id || ('ph-'+String(p.src?p.src.slice(-40):(p.en||'')).replac
 /* head(p,i) may return a heading to put before photo i */
 const photoHTML = (list,name,head) => { const lbPage = name==='drama'?'drama':name==='women'?'women':name==='vbs'?'vbs':'gallery';
  LISTS[name] = list.map(p=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:pick(p),rx:pid(p),wa:wa(withLink(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place), lbPage))})); return list.map((p,i)=>`${head?head(p,i):''}<figure><button class="phb" data-open="${name}" data-i="${i}" aria-label="${esc(pick(p))}">${p.src?`<img src="${esc(p.src)}" alt="${esc(pick(p))}" loading="lazy">`:art(p.art||0)}</button><figcaption><span>${esc(pick(p))}${tag(p)}</span><a target="_blank" rel="noopener" href="${wa(withLink(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place), name==='drama'?'drama':name==='women'?'women':name==='vbs'?'vbs':'gallery'))}">WhatsApp</a></figcaption></figure>`).join(''); };
+
+/* ---- v59: Photos tab. A feed of posts with likes and comments, plus a grid of every photo ----
+   Photos added together (same album, caption, moment and day) make one post. Likes and comments are saved against a
+   photo's id: the post shows the total of all its photos, so nothing is lost if an admin sorts them differently later. */
+let shOn = null, shPushed = false;
+let phView = load('phView','feed'), capKey = null, cmKey = null, POSTS = [];
+const phTs = p => +((/^[a-z]+(\d{13})/.exec(p.id||'')||[])[1]||0);
+const phDay = ts => { const d=new Date(ts); return ts ? `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}` : ''; };
+const phSmall = src => String(src).replace(/(drive\.google\.com\/thumbnail\?.*&sz=)w\d+$/,'$1w400');
+/* The drawn sample tiles are only shown until the first real photo is added. */
+const feedPhotos = () => { const all=[...memPhotos(),...allPhotos()], real=all.filter(p=>!p.sample); return real.length?real:all; };
+/* Posts shared by members and approved by an admin: {id,n,x,t,ph:[photo links]}. A post with no photo has one entry with no src. */
+const mpOn = () => !LIVE || Array.isArray(SRV&&SRV.posts);
+const mpAll = () => LIVE ? (SRV&&SRV.posts)||[] : U.mpOk||[];
+const mpPend = () => LIVE ? (ADMIN&&ADMIN.pendingPosts)||[] : U.mps||[];
+const mpMine = () => { const ok=new Set(mpAll().map(c=>c.id)); return (U.mps||[]).filter(c=>!ok.has(c.id)&&Date.now()-c.t<7*864e5); };
+const memPhotos = () => mpAll().flatMap(m=>((m.ph||[]).length?m.ph:['']).map((src,i)=>({id:m.id+'_'+i,src,en:m.x||'',ta:m.x||'',alb:'mem',mp:m.id,who:m.n||''})));
+function makePosts(list){ const m=new Map(); list.forEach(p=>{ const k=p.mp?'m'+p.mp:p.sample?'s'+pid(p):[p.alb,p.xm||'',MOMENTS[p.m]?p.m:'',p.en,phDay(phTs(p))].join('|'); if(!m.has(k)) m.set(k,[]); m.get(k).push(p); });
+ return [...m.values()].map(ps=>({key:pid(ps[0]),ps,ts:Math.max(...ps.map(phTs))})); }
+const postOf = k => POSTS.find(x=>x.key===k);
+const likeKey = p => 'rx.'+pid(p)+'.h';
+const likedAt = x => x.ps.find(p=>U.rx[pid(p)+'.h']);
+const likeN = x => x.ps.reduce((n,p)=>n+rxN(pid(p)+'.h'),0);
+function likePost(k,only){ const x=postOf(k); if(!x) return; const p=likedAt(x); if(p&&only) return;
+ const id=pid(p||x.ps[0])+'.h'; U.rx[id]=!p; if(LIVE) bump('rx.'+id,!p); persist(); syncPost(x); }
+/* Comments: the server sends only approved ones. The ones waiting are kept on the phone that wrote them, for a week at most. */
+const cmOn = () => !LIVE || Array.isArray(SRV&&SRV.comments);
+const cmAll = () => LIVE ? (SRV&&SRV.comments)||[] : U.cmOk||[];
+const cmFor = x => { const ids=new Set(x.ps.map(pid)); return cmAll().filter(c=>ids.has(c.p)).sort((a,b)=>a.t-b.t); };
+const cmMine = x => { const ids=new Set(x.ps.map(pid)), ok=new Set(cmAll().map(c=>c.id)); return (U.cmts||[]).filter(c=>ids.has(c.p)&&!ok.has(c.id)&&Date.now()-c.t<7*864e5); };
+const cmPend = () => LIVE ? (ADMIN&&ADMIN.pendingComments)||[] : U.cmts||[];
+const pendAll = () => cmPend().length+mpPend().length;
+const initial = n => esc([...(n||'✝')][0].toUpperCase());
+const t2 = (k,l) => T[k][l];
+const ago = ts => { const m=Math.floor((Date.now()-ts)/6e4), h=Math.floor(m/60), d=Math.floor(h/24), dt=new Date(ts); return m<1?t('agoNow'):m<60?fill(t('agoM'),{d:m}):h<24?fill(t('agoH'),{d:h}):d<7?fill(t('agoD'),{d}):`${dt.getDate()} ${T.mon[L][dt.getMonth()]}${dt.getFullYear()===new Date().getFullYear()?'':' '+dt.getFullYear()}`; };
+const likeTx = n => n===1?t('like1'):n?fill(t('likeN'),{d:n}):t('like0');
+const cmTx = n => n===1?t('cm1'):fill(t('cmN'),{d:n});
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3 15.2 3 8.9A4.9 4.9 0 0 1 12 6.2a4.9 4.9 0 0 1 9 2.7c0 6.3-9 11.6-9 11.6z"/></svg>';
+const BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.4A8.5 8.5 0 1 1 20.5 11.5z"/></svg>';
+const PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg>';
+const likeBtn = x => `<button type="button" class="pBtn pLike" data-plike="${esc(x.key)}" aria-pressed="${!!likedAt(x)}">${HEART}<span>${t('like')}</span></button>`;
+const cmBtn = x => cmOn() ? `<button type="button" class="pBtn" data-pcm="${esc(x.key)}">${BUBBLE}<span>${t('cmB')}</span></button>` : '';
+const cmLine = c => `<b>${esc(c.n||t('member'))}</b>${c.a?`<i class="cmA">${t('cmAdm')}</i>`:''} `;
+function postStats(x){ const cs=cmFor(x); return `<p class="pN" aria-live="polite">${likeTx(likeN(x))}</p>`
+ + (cs.length>2?`<button type="button" class="pAll" data-pcm="${esc(x.key)}">${fill(t('cmAll'),{d:cs.length})}</button>`:'')
+ + cs.slice(-2).map(c=>`<p class="pC">${cmLine(c)}${esc(c.x)}</p>`).join(''); }
+/* Updates one post in place, so liking never moves the page or the photo being looked at. */
+function syncPost(x){
+ document.querySelectorAll('[data-plike]').forEach(b=>{ if(b.dataset.plike===x.key) b.setAttribute('aria-pressed',!!likedAt(x)); });
+ document.querySelectorAll('[data-pstats]').forEach(e=>{ if(e.dataset.pstats===x.key) e.innerHTML=postStats(x); });
+ document.querySelectorAll('[data-pcount]').forEach(e=>{ if(e.dataset.pcount===x.key) e.textContent=lbStat(x); });
+}
+const lbStat = x => likeTx(likeN(x))+(cmOn()&&cmFor(x).length?' · '+cmTx(cmFor(x).length):'');
+const slidePic = p => p.src ? `<img src="${esc(p.src)}" alt="" loading="lazy">` : art(p.art||0);
+function postHTML(x,at,AL,id){
+ const p=x.ps[0], n=x.ps.length, mem=!!p.mp, pics=!mem||!!p.src, cap=pick(p), alb=(AL[p.alb]||[])[L]||'', mom=MOMENTS[p.m]?MOMENTS[p.m][L]:'', k=esc(x.key);
+ const sub=[mom||alb, x.ts?ago(x.ts):''].filter((s,i)=>s&&!(i===0&&s===cap)).join(' · ');
+ return `<article class="fpost"${id?` id="${id}"`:''} aria-label="${esc(mem?p.who||t('member'):cap)}">
+ <header>${mem?`<span class="pAv cmAv" aria-hidden="true">${initial(p.who)}</span>`:'<img src="icon.svg" alt="" class="pAv">'}<div><b>${mem?esc(p.who||t('member')):`${esc(pick(CHURCH.name))}, ${esc(pick(CHURCH.place))}`}</b><small>${esc(sub)}${tag(p)}</small></div>${admin&&mem?`<button type="button" class="btn sm" data-mpdel="${esc(p.mp)}">${t('svcDel')}</button>`:admin&&!p.sample?`<button type="button" class="pEdit" data-pcap="${k}" aria-label="${esc(t('capEd'))}">✎</button>`:''}</header>
+ ${pics?`<div class="pMedia"><div class="pTrack" data-ptrack="${k}">${x.ps.map((q,i)=>`<button type="button" class="pSl" data-pslide="${at+i}" data-pk="${k}" aria-label="${esc(cap)}${n>1?` ${i+1} / ${n}`:''}">${slidePic(q)}</button>`).join('')}</div>${n>1?`<span class="pCt">1 / ${n}</span><button type="button" class="pAr l" data-pgo="-1" aria-label="${t('prev')}" hidden>‹</button><button type="button" class="pAr r" data-pgo="1" aria-label="${t('nxt')}">›</button>`:''}</div>`:`<p class="pThought${cap.length<=140?' short':''}">${esc(cap)}</p>`}
+ <div class="pActs">${likeBtn(x)}${cmBtn(x)}<a class="pBtn" target="_blank" rel="noopener" href="${wa(withLink(cap+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place),'gallery'))}">${PLANE}<span>${t('shareB')}</span></a></div>
+ ${capKey===x.key?`<form class="pCapF" id="capF"><label>${t('cap')} (English)<input id="capEn" maxlength="120" required value="${esc(p.en||'')}"></label><label>${t('cap')} (தமிழ்)<input id="capTa" maxlength="120" value="${esc(p.ta||'')}"></label><div class="acts" style="margin:0"><button class="btn sm fill">${t('saveB')}</button><button type="button" class="btn sm" data-pcapx="1">${t('cancel')}</button></div></form>`:pics&&cap?`<p class="pCap">${esc(cap)}</p>`:''}
+ <div data-pstats="${k}">${postStats(x)}</div>
+ ${cmOn()?`<button type="button" class="pAdd" data-pcm="${k}">${t('cmPh')}</button>`:''}</article>`;
+}
+let galHTML='';
+function drawGallery(force){
+ $('tGal').textContent = t('gallery');
+ const all=feedPhotos(), AL=albList(), xa=xmasAlbum(); if(xa&&!AL[xa.id]) AL[xa.id]=[xa.en,xa.ta];
+ AL.mem=[t2('memAlb',0),t2('memAlb',1)];
+ const inAlb = k => k==='all' ? all : xa&&xa.id===k ? xmPhotos(xa) : isXmasAlb(k) ? xmPhotos(CHURCH.albums.find(a=>a.id===k)) : all.filter(p=>p.alb===k);
+ let ks=Object.keys(AL).filter(k=>k==='all'||inAlb(k).length); if(xa&&ks.includes(xa.id)) ks=['all',xa.id,...ks.filter(k=>k!=='all'&&k!==xa.id)];
+ if(!ks.includes(alb)) alb='all';
+ const cover = k => { const p=inAlb(k).find(q=>q.src)||inAlb(k)[0]; return p&&p.src?`<img src="${esc(phSmall(p.src))}" alt="">`:art(p?p.art||0:0); };
+ $('galF').hidden = ks.length<3; $('galF').innerHTML = ks.map(k=>`<button type="button" class="story" data-alb="${esc(k)}" aria-pressed="${k===alb}"><span class="ring">${cover(k)}</span><span class="stLbl">${esc(AL[k][L])}</span></button>`).join('');
+ const isX=alb!=='all'&&(isXmasAlb(alb)||(xa&&xa.id===alb)), list=isX?byMoment(inAlb(alb)):inAlb(alb);
+ POSTS = makePosts(list); if(!isX) POSTS.sort((a,b)=>b.ts-a.ts);
+ const flat = POSTS.flatMap(x=>x.ps.filter(p=>p.src||!p.mp).map(p=>({p,x}))), moms=isX&&new Set(list.map(momOf)).size>1;
+ LISTS.gal = flat.map(({p,x})=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:p.mp?p.who||t('member'):pick(p),text:p.mp?pick(p):'',post:x.key,wa:wa(withLink(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place),'gallery'))}));
+ $('galV').innerHTML = `${['feed','grid'].map(v=>`<button type="button" data-phv="${v}" aria-pressed="${v===phView}" aria-label="${esc(t('phv_'+v))}">${v==='feed'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M4 20.5h16"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg>'}<span>${t('phv_'+v)}</span></button>`).join('')}`;
+ $('galAdm').innerHTML = admin ? `<button type="button" class="btn sm fill" data-xadd="1">${t('bulkB')}</button>${pendAll()?`<button type="button" class="btn sm" data-gopend="1">${t('a_cm')} (${pendAll()})</button>`:''}${cmOn()?'':`<p class="d">${t('cmOld')}</p>`}` : '';
+ $('galNew').hidden=!mpOn(); $('galNew').textContent=t('mpNew');
+ let html='';
+ if(!POSTS.length||(phView==='grid'&&!flat.length)) html=`<p class="emptyS">${t('noGal')}</p>`;
+ else if(phView==='grid') html=`<div class="pGrid">${flat.map(({p},i)=>{ const m=momOf(p), h=moms&&(!i||momOf(flat[i-1].p)!==m); return `${h?`<h3 class="momH" id="mom-${m}">${esc(MOMENTS[m][L])} <small>${xmCount(list.filter(q=>momOf(q)===m).length)}</small></h3>`:''}<button type="button" data-open="gal" data-i="${i}" aria-label="${esc(pick(p))} ${i+1} / ${flat.length}">${p.src?`<img src="${esc(phSmall(p.src))}" alt="" loading="lazy">`:art(p.art||0)}</button>`; }).join('')}</div>`;
+ else { let at=0; const seen=new Set(); html=(alb==='all'||alb==='mem'?mpMine():[]).map(m=>`<article class="fpost wait"><header><span class="pAv cmAv" aria-hidden="true">${initial(m.n)}</span><div><b>${esc(m.n||t('member'))}</b><small>${t('mpWait')}</small></div></header><p class="pCap">${m.k?`📷 ${xmCount(m.k)}${m.x?'<br>':''}`:''}${esc(m.x)}</p></article>`).join('')+POSTS.map(x=>{ const m=momOf(x.ps[0]), id=moms&&!seen.has(m)?'mom-'+m:''; seen.add(m); const h=postHTML(x,at,AL,id); at+=x.ps.filter(p=>p.src||!p.mp).length; return h; }).join(''); }
+ // the page is drawn again after every refresh: leave the feed alone when nothing changed, and while a caption is being typed
+ if(html===galHTML || (!force && capKey && $('capF'))) return;
+ const pos={}; document.querySelectorAll('[data-ptrack]').forEach(e=>{ pos[e.dataset.ptrack]=trackI(e); });
+ galHTML=html; $('gal').innerHTML=html;
+ document.querySelectorAll('[data-ptrack]').forEach(e=>{ const i=pos[e.dataset.ptrack]; if(i) e.scrollLeft=i*e.clientWidth; });
+}
+const trackI = e => Math.round(e.scrollLeft/Math.max(1,e.clientWidth));
+document.addEventListener('scroll',e=>{ const el=e.target; if(!el.dataset||!el.dataset.ptrack) return; const i=trackI(el), n=el.children.length, box=el.parentElement, c=box.querySelector('.pCt'); if(!c) return;
+ c.textContent=`${i+1} / ${n}`; box.querySelector('.pAr.l').hidden=!i; box.querySelector('.pAr.r').hidden=i>=n-1; },true);
+/* The first photo sets the shape of its post (between tall 4:5 and wide 16:9); photos of a very different shape are shown whole. */
+document.addEventListener('load',e=>{ const im=e.target; if(!(im instanceof HTMLImageElement)||!im.closest('.pSl')||!im.naturalWidth) return; const tr=im.closest('.pTrack'), r=im.naturalWidth/im.naturalHeight;
+ if(im.closest('.pSl')===tr.firstElementChild) tr.style.setProperty('--ar',Math.min(1.78,Math.max(.8,r)));
+ tr.querySelectorAll('img').forEach(g=>{ if(g.naturalWidth){ const q=g.naturalWidth/g.naturalHeight, a=+tr.style.getPropertyValue('--ar')||1; g.classList.toggle('whole',Math.max(q/a,a/q)>1.25); } }); },true);
+
+/* Comments sheet */
+function drawCm(){
+ const x=cmKey&&postOf(cmKey); if(!x) return; const cs=cmFor(x), me=cmMine(x);
+ $('cmT').textContent=t('cmH')+(cs.length?` (${cs.length})`:''); $('cmX').setAttribute('aria-label',t('close'));
+ $('cmList').innerHTML = [...cs.map(c=>`<div class="cmI"><span class="cmAv" aria-hidden="true">${initial(c.n)}</span><div><p>${cmLine(c)}<small>${ago(c.t)}</small></p><p>${esc(c.x)}</p></div>${admin?`<button type="button" class="btn sm" data-cmdel="${esc(c.id)}">${t('svcDel')}</button>`:''}</div>`),
+  ...me.map(c=>`<div class="cmI wait"><span class="cmAv" aria-hidden="true">${initial(c.n)}</span><div><p>${cmLine(c)}<small>${t('cmWait')}</small></p><p>${esc(c.x)}</p></div></div>`)].join('') || `<p class="emptyS">${t('cmNone')}</p>`;
+ $('lCmN').textContent=t('cmName'); $('lCmX').textContent=t('cmYour'); $('cmGo').textContent=t('cmGo'); $('cmNote').textContent=t(admin?'cmNoteA':'cmNote');
+}
+/* The comments sheet and the "share" sheet: Back, ✕, Escape or a tap outside closes them. */
+function shOpen(id){ shOn=id; if(!shPushed){ history.pushState({sh:1},'',location.href); shPushed=true; } $(id).hidden=false; document.body.style.overflow='hidden'; $(id).querySelector('.cmHd button').focus({preventScroll:true}); }
+function shClose(){ if(shPushed) history.back(); else shShut(); }
+function shShut(){ const id=shOn; shPushed=false; shOn=null; if(!id) return; $(id).hidden=true; if($('lbox').hidden) document.body.style.overflow='';
+ const b=id==='cmBox'?[...document.querySelectorAll('[data-pcm]')].find(e=>e.dataset.pcm===cmKey&&e.offsetParent):$('galNew'); if(b) b.focus({preventScroll:true}); }
+['cmBox','mpBox'].forEach(id=>{ $(id).addEventListener('click',e=>{ if(e.target===$(id)) shClose(); }); $(id).querySelector('.cmHd button').onclick=shClose; });
+addEventListener('keydown',e=>{ if(shOn&&['Escape','ArrowLeft','ArrowRight'].includes(e.key)){ e.stopImmediatePropagation(); if(e.key==='Escape') shClose(); } },true);
+function cmOpen(k){ if(!postOf(k)) return; cmKey=k; drawCm(); if(!$('cmN').value) $('cmN').value=load('cmName',''); shOpen('cmBox'); $('cmList').scrollTop=$('cmList').scrollHeight; }
+$('cmF').onsubmit=async e=>{ e.preventDefault(); const x=postOf(cmKey), tx=$('cmTx').value.trim(), n=$('cmN').value.trim(); if(!x||!tx) return; save('cmName',n);
+ const c={id:'c'+Date.now(),p:pid(x.ps[0]),n,x:tx,t:Date.now()}, go=$('cmGo'); go.disabled=true;
+ if(LIVE){ const r=await post({action:'comment',photo:c.p,name:n,text:tx,pid:PID,key:admin?ADMINKEY:''});
+  if(!r.ok){ go.disabled=false; toast(t(r.error==='offline'?'cmOff':r.error==='busy'?'cmBusy':'cmFail'),'err'); return; }
+  c.id=r.id; if(r.live&&SRV){ SRV.comments=[...(SRV.comments||[]),{...c,a:1}]; } else U.cmts=[...(U.cmts||[]),c]; }
+ else if(admin) U.cmOk=[...(U.cmOk||[]),{...c,a:1}]; else U.cmts=[...(U.cmts||[]),c];
+ go.disabled=false; $('cmTx').value=''; persist(); drawCm(); syncPost(x); $('cmList').scrollTop=$('cmList').scrollHeight; toast(t(admin?'cmLive':'cmSent')); };
+/* Members share a thought and up to 3 photos. Nothing is public until an admin approves it: on the server the photos stay private files. */
+const MP_MAX = 3; let mpFiles = [];
+function drawMp(){ $('mpT').textContent=t('mpNew'); $('mpX').setAttribute('aria-label',t('close')); $('lMpN').textContent=t('cmName'); $('lMpX').textContent=t('mpText'); $('mpPickL').textContent=t('mpPick'); $('lMpOk').textContent=t('mpOkL'); $('mpGo').textContent=t(admin?'mpGoA':'mpGo'); $('mpNote').textContent=t(admin?'cmNoteA':'mpNote'); drawMpPv(); }
+function drawMpPv(){ $('mpPv').innerHTML=mpFiles.map((v,i)=>`<div><img src="${esc(v)}" alt=""><button type="button" data-mprm="${i}" aria-label="${t('rmPh')}">✕</button></div>`).join(''); $('mpOkBox').hidden=!mpFiles.length; $('mpOk').required=!!mpFiles.length; $('mpPickB').hidden=mpFiles.length>=MP_MAX; }
+$('galNew').onclick=()=>{ drawMp(); if(!$('mpN').value) $('mpN').value=load('cmName',''); shOpen('mpBox'); };
+$('mpFile').onchange=async e=>{ const fs=[...e.target.files], room=MP_MAX-mpFiles.length; e.target.value=''; if(fs.length>room) toast(fill(t('mpMax'),{d:MP_MAX}),'info'); let bad=0;
+ for(const f of fs.slice(0,room)){ const v=await readImg(f); if(v) mpFiles.push(v); else bad++; } if(bad) toast(t('mpBad'),'err'); drawMpPv(); };
+$('mpF').onsubmit=async e=>{ e.preventDefault(); const tx=$('mpTx').value.trim(), n=$('mpN').value.trim(); if(!tx&&!mpFiles.length){ toast(t('mpNone'),'err'); $('mpTx').focus(); return; } save('cmName',n);
+ const go=$('mpGo'), k=mpFiles.length; let c={id:'m'+Date.now(),n,x:tx,t:Date.now(),k}; go.disabled=true; if(LIVE) toast(t('mpSending'),'info');
+ if(LIVE){ const r=await post({action:'mpost',name:n,text:tx,photos:mpFiles,pid:PID,key:admin?ADMINKEY:''});
+  if(!r.ok){ go.disabled=false; toast(t(r.error==='offline'?'cmOff':r.error==='busy'?'cmBusy':'mpFail'),'err'); return; }
+  c.id=r.id; if(r.post&&SRV) SRV.posts=[r.post,...(SRV.posts||[])]; else U.mps=[...(U.mps||[]),c]; }
+ else { c.ph=mpFiles; if(admin) U.mpOk=[c,...(U.mpOk||[])]; else U.mps=[...(U.mps||[]),c]; }
+ go.disabled=false; persist(); mpFiles=[]; $('mpTx').value=''; $('mpOk').checked=false; shClose(); alb='all'; render(); scrollTo(0,0); toast(t(admin?'cmLive':'mpSent')); };
+/* Admin: waiting posts. how = mp_approve, mp_reject or mp_delete */
+async function mpDo(how,id){
+ if(LIVE){ const r=await post({action:how,key:ADMINKEY,id}); if(!r.ok){ toast(t('saveErr')+' '+(r.error||''),'err'); return; }
+  if(ADMIN&&ADMIN.pendingPosts) ADMIN.pendingPosts=ADMIN.pendingPosts.filter(y=>y.id!==id); if(SRV) SRV.posts=r.post?[r.post,...(SRV.posts||[])]:(SRV.posts||[]).filter(y=>y.id!==id); }
+ else { const c=(U.mps||[]).find(y=>y.id===id); U.mps=(U.mps||[]).filter(y=>y.id!==id); U.mpOk=how==='mp_approve'&&c?[c,...(U.mpOk||[])]:(U.mpOk||[]).filter(y=>y.id!==id); persist(); }
+ toast(t(how==='mp_approve'?'cmLive':'cmGone')); render(); }
+/* Waiting photos are private, so an admin's phone asks the server for them, only when the admin taps "Show". */
+const mpSeen = {};
+async function mpShow(id){ const c=mpPend().find(y=>y.id===id); if(!c) return; if(!LIVE) mpSeen[id]=c.ph||[];
+ else { const r=await post({action:'mp_photos',key:ADMINKEY,id}); if(!r.ok){ toast(t('saveErr')+' '+(r.error||''),'err'); return; } mpSeen[id]=r.photos; } drawPendCm(); }
+/* Admin: waiting comments. how = cm_approve, cm_reject or cm_delete */
+async function cmDo(how,id){
+ if(LIVE){ const r=await post({action:how,key:ADMINKEY,id}); if(!r.ok){ toast(t('saveErr')+' '+(r.error||''),'err'); return; }
+  const c=cmPend().find(y=>y.id===id); if(ADMIN&&ADMIN.pendingComments) ADMIN.pendingComments=ADMIN.pendingComments.filter(y=>y.id!==id);
+  if(SRV) SRV.comments=how==='cm_approve'&&c?[...(SRV.comments||[]),c]:(SRV.comments||[]).filter(y=>y.id!==id); }
+ else { const c=(U.cmts||[]).find(y=>y.id===id); U.cmts=(U.cmts||[]).filter(y=>y.id!==id); U.cmOk=how==='cm_approve'&&c?[...(U.cmOk||[]),c]:(U.cmOk||[]).filter(y=>y.id!==id); persist(); }
+ toast(t(how==='cm_approve'?'cmLive':'cmGone')); render(); if(shOn==='cmBox') drawCm(); }
+function drawPendCm(){ const PC=cmPend(), PP=mpPend(); $('tPendMp').textContent=t('mpH'); $('tPendCm').textContent=t('cmH');
+ $('pendMp').innerHTML = PP.length ? PP.map(c=>{ const id=esc(c.id), see=mpSeen[c.id]; return `<div class="mpI"><p><b>${esc(c.n||t('member'))}</b> <span class="d">${ago(c.t)}</span></p>${c.x?`<p class="mpTx">${esc(c.x)}</p>`:''}${see?`<div class="mpSee">${see.map(v=>`<img src="${esc(v)}" alt="">`).join('')}</div>`:''}<div class="acts" style="margin:8px 0 0">${c.k&&!see?`<button class="btn sm fill" data-mpshow="${id}">${t('mpShowB')} (${c.k})</button>`:`<button class="btn sm fill" data-mpok="${id}">${t('appr')}</button>`}<button class="btn sm" data-mpno="${id}">${t('svcDel')}</button></div></div>`; }).join('') : `<p class="d" style="margin:0">${t(mpOn()?'noPend':'cmOld')}</p>`;
+ $('pendCm').innerHTML = PC.length ? PC.map(c=>{ const p=[...memPhotos(),...allPhotos()].find(q=>pid(q)===c.p); return `<div class="mpI"><div class="cmP">${p&&p.src?`<img src="${esc(phSmall(p.src))}" alt="">`:''}<div>${esc(c.x)}<br><span class="d">${esc(c.n||t('member'))} · ${ago(c.t)}${p?' · '+esc(pick(p)):''}</span></div></div><div class="acts" style="margin:8px 0 0"><button class="btn sm fill" data-cmok="${esc(c.id)}">${t('appr')}</button><button class="btn sm" data-cmno="${esc(c.id)}">${t('svcDel')}</button></div></div>`; }).join('') : `<p class="d" style="margin:0">${t(cmOn()?'noPend':'cmOld')}</p>`; }
+
+/* One tap on a photo opens it full screen; two quick taps like the post. */
+let tapT=null, tapI=null;
+document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+ const busy=pr=>{ b.disabled=true; pr.finally(()=>{ b.disabled=false; }); };
+ if(d.pslide!==undefined){ if(tapT&&tapI===d.pslide){ clearTimeout(tapT); tapT=null; likePost(d.pk,true); const h=document.createElement('span'); h.className='pBurst'; h.innerHTML=HEART; b.closest('.pMedia').append(h); setTimeout(()=>h.remove(),800); return; }
+  clearTimeout(tapT); tapI=d.pslide; tapT=setTimeout(()=>{ tapT=null; openLB('gal',+d.pslide); },270); return; }
+ if(d.plike!==undefined){ likePost(d.plike); return; }
+ if(d.pcm!==undefined){ cmOpen(d.pcm); return; }
+ if(d.pgo){ const tr=b.parentElement.querySelector('.pTrack'); tr.scrollTo({left:(trackI(tr)+ +d.pgo)*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); return; }
+ if(d.phv){ phView=d.phv; save('phView',phView); capKey=null; drawGallery(true); return; }
+ if(d.pcap!==undefined){ capKey=d.pcap; drawGallery(true); $('capEn').focus(); return; }
+ if(d.pcapx){ capKey=null; drawGallery(true); return; }
+ if(d.gopend){ admPane='cm'; editIdx=null; drawAdmin(); location.hash='#admin'; return; }
+ if(d.cmok!==undefined){ busy(cmDo('cm_approve',d.cmok)); return; }
+ if(d.cmno!==undefined){ busy(cmDo('cm_reject',d.cmno)); return; }
+ if(d.mpshow!==undefined){ busy(mpShow(d.mpshow)); return; }
+ if(d.mpok!==undefined){ busy(mpDo('mp_approve',d.mpok)); return; }
+ if(d.mpno!==undefined){ busy(mpDo('mp_reject',d.mpno)); return; }
+ if(d.mprm!==undefined){ mpFiles.splice(+d.mprm,1); drawMpPv(); return; }
+ if(d.mpdel!==undefined){ if(!b.classList.contains('sure')){ b.classList.add('sure','fill'); b.textContent=t('delYes'); return; } busy(mpDo('mp_delete',d.mpdel)); return; }
+ if(d.cmdel!==undefined){ if(!b.classList.contains('sure')){ b.classList.add('sure','fill'); b.textContent=t('delYes'); return; } busy(cmDo('cm_delete',d.cmdel)); return; }
+});
+document.addEventListener('submit',e=>{ if(e.target.id!=='capF') return; e.preventDefault(); const x=postOf(capKey), en=$('capEn').value.trim(), ta=$('capTa').value.trim()||en; if(!x||!en) return;
+ const ids=new Set(x.ps.map(pid)); CHURCH.photos=(CHURCH.photos||[]).map(p=>ids.has(pid(p))?{...p,en,ta}:p); capKey=null; const ok=commit('photos'); render(); done(ok); });
+
 
 // ---- Story time reader ----
 let RD=null, rdAuto=false, rdTimer=null;
@@ -1541,11 +1852,11 @@ const PRIV = {
  upd:['Last updated: December 2026','கடைசியாகப் புதுப்பித்தது: டிசம்பர் 2026'],
  s:[
   [['Who runs this app','இந்தச் செயலியை நடத்துவது யார்'],['This free app is for the church family of {c}. Church admins post the news, events and photos. It has no ads and sells nothing.','இந்த இலவசச் செயலி {c} சபைக் குடும்பத்துக்கானது. செய்திகள், நிகழ்வுகள், படங்களைச் சபை நிர்வாகிகள் பதிவிடுவார்கள். விளம்பரம் இல்லை, எதையும் விற்பதில்லை.']],
-  [['What we keep','நாங்கள் வைத்திருப்பவை'],['<ul><li>Prayer requests you send, with your name only if you type it. An admin checks each one before it is shown.</li><li>VBS registrations: child name, age and a parent phone. Only church admins can see these.</li><li>Kids quiz scores with the name typed.</li><li>News, events, photos and sermons posted by admins.</li><li>How many people tapped 🙏 or ❤ (counts only, no names).</li><li>If you turn on notifications: a device code, the alerts you chose, your language and, only if you add them, the day and month of your birthday or anniversary. These are used only to send your alerts.</li></ul>','<ul><li>நீங்கள் அனுப்பும் ஜெப விண்ணப்பங்கள் (பெயர் தட்டச்சு செய்தால் மட்டும் பெயர்). காட்டப்படும் முன் நிர்வாகி சரிபார்ப்பார்.</li><li>VBS பதிவுகள்: குழந்தையின் பெயர், வயது, பெற்றோர் தொலைபேசி. சபை நிர்வாகிகள் மட்டுமே பார்க்க முடியும்.</li><li>குழந்தைகள் வினாடி வினா மதிப்பெண்கள் (தட்டச்சு செய்த பெயருடன்).</li><li>நிர்வாகிகள் பதிவிடும் செய்திகள், நிகழ்வுகள், படங்கள், பிரசங்கங்கள்.</li><li>🙏 அல்லது ❤ தொட்ட எண்ணிக்கை மட்டும் (பெயர்கள் இல்லை).</li><li>அறிவிப்புகளை இயக்கினால்: ஒரு சாதனக் குறியீடு, நீங்கள் தேர்ந்த அறிவிப்புகள், மொழி, நீங்கள் சேர்த்தால் மட்டும் பிறந்தநாள் / திருமணநாள் (நாள், மாதம்). உங்கள் அறிவிப்புகளை அனுப்ப மட்டுமே.</li></ul>']],
+  [['What we keep','நாங்கள் வைத்திருப்பவை'],['<ul><li>Prayer requests you send, with your name only if you type it. An admin checks each one before it is shown.</li><li>VBS registrations: child name, age and a parent phone. Only church admins can see these.</li><li>Kids quiz scores with the name typed.</li><li>News, events, photos and sermons posted by admins.</li><li>How many people tapped 🙏 or ❤ (counts only, no names).</li><li>Photos, thoughts and comments you share in Photos, with your name only if you type it, and a random code for your phone. Only admins see them until one of them approves. Photos that are not approved are deleted.</li><li>If you turn on notifications: a device code, the alerts you chose, your language and, only if you add them, the day and month of your birthday or anniversary. These are used only to send your alerts.</li></ul>','<ul><li>நீங்கள் அனுப்பும் ஜெப விண்ணப்பங்கள் (பெயர் தட்டச்சு செய்தால் மட்டும் பெயர்). காட்டப்படும் முன் நிர்வாகி சரிபார்ப்பார்.</li><li>VBS பதிவுகள்: குழந்தையின் பெயர், வயது, பெற்றோர் தொலைபேசி. சபை நிர்வாகிகள் மட்டுமே பார்க்க முடியும்.</li><li>குழந்தைகள் வினாடி வினா மதிப்பெண்கள் (தட்டச்சு செய்த பெயருடன்).</li><li>நிர்வாகிகள் பதிவிடும் செய்திகள், நிகழ்வுகள், படங்கள், பிரசங்கங்கள்.</li><li>🙏 அல்லது ❤ தொட்ட எண்ணிக்கை மட்டும் (பெயர்கள் இல்லை).</li><li>படங்கள் பக்கத்தில் நீங்கள் பகிரும் படங்கள், எண்ணங்கள், கருத்துகள் (பெயர் தட்டச்சு செய்தால் மட்டும் பெயர்), உங்கள் போனுக்கான ஒரு குறியீடு. நிர்வாகி அனுமதிக்கும் வரை நிர்வாகிகள் மட்டுமே பார்ப்பார்கள். அனுமதிக்கப்படாத படங்கள் நீக்கப்படும்.</li><li>அறிவிப்புகளை இயக்கினால்: ஒரு சாதனக் குறியீடு, நீங்கள் தேர்ந்த அறிவிப்புகள், மொழி, நீங்கள் சேர்த்தால் மட்டும் பிறந்தநாள் / திருமணநாள் (நாள், மாதம்). உங்கள் அறிவிப்புகளை அனுப்ப மட்டுமே.</li></ul>']],
   [['What stays on your phone','உங்கள் தொலைபேசியில் மட்டும் இருப்பவை'],['Your stars, badges, colouring pictures, song recordings, text size and language stay on your own phone. We never see them.','உங்கள் நட்சத்திரங்கள், பதக்கங்கள், வண்ணப் படங்கள், பாடல் பதிவுகள், எழுத்து அளவு, மொழி உங்கள் தொலைபேசியிலேயே இருக்கும். நாங்கள் பார்ப்பதில்லை.']],
   [['Where it is kept','எங்கே வைக்கப்படுகிறது'],["Everything we keep is stored in the church's own Google account (Google Sheets and Drive). We do not use tracking cookies or advertising tools, and we never sell or share your details.","நாங்கள் வைப்பவை அனைத்தும் சபையின் சொந்த Google கணக்கில் (Sheets, Drive) சேமிக்கப்படும். கண்காணிப்பு குக்கீகள், விளம்பரக் கருவிகள் இல்லை. உங்கள் விவரங்களை விற்பதோ பகிர்வதோ இல்லை."]],
   [['Children','குழந்தைகள்'],['A parent or guardian should fill in VBS registration and any child details. Please do not post a child photo without the family agreeing.','VBS பதிவு மற்றும் குழந்தை விவரங்களைப் பெற்றோர் அல்லது பாதுகாவலர் நிரப்ப வேண்டும். குடும்பத்தின் ஒப்புதல் இல்லாமல் குழந்தையின் படத்தைப் பதிவிட வேண்டாம்.']],
-  [['Your choices','உங்கள் விருப்பங்கள்'],['You can ask us to remove your prayer request, registration, score or photo at any time. Tell the presbyter or an admin, or use the contact below.','உங்கள் ஜெப விண்ணப்பம், பதிவு, மதிப்பெண் அல்லது படத்தை எப்போது வேண்டுமானாலும் நீக்கக் கேட்கலாம். போதகரிடமோ நிர்வாகியிடமோ சொல்லுங்கள், அல்லது கீழுள்ள தொடர்பைப் பயன்படுத்துங்கள்.']],
+  [['Your choices','உங்கள் விருப்பங்கள்'],['You can ask us to remove your prayer request, registration, score, comment, post or photo at any time. Tell the presbyter or an admin, or use the contact below.','உங்கள் ஜெப விண்ணப்பம், பதிவு, மதிப்பெண் அல்லது படத்தை எப்போது வேண்டுமானாலும் நீக்கக் கேட்கலாம். போதகரிடமோ நிர்வாகியிடமோ சொல்லுங்கள், அல்லது கீழுள்ள தொடர்பைப் பயன்படுத்துங்கள்.']],
   [['Simple terms','எளிய விதிமுறைகள்'],['<ul><li>Please be kind and respectful in everything you send.</li><li>Admins may edit or remove anything that is not suitable.</li><li>Bible verses are from the KJV (English) and BSI Tamil O.V.</li><li>Photos belong to the church and the people in them. Ask before reusing them.</li><li>The app is given free, as it is. We do our best to keep times and news correct, but please check with the church for anything important.</li></ul>','<ul><li>நீங்கள் அனுப்பும் அனைத்திலும் அன்பும் மரியாதையும் இருக்கட்டும்.</li><li>பொருத்தமில்லாதவற்றை நிர்வாகிகள் திருத்தலாம் அல்லது நீக்கலாம்.</li><li>வேத வசனங்கள் KJV (ஆங்கிலம்), BSI தமிழ் O.V.-யிலிருந்து.</li><li>படங்கள் சபைக்கும் அதில் உள்ளவர்களுக்கும் உரியவை. மறுபயன்பாட்டுக்கு முன் கேளுங்கள்.</li><li>இந்தச் செயலி இலவசமாக, உள்ளபடியே வழங்கப்படுகிறது. நேரங்கள், செய்திகள் சரியாக இருக்க முயல்கிறோம்; முக்கியமானவற்றைச் சபையிடம் உறுதிசெய்யவும்.</li></ul>']]
  ]};
 function drawPrivacy(){
@@ -1679,14 +1990,10 @@ function render(){
  $('perf').innerHTML = perf ? `<p style="margin:0"><b>${esc(pick(perf))}</b>${tag(perf)}<br><span class="d">${fmtDate(localDate(perf.date))}, ${fmtTime(perf.time)}</span></p>` : '';
  $('vids').innerHTML = CHURCH.choir.videos.length ? CHURCH.choir.videos.map(v=>`<p><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(pick(v))}</a></p>`).join('') : `<p class="d" style="margin:0">${t('noVid')}</p>`;
  // gallery
- $('tGal').textContent = t('galh');
- const AL=albList(); const xa=xmasAlbum(); if(xa&&!AL[xa.id]) AL[xa.id]=[xa.en,xa.ta]; const AK=Object.keys(AL); if(xa){ AK.splice(AK.indexOf(xa.id),1); AK.splice(1,0,xa.id); } $('galF').innerHTML = AK.map(k=>`<button class="chip" data-alb="${k}" aria-pressed="${k===alb}">${esc(AL[k][L])}</button>`).join('');
- const xmAl=xa&&xa.id===alb?xa:isXmasAlb(alb)?CHURCH.albums.find(a=>a.id===alb):null, galItems=xmAl?byMoment(xmPhotos(xmAl)):allPhotos().filter(p=>alb==='all'||p.alb===alb), xmA=xmAl&&new Set(galItems.map(momOf)).size>1;
- const momHead=(p,i)=>{ const k=momOf(p); return i&&momOf(galItems[i-1])===k ? '' : `<h3 class="momH" id="mom-${k}">${esc(MOMENTS[k][L])} <small>${xmCount(galItems.filter(x=>momOf(x)===k).length)}</small></h3>`; };
- $('gal').innerHTML = galItems.length ? photoHTML(galItems,'gal',xmA?momHead:null) : `<p class="emptyS" style="grid-column:1/-1">${t('noGal')}</p>`;
+ drawGallery();
  // more
  { const tm=themeNow(); $('thm').setAttribute('aria-label',t('thmH')); $('thm').innerHTML=`<h3>${esc(t('thmH'))}</h3><div>${['auto','light','dark'].map(k=>`<button class="chip" data-thm="${k}" aria-pressed="${k===tm}">${esc(t('thm_'+k))}</button>`).join('')}</div><p>${esc(t('thmN_'+tm))}</p>`; }
- $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['alerts','tour','ourhist','history','facts','gallery','women','drama','bulletin','verse','sermons','choir','vbs','contact','privacy','admin']); $('moreNote').textContent = t('moreN');
+ $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['alerts','tour','ourhist','history','facts','women','drama','bulletin','verse','sermons','choir','vbs','contact','privacy','admin']); $('moreNote').textContent = t('moreN');
  // bulletin
  const B = CHURCH.bulletin, sun = new Date(); sun.setDate(sun.getDate()+((7-sun.getDay())%7));
  $('tBul').innerHTML = esc(t('bul')) + tag(B);
@@ -1727,7 +2034,7 @@ function render(){
  $('tAdmin').textContent = t('adh'); $('lPin').textContent = t('pin'); $('pinGo').textContent = t('pinGo'); $('admOut').textContent = '⎋ '+t('logout'); $('tLogin').textContent = t('login'); $('pinNote').textContent = t(LIVE?'pinLive':'pinN'); $('lPin').textContent = t(LIVE?'pwd':'pin'); $('aReset').hidden = LIVE; $('pin').inputMode = LIVE ? 'text' : 'numeric'; $('adminHow').textContent = t('adminHow');
  $('lockCard').hidden = admin; $('adminBody').hidden = !admin;
  $('tPend').textContent = t('pend'); $('tMan').textContent = t('man'); $('manN').textContent = t('manN');
- if(admin){ drawAdmin(); drawPend(); drawSec(); }
+ if(admin){ drawAdmin(); drawPend(); drawPendCm(); drawSec(); }
  $('tACh').textContent = t('aCh'); $('tASvc').textContent = t('aSvc'); $('svcAdd').textContent = t('svcAdd'); $('aChGo').textContent = t('chSave'); $('lChPh').textContent = t('chPh'); $('lChEm').textContent = t('chEm'); $('lChMap').textContent = t('chMap');
  if(admin) drawSvc();
  $('tAReg').textContent = t('aReg'); $('aReset').textContent = t('reset');
@@ -1828,7 +2135,7 @@ let admPane='menu';
 function drawAdmin(){
  const pendN = LIVE ? ((ADMIN&&ADMIN.pending)||[]).length : U.prayers.length, regN = LIVE ? ((ADMIN&&ADMIN.regs)||[]).length : U.regs.length;
  const tile=(id,ic,l,n)=>`<button data-apane="${id}">${icon(ic)}${esc(l)}${n?`<b class="n">${n}</b>`:''}</button>`;
- $('admTiles').innerHTML = tile('church','contact',t('a_church')) + tile('send','bulletin',t('a_send')) + tile('pend','prayer',t('a_pend'),pendN) + AGROUPS.map(g=>tile('g:'+g[0],g[2],t(g[0]))).join('') + tile('regs','vbs',t('a_regs'),regN);
+ $('admTiles').innerHTML = tile('church','contact',t('a_church')) + tile('send','bulletin',t('a_send')) + tile('pend','prayer',t('a_pend'),pendN) + tile('cm','gallery',t('a_cm'),pendAll()) + AGROUPS.map(g=>tile('g:'+g[0],g[2],t(g[0]))).join('') + tile('regs','vbs',t('a_regs'),regN);
  const grp = admPane.startsWith('g:') ? AGROUPS.find(g=>g[0]===admPane.slice(2)) : null;
  $('admMenu').hidden = admPane!=='menu'; $('admBack').hidden = true; if(crPage) drawCrumb(); $('admBack').textContent='‹ '+t('admMenu');
  document.querySelectorAll('#adminBody [data-pane]').forEach(el=>el.hidden = !(el.dataset.pane===admPane || (grp && el.dataset.pane==='content')));
@@ -2012,7 +2319,7 @@ function xmShow(i){
  off.src=p.src;
 }
 setInterval(()=>{ if(xmPaused || xmList.length<2 || crPage!=='home' || document.visibilityState!=='visible' || !$('lbox').hidden) return; xmShow((xmI+1)%xmList.length); },4500);
-function xmOpen(id,m){ alb=id; render(); location.hash='#gallery'; if(m) setTimeout(()=>{ const h=$('mom-'+m); if(h) h.scrollIntoView({block:'start'}); },120); }
+function xmOpen(id,m){ alb=id; if(m&&phView!=='feed'){ phView='feed'; } render(); location.hash='#gallery'; if(m) setTimeout(()=>{ const h=$('mom-'+m); if(h) h.scrollIntoView({block:'start'}); },120); }
 function easter(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return new Date(y,mo-1,da); }
 function festNow(){ const F=CHURCH.festival||{}, mode=F.mode||'auto'; if(mode!=='auto') return mode==='none'?'':mode;
  const n=midnight(), y=n.getFullYear(), m=n.getMonth()+1, d=n.getDate();
@@ -2156,7 +2463,7 @@ function lbUpd(){
  $('lbC').textContent = (i+1)+' / '+list.length; $('lbC').hidden = list.length<2;
  const w=$('lbWa'); w.hidden = !s.wa; if(s.wa){ w.href=s.wa; w.setAttribute('aria-label', t('lbShare')+': '+(s.title||'')); }
 }
-function drawLB(){ const list=LISTS[LB.name]||[]; $('lbTrack').innerHTML = list.map(s=>`<div class="slide">${s.media}<h3>${esc(s.title)}</h3>${s.text?`<p>${esc(s.text)}</p>`:''}${s.rx?`<div class="rx">${rxHTML(s.rx)}</div>`:''}</div>`).join(''); const many=list.length>1; $('lbP').hidden=!many; $('lbN').hidden=!many; }
+function drawLB(){ const list=LISTS[LB.name]||[]; $('lbTrack').innerHTML = list.map(s=>`<div class="slide">${s.media}<h3>${esc(s.title)}</h3>${s.text?`<p>${esc(s.text)}</p>`:''}${s.post&&postOf(s.post)?`<div class="pActs">${likeBtn(postOf(s.post))}${cmBtn(postOf(s.post))}</div><span class="lbSt" data-pcount="${esc(s.post)}">${lbStat(postOf(s.post))}</span>`:s.rx?`<div class="rx">${rxHTML(s.rx)}</div>`:''}</div>`).join(''); const many=list.length>1; $('lbP').hidden=!many; $('lbN').hidden=!many; }
 let lbPushed=false;
 function openLB(name,i){ LB={name}; drawLB(); if(!lbPushed){ history.pushState({lb:1},'',location.href); lbPushed=true; } $('lbox').hidden=false; document.body.style.overflow='hidden'; const tr=$('lbTrack'); requestAnimationFrame(()=>{ tr.scrollLeft = i*tr.clientWidth; LB.i=i; lbUpd(); }); LB.i=i; lbUpd(); $('lbX').focus(); }
 function closeLB(){ if(lbPushed){ lbPushed=false; history.back(); return; } lbShut(); }
@@ -2165,7 +2472,7 @@ function lbShut(){ $('lbox').hidden=true; LB=null; document.body.style.overflow=
 addEventListener('resize',()=>{ if(LB) lbUpd(); });
 /* Breadcrumb bar on deeper pages: "← Kids › Story time". Parent = the tab the person came from (or the usual parent when opened from a link). */
 let lastTab=null, crFrom=null, crPage=null, prevHash='';
-const admPaneName = () => admPane.startsWith('g:') ? t(admPane.slice(2)) : ({church:t('a_church'),send:t('a_send'),pend:t('a_pend'),regs:t('a_regs')})[admPane]||'';
+const admPaneName = () => admPane.startsWith('g:') ? t(admPane.slice(2)) : ({church:t('a_church'),send:t('a_send'),pend:t('a_pend'),cm:t('a_cm'),regs:t('a_regs')})[admPane]||'';
 function drawCrumb(){
  const p=crPage, deep = p && !TABS.includes(p), sub = deep && p==='admin' && admin && admPane!=='menu';
  $('crumb').hidden = !deep; document.querySelector('.top').classList.toggle('hasCr',!!deep); if(!deep) return;
@@ -2203,7 +2510,7 @@ const setL = x => { L=x; save('lang',x?'ta':'en'); render(); notiPush(); };
 $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
 $('lbX').onclick = closeLB;
 $('rdX').onclick = rdClose; $('rdBk').onclick = rdClose; $('crBack').onclick = crUp;
-addEventListener('popstate',()=>{ navPop=true; setTimeout(()=>{ navPop=false; },0); if(!$('reader').hidden){ rdPushed=false; rdShut(); } if(!$('lbox').hidden){ lbPushed=false; lbShut(); } if(!$('chatPop').hidden){ chatPushed=false; chatPopNow(false); } });
+addEventListener('popstate',()=>{ if(shOn){ shShut(); return; } navPop=true; setTimeout(()=>{ navPop=false; },0); if(!$('reader').hidden){ rdPushed=false; rdShut(); } if(!$('lbox').hidden){ lbPushed=false; lbShut(); } if(!$('chatPop').hidden){ chatPushed=false; chatPopNow(false); } });
 // v52: if the page changes while the photo viewer or chat is open (e.g. a link inside), close it and drop its Back entry
 addEventListener('hashchange',()=>{ if(lbPushed && !$('lbox').hidden){ lbPushed=false; lbShut(); if(history.state&&history.state.lb) history.back(); } if(chatPushed && !$('chatPop').hidden){ chatPushed=false; chatPopNow(false); if(history.state&&history.state.chat) history.back(); } }); $('rdPrev').onclick = ()=>rdGo(-1); $('rdNext').onclick = ()=>rdGo(1); $('rdRead').onclick = ()=>rdRead();
 $('rdAuto').onclick = ()=>{ rdAuto=!rdAuto; $('rdAuto').classList.toggle('on',rdAuto); if(rdAuto) rdRead(); else rdStop(); };
@@ -2355,7 +2662,7 @@ $('pinForm').onsubmit = e=>{ e.preventDefault(); const pw=$('pin').value;
  if(!pw){ pinMsg(t('pwBad'),true); $('pin').focus(); return; }
  if(!LIVE){ if(pw===CHURCH.adminPin){ admin=true; save('adminOk',true); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); } return; }
  pinMsg(''); pinBusy(true);
- fetch(API+'?key='+encodeURIComponent(pw)).then(r=>r.json()).then(d=>{ pinBusy(false); if(d.admin){ ADMINKEY=pw; save('adminKey',pw); admin=true; ADMIN=d; setTimeout(notiPush,500); const pub={...d}; delete pub.pending; delete pub.regs; useServer(pub); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); $('pin').select(); } }).catch(()=>{ pinBusy(false); pinMsg(t('netErr'),true); toast(t('netErr'),'err'); }); };
+ fetch(API+'?key='+encodeURIComponent(pw)).then(r=>r.json()).then(d=>{ pinBusy(false); if(d.admin){ ADMINKEY=pw; save('adminKey',pw); admin=true; ADMIN=d; setTimeout(notiPush,500); const pub={...d}; delete pub.pending; delete pub.regs; delete pub.pendingComments; delete pub.pendingPosts; useServer(pub); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); $('pin').select(); } }).catch(()=>{ pinBusy(false); pinMsg(t('netErr'),true); toast(t('netErr'),'err'); }); };
 $('pin').value = ADMINKEY;
 const done = ok => { if(!LIVE) amsg(ok?t('saved'):t('full'),ok?'ok':'err'); };
 $('aReset').onclick = ()=>{ Object.assign(U,EMPTY()); persist(); applyChurch(); fillChurchForm(); render(); };
@@ -2449,7 +2756,7 @@ try{ if('serviceWorker' in navigator && location.protocol==='https:'){
  const t0=Date.now(); let upd=false;
  // New version: reload at once only while the app is still opening; otherwise wait until the app is in the background, so the page never jumps while someone is using it.
  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!hadSW || reloaded) return; if(Date.now()-t0<6000){ reloaded=true; location.reload(); } else upd=true; });
- document.addEventListener('visibilitychange',()=>{ if(upd && !reloaded && document.visibilityState==='hidden'){ reloaded=true; location.reload(); } });
+ document.addEventListener('visibilitychange',()=>{ if(upd && !reloaded && !shOn && document.visibilityState==='hidden'){ reloaded=true; location.reload(); } });
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ r.update(); setInterval(()=>r.update(),30*60*1000); }).catch(()=>{});
 } }catch(e){}
 try{ speechSynthesis.getVoices(); }catch(e){}
