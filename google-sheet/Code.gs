@@ -79,18 +79,20 @@ function doPost(e) {
   try {
     const b = pre;
     const clip = (s, n) => String(s == null ? '' : s).slice(0, n || 500);
+    const txt = (s, n) => { const v = clip(s, n); return /^[=+\-@']/.test(v) ? "'" + v : v; }; // keeps a message that starts with = or + as plain text, not a sheet formula
     switch (b.action) {
       // ----- anyone -----
       case 'pray':
-        sheet_('pending_prayers').appendRow(['u' + Date.now(), new Date(), clip(b.name, 60), clip(b.text, 600), clip(b.pid, 40)]);
-        queue_('pendpr', 1); return out_({ ok: true });
+        sheet_('pending_prayers').appendRow(['u' + Date.now(), new Date(), txt(b.name, 60), txt(b.text, 600), txt(b.pid, 40)]);
+        try { queue_('pendpr', 1); } catch (err) { console.log('queue: ' + err); } // the request is saved even if the alert fails
+        return out_({ ok: true });
       case 'unsubscribe': {
         const tok = clip(b.token, 400), sh = sheet_('phones'), vals = sh.getDataRange().getValues();
         for (let i = vals.length - 1; i >= 1; i--) if (tok && vals[i][0] === tok) sh.deleteRow(i + 1);
         return out_({ ok: true });
       }
-      case 'vbs': sheet_('vbs_registrations').appendRow([new Date(), clip(b.n, 80), clip(b.a, 3), clip(b.p, 20)]); return out_({ ok: true });
-      case 'score': sheet_('quiz_scores').appendRow([new Date(), clip(b.n, 40), Math.max(0, Math.min(5, Number(b.s) || 0))]); return out_({ ok: true });
+      case 'vbs': sheet_('vbs_registrations').appendRow([new Date(), txt(b.n, 80), txt(b.a, 3), txt(b.p, 20)]); return out_({ ok: true });
+      case 'score': sheet_('quiz_scores').appendRow([new Date(), txt(b.n, 40), Math.max(0, Math.min(5, Number(b.s) || 0))]); return out_({ ok: true });
       case 'subscribe': {
         const tok = clip(b.token, 400); if (!tok) return out_({ ok: false, error: 'no token' });
         const pid = clip(b.pid, 40), md = x => /^\d\d-\d\d$/.test(String(x || '')) ? "'" + x : '';
@@ -187,7 +189,7 @@ function push_(pick, msg, link, tag) {
           data: { title, body, link: link || './', tag: tag || '' },
           webpush: { headers: { Urgency: 'high', TTL: '86400' }, notification: { title, body, icon: 'icon-192.png', tag: tag || undefined }, fcm_options: {} } } }) };
     }));
-    res.forEach((x, j) => { const c = x.getResponseCode(); if (c === 200) sent++; else if (c === 404 || c === 400) dead.push(batch[j][0]); });
+    res.forEach((x, j) => { const c = x.getResponseCode(); if (c === 200) sent++; else if (c === 404 || (c === 400 && /registration token/i.test(x.getContentText()))) dead.push(batch[j][0]); else console.log('push ' + c + ': ' + x.getContentText().slice(0, 200)); });
   }
   // remove phones that uninstalled the app or turned notifications off
   if (dead.length) { const all = sh.getDataRange().getValues(); for (let k = all.length - 1; k >= 1; k--) if (dead.indexOf(all[k][0]) >= 0) sh.deleteRow(k + 1); }
@@ -260,18 +262,21 @@ function autoNews_(path, before, after, news) {
 }
 
 /* Waits about 10 minutes before sending, so several saves become one notification. */
+function box_(P) { try { return JSON.parse(P.getProperty('outbox') || '{}'); } catch (e) { return {}; } } // a damaged list starts again instead of blocking everything
 function queue_(kind, n, item) {
-  const P = PropertiesService.getScriptProperties(), box = JSON.parse(P.getProperty('outbox') || '{}'), now = Date.now(), q = box[kind];
+  const P = PropertiesService.getScriptProperties(), box = box_(P), now = Date.now(), q = box[kind];
+  // keep only short words: a script property holds at most 9 KB
+  if (item) { const s = {}; Object.keys(item).forEach(k => { const v = item[k]; if (typeof v === 'string') s[k] = v.slice(0, 160); else if (typeof v === 'number') s[k] = v; }); item = s; }
   if (q) { q.n += n; if (item) q.it = item; q.due = Math.min(now + 9 * 60e3, q.first + 60 * 60e3); }
   else box[kind] = { n, it: item || {}, first: now, due: now + 9 * 60e3 };
-  P.setProperty('outbox', JSON.stringify(box).slice(0, 8500));
+  P.setProperty('outbox', JSON.stringify(box));
 }
 function flush_() {
   const P = PropertiesService.getScriptProperties(), lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return;
   let ready = [];
   try {
-    const box = JSON.parse(P.getProperty('outbox') || '{}'), now = Date.now();
+    const box = box_(P), now = Date.now();
     Object.keys(box).forEach(k => { if (box[k].due <= now) { ready.push([k, box[k]]); delete box[k]; } });
     if (ready.length) P.setProperty('outbox', JSON.stringify(box));
   } finally { lock.releaseLock(); }
