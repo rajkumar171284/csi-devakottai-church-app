@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CSI Church Devakottai</title>
 <meta name="theme-color" content="#8a1c2b">
-<script>/* v49 day/night: Auto = light 6 AM to 6 PM, dark otherwise (phone time) */function themeNow(){var m="auto";try{m=JSON.parse(localStorage.getItem("theme"))||"auto"}catch(e){}var h=new Date().getHours();var d=m==="auto"?(h>=6&&h<18?"light":"dark"):m;document.documentElement.dataset.theme=d;return m}themeNow();</script>
+<script>/* v49 day/night: Auto = light 6 AM to 6 PM, dark otherwise (phone time) */function themeNow(){var m="auto";try{m=JSON.parse(localStorage.getItem("theme"))||"auto"}catch(e){}var h=new Date().getHours();var d=m==="auto"?(h>=6&&h<18?"light":"dark"):m;document.documentElement.dataset.theme=d;return m}themeNow();/* v60: colours for who is using the phone */try{document.documentElement.dataset.mode=JSON.parse(localStorage.getItem("mode"))||"member"}catch(e){document.documentElement.dataset.mode="member"}</script>
 <meta name="description" content="Service timings, events, prayer, kids corner, VBS and daily Bible verse for CSI Church, Devakottai.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CSI Church, Devakottai">
@@ -677,6 +677,98 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
 .big .pr .acts .d{flex:1 1 100%!important}
 .big .simple a{font-size:20px;padding:16px 8px;overflow-wrap:anywhere}
 .big:lang(ta) .simple a{font-size:17px;line-height:1.35}
+/* v60: one app for members, kids and admins: colours, bottom menu with a string of lights, Home, All */
+:root[data-mode=kids]{--red:#14699f;--red2:light-dark(#14699f,#8fd0ff);--bg:light-dark(#eef8ff,#0f2234);--card:light-dark(#fff,#1a3349);--line:light-dark(#cfe6f5,#2b4c68);--mute:light-dark(#4b6070,#a9c2d4)}
+:root[data-mode=admin]{--red:#262c60;--red2:light-dark(#333c8c,#b3bcff);--bg:light-dark(#fff,#10122a);--card:light-dark(#f1f2fa,#1c2044);--line:light-dark(#dadded,#333966);--mute:light-dark(#5a5d78,#b4b8d4)}
+:root[data-mode=admin][data-theme=dark]{--red:#3a4391}
+.mChip{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:3px 12px 3px 4px;border-radius:99px;background:#ffffff2b;color:#fff;flex:none;max-width:60vw}
+.mChip i{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;flex:none}.mChip svg{width:21px;height:21px}
+.mChip b{flex:none!important;font-size:17px!important}.mChip span{font-size:13px}
+.mChip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hStars{margin-inline-start:auto;color:#fff;text-decoration:none;font:800 20px/44px 'Baloo Thambi 2',sans-serif;padding:0 8px}.hStars span{color:#ffd166}
+.bar .pill{margin-inline-start:0}
+.tabs button{all:unset;cursor:pointer;color:#fff;padding:10px 16px;font-weight:600;display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.tabs .tAdd i{display:grid;place-items:center;background:var(--gold);color:#2b1a00;border-radius:12px;padding:4px 8px}.tabs .tAdd svg{stroke-width:3}
+.tabs a{position:relative}.tN{min-width:21px;height:21px;border-radius:99px;background:#c81e3a;color:#fff;font:700 13px/21px 'Mukta Malar',sans-serif;text-align:center}
+@media(max-width:700px){
+ .top{padding:8px max(4vw,12px)}.scrolled .top{padding:8px max(4vw,12px)}
+ .bar>img,#hName{display:none}.mChip{margin-inline-end:auto}.hStars{margin:0}
+ .pill{border-color:#ffffff80}.pill button[aria-pressed=true]:not(#bBig){display:none}.pill button{padding:0 14px}
+ .tabs{background:var(--bg);border-top:2px solid var(--line);padding:0 4px calc(4px + env(safe-area-inset-bottom));gap:0}
+ .tabs :is(a,button){flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:13px 0 3px;border-radius:0;color:var(--mute);font-size:13px;font-weight:700;line-height:1.15;white-space:nowrap;text-align:center}
+ .tabs a[aria-current=page]{background:none;color:var(--red2)}
+ .tabs a svg{width:27px;height:27px}
+ .tabs a::after,.tabs button::after{content:'';position:absolute;top:2px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--line)}
+ .tabs a::before{content:'';position:absolute;top:-2px;left:50%;width:2px;height:5px;margin-left:-1px;background:var(--mute)}
+ .tabs button::after{content:none}
+ .tabs a[aria-current=page]::after{width:11px;height:11px;margin-left:-5.5px;background:var(--bulb);box-shadow:0 0 0 4px color-mix(in srgb,var(--bulb) 25%,transparent),0 0 16px 4px var(--bulb)}
+ .tabs :nth-child(1){--bulb:#e5383b}.tabs :nth-child(2){--bulb:#f2a516}.tabs :nth-child(3){--bulb:#1fa35c}.tabs :nth-child(4){--bulb:#3b7bf0}.tabs :nth-child(5){--bulb:#9b5de5}
+ .tabs .tAdd{padding-top:8px}.tabs .tAdd i{width:48px;height:34px;padding:0;box-sizing:border-box}.tabs .tAdd svg{width:24px;height:24px}
+ .tN{position:absolute;top:8px;left:calc(50% + 7px)}
+ :lang(ta) .tabs :is(a,button){font-size:12px;letter-spacing:-.2px}
+ .big .tabs :is(a,button){font-size:15px}.big:lang(ta) .tabs :is(a,button){font-size:13.5px}
+ .top .crumb{margin:8px calc(-1*max(4vw,12px)) -8px}
+}
+/* Home */
+.hero{align-items:stretch}.hero>div{display:flex;flex-direction:column;justify-content:center}
+.lights{position:absolute;top:0;left:0;width:100%;height:46px;border-radius:0!important}
+.hero .cover figcaption{padding:60px 18px 18px;font-weight:400}
+.hero .cover figcaption h1{color:#fff;font-size:clamp(28px,8vw,40px);text-shadow:0 2px 8px #000a}.hero .cover figcaption h1.lng{font-size:22px}
+.hero .cover figcaption small{font-size:17px;opacity:1}
+.next small{color:#ffd98a;opacity:1;font-weight:700;font-size:16px}.next strong{font-size:29px;margin:2px 0}.next>span{font-size:17px}
+.next .acts{margin-top:12px}.btn.gold{background:var(--gold);border-color:var(--gold);color:#2b1a00}.btn.line{border-color:#ffffff99;color:#fff}
+.hSec{margin-top:26px}.hHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.hHead h2{margin:0}.hHead a{flex:none;font-weight:700;text-decoration:none;padding:10px 0}
+.week{list-style:none;margin:0;padding:0}.week li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.week b{flex:0 0 92px;font:700 17px/1.2 'Baloo Thambi 2',sans-serif;color:var(--red2);overflow-wrap:anywhere}.week span{flex:1;font-weight:600}.week em{font-style:normal;color:var(--mute);white-space:nowrap}
+.big .week li{flex-wrap:wrap;gap:2px 12px}.big .week b{flex:1 1 auto}.big .week span:not(.s){flex:1 1 100%;order:3}
+.instRow{margin:18px 0 0}.instRow:not(:has(.on)){display:none}
+.simple{margin:18px 0 0}
+.kDoor{all:unset;cursor:pointer;display:block;position:relative;width:100%;height:180px;margin-top:22px;border-radius:20px;overflow:hidden}
+.kDoor:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.kDoor svg{width:100%;height:100%;display:block}
+.kDoor b{position:absolute;left:14px;bottom:14px;background:#fff;color:#17364a;border-radius:99px;padding:10px 18px;font:700 18px/1.3 'Baloo Thambi 2',sans-serif;box-shadow:0 4px 0 #143c1e47}
+@media(max-width:700px){
+ .hero{gap:0;margin:-24px calc(-1*max(3vw,16px)) 0}
+ .hero .cover{border-radius:0;aspect-ratio:auto;height:300px;box-shadow:none}.hero .cover figcaption{padding-bottom:40px}
+ .hero>div:first-child{padding:0 14px}.hero .next{margin-top:-26px;position:relative;z-index:1;border-radius:22px}
+ .hero:has(.cover[hidden]) .next{margin-top:12px}.hero:has(.cover[hidden]) h1{margin-top:16px}
+}
+.todayV{background:none;color:var(--ink);padding:6px 2px 0;margin-top:22px}.todayV h3{color:var(--red2);opacity:1;font-size:17px;font-weight:700}
+.todayV .tvTx b,.todayV .tvMore{color:var(--red2)}.todayV .btn{border-color:var(--red2);color:var(--red2)}
+#admAI{white-space:normal;padding-block:8px}
+/* Events, All */
+.seg{display:flex;gap:4px;padding:4px;margin-bottom:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.seg :is(a,button){all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:11px;font-weight:700;padding:0 6px;text-align:center}
+.big .seg{flex-direction:column}#admTiles>*{overflow-wrap:anywhere}
+html[lang=ta] #admTiles>*{font-size:14px;padding-inline:11px}
+@media (max-width:345px){header #mChip{font-size:14px;gap:5px;padding-right:8px}header .pill button,header #bigT{padding-inline:10px}header .top{gap:6px}}
+.seg [aria-pressed=true]{background:var(--red);color:#fff}.seg :focus-visible{outline:3px solid var(--gold)}
+.allQ{width:100%;box-sizing:border-box;min-height:50px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:17px;padding:8px 14px}
+.agH{margin:24px 0 2px;color:var(--red2);font-weight:800}
+.agL{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));column-gap:28px}
+.agL a{display:flex;align-items:center;gap:14px;padding:10px 0;min-height:60px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.agL i{width:44px;height:44px;flex:none;border-radius:14px;color:#fff;display:grid;place-items:center}.agL svg{width:24px;height:24px}
+.agL b{display:block;font-size:17px;line-height:1.3}.agL small{display:block;font-size:15px;line-height:1.35;color:var(--mute)}
+#more .thm{margin-top:28px}
+#kRec{display:flex;gap:14px;align-items:center}#kRec svg{width:30px;height:30px;flex:none}
+/* Who is using the phone */
+.who{position:fixed;inset:0;z-index:85;overflow:auto;background:#1b0f1c;color:#fff}.who[hidden]{display:none}
+.whoIn{min-height:100%;box-sizing:border-box;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:12px;padding:0 18px calc(24px + env(safe-area-inset-bottom));position:relative}
+.whoPic{flex:1 0 210px;margin:0 -18px -44px;background:#1b0f1c 50% 10%/cover no-repeat;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.whoL{position:absolute;top:14px;right:14px;display:flex;padding:4px;border-radius:99px;background:#1b0f1ccc}
+.whoL button{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:99px;font-weight:700}.whoL [aria-pressed=true]{background:#fff;color:#22161a}
+.who h2{font-size:30px;margin:0;position:relative}.who p{margin:0;color:#e5d3da}#whoB{display:grid;gap:12px}
+.whoBtn,.mdB{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;min-height:80px;border-radius:22px;color:#fff}
+.m-member{background:#a52437}.m-kids{background:#14699f}.m-admin{background:#3a4391}
+.whoBtn.m-admin{background:none;box-shadow:inset 0 0 0 2px #6d5a78;min-height:62px}
+.whoBtn>svg,.mdB>svg{width:32px;height:32px;flex:none;margin:0 8px}.mdL{flex:none;width:48px}.mdL svg{width:48px;display:block}
+.whoBtn b,.mdB b{display:block;font:800 21px/1.25 'Baloo Thambi 2',sans-serif}.whoBtn small,.mdB small{display:block;font-size:15.5px;line-height:1.35}
+.whoBtn:focus-visible,.mdB:focus-visible,.whoL button:focus-visible,.addG button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mdB[aria-current]{outline:3px solid var(--gold);outline-offset:2px}
+.mdBody{padding:16px 18px calc(22px + env(safe-area-inset-bottom));display:grid;gap:12px;overflow:auto}.mdBody p{margin:0;font-size:18px}
+.gSum{font:800 44px/1.2 'Baloo Thambi 2',sans-serif!important;text-align:center}.gBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gBtns .btn{font-size:22px;min-height:60px}
+.addG{display:grid;grid-template-columns:1fr 1fr;gap:10px}.addG button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:96px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.addG svg{width:28px;height:28px;color:var(--red2)}.addG b{line-height:1.3}
 </style>
 </head>
 <body>
@@ -684,8 +776,10 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
 <script>try{if(sessionStorage.getItem("splDone"))document.getElementById("splash").remove()}catch(e){}</script>
 <header class="top">
  <div class="bar">
+  <button type="button" class="mChip" id="mChip"><i id="mChipI" aria-hidden="true"></i><b id="mChipT"></b><span aria-hidden="true">▾</span></button>
   <img src="icon.svg" alt="">
   <b id="hName">CSI Church, Devakottai<small id="hDio"></small></b>
+  <a class="hStars" id="hStars" href="#stars" hidden></a>
   <div class="pill"><button id="bBig" aria-pressed="false" title="Bigger text">A+</button></div>
   <div class="pill" role="group" aria-label="Language">
    <button id="bEn" aria-pressed="true">EN</button><button id="bTa" aria-pressed="false" lang="ta">தமிழ்</button>
@@ -700,17 +794,13 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
  <div class="offbar" id="offBar" role="status" hidden><span id="offTxt"></span><button type="button" id="offX" aria-label="Close">✕</button></div>
 
  <section id="home">
-  <div class="simple" id="simple" hidden></div>
   <div class="hero">
    <div>
     <h1 id="title">CSI Church</h1>
     <p class="ta" id="sub"></p>
     <div class="next" id="next"></div>
-    <p style="margin-top:14px"><button class="btn fill install" id="inst"></button></p>
-    <div class="card" id="notiCard" hidden style="margin-top:12px"><b id="notiT"></b><p class="d" id="notiD" style="margin:4px 0 10px"></p><button class="btn fill" id="notiBtn"></button> <a class="btn" href="#alerts" id="notiMore"></a><p class="note" id="notiMsg" style="margin-top:8px"></p></div>
-    <details class="card" id="howInst" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600" id="howT"></summary><ol id="howL" style="margin:10px 0 0;padding-inline-start:20px"></ol><p class="note" id="instMsg"></p></details>
    </div>
-   <figure class="cover" id="cover" hidden><img id="coverImg" alt=""><figcaption id="coverCap"></figcaption><a class="cvEdit" id="cvEdit" href="#admin" hidden></a></figure>
+   <figure class="cover" id="cover" hidden><img id="coverImg" alt=""><svg class="lights" id="lights" viewBox="0 0 390 46" preserveAspectRatio="none" aria-hidden="true"></svg><figcaption id="coverCap"></figcaption><a class="cvEdit" id="cvEdit" href="#admin" hidden></a></figure>
    <svg id="heroArt" viewBox="0 0 600 380" role="img" aria-label="Church at dawn">
     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky1)"/></linearGradient>
      <linearGradient id="tw" x1="0" x2="1"><stop offset="0" stop-color="var(--wall)"/><stop offset="1" stop-color="var(--wall2)"/></linearGradient>
@@ -733,18 +823,22 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
     <g fill="var(--gold)"><circle cx="40" cy="352" r="6"/><circle cx="60" cy="358" r="5"/><circle cx="560" cy="352" r="6"/><circle cx="530" cy="360" r="5"/></g>
    </svg>
   </div>
+  <div class="simple" id="simple" hidden></div>
+  <div class="verse todayV" id="todayCard"><h3 id="tToday"></h3><p class="tvTx" id="todayV"></p><div class="row"><button class="btn sm" id="todaySpeak"></button><a class="btn sm" id="todayWa" target="_blank" rel="noopener"></a><a class="tvMore" id="todayMore" href="#verse"></a></div></div>
+  <div class="card upNext" id="upNext" hidden></div>
+  <div class="hSec" id="weekBox"><div class="hHead"><h2 id="tWeek"></h2><a href="#events" data-seg="svc" id="weekAll"></a></div><ul class="week" id="week"></ul></div>
+  <p class="instRow"><button class="btn fill install" id="inst"></button></p>
   <div class="xm" id="xmCard" hidden></div>
   <div class="highs" id="highs" hidden></div>
-  <div class="card upNext" id="upNext" hidden></div>
   <h3 class="stHead" id="stHead" hidden></h3>
   <div class="stories" id="stories"></div>
   <div class="card" id="wishCard"></div>
-  <div class="tiles" id="homeTiles"></div>
-  <div class="card"><h2 id="tTimes"></h2><ul class="times" id="times"></ul></div>
-  <div class="verse todayV" id="todayCard"><h3 id="tToday"></h3><p class="tvTx" id="todayV"></p><div class="row"><button class="btn sm" id="todaySpeak"></button><a class="tvMore" id="todayMore" href="#verse"></a></div></div>
+  <button type="button" class="kDoor" id="kDoor"></button>
+  <div class="card" id="notiCard" hidden><b id="notiT"></b><p class="d" id="notiD" style="margin:4px 0 10px"></p><button class="btn fill" id="notiBtn"></button> <a class="btn" href="#alerts" id="notiMore"></a><p class="note" id="notiMsg" style="margin-top:8px"></p></div>
+  <details class="card" id="howInst"><summary style="cursor:pointer;font-weight:600" id="howT"></summary><ol id="howL" style="margin:10px 0 0;padding-inline-start:20px"></ol><p class="note" id="instMsg"></p></details>
  </section>
 
- <section id="events" hidden><h2 id="tEvents"></h2><div class="card" id="evList" style="margin-top:0"></div><p class="note" id="evNote"></p></section>
+ <section id="events" hidden><h2 id="tEvents"></h2><div class="seg" id="evSeg" role="group"></div><div class="card" id="svcCard" style="margin-top:0"><h3 id="tTimes"></h3><ul class="times" id="times"></ul></div><div class="card" id="evList" style="margin-top:0"></div><p class="note" id="evNote"></p></section>
 
  <section id="prayer" hidden>
   <h2 id="tPrayer"></h2>
@@ -759,12 +853,13 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
   <div class="card" id="kidStars" style="margin:0 0 20px"></div>
   <div class="vbs" id="vbsMini"></div>
   <div class="grid2" style="margin-top:20px">
-   <div class="card"><h3 id="tMem"></h3><p id="memV" style="margin:0"></p><div class="row"><button class="btn sm" id="memSpeak"></button><button class="btn sm fill" id="memGot"></button></div></div>
-   <div class="card"><h3 id="tSongs"></h3><ul id="songs" style="margin:0;padding-inline-start:20px"></ul></div>
+   <div class="card" id="kMem"><h3 id="tMem"></h3><p id="memV" style="margin:0"></p><div class="row"><button class="btn sm" id="memSpeak"></button><button class="btn sm fill" id="memGot"></button></div></div>
+   <div class="card" id="kSongs"><h3 id="tSongs"></h3><ul id="songs" style="margin:0;padding-inline-start:20px"></ul></div>
   </div>
-  <div class="card"><h3 id="tQuiz"></h3><div id="quiz"></div><form id="qForm" class="row" style="display:flex"><input id="qName" style="flex:1 1 180px;width:auto"><button class="btn fill" id="qSave"></button></form><p class="note" id="qMsg"></p></div>
-  <div class="card"><h3 id="tLb"></h3><ul class="lb" id="lb"></ul></div>
-  <div class="card"><h3 id="tCol"></h3><div class="chips" id="colPick"></div><div class="colwrap" id="colArt"></div><div class="pal" id="pal"></div><div class="acts"><button class="btn sm" id="colClear"></button><button class="btn sm fill" id="colShare"></button></div></div>
+  <div class="card" id="kQuiz"><h3 id="tQuiz"></h3><div id="quiz"></div><form id="qForm" class="row" style="display:flex"><input id="qName" style="flex:1 1 180px;width:auto"><button class="btn fill" id="qSave"></button></form><p class="note" id="qMsg"></p></div>
+  <div class="card" id="kLb"><h3 id="tLb"></h3><ul class="lb" id="lb"></ul></div>
+  <div class="card" id="kCol"><h3 id="tCol"></h3><div class="chips" id="colPick"></div><div class="colwrap" id="colArt"></div><div class="pal" id="pal"></div><div class="acts"><button class="btn sm" id="colClear"></button><button class="btn sm fill" id="colShare"></button></div></div>
+  <a class="card factLink" id="kRec" href="#choir"></a>
   <div class="tiles" id="kidTiles"></div>
  </section>
 
@@ -805,7 +900,7 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
 
  <section id="gallery" hidden><div class="galTop"><h2 id="tGal"></h2><div class="galV" id="galV" role="group"></div></div><div class="galAdm" id="galAdm"></div><div class="stories" id="galF"></div><button type="button" class="galNew" id="galNew" hidden></button><div id="gal"></div></section>
 
- <section id="more" hidden><h2 id="tMore"></h2><div class="thm" id="thm" role="group"></div><div class="tiles" id="moreTiles" style="margin-top:0"></div><p class="note" id="moreNote"></p></section>
+ <section id="more" hidden><h2 id="tMore"></h2><input id="allQ" class="allQ" type="search" autocomplete="off"><div id="allList"></div><div class="thm" id="thm" role="group"></div><p class="note" id="moreNote"></p></section>
 
  <section id="bulletin" hidden>
   <h2 id="tBul"></h2><p id="bulDate" class="note" style="margin-top:-6px"></p>
@@ -887,6 +982,8 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
 <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="rdTop"><button class="rdBk" id="rdBk" aria-label="Back">←</button><b><small class="rdCr" id="rdCr"></small><span id="rdT"></span></b><span id="rdN"></span><button class="lbBtn" id="rdX" aria-label="Close">✕</button></div><div class="rdPic" id="rdPic"></div><p class="rdTx" id="rdTx" aria-live="polite"></p><div class="rdDots" id="rdDots" aria-hidden="true"></div><div class="rdNav"><button id="rdPrev" aria-label="Previous page">◀</button><button id="rdRead" class="big" aria-label="Read aloud">🔊</button><button id="rdAuto"></button><button id="rdVoice" aria-label="Change voice">🗣</button><button id="rdNext" class="big" aria-label="Next page">▶</button><button id="rdAgain" hidden></button><button id="rdMore" hidden></button></div></div>
 <div class="cmBox" id="cmBox" hidden role="dialog" aria-modal="true" aria-labelledby="cmT"><div class="cmCard"><div class="cmHd"><h3 id="cmT"></h3><button type="button" id="cmX">✕</button></div><div id="cmList" aria-live="polite"></div><form id="cmF"><label><span id="lCmN"></span><input id="cmN" maxlength="40" autocomplete="name"></label><label><span id="lCmX"></span><textarea id="cmTx" maxlength="300" required></textarea></label><div class="cmSend"><p class="d" id="cmNote"></p><button class="btn fill" id="cmGo"></button></div></form></div></div>
 <div class="cmBox" id="mpBox" hidden role="dialog" aria-modal="true" aria-labelledby="mpT"><div class="cmCard"><div class="cmHd"><h3 id="mpT"></h3><button type="button" id="mpX">✕</button></div><form class="mpForm" id="mpF"><label><span id="lMpN"></span><input id="mpN" maxlength="40" autocomplete="name"></label><label><span id="lMpX"></span><textarea id="mpTx" maxlength="800"></textarea></label><div class="mpPv" id="mpPv"></div><div class="imgf" id="mpPickB"><label class="btn pick"><input type="file" accept="image/*" multiple id="mpFile"><span id="mpPickL"></span></label></div><label class="chk" id="mpOkBox" hidden><input type="checkbox" id="mpOk"><span id="lMpOk"></span></label><p class="d" id="mpNote" style="margin:0"></p><button class="btn fill" id="mpGo"></button></form></div></div>
+<div class="cmBox mSheet" id="mdBox" hidden role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="cmCard"><div class="cmHd"><h3 id="mdT"></h3><button type="button" id="mdX">✕</button></div><div class="mdBody" id="mdBody"></div></div></div>
+<div class="who" id="who" hidden role="dialog" aria-modal="true" aria-labelledby="whoT"><div class="whoIn"><div class="whoPic" id="whoPic"></div><div class="whoL" id="whoL"></div><h2 id="whoT"></h2><p id="whoP"></p><div id="whoB"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="lbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view"><div id="lbTrack"></div><div class="lbCount" id="lbC" aria-live="polite" hidden></div><div class="lbBar"><button class="lbBtn" id="lbX" aria-label="Close">✕</button></div><div class="lbNav"><button class="lbBtn" id="lbP" aria-label="Previous">‹</button><a class="lbWa" id="lbWa" target="_blank" rel="noopener" hidden>WhatsApp</a><button class="lbBtn" id="lbN" aria-label="Next">›</button></div></div>
 <script>
@@ -1148,7 +1245,7 @@ const VERSES = [
 const TOPICS = {fear:['Afraid','பயம்'],sad:['Sad','துக்கம்'],tired:['Tired, worried','சோர்வு, கவலை'],exam:['Exams','தேர்வு'],strength:['Need strength','பெலன் வேண்டும்'],trouble:['In trouble','ஆபத்து'],guide:['Need guidance','வழிகாட்டுதல்'],need:['Needs, money','தேவைகள்'],love:["God's love",'தேவ அன்பு'],hope:['Hope','நம்பிக்கை'],travel:['Travelling','பயணம்']};
 const ALB = {all:['All','அனைத்தும்'],fest:['Festivals','பண்டிகைகள்'],kids:['Kids','பிள்ளைகள்'],vbs:['VBS','VBS'],choir:['Choir','பாடகர் குழு'],women:["Women's Fellowship",'பெண்கள் ஐக்கியம்'],drama:['Drama','நாடகம்']};
 const T = {
- home:['Home','முகப்பு'],events:['Events','நிகழ்வுகள்'],prayer:['Prayer','ஜெபம்'],kids:['Kids','சிறுவர்'],more:['More','மேலும்'],
+ home:['Home','முகப்பு'],events:['Events','நிகழ்வுகள்'],prayer:['Prayer','ஜெபம்'],kids:['Kids','சிறுவர்'],more:['All','எல்லாம்'],
  facts:['Bible Facts','வேதாகம தகவல்கள்'],d_facts:['Long lives, Bible numbers and lists','நீண்ட ஆயுள், வேதாகம எண்கள், பட்டியல்கள்'], gallery:['Photos','படங்கள்'],bulletin:['Bulletin','வார அறிக்கை'],verse:['Verse','வசனம்'],sermons:['Sermons','பிரசங்கங்கள்'],choir:['Choir','பாடகர் குழு'],vbs:['VBS','VBS'],contact:['Contact','தொடர்பு'],admin:['Admin','நிர்வாகம்'],helper:['Ask the helper','உதவியாளரிடம் கேள்'],
  d_gallery:['Church programs and festivals','சபை நிகழ்ச்சிகள், பண்டிகைகள்'],d_bulletin:["This Sunday's order",'இந்த ஞாயிறு ஆராதனை முறை'],d_verse:['Daily verse and verse finder','தினசரி வசனம், வசனத் தேடல்'],d_sermons:['Listen if you missed a service','தவறவிட்ட பிரசங்கங்களைக் கேளுங்கள்'],d_choir:['Practice times and videos','பயிற்சி நேரங்கள், வீடியோக்கள்'],d_vbs:['Summer Bible school','கோடை வேதாகமப் பள்ளி'],d_contact:['Address, phone and map','முகவரி, தொலைபேசி, வரைபடம்'],d_admin:['Post events, photos, notices','நிகழ்வுகள், படங்கள், அறிவிப்புகள் பதிவு'],d_helper:['Ask about services, events and the Bible','ஆராதனை, நிகழ்வுகள், வேதாகமம் பற்றிக் கேளுங்கள்'],d_prayer:['Share and pray together','பகிர்ந்து சேர்ந்து ஜெபிப்போம்'],d_kids:['Songs, quiz, memory verse','பாடல், வினாடி வினா, வசனம்'],
  preview:['Preview: anything you add or tap is saved on this phone only. In the live app it goes to the church Google Sheet, so everyone sees it.','முன்னோட்டம்: நீங்கள் சேர்ப்பவை இந்த போனில் மட்டும் சேமிக்கப்படும். நேரடி செயலியில் சபையின் Google Sheet-க்குச் சென்று அனைவருக்கும் தெரியும்.'],
@@ -1177,7 +1274,7 @@ const T = {
  cert:['Certificate of participation','பங்கேற்புச் சான்றிதழ்'],cMake:['Make certificate','சான்றிதழ் உருவாக்கு'],cDl:['Download picture','படமாகப் பதிவிறக்கு'],cNote:['Type the name, tap Make certificate, then download the picture to print or share.','பெயரைத் தட்டச்சு செய்து, சான்றிதழை உருவாக்கி, படத்தைப் பதிவிறக்கி அச்சிடலாம் அல்லது பகிரலாம்.'],vPh:['VBS photo album','VBS புகைப்படங்கள்'],
  chh:['Choir and singers','பாடகர் குழு'],pract:['Practice times','பயிற்சி நேரங்கள்'],perf:['Next performance','அடுத்த நிகழ்ச்சி'],vid:['Videos','வீடியோக்கள்'],noVidM:['No videos yet. Please check back soon.','இன்னும் வீடியோக்கள் இல்லை. விரைவில் பாருங்கள்.'],noVid:['No videos yet. Upload choir videos to the church YouTube channel (free) and add the links here.','இன்னும் வீடியோக்கள் இல்லை. சபையின் YouTube சேனலில் (இலவசம்) பதிவேற்றி இணைப்புகளை இங்கே சேர்க்கவும்.'],
  galh:['Photo gallery','புகைப்படத் தொகுப்பு'],
- morh:['More','மேலும்'],thmH:['🌗 Day and night look','🌗 பகல் / இரவு தோற்றம்'],thm_auto:['Auto','தானாக'],thm_light:['☀ Light','☀ வெளிச்சம்'],thm_dark:['🌙 Dark','🌙 இருள்'],thmN_auto:['Light from 6 AM to 6 PM, dark at night. Uses your phone clock.','காலை 6 முதல் மாலை 6 வரை வெளிச்சம், இரவில் இருள். உங்கள் போன் நேரப்படி.'],thmN_light:['Always light.','எப்போதும் வெளிச்சம்.'],thmN_dark:['Always dark.','எப்போதும் இருள்.'],moreN:['Everything here is free: no ads, no fees.','இங்குள்ள அனைத்தும் இலவசம்: விளம்பரம் இல்லை, கட்டணம் இல்லை.'],
+ morh:['Everything','அனைத்தும்'],thmH:['🌗 Day and night look','🌗 பகல் / இரவு தோற்றம்'],thm_auto:['Auto','தானாக'],thm_light:['☀ Light','☀ வெளிச்சம்'],thm_dark:['🌙 Dark','🌙 இருள்'],thmN_auto:['Light from 6 AM to 6 PM, dark at night. Uses your phone clock.','காலை 6 முதல் மாலை 6 வரை வெளிச்சம், இரவில் இருள். உங்கள் போன் நேரப்படி.'],thmN_light:['Always light.','எப்போதும் வெளிச்சம்.'],thmN_dark:['Always dark.','எப்போதும் இருள்.'],moreN:['Everything here is free: no ads, no fees.','இங்குள்ள அனைத்தும் இலவசம்: விளம்பரம் இல்லை, கட்டணம் இல்லை.'],
  serh:['Sermons','பிரசங்கங்கள்'],serN:['Audio to be added','ஒலிப்பதிவு விரைவில்'],serNote:['Record on a phone, upload free to YouTube or Google Drive, and paste the link in the Sheet.','போனில் பதிவு செய்து YouTube அல்லது Google Drive-ல் இலவசமாகப் பதிவேற்றி, இணைப்பை Sheet-ல் சேர்க்கவும்.'],play:['Listen','கேளுங்கள்'],
  helph:['Church helper','சபை உதவியாளர்'],fabL:['Ask','கேளுங்கள்'],popS:['Answers in Tamil or English','தமிழிலும் ஆங்கிலத்திலும் பதில்'],chatT:['Ask me anything','எதையும் கேளுங்கள்'],chatHi:['Vanakkam! I can tell you service times and events, find Bible verses, and explain Bible stories simply. Ask in Tamil or English.','வணக்கம்! ஆராதனை நேரங்கள், நிகழ்வுகள், வேத வசனங்கள், வேதாகமக் கதைகளை எளிமையாகச் சொல்வேன். தமிழிலோ ஆங்கிலத்திலோ கேளுங்கள்.'],chatPh:['Type your question…','உங்கள் கேள்வியை எழுதுங்கள்…'],chatNote:['AI can make mistakes. Please check important things with the church. Do not type private details here; use the Prayer page for prayer needs.','AI தவறு செய்யலாம். முக்கியமானவற்றைச் சபையிடம் உறுதிசெய்யவும். தனிப்பட்ட விவரங்களை இங்கே எழுத வேண்டாம்; ஜெப தேவைகளுக்கு ஜெபம் பக்கத்தைப் பயன்படுத்தவும்.'],chatClr:['New chat','புதிய உரையாடல்'],chatOff:['The full AI helper is not switched on yet, so here is what the app knows:','முழு AI உதவியாளர் இன்னும் இயக்கப்படவில்லை. செயலிக்குத் தெரிந்தவை:'],chatLim:["Today's free questions are used up. Please try again tomorrow. Here is what the app knows:",'இன்றைய இலவசக் கேள்விகள் முடிந்தன. நாளை மீண்டும் முயற்சிக்கவும். செயலிக்குத் தெரிந்தவை:'],chatBusy:['Sorry, the helper could not answer just now. Please try again in a minute. Here is what the app knows:','மன்னிக்கவும், உதவியாளரால் இப்போது பதில் தர முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும். செயலிக்குத் தெரிந்தவை:'],chatErr:['Sorry, I could not answer just now. Check your internet and try again.','மன்னிக்கவும், இப்போது பதில் தர முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'],chatDunno:['For other questions, please ask the presbyter or the church office.','மற்ற கேள்விகளுக்குப் போதகரிடமோ சபை அலுவலகத்திடமோ கேளுங்கள்.'],otherAI:['Ready-made requests for admins and teachers','நிர்வாகிகள், ஆசிரியர்களுக்கான தயார் கோரிக்கைகள்'],helpI:['For admins and teachers: copy a ready-made request, open a free AI app, paste it and fill in the brackets. No cost, nothing to install.','நிர்வாகிகள், ஆசிரியர்களுக்கு: தயாரான கோரிக்கையை நகலெடுத்து, இலவச AI-ல் ஒட்டி, அடைப்புக்குறிகளை நிரப்புங்கள்.'],helpN:['Always check Bible verses that AI gives against your Bible before posting.','AI தரும் வசனங்களை பதிவிடும் முன் வேதாகமத்தில் சரிபார்க்கவும்.'],
  adh:['Admin','நிர்வாகம்'],pin:['Admin PIN','நிர்வாக PIN'],pinGo:['Log in','உள்நுழை'],ttLabel:['Tamil typing','தமிழ் தட்டச்சு'],ttMic:['Speak Tamil','தமிழில் பேசு'],ttStop:['Stop','நிறுத்து'],ttHelp:['Type Tamil words in English letters, then press space: amma → அம்மா, vaNakkam → வணக்கம், thEvan → தேவன், iyEsu → இயேசு. Capitals give the other letter: N ண, L ள, R ற, zh ழ, E ஏ, O ஓ. Or tap 🎤 and speak.','தமிழ் சொற்களை ஆங்கில எழுத்தில் தட்டச்சு செய்து இடைவெளி அழுத்தவும்: amma → அம்மா, vaNakkam → வணக்கம், thEvan → தேவன், iyEsu → இயேசு. பெரிய எழுத்து: N ண, L ள, R ற, zh ழ, E ஏ, O ஓ. அல்லது 🎤 தொட்டுப் பேசவும்.'],appVer:['App version','செயலி பதிப்பு'],privacy:['Privacy and terms','தனியுரிமை, விதிமுறைகள்'],d_privacy:['What we keep and the simple rules','நாங்கள் வைப்பவை, எளிய விதிகள்'],support:['Support','உதவி'],chOffice:['Church contact','சபைத் தொடர்பு'],appHelp:['App help','செயலி உதவி'],callUs:['Call','அழைக்க'],vOk:['I am the parent or guardian and I agree the church may keep this name, age and phone for VBS. Only church admins can see it.','நான் பெற்றோர் அல்லது பாதுகாவலர். VBS-க்காக இந்தப் பெயர், வயது, தொலைபேசியை சபை வைத்திருக்க ஒப்புக்கொள்கிறேன். சபை நிர்வாகிகள் மட்டுமே பார்க்க முடியும்.'],prPriv:['An admin reads every request before it is shown. Leave your name empty to stay anonymous.','ஒவ்வொரு விண்ணப்பத்தையும் நிர்வாகி படித்த பின்பே காட்டப்படும். பெயர் இல்லாமல் அனுப்பலாம்.'],madeBy:['Made with','அன்புடன் உருவாக்கியது'],logout:['Log out','வெளியேறு'],loggedOut:['Logged out on this phone','இந்தத் தொலைபேசியில் வெளியேறினீர்கள்'],login:['Admin login','நிர்வாக உள்நுழைவு'],checking:['Checking password…','கடவுச்சொல் சரிபார்க்கிறது…'],pwBad:['Wrong password. Please try again.','தவறான கடவுச்சொல். மீண்டும் முயற்சிக்கவும்.'],netErr:['Could not reach the church sheet. Check your internet and try again.','ஆலய ஷீட்டை அணுக முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'],welcomeA:['Welcome, admin','வருக, நிர்வாகி'],pinN:['Preview PIN is 1234. In the live app, admins post through the church Google account instead.','முன்னோட்ட PIN 1234. நேரடி செயலியில் சபையின் Google கணக்கு மூலம் பதிவிடுவார்கள்.'],pinBad:['Wrong PIN or password','தவறான PIN அல்லது கடவுச்சொல்'],
@@ -1292,15 +1389,33 @@ const ICON = {facts:'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM
  prayer:'M12 21c-1-3-6-5-6-11a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 6-5 8-6 11z',kids:'M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 22v-6l-2-4 5-2h6l5 2-2 4v6',more:'M4 6h16M4 12h16M4 18h16',gallery:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5a1.5 1.5 0 1 0 0-.1',
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
-const TABS = ['home','events','gallery','kids','prayer','more'];
-const APPVER = 59;
-const PAGES = [...TABS,'tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts'];
-const PARENT = {alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'more',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+/* v60: one app, a bottom menu for each kind of user. No login for members: the phone remembers who uses it ('mode'). */
+const MTABS = {member:['home','events','gallery','prayer','more'],kids:['kids','tales','quiz','songs','stars'],admin:['home','approve','add','send','admin']};
+const ALIAS = {quiz:'kids',songs:'kids',stars:'kids',approve:'admin',send:'admin'}; // addresses that show part of a page
+const KIDS_OK = ['kids','tales','quiz','songs','stars','history','facts','vbs','choir','drama']; // pages open in the kids side
+const KVIEW = {kids:['kidStars','kidTiles','vbsMini','kMem','kCol'],quiz:['kQuiz','kLb'],songs:['kSongs','kRec'],stars:['kidStars','kMem']};
+Object.assign(T,{nextSvc:['Next service','அடுத்த ஆராதனை'],wayTo:['Show the way','வழி காட்டு'],kDoor:["Open kids' world",'சிறுவர் உலகம்'],weekT:['Coming up this week','இந்த வாரம்'],seeAll:['See all','எல்லாம் காண்க'],allQ:['Search: sermon, choir, contact…','தேடுக: பிரசங்கம், பாடகர், தொடர்பு…'],allNo:['Nothing found. Try another word.','எதுவும் கிடைக்கவில்லை. வேறு சொல்லை முயலவும்.'],
+ segS:['Services','ஆராதனை'],menuL:['Menu','மெனு'],closeB:['Close','மூடு'],playT:['Play','விளையாடு'],talesT:['Stories','கதைகள்'],quizT:['Quiz','வினா'],songsT:['Songs','பாடல்கள்'],starsT:['Stars','பரிசுகள்'],stars:['My stars','என் நட்சத்திரங்கள்'],toolsT:['Tools','கருவிகள்'],apprT:['Approve','அனுமதி'],sendTb:['Send','அனுப்பு'],addTb:['Add','சேர்'],
+ approve:['Approve','அனுமதி'],send:['Send a notification','அறிவிப்பு அனுப்பு'],
+ whoT:['Who is using this phone?','இந்த ஃபோனைப் பயன்படுத்துவது யார்?'],whoP:['The menu at the bottom changes to suit you. You can switch any time at the top left.','கீழே உள்ள மெனு உங்களுக்கு ஏற்ப மாறும். மேலே இடது பக்கத்தில் எப்போதும் மாற்றலாம்.'],mdT:['Who is using the app?','செயலியைப் பயன்படுத்துவது யார்?'],
+ m_member:['Church family','குடும்பம்'],md_member:['Services, events, photos, prayer','ஆராதனை, நிகழ்வுகள், படங்கள், ஜெபம்'],m_kids:['Kids','சிறுவர்'],md_kids:['Stories, quiz, songs, colouring','கதை, வினா, பாடல், வண்ணம்'],m_admin:['Admin','நிர்வாகி'],md_admin:['Approve, add and send','அனுமதி, சேர், அனுப்பு'],mAdmIn:['Church admin','சபை நிர்வாகி'],mdAdmIn:['Log in with the password','கடவுச்சொல்லுடன் உள்நுழைக'],
+ gateT:['Ask a grown-up','பெரியவரிடம் கேளுங்கள்'],gateD:['Only grown-ups leave the kids side. What is the answer?','பெரியவர்கள் மட்டுமே இங்கிருந்து வெளியேறலாம். விடை என்ன?'],gateNo:['Not quite. Ask a grown-up to help.','சரியில்லை. பெரியவரிடம் உதவி கேள்.'],
+ addT:['What do you want to add?','எதைச் சேர்க்க வேண்டும்?'],a1:['Event','நிகழ்வு'],a2:['Photos','படங்கள்'],a3:['Notice','அறிவிப்பு'],a4:['Birthday or anniversary','பிறந்தநாள், திருமணநாள்'],a5:['Highlight on Home','முகப்புச் சிறப்புச் செய்தி'],a6:['Sermon','பிரசங்கம்'],
+ ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
+ k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
+ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
+const APPVER = 60;
+const PAGES = ['home','events','gallery','kids','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts'];
+const PARENT = {kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',approve:'admin',send:'admin',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
 const save = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); return true }catch(e){ return false } };
 let L = load('lang','en')==='ta'?1:0, BIG = load('big',false), vOff = 0, topic = 'fear', alb = 'all', admin = false, quizAns = {}, certName = 'Jebin';
+let MODE = load('mode',''), MODE_ONCE = '', evSeg = '', admGo = null;
+if(MODE==='kids' && location.hash.length>1 && !KIDS_OK.includes(location.hash.slice(1))) MODE_ONCE='member'; // opened from a notification or a shared link
+const modeNow = () => admin&&MODE==='admin' ? 'admin' : MODE_ONCE || (MODE==='kids'?'kids':'member');
+const tabsNow = () => { const x=MTABS[modeNow()]; return BIG&&modeNow()==='member' ? x.filter(k=>k!=='gallery') : x; };
 const EMPTY = () => ({rx:{},stars:0,memWeek:'',over:{},church:null,services:null,events:[],photos:[],notices:[],wishes:[],prayers:[],praying:{},coming:{},regs:[],scores:[]});
 const U = Object.assign(EMPTY(), load('userData',{}));
 const persist = () => save('userData',U);
@@ -1338,7 +1453,7 @@ function refresh(){ if(!LIVE) return Promise.resolve(); lastRefresh=Date.now(); 
 var lastRefresh=0;
 function setOffline(on){ const b=$('offBar'); if(!b) return; $('offTxt').textContent=t('offSaved'); $('offX').setAttribute('aria-label',t('close')); b.hidden=!on; }
 /* v57: an open admin form is left alone; coming back from the phone's photo picker used to redraw it and lose the chosen photos */
-const formOpen = () => admin && crPage==='admin' && editIdx!==null;
+const formOpen = () => admin && (ALIAS[crPage]||crPage)==='admin' && editIdx!==null;
 function refreshIfStale(){ if(!LIVE || formOpen() || document.visibilityState!=='visible' || Date.now()-lastRefresh<30000) return; refresh(); }
 document.addEventListener('visibilitychange',refreshIfStale); addEventListener('pageshow',e=>{ if(e.persisted) refreshIfStale(); }); addEventListener('online',()=>{ if(LIVE && !formOpen()) refresh(); });
 if(SRV) useServer(SRV);
@@ -1406,9 +1521,9 @@ function chatFacts(){
   `Church phone: ${realPhone()||'(not set)'}; email: ${realMail()||'(not set)'}`,
   'Weekly services:', ...(C.services||[]).map(x=>`- ${D[x.d]} ${x.t}: ${x.en}${x.ta?` / ${x.ta}`:''}`),
   'Upcoming events:', ...(ev.length?ev:['- none listed']), 'This week\'s notices:', ...(notices.length?notices:['- none']), 'Sunday readings:', ...reads,
-  'Highlights:', ...(hl.length?hl:['- none']), V.start&&(U.over||{}).vbs?`VBS (Vacation Bible School): ${V.start} to ${V.end}, ${V.from}-${V.to}, theme "${V.theme?V.theme.en:''}". Register in the app on the VBS page (Kids tab).`:'',
+  'Highlights:', ...(hl.length?hl:['- none']), V.start&&(U.over||{}).vbs?`VBS (Vacation Bible School): ${V.start} to ${V.end}, ${V.from}-${V.to}, theme "${V.theme?V.theme.en:''}". Register in the app on the VBS page (All tab, then VBS).`:'',
   'Our church history (only these facts are confirmed; anything marked unconfirmed is not known yet):', ...(C.ourtime||[]).map(h=>`- ${h.year}: ${h.en}. ${h.den||''}${h.ok==='y'?'':' [unconfirmed]'}`),
-  'App pages: Home, Events, Kids (story time, quiz, VBS, Bible lands and history), Prayer (send a prayer request), Photos (church photos, likes, comments, members can share a photo or thought), More (sermons, choir, bulletin, contact).'].join('\n');
+  'Bottom menu for church members: Home, Events (service times, events, bulletin), Photos (church photos, likes, comments, members can share a photo or thought), Prayer (send a prayer request), All (every other page, with a search box: sermons, choir, VBS, contact, notifications). Kids have their own menu (stories, quiz, songs, stars, colouring): tap the button at the top left and choose Kids.'].join('\n');
 }
 function chatLocal(q){
  q=(q||'').toLowerCase(); const out=[];
@@ -1954,22 +2069,24 @@ function certSVG(name){
 
 function render(){
  const root=document.documentElement;
+ root.dataset.mode = modeNow(); drawMode();
  root.lang = L?'ta':'en'; root.classList.toggle('big',BIG); $('bBig').setAttribute('aria-pressed',BIG);
  $('bEn').setAttribute('aria-pressed',!L); $('bTa').setAttribute('aria-pressed',!!L);
  $('hName').firstChild.nodeValue = `${pick(CHURCH.name)}, ${pick(CHURCH.place)}`;
  $('hDio').textContent = pick(CHURCH.diocese);
- $('tabs').innerHTML = TABS.map(p=>`<a href="#${p}">${icon(p)}${t(p)}</a>`).join('');
+ drawTabs();
  $('prev').textContent = t('preview'); $('prev').hidden = LIVE;
  const today = midnight();
  // home
  $('title').textContent = `${pick(CHURCH.name)}, ${pick(CHURCH.place)}`;
  $('sub').innerHTML = esc(L?CHURCH.name.en+', '+CHURCH.place.en:CHURCH.name.ta+', '+CHURCH.place.ta) + '<br>' + esc(pick(CHURCH.address)) + tag(CHURCH.address);
  const n = nextService();
- $('next').innerHTML = n ? `<small>${t('next')}</small><strong>${n.add===0?t('todayW'):n.add===1?t('tomorrow'):T.days[L][n.d.getDay()]}, ${fmtTime(n.s.t)}</strong>${esc(pick(n.s))}${tag(n.s)}` : '';
+ $('next').innerHTML = n ? `<small>${t('nextSvc')}</small><strong>${n.add===0?t('todayW'):n.add===1?t('tomorrow'):T.days[L][n.d.getDay()]}, ${fmtTime(n.s.t)}</strong><span>${esc(pick(n.s))}${tag(n.s)}</span><div class="acts"><a class="btn gold" download="${esc(icsName(ymd(n.d),pick(n.s)))}" href="${icsHref(ymd(n.d),n.s.t,pick(n.s),'')}">${t('remind')}</a><a class="btn line" target="_blank" rel="noopener" href="${mapHref()}">${t('wayTo')}</a></div>` : '';
+ $('next').hidden = !n; drawWeek(); drawSeg();
  const ws = allWishes();
  $('wishCard').innerHTML = `<h3>${t('wishes')}</h3>` + (ws.length ? ws.map(w=>{ const ty=w.type==='a'?t('anniv'):t('bday');
   return `<div class="wish"><div><b>${esc(w.name)}</b>${tag(w)}<br><span class="d">${ty} · ${w.in===0?t('todayW'):w.in===1?t('tomorrow'):fill(t('inDays'),{d:w.in})}</span></div><a class="btn sm" target="_blank" rel="noopener" href="${wa(withLink(fill(t('wishMsg'),{n:w.name,t:L?ty:ty.toLowerCase()}),'home'))}">${t('wish')}</a></div>`}).join('') : `<p class="d" style="margin:0">${t('noWish')}</p>`);
- $('homeTiles').innerHTML = tiles(['tales','prayer','kids','vbs','gallery','women','drama']);
+ $('kDoor').innerHTML = `${KSCENE}<b>${t('kDoor')}</b>`;
  $('inst').textContent = t('install');
  $('notiCard').hidden = !(LIVE && FIREBASE.apiKey && VAPID_KEY);
  $('notiT').textContent = t('notiT'); $('notiD').textContent = t('notiD'); $('notiBtn').textContent = t('notiOn'); $('notiMore').textContent = t('notiMore'); $('notiBtn').hidden = notiIsOn();
@@ -1983,7 +2100,7 @@ function render(){
  $('tTimes').textContent = t('times');
  $('times').innerHTML = CHURCH.services.map(s=>`<li><span class="t">${fmtTime(s.t)}</span><span>${esc(pick(s))}${tag(s)}<br><span class="d">${T.days[L][s.d]}</span></span></li>`).join('');
  const tv = verseAt(0);
- $('tToday').textContent = t('today'); $('todayV').innerHTML = `“${esc(L?tv[3]:tv[2])}” <b>${esc(L?tv[1]:tv[0])}</b>`; $('todaySpeak').textContent = t('listen'); $('todayMore').textContent = t('moreVerse');
+ $('tToday').textContent = t('today'); $('todayV').innerHTML = `“${esc(L?tv[3]:tv[2])}” <b>${esc(L?tv[1]:tv[0])}</b>`; $('todaySpeak').textContent = t('listen'); $('todayMore').textContent = t('moreVerse'); $('todayWa').textContent = t('shareB'); $('todayWa').href = wa(withLink(`${L?tv[3]:tv[2]} – ${L?tv[1]:tv[0]}`,'verse'));
  // events
  $('tEvents').textContent = t('evh'); $('evNote').textContent = allEvents().length?t('evn'):'';
  let EVI=0; const EVS=eventsOrdered(today); LISTS.events = EVS.map(e=>{ const d=localDate(e.date); return {media:e.src?`<img src="${esc(e.src)}" alt="">`:dateArt(d),title:pick(e),text:`${fmtDate(d)} ${d.getFullYear()}, ${fmtTime(e.time)}\n${L?(e.dta||e.den||''):(e.den||'')}`,rx:'ev-'+e.id}; });
@@ -2012,7 +2129,7 @@ function render(){
  const QW=CHURCH.quizWeek||{}, wk=QW.reset==='on', wks=weekStart(0).getTime();
  $('tLb').textContent = t(wk?'lbWeek':'lb');
  $('lb').innerHTML = [...CHURCH.leaderboard.map(x=>({n:x[0],s:+x[1],sample:!(U.over&&U.over.leaderboard)})),...memberScores().filter(x=>!wk||!x.t||x.t>=wks)].sort((a,b)=>b.s-a.s).slice(0,10).map(x=>`<li><span>${esc(x.n)}${tag(x)}</span><b>${x.s}/5</b></li>`).join('');
- $('kidTiles').innerHTML = tiles(['tales','history','facts','vbs','choir','drama']);
+ $('kidTiles').innerHTML = tiles(['tales','history','facts','vbs','choir','drama']); $('kRec').innerHTML = `${icon('choir')}<span><b>${t('kRec')}</b><br><span class="d">${t('kRecD')}</span></span>`;
  drawTales(); drawHistory(); drawOurHist(); drawFacts();
  // vbs
  $('vbsHead').innerHTML = `<h2>${t('vbsh')}${vYr}${vSmp}</h2><p style="margin:0;font-size:20px;font-weight:600">${esc(pick(V.theme))}</p><p class="d" style="margin:6px 0 0">${vWhen}${vOn?` · ${fmtTime(V.from)} – ${fmtTime(V.to)}`:''}</p>`;
@@ -2034,7 +2151,7 @@ function render(){
  drawGallery();
  // more
  { const tm=themeNow(); $('thm').setAttribute('aria-label',t('thmH')); $('thm').innerHTML=`<h3>${esc(t('thmH'))}</h3><div>${['auto','light','dark'].map(k=>`<button class="chip" data-thm="${k}" aria-pressed="${k===tm}">${esc(t('thm_'+k))}</button>`).join('')}</div><p>${esc(t('thmN_'+tm))}</p>`; }
- $('tMore').textContent = t('morh'); $('moreTiles').innerHTML = tiles(['alerts','tour','ourhist','history','facts','women','drama','bulletin','verse','sermons','choir','vbs','contact','privacy','admin']); $('moreNote').textContent = t('moreN');
+ $('tMore').textContent = t('morh'); $('allQ').placeholder = t('allQ'); $('allQ').setAttribute('aria-label',t('allQ')); drawAll(); $('moreNote').textContent = t('moreN');
  // bulletin
  const B = CHURCH.bulletin, sun = new Date(); sun.setDate(sun.getDate()+((7-sun.getDay())%7));
  $('tBul').innerHTML = esc(t('bul')) + tag(B);
@@ -2067,7 +2184,7 @@ function render(){
   <dt>${t('phone')}</dt><dd>${ph?`<a href="tel:${esc(ph.replace(/\s/g,''))}">${esc(ph)}</a>`:NY}</dd>
   <dt>${t('email')}</dt><dd>${em?`<a href="mailto:${esc(em)}">${esc(em)}</a>`:NY}</dd>
   <dt>${t('dio')}</dt><dd>${esc(pick(CHURCH.diocese))}${tag(CHURCH.diocese)}</dd>`;
- $('mapLink').href = 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CHURCH.mapQuery);
+ $('mapLink').href = mapHref();
  $('mapTxt').textContent = t('map'); $('cNote').textContent = [CHURCH.address,CHURCH.diocese].some(x=>x&&x.sample) ? t('cnote') : '';
  // helper
  $('tHelp').textContent = t('otherAI'); $('tOtherAI').hidden=true; $('chatFabL').textContent=t('fabL'); $('admAI').textContent='✨ '+t('otherAI'); drawChat(); $('helpIntro').textContent = t('helpI'); $('helpNote').textContent = t('helpN');
@@ -2183,7 +2300,7 @@ function drawAdmin(){
  $('admTiles').innerHTML = tile('church','contact',t('a_church')) + tile('send','bulletin',t('a_send')) + tile('pend','prayer',t('a_pend'),pendN) + tile('cm','gallery',t('a_cm'),pendAll()) + AGROUPS.map(g=>tile('g:'+g[0],g[2],t(g[0]))).join('') + tile('regs','vbs',t('a_regs'),regN);
  const grp = admPane.startsWith('g:') ? AGROUPS.find(g=>g[0]===admPane.slice(2)) : null;
  $('admMenu').hidden = admPane!=='menu'; $('admBack').hidden = true; if(crPage) drawCrumb(); $('admBack').textContent='‹ '+t('admMenu');
- document.querySelectorAll('#adminBody [data-pane]').forEach(el=>el.hidden = !(el.dataset.pane===admPane || (grp && el.dataset.pane==='content')));
+ document.querySelectorAll('#adminBody [data-pane]').forEach(el=>el.hidden = !(el.dataset.pane===admPane || (admPane==='appr' && ['pend','cm'].includes(el.dataset.pane)) || (grp && el.dataset.pane==='content')));
  if(grp){ $('tMan').textContent=t(grp[0]); $('manN').hidden=true; if(!grp[1].includes(sec)) sec=grp[1][0]; }
 }
 function drawSec(){
@@ -2280,7 +2397,7 @@ function renderExtras(){
  $('highs').hidden = !hs.length;
  $('highs').innerHTML = hs.map((h,i)=>`<button class="high" data-open="highs" data-i="${i}"><span class="hb" aria-hidden="true">${h.b}</span><span class="hm">${h.media}</span><span><small>${esc(h.small)}</small><strong>${esc(h.title)}${tag(h)}</strong><span class="tx">${esc(h.text)}</span></span></button>`).join('');
  const cv=(CHURCH.cover||{}).src||'';
- $('cover').hidden=!cv; $('heroArt').style.display=cv?'none':''; if(cv){ if($('coverImg').getAttribute('src')!==cv) $('coverImg').src=cv; $('coverImg').alt=pick(CHURCH.name)+', '+pick(CHURCH.place); $('coverCap').innerHTML=`${esc(pick(CHURCH.name))}<small>${esc(pick(CHURCH.place))} · ${t('welcome')}</small>`; }
+ $('cover').hidden=!cv; $('heroArt').style.display=cv?'none':''; if(cv){ if($('coverImg').getAttribute('src')!==cv) $('coverImg').src=cv; $('coverImg').alt=pick(CHURCH.name)+', '+pick(CHURCH.place); $('coverCap').innerHTML=greetHTML(); } $('title').hidden=$('sub').hidden=!!cv;
  const FT={...(CHURCH.footer||{}),...MAKER}; $('foot').innerHTML = `<span>© ${new Date().getFullYear()} <b>${esc(pick(CHURCH.name))}, ${esc(pick(CHURCH.place))}</b></span>${FT.note&&pick(FT.note)?`<span>${esc(pick(FT.note))}</span>`:''}${FT.by?`<span>${t('madeBy')} <span class="heart">❤</span> ${FT.link?`<a href="${esc(FT.link)}" target="_blank" rel="noopener">${esc(FT.by)}</a>`:`<b>${esc(FT.by)}</b>`}</span>`:''}<nav><a href="#contact">⛪ ${t('chOffice')}</a><a href="#privacy">${t('privacy')}</a>${FT.mail?`<a href="mailto:${esc(FT.mail)}">✉ ${t('appHelp')}</a>`:''}</nav><span style="opacity:.7">${t('appVer')} ${APPVER}</span>`;
  drawPrivacy(); $('lVOk').textContent=t('vOk'); $('prPriv').textContent=t('prPriv');
  $('cvEdit').hidden=!admin; $('cvEdit').textContent=t('cvPh');
@@ -2434,7 +2551,7 @@ function inGo(i,quiet){ const n=$('inTrack').children.length; inI=Math.max(0,Mat
  $('inDots').innerHTML=[...Array(n)].map((_,k)=>`<i class="${k===inI?'on':''}"></i>`).join(''); $('inBack').textContent=L?'‹ பின்':'‹ Back'; $('inBack').style.visibility=inI?'visible':'hidden';
  $('inNext').textContent = inI===n-1 ? (L?'தொடங்கு ✓':'Start ✓') : (L?'அடுத்து ›':'Next ›'); }
 function introOpen(){ inI=0; $('intro').hidden=false; document.body.classList.add('chatOpen'); drawIntro(); setTimeout(()=>$('inNext').focus(),50); }
-function introClose(){ $('intro').hidden=true; document.body.classList.remove('chatOpen'); try{ localStorage.setItem('introDone','1'); }catch(e){} }
+function introClose(){ $('intro').hidden=true; document.body.classList.remove('chatOpen'); try{ localStorage.setItem('introDone','1'); }catch(e){} whoFirst(); }
 const TT = (()=>{
  const V=[['aa','ஆ','ா'],['ai','ஐ','ை'],['au','ஔ','ௌ'],['ae','ஏ','ே'],['ee','ஈ','ீ'],['ii','ஈ','ீ'],['oo','ஊ','ூ'],['oa','ஓ','ோ'],['uu','ஊ','ூ'],['A','ஆ','ா'],['I','ஈ','ீ'],['U','ஊ','ூ'],['E','ஏ','ே'],['O','ஓ','ோ'],['a','அ',''],['i','இ','ி'],['u','உ','ு'],['e','எ','ெ'],['o','ஒ','ொ']];
  const C=[['ndr','ன்ற'],['nr','ன்ற'],['tr','ற்ற'],['ksh','க்ஷ'],['sh','ஷ'],['ch','ச'],['zh','ழ'],['th','த'],['dh','த'],['nj','ஞ'],['ng','ங'],['k','க'],['g','க'],['c','ச'],['s','ச'],['S','ஸ'],['j','ஜ'],['z','ஜ'],['t','ட'],['T','ட'],['d','ட'],['D','ட'],['N','ண'],['p','ப'],['b','ப'],['m','ம'],['y','ய'],['r','ர'],['R','ற'],['l','ல'],['L','ள'],['v','வ'],['w','வ'],['h','ஹ'],['f','ஃப'],['x','க்ஸ'],['q','ஃ'],['n','n']];
@@ -2518,16 +2635,112 @@ function closeLB(){ if(lbPushed){ lbPushed=false; history.back(); return; } lbSh
 function lbShut(){ $('lbox').hidden=true; LB=null; document.body.style.overflow=''; }
 { let lbTick=0; $('lbTrack').addEventListener('scroll',()=>{ if(lbTick) return; lbTick=requestAnimationFrame(()=>{ lbTick=0; lbUpd(); }); },{passive:true}); }
 addEventListener('resize',()=>{ if(LB) lbUpd(); });
+/* ==== v60: who is using the phone, bottom menus, new Home ==== */
+const KSCENE = SK.scene(['field',['rainbow',150,196,.9],['sun',340,48,.75],['ark',150,198,.8],['tree',338,216,.9],['sheep',262,236,1],['flowers',14,244,.7]]);
+const MODES = {member:['people','#a52437'],kids:['star','#14699f'],admin:['admin','#3a4391']};
+const mapHref = () => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CHURCH.mapQuery);
+function keepMode(m){ MODE=m; MODE_ONCE=''; save('mode',m); lastTab=null; }
+/* Changes the side of the app and opens its first page (or the page asked for). */
+function setMode(m,to){
+ $('who').hidden=true; document.body.classList.remove('chatOpen');
+ if(m==='admin'&&!admin){ if(!MODE||modeNow()==='kids') keepMode('member'); to='admin'; } else keepMode(m);
+ history.pushState(null,'','#'+(to||MTABS[modeNow()][0])); prevHash=''; crPage=null; admPane='menu'; render(); navScroll();
+}
+const modeBtn = (m,cls) => `<button type="button" class="${cls} m-${m}" data-setmode="${m}"${cls==='mdB'&&m===modeNow()?' aria-current="true"':''}>${m==='kids'?`<span class="mdL">${LAMB}</span>`:icon(MODES[m][0])}<span><b>${t(m==='admin'&&!admin?'mAdmIn':'m_'+m)}</b><small>${t(m==='admin'&&!admin?'mdAdmIn':'md_'+m)}</small></span></button>`;
+function drawMode(){
+ const m=modeNow();
+ $('mChipI').innerHTML=icon(MODES[m][0]); $('mChipT').textContent=t('m_'+m); $('mChip').setAttribute('aria-label',`${t('m_'+m)}. ${t('mdT')}`);
+ $('hStars').hidden=m!=='kids'; $('hStars').innerHTML=`<span aria-hidden="true">★</span> ${U.stars||0}`; $('hStars').setAttribute('aria-label',`${t('myStars')}: ${U.stars||0}`);
+ $('bBig').parentNode.hidden = m==='kids';
+ const mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.content={member:'#8a1c2b',kids:'#14699f',admin:'#262c60'}[m];
+ if(!$('who').hidden) drawWho();
+}
+const tabT = p => t(({admin:'toolsT',kids:'playT',quiz:'quizT',songs:'songsT',tales:'talesT',approve:'apprT',send:'sendTb',add:'addTb',stars:'starsT'})[p]||p);
+function drawTabs(){
+ const n = admin ? (LIVE?((ADMIN&&ADMIN.pending)||[]).length:U.prayers.length)+pendAll() : 0;
+ $('tabs').setAttribute('aria-label',t('menuL'));
+ $('tabs').innerHTML = tabsNow().map(p=>p==='add' ? `<button type="button" class="tAdd" data-addsheet="1"><i>${icon('plus')}</i>${tabT(p)}</button>` : `<a href="#${p}">${icon(p==='admin'?'tools':p)}${tabT(p)}${p==='approve'&&n?`<b class="tN">${n}</b>`:''}</a>`).join('');
+}
+function drawWho(){
+ const cv=(CHURCH.cover||{}).src; $('whoPic').style.backgroundImage = cv?`url("${String(cv).replace(/["\\\n]/g,'')}")`:'';
+ $('whoL').innerHTML = ['English','தமிழ்'].map((x,i)=>`<button type="button" data-wl="${i}" aria-pressed="${L===i}"${i?' lang="ta"':''}>${x}</button>`).join('');
+ $('whoT').textContent=t('whoT'); $('whoP').textContent=t('whoP'); $('whoB').innerHTML=['member','kids','admin'].map(m=>modeBtn(m,'whoBtn')).join('');
+}
+/* Asked once, on Home only, so shared links and notifications open their page straight away. */
+function whoFirst(){ if(MODE || MODE_ONCE || (location.hash.length>1&&location.hash!=='#home')) return; $('who').hidden=false; document.body.classList.add('chatOpen'); drawWho(); $('whoB').querySelector('button').focus({preventScroll:true}); }
+function mdShow(title,html){ $('mdT').textContent=title; $('mdBody').innerHTML=html; $('mdX').setAttribute('aria-label',t('closeB')); if(shOn!=='mdBox') shOpen('mdBox'); }
+const modeOpen = () => mdShow(t('mdT'),['member','kids','admin'].map(m=>modeBtn(m,'mdB')).join(''));
+let gate=null;
+/* Leaving the kids side needs a small sum, so little ones stay with the stories. */
+function gateOpen(to){ const a=3+Math.floor(Math.random()*6), b=4+Math.floor(Math.random()*5), s=a+b, k=Math.floor(Math.random()*3); gate={s,to:to||''};
+ mdShow(t('gateT'),`<p>${t('gateD')}</p><p class="gSum">${a} + ${b}</p><div class="gBtns">${[0,1,2].map(i=>`<button type="button" class="btn fill" data-gate="${s+i-k}">${s+i-k}</button>`).join('')}</div>`); }
+const ADDS = [['events','a1','g:g_events','events',-1],['gallery','a2','g:g_media','photos','bulk'],['bulletin','a3','g:g_news','notices',-1],['women','a4','g:g_people','wishes',-1],['star','a5','g:g_high','highlights',-1],['sermons','a6','g:g_choir','sermons',-1]];
+const addOpen = () => mdShow(t('addT'),`<div class="addG">${ADDS.map((a,i)=>`<button type="button" data-addit="${i}">${icon(a[0])}<b>${t(a[1])}</b></button>`).join('')}</div>`);
+/* Closes the sheet, waits for its Back step to finish, then runs the next action. */
+function mdThen(fn){ if(shPushed){ addEventListener('popstate',()=>setTimeout(fn,0),{once:true}); shClose(); } else { shShut(); fn(); } }
+$('mChip').onclick = () => modeNow()==='kids' ? gateOpen() : modeOpen();
+$('mdX').onclick = shClose;
+$('mdBox').addEventListener('click',e=>{ if(e.target===$('mdBox')) shClose(); });
+document.addEventListener('click',e=>{
+ const x=e.target.closest('[data-setmode],[data-gate],[data-addsheet],[data-addit],[data-wl],[data-seg],[data-evseg]'); if(!x) return; const d=x.dataset;
+ if(d.setmode){ if(shOn==='mdBox') mdThen(()=>setMode(d.setmode)); else if(d.setmode==='member'&&!$('who').hidden){ $('who').hidden=true; document.body.classList.remove('chatOpen'); keepMode('member'); render(); } else setMode(d.setmode); }
+ else if(d.gate){ if(+d.gate===gate.s){ const to=gate.to; if(to) mdThen(()=>setMode('member',to)); else modeOpen(); } else { gateOpen(gate.to); toast(t('gateNo'),'info'); } }
+ else if(d.addsheet) addOpen();
+ else if(d.addit){ const a=ADDS[+d.addit]; mdThen(()=>{ admGo={pane:a[2],sec:a[3],ed:a[4]}; rmAsk=null; if(crPage==='admin'){ crPage=null; show(); scrollTo(0,0); } else location.hash='#admin'; }); }
+ else if(d.wl!==undefined) setL(+d.wl);
+ else if(d.seg) { evSeg=d.seg; drawSeg(); }
+ else if(d.evseg){ evSeg=d.evseg; drawSeg(); }
+});
+$('kDoor').onclick = () => setMode('kids');
+$('allQ').addEventListener('input',()=>drawAll());
+/* Home: the next services after the one in the red card */
+function drawWeek(){
+ const now=new Date(), all=[]; for(const s of CHURCH.services){ const [h,m]=String(s.t).split(':').map(Number); for(let add=0;add<8;add++){ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+add,h,m); if(d.getDay()===s.d&&d>now){ all.push({s,d}); break; } } }
+ all.sort((a,b)=>a.d-b.d); const nx=all.slice(1,5);
+ $('weekBox').hidden=!nx.length; $('tWeek').textContent=t('weekT'); $('weekAll').textContent=t('seeAll');
+ $('week').innerHTML=nx.map(x=>`<li><b>${T.days[L][x.d.getDay()]}</b><span>${esc(pick(x.s))}${tag(x.s)}</span><em>${fmtTime(x.s.t)}</em></li>`).join('');
+}
+/* Words on the Home photo: the festival greeting in season, the church name on other days */
+function greetHTML(){
+ const fe=festNow(), FM=(CHURCH.festival||{}).msg||{};
+ if(!fe) return `<h1>${esc(pick(CHURCH.name))}, ${esc(pick(CHURCH.place))}</h1><small>${t('welcome')}</small>`;
+ const g=(L?FM.ta:FM.en)||FM.en||t('f_'+fe), i=g.search(/[!.]\s/), two=i>0&&i<45;
+ return `<h1${!two&&g.length>45?' class="lng"':''}>${esc(two?g.slice(0,i+1):g)}</h1><small>${two?esc(g.slice(i+2)):t('fv_'+fe)}</small>`;
+}
+/* Events page: service times, events and the bulletin side by side */
+function drawSeg(){
+ const today=midnight(), cur=evSeg || (allEvents().some(e=>localDate(e.date)>=today&&(!e.sample||admin||!LIVE)) ? 'ev' : 'svc');
+ $('evSeg').innerHTML=`<button type="button" data-evseg="svc" aria-pressed="${cur==='svc'}">${t('segS')}</button><button type="button" data-evseg="ev" aria-pressed="${cur==='ev'}">${t('events')}</button><a href="#bulletin">${t('bulletin')}</a>`;
+ $('svcCard').hidden=cur!=='svc'; $('evList').hidden=$('evNote').hidden=cur!=='ev';
+}
+/* All: every page in groups, with a search box (English or Tamil) */
+const ALLG = [['ag1','#a52437',['bulletin','verse','sermons','facts']],['ag2','#1c7a4a',['women','choir','drama','vbs']],['ag3','#2556b8',['contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
+function drawAll(){
+ const q=$('allQ').value.trim().toLowerCase(), words=p=>[...(T[p]||[]),...(T['d_'+p]||[]),...(T['k_'+p]||[])].join(' ').toLowerCase();
+ const pages=BIG?[['ag0','#a52437',['gallery']],...ALLG]:ALLG;
+ $('allList').innerHTML = pages.map(g=>[g[0],g[1],g[2].filter(p=>!q||words(p).includes(q))]).filter(g=>g[2].length).map(g=>`<h3 class="agH">${t(g[0])}</h3><div class="agL">${g[2].map(p=>`<a href="#${p}"><i style="background:${g[1]}">${icon(p)}</i><span><b>${t(p)}</b><small>${t('d_'+p)}</small></span></a>`).join('')}</div>`).join('') || `<p class="emptyS">${t('allNo')}</p>`;
+}
+/* Kids: each button at the bottom shows its own part of the page; members opening Kids from All see the whole page */
+function kidsView(p){
+ const all=modeNow()!=='kids'&&p==='kids', on=KVIEW[p]||KVIEW.kids;
+ ['kidStars','kidTiles','vbsMini','kMem','kSongs','kQuiz','kLb','kCol','kRec'].forEach(id=>$(id).hidden=!all&&!on.includes(id));
+ $('kMem').parentNode.hidden=!all&&!on.includes('kMem')&&!on.includes('kSongs');
+ $('tKids').textContent=t(all||p==='kids'?'kh':p==='quiz'?'quizT':p==='songs'?'songsT':'myStars');
+}
+{ const cs=['#ff5a5f','#ffd166','#4ade80','#6aa8ff'], q=(a,b,c,t)=>(1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c; let o='',n=0;
+ for(const [x0,y0,cx,x1,y1] of [[0,0,97,195,5],[195,5,293,390,0]]) for(const k of [.14,.32,.5,.68,.86]) o+=`<circle cx="${q(x0,cx,x1,k).toFixed(0)}" cy="${(q(y0,62,y1,k)+5).toFixed(0)}" r="6" fill="${cs[n++%4]}"/>`;
+ $('lights').innerHTML=`<path d="M0 0Q97 62 195 5Q293 62 390 0" fill="none" stroke="#3a1420" stroke-width="2.5"/>${o}`; }
+
 /* Breadcrumb bar on deeper pages: "← Kids › Story time". Parent = the tab the person came from (or the usual parent when opened from a link). */
 let lastTab=null, crFrom=null, crPage=null, prevHash='';
 const admPaneName = () => admPane.startsWith('g:') ? t(admPane.slice(2)) : ({church:t('a_church'),send:t('a_send'),pend:t('a_pend'),cm:t('a_cm'),regs:t('a_regs')})[admPane]||'';
 function drawCrumb(){
- const p=crPage, deep = p && !TABS.includes(p), sub = deep && p==='admin' && admin && admPane!=='menu';
+ const p=crPage, tab = tabsNow().includes(p), sub = p==='admin' && admin && admPane!=='menu', deep = p && (!tab || sub);
  $('crumb').hidden = !deep; document.querySelector('.top').classList.toggle('hasCr',!!deep); if(!deep) return;
  $('crumb').setAttribute('aria-label',t('crumbL'));
  const up = sub ? t('admin') : t(crFrom);
  $('crBackT').textContent = up; $('crBack').setAttribute('aria-label',t('back')+': '+up);
- $('crList').innerHTML = `<li><a href="#${crFrom}">${esc(t(crFrom))}</a></li>` + (sub ? `<li><button type="button" id="crAdm">${esc(t('admin'))}</button></li><li aria-current="page">${esc(admPaneName())}</li>` : `<li aria-current="page">${esc(t(p))}</li>`);
+ $('crList').innerHTML = (tab ? '' : `<li><a href="#${crFrom}">${esc(t(crFrom))}</a></li>`) + (sub ? `<li><button type="button" id="crAdm">${esc(t('admin'))}</button></li><li aria-current="page">${esc(admPaneName())}</li>` : `<li aria-current="page">${esc(t(p))}</li>`);
  if(sub) $('crAdm').onclick = crUp;
 }
 function crUp(){
@@ -2535,14 +2748,18 @@ function crUp(){
  if(prevHash==='#'+crFrom) history.back(); else location.replace('#'+crFrom);
 }
 function show(){
- const p = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
- if(TABS.includes(p)) lastTab=p; else if(crPage!==p) crFrom = lastTab||PARENT[p]||'more';
- crPage=p; const tab = TABS.includes(p) ? p : crFrom;
- PAGES.forEach(x=>$(x).hidden = x!==p);
- $('fest').hidden = p!=='home' || !festNow(); // v58: the greeting is on Home only, so other pages start with their own content
+ const TB = tabsNow(), h = location.hash.slice(1), kid = modeNow()==='kids';
+ if(kid && h && !KIDS_OK.includes(h) && (PAGES.includes(h)||ALIAS[h])){ if(!(navPop&&history.state&&history.state.nk) && crPage && h!=='home') gateOpen(h); history.replaceState(history.state,'','#kids'); }
+ const p = PAGES.includes(location.hash.slice(1))||ALIAS[location.hash.slice(1)] ? location.hash.slice(1) : TB[0], pg = ALIAS[p]||p;
+ if(crPage!==p && pg==='admin'){ const was=admPane; admPane = p==='approve' ? 'appr' : p==='send' ? 'send' : admGo ? admGo.pane : ALIAS[crPage]==='admin' ? 'menu' : admPane; if(p==='admin'&&admGo){ sec=admGo.sec; editIdx=admGo.ed; admGo=null; } else if(was!==admPane) editIdx=null; if(admin){ crPage=null; drawAdmin(); drawSec(); } }
+ if(TB.includes(p)) lastTab=p; else if(crPage!==p || !TB.includes(crFrom)) crFrom = (TB.includes(lastTab)&&lastTab) || (TB.includes(PARENT[p])&&PARENT[p]) || TB[0];
+ crPage=p; const tab = TB.includes(p) ? p : crFrom;
+ PAGES.forEach(x=>$(x).hidden = x!==pg);
+ if(pg==='kids') kidsView(p);
+ $('fest').hidden = p!=='home' || !festNow() || !!(CHURCH.cover||{}).src; // v58: the greeting is on Home only, so other pages start with their own content
  drawCrumb();
  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.hash==='#'+tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
- $('chatFab').hidden = p==='admin' || !$('chatPop').hidden;
+ $('chatFab').hidden = pg==='admin' || kid || !$('chatPop').hidden; $('foot').hidden = kid; document.title = p===TB[0] ? 'CSI Church Devakottai' : `${t(p)} · CSI Church Devakottai`;
 }
 let chatPushed=false;
 function chatPop(open){
@@ -2553,7 +2770,7 @@ function chatPop(open){
 function chatPopNow(open){
  const card=$('chatCard');
  if(open){ $('chatPop').hidden=false; $('chatFab').hidden=true; document.body.classList.add('chatOpen'); $('chatPopT').textContent=t('helph'); $('chatPopS').textContent=t('popS'); drawChat(); setTimeout(()=>{ if(window.matchMedia&&matchMedia('(min-width:701px)').matches) $('chatQ').focus(); },50); }
- else { $('chatPop').hidden=true; document.body.classList.remove('chatOpen'); $('chatFab').hidden = location.hash==='#admin'; }
+ else { $('chatPop').hidden=true; document.body.classList.remove('chatOpen'); $('chatFab').hidden = modeNow()==='kids' || (ALIAS[crPage]||crPage)==='admin'; }
 }
 const setL = x => { L=x; save('lang',x?'ta':'en'); render(); notiPush(); };
 $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
@@ -2706,14 +2923,14 @@ $('cForm').onsubmit = e=>{ e.preventDefault(); certName=$('cName').value.trim()|
 $('cDl').onclick = ()=>{ try{ const img=new Image(); img.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=1600; c.height=1120; c.getContext('2d').drawImage(img,0,0,1600,1120); const a=document.createElement('a'); a.download='VBS-certificate.png'; a.href=c.toDataURL('image/png'); document.body.append(a); a.click(); a.remove(); }catch(err){} }; img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(certSVG(certName)); }catch(err){} };
 const pinMsg = (m,err) => { $('pinNote').textContent=m; $('pinNote').classList.toggle('err',!!err); };
 const pinBusy = b => { const g=$('pinGo'); g.disabled=b; g.innerHTML = b ? `<span class="spin" aria-hidden="true"></span>${esc(t('checking'))}` : esc(t('pinGo')); };
-function adminOut(){ admin=false; ADMIN=null; ADMINKEY=''; save('adminKey',''); save('adminOk',false); $('pin').value=''; admPane='menu'; editIdx=null; applyChurch(); render(); notiPush(); }
+function adminOut(){ admin=false; if(MODE==='admin') keepMode('member'); ADMIN=null; ADMINKEY=''; save('adminKey',''); save('adminOk',false); $('pin').value=''; admPane='menu'; editIdx=null; applyChurch(); render(); notiPush(); }
 $('admOut').onclick = ()=>{ adminOut(); toast(t('loggedOut'),'info'); };
 const pinOk = () => { pinMsg(t(LIVE?'pinLive':'pinN')); toast(t('welcomeA')); };
 $('pinForm').onsubmit = e=>{ e.preventDefault(); const pw=$('pin').value;
  if(!pw){ pinMsg(t('pwBad'),true); $('pin').focus(); return; }
- if(!LIVE){ if(pw===CHURCH.adminPin){ admin=true; save('adminOk',true); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); } return; }
+ if(!LIVE){ if(pw===CHURCH.adminPin){ admin=true; keepMode('admin'); save('adminOk',true); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); } return; }
  pinMsg(''); pinBusy(true);
- fetch(API+'?key='+encodeURIComponent(pw)).then(r=>r.json()).then(d=>{ pinBusy(false); if(d.admin){ ADMINKEY=pw; save('adminKey',pw); admin=true; ADMIN=d; setTimeout(notiPush,500); const pub={...d}; delete pub.pending; delete pub.regs; delete pub.pendingComments; delete pub.pendingPosts; useServer(pub); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); $('pin').select(); } }).catch(()=>{ pinBusy(false); pinMsg(t('netErr'),true); toast(t('netErr'),'err'); }); };
+ fetch(API+'?key='+encodeURIComponent(pw)).then(r=>r.json()).then(d=>{ pinBusy(false); if(d.admin){ ADMINKEY=pw; save('adminKey',pw); admin=true; keepMode('admin'); ADMIN=d; setTimeout(notiPush,500); const pub={...d}; delete pub.pending; delete pub.regs; delete pub.pendingComments; delete pub.pendingPosts; useServer(pub); fillChurchForm(); render(); pinOk(); } else { pinMsg(t('pwBad'),true); toast(t('pwBad'),'err'); $('pin').select(); } }).catch(()=>{ pinBusy(false); pinMsg(t('netErr'),true); toast(t('netErr'),'err'); }); };
 $('pin').value = ADMINKEY;
 const done = ok => { if(!LIVE) amsg(ok?t('saved'):t('full'),ok?'ok':'err'); };
 $('aReset').onclick = ()=>{ Object.assign(U,EMPTY()); persist(); applyChurch(); fillChurchForm(); render(); };
@@ -2726,7 +2943,7 @@ $('aCh').onsubmit = e=>{ e.preventDefault(); readSvc(); const v=id=>$(id).value.
  const ok=persist(); applyChurch(); fillChurchForm(); render(); done(ok);
  if(LIVE){ amsg(t('saving'),'info'); Promise.all([post({action:'save',key:ADMINKEY,path:'church',value:U.church}),post({action:'save',key:ADMINKEY,path:'services',value:U.services})]).then(rs=>rs.every(r=>r.ok)?amsg(t('savedAll')):amsg(t('saveErr'),'err')); } };
 $('cvEdit').onclick = ()=>{ admPane='g:g_cover'; editIdx=null; sec='cover'; };
-addEventListener('hashchange',e=>{ try{ prevHash=new URL(e.oldURL).hash; }catch(x){ prevHash=''; } if(location.hash==='#tour'){ history.replaceState(null,'','#more'); introOpen(); show(); return; } if(location.hash==='#admin'&&admPane==='g:g_cover'&&admin){ drawAdmin(); drawSec(); } show(); navScroll(); });
+addEventListener('hashchange',e=>{ try{ prevHash=new URL(e.oldURL).hash; }catch(x){ prevHash=''; } if(location.hash==='#tour'){ history.replaceState(null,'',modeNow()==='member'?'#more':'#'+tabsNow()[0]); introOpen(); show(); return; } if(location.hash==='#admin'&&admPane==='g:g_cover'&&admin){ drawAdmin(); drawSec(); } show(); navScroll(); });
 /* v53: remember the vertical scroll position of each history entry; Back returns to it, new pages start at the top */
 var navPop=false;
 try{ history.scrollRestoration='manual'; }catch(e){}
@@ -2811,7 +3028,7 @@ try{ if('serviceWorker' in navigator && location.protocol==='https:'){
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ r.update(); setInterval(()=>r.update(),30*60*1000); }).catch(()=>{});
 } }catch(e){}
 try{ speechSynthesis.getVoices(); }catch(e){}
-if(LIVE ? !!ADMINKEY : load('adminOk',false)){ admin=true; applyChurch(); fillChurchForm(); }
+if(LIVE ? !!ADMINKEY : load('adminOk',false)){ admin=true; if(!MODE) keepMode('admin'); applyChurch(); fillChurchForm(); }
 /* v52: a photo that fails to load (e.g. a broken Drive link) is swapped for one of the app's drawn pictures */
 document.addEventListener('error', e=>{ const im=e.target; if(!(im instanceof HTMLImageElement) || im.dataset.fb) return; im.dataset.fb='1';
  const seed=[...(im.getAttribute('src')||'')].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
@@ -2824,7 +3041,7 @@ render();
 const APPICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2550"/><stop offset="1" stop-color="#3a1030"/></linearGradient><radialGradient id="sgl"><stop offset="0" stop-color="#ff5a5a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a5a" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="110" fill="url(#sbg)"/><circle cx="256" cy="92" r="70" fill="url(#sgl)"/><g fill="#ff3b3b"><rect x="248" y="52" width="16" height="70" rx="3"/><rect x="226" y="70" width="60" height="15" rx="3"/></g><g fill="#f1e6d6"><path d="M236 128 h40 l8 60 h-56z"/><rect x="214" y="188" width="84" height="70"/><rect x="198" y="258" width="116" height="80"/><rect x="176" y="338" width="160" height="100"/></g><g fill="#5b4a6b"><rect x="246" y="206" width="20" height="36" rx="10"/><rect x="222" y="276" width="18" height="40" rx="9"/><rect x="272" y="276" width="18" height="40" rx="9"/><path d="M226 438 V392 a30 30 0 0 1 60 0 V438z"/></g><g fill="#8a1c2b"><rect x="251" y="350" width="10" height="34"/><rect x="240" y="360" width="32" height="9"/></g><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="248.0" cy="140.7" r="4.5" fill="#3ddc84"/><circle class="tw" cx="240.0" cy="159.4" r="4.5" fill="#ffd166"/><circle class="tw" cx="232.0" cy="178.1" r="4.5" fill="#4dabff"/><circle class="tw" cx="224.0" cy="196.8" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="216.0" cy="215.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="208.0" cy="234.2" r="4.5" fill="#3ddc84"/><circle class="tw" cx="200.0" cy="252.9" r="4.5" fill="#ffd166"/><circle class="tw" cx="192.0" cy="271.6" r="4.5" fill="#4dabff"/><circle class="tw" cx="184.0" cy="290.4" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="176.0" cy="309.1" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="168.0" cy="327.8" r="4.5" fill="#3ddc84"/><circle class="tw" cx="160.0" cy="346.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="152.0" cy="365.2" r="4.5" fill="#4dabff"/><circle class="tw" cx="144.0" cy="383.9" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="136.0" cy="402.6" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="128.0" cy="421.3" r="4.5" fill="#3ddc84"/><circle class="tw" cx="120.0" cy="440.0" r="4.5" fill="#ffd166"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#ffd166"/><circle class="tw" cx="264.0" cy="140.7" r="4.5" fill="#4dabff"/><circle class="tw" cx="272.0" cy="159.4" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="280.0" cy="178.1" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="288.0" cy="196.8" r="4.5" fill="#3ddc84"/><circle class="tw" cx="296.0" cy="215.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="304.0" cy="234.2" r="4.5" fill="#4dabff"/><circle class="tw" cx="312.0" cy="252.9" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="320.0" cy="271.6" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="328.0" cy="290.4" r="4.5" fill="#3ddc84"/><circle class="tw" cx="336.0" cy="309.1" r="4.5" fill="#ffd166"/><circle class="tw" cx="344.0" cy="327.8" r="4.5" fill="#4dabff"/><circle class="tw" cx="352.0" cy="346.5" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="360.0" cy="365.2" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="368.0" cy="383.9" r="4.5" fill="#3ddc84"/><circle class="tw" cx="376.0" cy="402.6" r="4.5" fill="#ffd166"/><circle class="tw" cx="384.0" cy="421.3" r="4.5" fill="#4dabff"/><circle class="tw" cx="392.0" cy="440.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#3ddc84"/><circle class="tw" cx="250.9" cy="146.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="245.8" cy="170.9" r="4.5" fill="#4dabff"/><circle class="tw" cx="240.8" cy="195.4" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="235.7" cy="219.8" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="230.6" cy="244.3" r="4.5" fill="#3ddc84"/><circle class="tw" cx="225.5" cy="268.8" r="4.5" fill="#ffd166"/><circle class="tw" cx="220.5" cy="293.2" r="4.5" fill="#4dabff"/><circle class="tw" cx="215.4" cy="317.7" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="210.3" cy="342.2" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="205.2" cy="366.6" r="4.5" fill="#3ddc84"/><circle class="tw" cx="200.2" cy="391.1" r="4.5" fill="#ffd166"/><circle class="tw" cx="195.1" cy="415.5" r="4.5" fill="#4dabff"/><circle class="tw" cx="190.0" cy="440.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#4dabff"/><circle class="tw" cx="261.1" cy="146.5" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="266.2" cy="170.9" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="271.2" cy="195.4" r="4.5" fill="#3ddc84"/><circle class="tw" cx="276.3" cy="219.8" r="4.5" fill="#ffd166"/><circle class="tw" cx="281.4" cy="244.3" r="4.5" fill="#4dabff"/><circle class="tw" cx="286.5" cy="268.8" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="291.5" cy="293.2" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="296.6" cy="317.7" r="4.5" fill="#3ddc84"/><circle class="tw" cx="301.7" cy="342.2" r="4.5" fill="#ffd166"/><circle class="tw" cx="306.8" cy="366.6" r="4.5" fill="#4dabff"/><circle class="tw" cx="311.8" cy="391.1" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="316.9" cy="415.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="322.0" cy="440.0" r="4.5" fill="#3ddc84"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="148.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="256.0" cy="175.0" r="4.5" fill="#3ddc84"/><circle class="tw" cx="256.0" cy="201.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="256.0" cy="228.0" r="4.5" fill="#4dabff"/><circle class="tw" cx="256.0" cy="254.5" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="281.0" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="256.0" cy="307.5" r="4.5" fill="#3ddc84"/><circle class="tw" cx="256.0" cy="334.0" r="4.5" fill="#ffd166"/><circle class="tw" cx="256.0" cy="360.5" r="4.5" fill="#4dabff"/><circle class="tw" cx="256.0" cy="387.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="413.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="256.0" cy="440.0" r="4.5" fill="#3ddc84"/><rect x="96" y="438" width="320" height="14" rx="7" fill="#f2a516"/></svg>`;
 (()=>{ const sp=$('splash'); if(!sp) return; try{ sessionStorage.setItem('splDone','1'); }catch(e){} $('splIcon').innerHTML=APPICON; $('splName').textContent=pick(CHURCH.name)+', '+pick(CHURCH.place); $('splSub').textContent=t('welcome')+' 🙏';
  const done=()=>{ sp.classList.add('out'); setTimeout(()=>sp.remove(),600); }; sp.onclick=done; setTimeout(done, window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?500:1700); })();
-try{ if(!localStorage.getItem('introDone') && !/#(admin|privacy)/.test(location.hash)) setTimeout(introOpen, $('splash')?1800:300); }catch(e){}
+try{ if(!localStorage.getItem('introDone') && !/#(admin|privacy)/.test(location.hash)) setTimeout(introOpen, $('splash')?1800:300); else whoFirst(); }catch(e){}
 addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>40),{passive:true});
 refresh();
 }

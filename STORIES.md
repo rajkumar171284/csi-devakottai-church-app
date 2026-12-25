@@ -43,3 +43,11 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 - ✅ As a member, I want the Christmas album grouped by moment: Carols, Midnight service, Christmas Day, Kids' programme.
 - ✅ As an admin, I want one button on Home to add many Christmas photos at once; only admins can add them.
 - ✅ As an admin, I want photos I already added to the gallery or stories used in the Christmas show, and to sort them by moment without uploading again.
+
+## New look by who is using the phone
+- ✅ As a member, I want the app to ask once who uses this phone, so the bottom menu suits me: Home, Events, Photos, Prayer, All.
+- ✅ As a parent, I want a kids side with its own menu, which only a grown-up can leave.
+- ✅ As an admin, I want a bottom menu for church work: Approve (with a count), Add, Send, Tools.
+- ✅ As a member, I want Home to start with the next service, today's verse and what is coming this week.
+- ☐ As a child, I want a picture world for stories, quiz, songs, stars and colouring (step 2).
+- ☐ As an admin, I want a Today page that shows what needs me (step 3).
