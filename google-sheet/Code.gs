@@ -20,11 +20,16 @@ const SHEETS = {
   quiz_scores: ['time', 'name', 'score'],
   phones: ['token', 'added', 'alerts', 'admin', 'phone id', 'language', 'birthday', 'anniversary'], // phones that turned on notifications (private)
   rsvps: ['event', 'phone id', 'time'],              // who tapped "I'm coming" (private, for the day-before reminder)
-  prayer_owners: ['prayer id', 'phone id']           // who sent each approved prayer (private, for "someone prayed")
+  prayer_owners: ['prayer id', 'phone id'],          // who sent each approved prayer (private, for "someone prayed")
+  pending_comments: ['id', 'time', 'photo', 'name', 'comment', 'phone id'], // waits for admin approval
+  comments: ['id', 'time', 'photo', 'name', 'comment', 'admin'],            // approved comments (shown to everyone)
+  pending_posts: ['id', 'time', 'name', 'text', 'photo files', 'phone id'], // members' photos and thoughts, waits for admin approval
+  posts: ['id', 'time', 'name', 'text', 'photo files']                      // approved member posts (shown to everyone)
 };
 const TZ = 'Asia/Kolkata';
 const ALERTS = ['sunday', 'events', 'rsvp', 'news', 'prayer', 'bday', 'media', 'kids', 'vbs', 'admin'];
 const PHOTO_FOLDER = 'CSI Church App Photos';
+const WAIT_FOLDER = 'CSI Church App Waiting Photos';  // members' photos stay private here until an admin approves them
 
 function sheet_(name) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -49,6 +54,58 @@ function getData_() {
   return o;
 }
 
+/* ---------- Photos tab: comments and member posts ---------- */
+const word_ = s => s ? "'" + s : '';   // the ' keeps the words as plain text, so "=..." never becomes a formula
+const ms_ = d => new Date(d).getTime() || 0;
+const folder_ = name => { const it = DriveApp.getFoldersByName(name); return it.hasNext() ? it.next() : DriveApp.createFolder(name); };
+const files_ = v => String(v || '').split(',').filter(String);
+const photoUrl_ = id => 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1200';
+const comment_ = r => ({ id: String(r[0]), t: ms_(r[1]), p: String(r[2]), n: String(r[3]), x: String(r[4]), a: r[5] === 'yes' ? 1 : 0 });
+const post_ = r => ({ id: String(r[0]), t: ms_(r[1]), n: String(r[2]), x: String(r[3]), ph: files_(r[4]).map(photoUrl_) });
+function findRow_(name, id) { const vals = sheet_(name).getDataRange().getValues(); for (let i = 1; i < vals.length; i++) if (String(vals[i][0]) === String(id)) return { at: i + 1, row: vals[i] }; return null; }
+
+/* Daily limits, because anyone can send: per phone and for the whole church. True = allowed (and counted). */
+function quota_(kind, pid, perPhone, total) {
+  const P = PropertiesService.getScriptProperties(), key = 'day.' + kind, today = ymd_(new Date());
+  let q = JSON.parse(P.getProperty(key) || '{}'); if (q.d !== today) q = { d: today, n: 0, by: {} };
+  const who = String(pid || 'none').slice(0, 24);
+  if (q.n >= total || (q.by[who] || 0) >= perPhone) return false;
+  q.n++; q.by[who] = (q.by[who] || 0) + 1; P.setProperty(key, JSON.stringify(q)); return true;
+}
+
+/* A member shares a thought and up to 3 photos. The photo files are private until an admin approves. */
+function memberPost_(b) {
+  const clip = (s, n) => String(s == null ? '' : s).trim().slice(0, n), adm = isAdmin_(b.key), text = clip(b.text, 800), name = clip(b.name, 40), pid = clip(b.pid, 40);
+  const pics = (Array.isArray(b.photos) ? b.photos : []).slice(0, 3);
+  if (!text && !pics.length) return { ok: false, error: 'empty' };
+  const blobs = [];
+  for (const d of pics) {
+    const m = /^data:image\/jpeg;base64,([A-Za-z0-9+\/=]+)$/.exec(String(d)); if (!m || m[1].length > 2000000) return { ok: false, error: 'photo' };
+    const bytes = Utilities.base64Decode(m[1]); if ((bytes[0] & 255) !== 255 || (bytes[1] & 255) !== 216) return { ok: false, error: 'photo' }; // real JPEG files only
+    blobs.push(bytes);
+  }
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try { if (!adm && (rows_('pending_posts').length >= 60 || !quota_('posts', pid, 5, 40))) return { ok: false, error: 'busy' }; } finally { lock.releaseLock(); }
+  const now = new Date(), id = 'm' + now.getTime() + 'r' + Math.floor(Math.random() * 900 + 100);
+  const folder = blobs.length ? folder_(WAIT_FOLDER) : null;
+  const ids = blobs.map((x, i) => folder.createFile(Utilities.newBlob(x, 'image/jpeg', id + '-' + (i + 1) + '.jpg')).getId());
+  if (adm) sharePhotos_(ids);
+  lock.waitLock(20000);
+  try {
+    const row = [id, now, word_(name), word_(text), ids.join(',')];
+    if (adm) { sheet_('posts').appendRow(row); return { ok: true, id, post: post_([id, now, name, text, ids.join(',')]) }; }
+    sheet_('pending_posts').appendRow(row.concat(pid));
+    try { queue_('pendcm', 1); } catch (err) { console.log(err); }
+    return { ok: true, id };
+  } finally { lock.releaseLock(); }
+}
+function sharePhotos_(ids) {
+  if (!ids.length) return; const to = folder_(PHOTO_FOLDER);
+  ids.forEach(id => { const f = DriveApp.getFileById(id); f.moveTo(to); f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); });
+}
+/* Not approved, or removed later: the photo files become private again and go to the Drive bin. */
+function binPhotos_(ids) { ids.forEach(id => { try { const f = DriveApp.getFileById(id); try { f.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.VIEW); } finally { f.setTrashed(true); } } catch (err) { console.log('bin: ' + err); } }); }
+
 /* Everyone: read the app content. Admins (with ?key=) also get pending prayers and VBS registrations. */
 function doGet(e) {
   const p = (e && e.parameter) || {};
@@ -59,11 +116,14 @@ function doGet(e) {
   const scores = allScores.slice().sort((a, b) => b.s - a.s).slice(0, 10);
   const cutoff = Date.now() - 15 * 864e5; // last 2 weeks, for the weekly winner and weekly leaderboard
   const recent = allScores.filter(x => x.t >= cutoff).slice(-300);
-  const res = { ok: true, church: d.church || null, services: d.services || null, over, counts, scores, recent };
+  const res = { ok: true, church: d.church || null, services: d.services || null, over, counts, scores, recent,
+    comments: rows_('comments').slice(-600).map(comment_), posts: rows_('posts').slice(-150).reverse().map(post_) };
   if (p.key !== undefined) {
     res.admin = isAdmin_(p.key);
     if (res.admin) {
       res.pending = rows_('pending_prayers').map(r => ({ id: String(r[0]), name: String(r[2]), en: String(r[3]), ta: String(r[3]) }));
+      res.pendingComments = rows_('pending_comments').map(r => comment_(r.slice(0, 5)));
+      res.pendingPosts = rows_('pending_posts').map(r => ({ id: String(r[0]), t: ms_(r[1]), n: String(r[2]), x: String(r[3]), k: files_(r[4]).length }));
       res.regs = rows_('vbs_registrations').map(r => ({ n: String(r[1]), a: String(r[2]), p: String(r[3]) }));
     }
   }
@@ -75,22 +135,35 @@ function doPost(e) {
   try { pre = JSON.parse(e.postData.contents || '{}'); } catch (err) { return out_({ ok: false, error: 'bad request' }); }
   if (pre.action === 'tr') { try { return out_(isAdmin_(pre.key) ? translate_(pre) : { ok: false, error: 'wrong password' }); } catch (err) { return out_({ ok: false, error: String(err) }); } }
   if (pre.action === 'chat') { try { return out_(chat_(pre)); } catch (err) { return out_({ ok: false, error: String(err) }); } } // no lock: AI replies take a few seconds
+  if (pre.action === 'mpost') { try { return out_(memberPost_(pre)); } catch (err) { return out_({ ok: false, error: String(err) }); } } // saves photos first, then locks
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     const b = pre;
     const clip = (s, n) => String(s == null ? '' : s).slice(0, n || 500);
+    const txt = (s, n) => { const v = clip(s, n); return /^[=+\-@']/.test(v) ? "'" + v : v; }; // keeps a message that starts with = or + as plain text, not a sheet formula
     switch (b.action) {
       // ----- anyone -----
       case 'pray':
-        sheet_('pending_prayers').appendRow(['u' + Date.now(), new Date(), clip(b.name, 60), clip(b.text, 600), clip(b.pid, 40)]);
-        queue_('pendpr', 1); return out_({ ok: true });
+        sheet_('pending_prayers').appendRow(['u' + Date.now(), new Date(), txt(b.name, 60), txt(b.text, 600), txt(b.pid, 40)]);
+        try { queue_('pendpr', 1); } catch (err) { console.log('queue: ' + err); } // the request is saved even if the alert fails
+        return out_({ ok: true });
+      case 'comment': {
+        const text = clip(b.text, 300).trim(), photo = clip(b.photo, 60), name = clip(b.name, 40).trim(), adm = isAdmin_(b.key), now = new Date();
+        if (!text || !/^[\w-]+$/.test(photo)) return out_({ ok: false, error: 'empty' });
+        const id = 'c' + now.getTime() + 'r' + Math.floor(Math.random() * 900 + 100);
+        if (adm) { sheet_('comments').appendRow([id, now, photo, word_(name), word_(text), 'yes']); return out_({ ok: true, id, live: true }); }
+        if (rows_('pending_comments').length >= 300 || !quota_('comments', b.pid, 30, 300)) return out_({ ok: false, error: 'busy' });
+        sheet_('pending_comments').appendRow([id, now, photo, word_(name), word_(text), clip(b.pid, 40)]);
+        try { queue_('pendcm', 1); } catch (err) { console.log(err); }
+        return out_({ ok: true, id });
+      }
       case 'unsubscribe': {
         const tok = clip(b.token, 400), sh = sheet_('phones'), vals = sh.getDataRange().getValues();
         for (let i = vals.length - 1; i >= 1; i--) if (tok && vals[i][0] === tok) sh.deleteRow(i + 1);
         return out_({ ok: true });
       }
-      case 'vbs': sheet_('vbs_registrations').appendRow([new Date(), clip(b.n, 80), clip(b.a, 3), clip(b.p, 20)]); return out_({ ok: true });
-      case 'score': sheet_('quiz_scores').appendRow([new Date(), clip(b.n, 40), Math.max(0, Math.min(5, Number(b.s) || 0))]); return out_({ ok: true });
+      case 'vbs': sheet_('vbs_registrations').appendRow([new Date(), txt(b.n, 80), txt(b.a, 3), txt(b.p, 20)]); return out_({ ok: true });
+      case 'score': sheet_('quiz_scores').appendRow([new Date(), txt(b.n, 40), Math.max(0, Math.min(5, Number(b.s) || 0))]); return out_({ ok: true });
       case 'subscribe': {
         const tok = clip(b.token, 400); if (!tok) return out_({ ok: false, error: 'no token' });
         const pid = clip(b.pid, 40), md = x => /^\d\d-\d\d$/.test(String(x || '')) ? "'" + x : '';
@@ -129,6 +202,23 @@ function doPost(e) {
         return out_({ ok: true, url: 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w1200' });
       }
       case 'notify': return out_(notify_(clip(b.title, 60), clip(b.body, 200), clip(b.link, 100) || './', clip(b.aud, 10)));
+      case 'cm_approve': case 'cm_reject': case 'cm_delete': {
+        const from = b.action === 'cm_delete' ? 'comments' : 'pending_comments', f = findRow_(from, b.id);
+        if (!f) return out_({ ok: true });
+        if (b.action === 'cm_approve') sheet_('comments').appendRow([f.row[0], f.row[1], f.row[2], word_(String(f.row[3])), word_(String(f.row[4])), '']);
+        sheet_(from).deleteRow(f.at); return out_({ ok: true });
+      }
+      case 'mp_photos': { // a waiting post's private photos, only for admins
+        const f = findRow_('pending_posts', b.id); if (!f) return out_({ ok: false, error: 'not found' });
+        return out_({ ok: true, photos: files_(f.row[4]).map(id => 'data:image/jpeg;base64,' + Utilities.base64Encode(DriveApp.getFileById(id).getBlob().getBytes())) });
+      }
+      case 'mp_approve': case 'mp_reject': case 'mp_delete': {
+        const from = b.action === 'mp_delete' ? 'posts' : 'pending_posts', f = findRow_(from, b.id); if (!f) return out_({ ok: true });
+        const ids = files_(f.row[4]), r = f.row;
+        if (b.action === 'mp_approve') { sharePhotos_(ids); sheet_('posts').appendRow([r[0], r[1], word_(String(r[2])), word_(String(r[3])), r[4]]); }
+        else binPhotos_(ids);
+        sheet_(from).deleteRow(f.at); return out_(b.action === 'mp_approve' ? { ok: true, post: post_(r) } : { ok: true });
+      }
       case 'approve': case 'reject': {
         const sh = sheet_('pending_prayers'), vals = sh.getDataRange().getValues();
         for (let i = 1; i < vals.length; i++) if (String(vals[i][0]) === String(b.id)) {
@@ -187,7 +277,7 @@ function push_(pick, msg, link, tag) {
           data: { title, body, link: link || './', tag: tag || '' },
           webpush: { headers: { Urgency: 'high', TTL: '86400' }, notification: { title, body, icon: 'icon-192.png', tag: tag || undefined }, fcm_options: {} } } }) };
     }));
-    res.forEach((x, j) => { const c = x.getResponseCode(); if (c === 200) sent++; else if (c === 404 || c === 400) dead.push(batch[j][0]); });
+    res.forEach((x, j) => { const c = x.getResponseCode(); if (c === 200) sent++; else if (c === 404 || (c === 400 && /registration token/i.test(x.getContentText()))) dead.push(batch[j][0]); else console.log('push ' + c + ': ' + x.getContentText().slice(0, 200)); });
   }
   // remove phones that uninstalled the app or turned notifications off
   if (dead.length) { const all = sh.getDataRange().getValues(); for (let k = all.length - 1; k >= 1; k--) if (dead.indexOf(all[k][0]) >= 0) sh.deleteRow(k + 1); }
@@ -243,13 +333,14 @@ const AUTO = {
   'vbs': { pref: 'vbs', link: '#vbs', single: x => x && x.start && x.start >= ymd_(new Date()) ? x.start : '', msg: (it) => {
     const d = s => s ? Utilities.formatDate(new Date(s + 'T12:00:00+05:30'), TZ, 'd MMM') : '';
     return { en: ['🎉 VBS registration is open!', 'VBS ' + d(it.start) + (it.end ? ' to ' + d(it.end) : '') + '. Register your children in the app.'], ta: ['🎉 VBS பதிவு தொடங்கியது!', 'VBS ' + d(it.start) + (it.end ? ' முதல் ' + d(it.end) : '') + '. உங்கள் பிள்ளைகளை செயலியில் பதிவு செய்யுங்கள்.'] }; } },
+  'pendcm': { pref: 'admin', link: '#admin', msg: (it, n) => ({ en: ['💬 ' + (n > 1 ? n + ' new posts or comments' : 'A new post or comment') + ' to approve', 'Open Admin > Approve posts and comments.'], ta: ['💬 அனுமதிக்க ' + n + ' புதிய பதிவு அல்லது கருத்து', 'நிர்வாகம் > பதிவுகள், கருத்துகளை அனுமதி என்பதைத் திறக்கவும்.'] }) },
   'pendpr': { pref: 'admin', link: '#admin', msg: (it, n) => ({ en: ['🙏 ' + (n > 1 ? n + ' new prayer requests' : 'A new prayer request') + ' to approve', 'Open Admin > Approve prayer requests.'], ta: ['🙏 அனுமதிக்க ' + n + ' புதிய ஜெப விண்ணப்பம்', 'நிர்வாகம் > ஜெப விண்ணப்பங்களை அனுமதி என்பதைத் திறக்கவும்.'] }) }
 };
 
 /* Called after an admin saves a section. news = how many items the admin just added (the app sends it),
    so edits, deletes and sample items never send anything. Single sections (memory verse, VBS) send when they change. */
 function autoNews_(path, before, after, news) {
-  const A = AUTO[path]; if (!A || path === 'pendpr') return;
+  const A = AUTO[path]; if (!A || path === 'pendpr' || path === 'pendcm') return;
   if (A.single) { const k = A.single(after); if (k && k !== A.single(before)) queue_(path, 1, after); return; }
   const n = Math.min(Number(news) || 0, 200); if (!n) return;
   const idOf = x => Array.isArray(x) ? String(x[0]) : String(x.id || x.src || x.en || '');
@@ -260,18 +351,21 @@ function autoNews_(path, before, after, news) {
 }
 
 /* Waits about 10 minutes before sending, so several saves become one notification. */
+function box_(P) { try { return JSON.parse(P.getProperty('outbox') || '{}'); } catch (e) { return {}; } } // a damaged list starts again instead of blocking everything
 function queue_(kind, n, item) {
-  const P = PropertiesService.getScriptProperties(), box = JSON.parse(P.getProperty('outbox') || '{}'), now = Date.now(), q = box[kind];
+  const P = PropertiesService.getScriptProperties(), box = box_(P), now = Date.now(), q = box[kind];
+  // keep only short words: a script property holds at most 9 KB
+  if (item) { const s = {}; Object.keys(item).forEach(k => { const v = item[k]; if (typeof v === 'string') s[k] = v.slice(0, 160); else if (typeof v === 'number') s[k] = v; }); item = s; }
   if (q) { q.n += n; if (item) q.it = item; q.due = Math.min(now + 9 * 60e3, q.first + 60 * 60e3); }
   else box[kind] = { n, it: item || {}, first: now, due: now + 9 * 60e3 };
-  P.setProperty('outbox', JSON.stringify(box).slice(0, 8500));
+  P.setProperty('outbox', JSON.stringify(box));
 }
 function flush_() {
   const P = PropertiesService.getScriptProperties(), lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return;
   let ready = [];
   try {
-    const box = JSON.parse(P.getProperty('outbox') || '{}'), now = Date.now();
+    const box = box_(P), now = Date.now();
     Object.keys(box).forEach(k => { if (box[k].due <= now) { ready.push([k, box[k]]); delete box[k]; } });
     if (ready.length) P.setProperty('outbox', JSON.stringify(box));
   } finally { lock.releaseLock(); }
@@ -358,10 +452,10 @@ function quizWinner_(now) {
 
 function adminSummary_(now) {
   const since = now.getTime() - 864e5, recent = n => rows_(n).filter(r => new Date(n === 'rsvps' ? r[2] : r[0]).getTime() >= since).length;
-  const regs = recent('vbs_registrations'), rsv = recent('rsvps'), pend = rows_('pending_prayers').length;
-  if (!regs && !rsv && !pend) return;
-  const en = [regs ? regs + ' new VBS registration' + (regs > 1 ? 's' : '') : '', rsv ? rsv + ' new "I\'m coming"' : '', pend ? pend + ' prayer request' + (pend > 1 ? 's' : '') + ' waiting' : ''].filter(String).join(' · ');
-  const ta = [regs ? regs + ' புதிய VBS பதிவு' : '', rsv ? rsv + ' புதிய "வருகிறேன்"' : '', pend ? pend + ' ஜெப விண்ணப்பம் காத்திருக்கிறது' : ''].filter(String).join(' · ');
+  const regs = recent('vbs_registrations'), rsv = recent('rsvps'), pend = rows_('pending_prayers').length, wait = rows_('pending_comments').length + rows_('pending_posts').length;
+  if (!regs && !rsv && !pend && !wait) return;
+  const en = [regs ? regs + ' new VBS registration' + (regs > 1 ? 's' : '') : '', rsv ? rsv + ' new "I\'m coming"' : '', pend ? pend + ' prayer request' + (pend > 1 ? 's' : '') + ' waiting' : '', wait ? wait + ' photo post' + (wait > 1 ? 's' : '') + ' or comment' + (wait > 1 ? 's' : '') + ' waiting' : ''].filter(String).join(' · ');
+  const ta = [regs ? regs + ' புதிய VBS பதிவு' : '', rsv ? rsv + ' புதிய "வருகிறேன்"' : '', pend ? pend + ' ஜெப விண்ணப்பம் காத்திருக்கிறது' : '', wait ? wait + ' பதிவு அல்லது கருத்து காத்திருக்கிறது' : ''].filter(String).join(' · ');
   push_(r => wants_(r, 'admin'), { en: ['📋 Today in the church app', en], ta: ['📋 இன்று சபை செயலியில்', ta] }, './#admin', 'admin-day');
 }
 
