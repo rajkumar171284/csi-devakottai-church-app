@@ -62,5 +62,6 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 - ✅ As an admin, I want all tools in clear groups with a search box.
 - ✅ As a youth member, I want my own side of the app, with a daily reading, a timed Bible challenge, verse pictures, youth events and photos.
 - ✅ As an admin, I want to change the youth readings and challenge questions, and mark an event as a youth event.
+- ✅ As an admin, I want to crop, turn and brighten a photo before I upload it, and save special photos in HD.
 - ☐ As a youth member, I want to see everyone's challenge scores (ready in the app; starts when the new Code.gs is pasted).
 - ☐ As a youth member, I want to ask the presbyter a question in private.
