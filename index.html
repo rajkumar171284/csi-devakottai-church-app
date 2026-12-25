@@ -1465,7 +1465,7 @@ const T = {
  todayW:['Today','இன்று'],tomorrow:['Tomorrow','நாளை']
 };
 /* v59: words for the Photos tab */
-Object.assign(T,{a_cm:["Approve posts and comments","பதிவுகள், கருத்துகளை அனுமதி"],
+Object.assign(T,{shGet:['Getting the photo…','படம் எடுக்கப்படுகிறது…'],shAgain:['The photo is ready. Tap Share again.','படம் தயார். மீண்டும் பகிர் என்பதைத் தொடவும்.'],a_cm:["Approve posts and comments","பதிவுகள், கருத்துகளை அனுமதி"],
  memAlb:["From members", "உறுப்பினர்கள்"],
  phv_feed:["Feed", "பதிவுகள்"],
  phv_grid:["Grid", "கட்டம்"],
@@ -1556,7 +1556,7 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 64;
+const APPVER = 65;
 const PAGES = ['home','events','gallery','kids','youth','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise'];
 const PARENT = {promise:'home',youth:'more',ychal:'youth',ymake:'youth',yev:'youth',kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1788,9 +1788,10 @@ const albList = () => { const o={...ALB}; (CHURCH.albums||[]).forEach(a=>{ if(a&
 const allPhotos = () => [...U.photos.slice().reverse(),...CHURCH.photos];
 const LISTS = {};
 const pid = p => p.id || ('ph-'+String(p.src?p.src.slice(-40):(p.en||'')).replace(/[^A-Za-z0-9]/g,'').slice(-24));
+const shText = p => withLink([pick(p),pick(CHURCH.name)+', '+pick(CHURCH.place)].filter(Boolean).join(' – '),'photo-'+pid(p));
 /* head(p,i) may return a heading to put before photo i */
-const photoHTML = (list,name,head) => { const lbPage = name==='drama'?'drama':name==='women'?'women':name==='vbs'?'vbs':'gallery';
- LISTS[name] = list.map(p=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:pick(p),rx:pid(p),wa:wa(withLink(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place), lbPage))})); return list.map((p,i)=>`${head?head(p,i):''}<figure><button class="phb" data-open="${name}" data-i="${i}" aria-label="${esc(pick(p))}">${p.src?`<img src="${esc(p.src)}" alt="${esc(pick(p))}" loading="lazy">`:art(p.art||0)}</button><figcaption><span>${esc(pick(p))}${tag(p)}</span><a target="_blank" rel="noopener" href="${wa(withLink(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place), name==='drama'?'drama':name==='women'?'women':name==='vbs'?'vbs':'gallery'))}">WhatsApp</a></figcaption></figure>`).join(''); };
+const photoHTML = (list,name,head) => {
+ LISTS[name] = list.map(p=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:pick(p),rx:pid(p),share:pid(p),wa:wa(shText(p))})); return list.map((p,i)=>`${head?head(p,i):''}<figure><button class="phb" data-open="${name}" data-i="${i}" aria-label="${esc(pick(p))}">${p.src?`<img src="${esc(p.src)}" alt="${esc(pick(p))}" loading="lazy">`:art(p.art||0)}</button><figcaption><span>${esc(pick(p))}${tag(p)}</span><a target="_blank" rel="noopener" data-share="${esc(pid(p))}" href="${wa(shText(p))}">WhatsApp</a></figcaption></figure>`).join(''); };
 
 /* ---- v59: Photos tab. A feed of posts with likes and comments, plus a grid of every photo ----
    Photos added together (same album, caption, moment and day) make one post. Likes and comments are saved against a
@@ -1852,7 +1853,7 @@ function postHTML(x,at,AL,id){
  return `<article class="fpost"${id?` id="${id}"`:''} aria-label="${esc(mem?p.who||t('member'):cap)}">
  <header>${mem?`<span class="pAv cmAv" aria-hidden="true">${initial(p.who)}</span>`:'<img src="icon.svg" alt="" class="pAv">'}<div><b>${mem?esc(p.who||t('member')):`${esc(pick(CHURCH.name))}, ${esc(pick(CHURCH.place))}`}</b><small>${esc(sub)}${tag(p)}</small></div>${admin&&mem?`<button type="button" class="btn sm" data-mpdel="${esc(p.mp)}">${t('svcDel')}</button>`:admin&&!p.sample?`<button type="button" class="pEdit" data-pcap="${k}" aria-label="${esc(t('capEd'))}">✎</button>`:''}</header>
  ${pics?`<div class="pMedia"><div class="pTrack" data-ptrack="${k}">${x.ps.map((q,i)=>`<button type="button" class="pSl" data-pslide="${at+i}" data-pk="${k}" aria-label="${esc(cap)}${n>1?` ${i+1} / ${n}`:''}">${slidePic(q)}</button>`).join('')}</div>${n>1?`<span class="pCt">1 / ${n}</span><button type="button" class="pAr l" data-pgo="-1" aria-label="${t('prev')}" hidden>‹</button><button type="button" class="pAr r" data-pgo="1" aria-label="${t('nxt')}">›</button>`:''}</div>`:`<p class="pThought${cap.length<=140?' short':''}">${esc(cap)}</p>`}
- <div class="pActs">${likeBtn(x)}${cmBtn(x)}<a class="pBtn" target="_blank" rel="noopener" href="${wa(withLink(cap+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place),'gallery'))}">${PLANE}<span>${t('shareB')}</span></a></div>
+ <div class="pActs">${likeBtn(x)}${cmBtn(x)}<a class="pBtn" target="_blank" rel="noopener" data-share="${esc(pid(p))}" href="${wa(shText(p))}">${PLANE}<span>${t('shareB')}</span></a></div>
  ${capKey===x.key?`<form class="pCapF" id="capF"><label>${t('cap')} (English)<input id="capEn" maxlength="120" required value="${esc(p.en||'')}"></label><label>${t('cap')} (தமிழ்)<input id="capTa" maxlength="120" value="${esc(p.ta||'')}"></label><div class="acts" style="margin:0"><button class="btn sm fill">${t('saveB')}</button><button type="button" class="btn sm" data-pcapx="1">${t('cancel')}</button></div></form>`:pics&&cap?`<p class="pCap">${esc(cap)}</p>`:''}
  <div data-pstats="${k}">${postStats(x)}</div>
  ${cmOn()?`<button type="button" class="pAdd" data-pcm="${k}">${t('cmPh')}</button>`:''}</article>`;
@@ -1870,7 +1871,7 @@ function drawGallery(force){
  const isX=alb!=='all'&&(isXmasAlb(alb)||(xa&&xa.id===alb)), list=isX?byMoment(inAlb(alb)):inAlb(alb);
  POSTS = makePosts(list); if(!isX) POSTS.sort((a,b)=>b.ts-a.ts);
  const flat = POSTS.flatMap(x=>x.ps.filter(p=>p.src||!p.mp).map(p=>({p,x}))), moms=isX&&new Set(list.map(momOf)).size>1;
- LISTS.gal = flat.map(({p,x})=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:p.mp?p.who||t('member'):pick(p),text:p.mp?pick(p):'',post:x.key,wa:wa(withLink(pick(p)+' – '+pick(CHURCH.name)+', '+pick(CHURCH.place),'gallery'))}));
+ LISTS.gal = flat.map(({p,x})=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:p.mp?p.who||t('member'):pick(p),text:p.mp?pick(p):'',post:x.key,share:pid(p),wa:wa(shText(p))}));
  $('galV').innerHTML = `${['feed','grid'].map(v=>`<button type="button" data-phv="${v}" aria-pressed="${v===phView}" aria-label="${esc(t('phv_'+v))}">${v==='feed'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M4 20.5h16"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg>'}<span>${t('phv_'+v)}</span></button>`).join('')}`;
  $('galAdm').innerHTML = admin ? `<button type="button" class="btn sm fill" data-xadd="1">${t('bulkB')}</button>${pendAll()?`<button type="button" class="btn sm" data-gopend="1">${t('a_cm')} (${pendAll()})</button>`:''}${cmOn()?'':`<p class="d">${t('cmOld')}</p>`}` : '';
  $('galNew').hidden=!mpOn(); $('galNew').textContent=t('mpNew');
@@ -1891,6 +1892,32 @@ document.addEventListener('scroll',e=>{ const el=e.target; if(!el.dataset||!el.d
 document.addEventListener('load',e=>{ const im=e.target; if(!(im instanceof HTMLImageElement)||!im.closest('.pSl')||!im.naturalWidth) return; const tr=im.closest('.pTrack'), r=im.naturalWidth/im.naturalHeight;
  if(im.closest('.pSl')===tr.firstElementChild) tr.style.setProperty('--ar',Math.min(1.78,Math.max(.8,r)));
  tr.querySelectorAll('img').forEach(g=>{ if(g.naturalWidth){ const q=g.naturalWidth/g.naturalHeight, a=+tr.style.getPropertyValue('--ar')||1; g.classList.toggle('whole',Math.max(q/a,a/q)>1.25); } }); },true);
+
+/* v65: Share sends the photo itself, with a link that opens that photo. A link on its own can only show the general church card.
+   Church photos are in Google Drive: they are read through Google's image address, which lets the app read the picture. */
+const phBlobs = new Map();
+const phUrls = src => { const id=(/drive\.google\.com\/thumbnail\?(?:.*&)?id=([\w-]+)/.exec(src)||[])[1]; return id ? ['https://lh3.googleusercontent.com/d/'+id+'=w1200',src] : [src]; };
+function phBlob(p){ const k=pid(p); if(phBlobs.has(k)) return phBlobs.get(k);
+ const pr=(async()=>{ for(const u of phUrls(p.src)){ const c=new AbortController(), tm=setTimeout(()=>c.abort(),12000); try{ const r=await fetch(u,{signal:c.signal,credentials:'omit'}), b=r.ok&&await r.blob(); if(b&&/^image\//.test(b.type)) return b; }catch(e){}finally{ clearTimeout(tm); } } phBlobs.delete(k); return null; })();
+ phBlobs.set(k,pr); if(phBlobs.size>6) phBlobs.delete(phBlobs.keys().next().value); return pr; }
+const canShareFile = () => { try{ return !!navigator.share && navigator.canShare({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]}); }catch(e){ return false; } };
+/* In a post with many photos, Share sends the one being looked at. */
+function sharePhoto(a){ const x=a.closest('.fpost'), tr=x&&x.querySelector('.pTrack'), post=tr&&postOf(tr.dataset.ptrack); if(post) return post.ps[trackI(tr)]||post.ps[0];
+ return [...memPhotos(),...allPhotos()].find(p=>pid(p)===a.dataset.share); }
+document.addEventListener('pointerdown',e=>{ const a=e.target.closest&&e.target.closest('a[data-share]'), p=a&&sharePhoto(a); if(p&&p.src&&canShareFile()) phBlob(p); });
+document.addEventListener('click',async e=>{ const a=e.target.closest('a[data-share]'), p=a&&sharePhoto(a); if(!p) return; a.href=wa(shText(p));
+ if(!p.src||!canShareFile()) return; e.preventDefault(); if(a.dataset.busy) return; a.dataset.busy='1';
+ const text=shText(p), slow=setTimeout(()=>toast(t('shGet'),'info'),500), b=await phBlob(p); clearTimeout(slow); delete a.dataset.busy;
+ if(b){ try{ await navigator.share({files:[new File([b],'CSI-Devakottai.'+(b.type==='image/png'?'png':b.type==='image/webp'?'webp':'jpg'),{type:b.type})],text}); return; }
+  catch(err){ if(err&&err.name==='AbortError') return; if(err&&err.name==='NotAllowedError'){ toast(t('shAgain'),'info'); return; } } }
+ if(!window.open(wa(text),'_blank')) location.href=wa(text); });
+/* A shared link (#photo-<id>) opens the Photos page with that photo. */
+let phGo='';
+function phLink(){ const m=/^#photo-([\w-]+)$/.exec(location.hash); if(!m) return false; phGo=m[1]; alb='all'; history.replaceState(history.state,'','#gallery'); return true; }
+function phOpen(){ if(!phGo||crPage!=='gallery') return; const i=(LISTS.gal||[]).findIndex(s=>s.share===phGo);
+ if(i>=0){ phGo=''; openLB('gal',i); return; }
+ const e=[...document.querySelectorAll('[data-pstats]')].find(x=>x.dataset.pstats===phGo); if(e){ phGo=''; e.closest('.fpost').scrollIntoView({block:'center'}); } }
+addEventListener('hashchange',()=>{ if(phLink()) setTimeout(()=>{ render(); phOpen(); },0); });
 
 /* Comments sheet */
 function drawCm(){
@@ -2930,7 +2957,7 @@ const lbIdx = () => { const tr=$('lbTrack'); return Math.max(0, Math.min(((LISTS
 function lbUpd(){
  if(!LB) return; const list=LISTS[LB.name]||[], i=lbIdx(), s=list[i]||{};
  $('lbC').textContent = (i+1)+' / '+list.length; $('lbC').hidden = list.length<2;
- const w=$('lbWa'); w.hidden = !s.wa; if(s.wa){ w.href=s.wa; w.setAttribute('aria-label', t('lbShare')+': '+(s.title||'')); }
+ const w=$('lbWa'); w.hidden = !s.wa; if(s.wa){ w.href=s.wa; if(s.share) w.dataset.share=s.share; else delete w.dataset.share; w.setAttribute('aria-label', t('lbShare')+': '+(s.title||'')); }
 }
 function drawLB(){ const list=LISTS[LB.name]||[]; $('lbTrack').innerHTML = list.map(s=>`<div class="slide">${s.media}<h3>${esc(s.title)}</h3>${s.text?`<p>${esc(s.text)}</p>`:''}${s.post&&postOf(s.post)?`<div class="pActs">${likeBtn(postOf(s.post))}${cmBtn(postOf(s.post))}</div><span class="lbSt" data-pcount="${esc(s.post)}">${lbStat(postOf(s.post))}</span>`:s.rx?`<div class="rx">${rxHTML(s.rx)}</div>`:''}</div>`).join(''); const many=list.length>1; $('lbP').hidden=!many; $('lbN').hidden=!many; }
 let lbPushed=false;
@@ -3478,13 +3505,13 @@ document.addEventListener('error', e=>{ const im=e.target; if(!(im instanceof HT
  if(im.id) svg.id=im.id; if(im.alt){ svg.setAttribute('role','img'); svg.setAttribute('aria-label',im.alt); }
  if(im.hidden) svg.setAttribute('hidden',''); if(im.style.cssText) svg.style.cssText=im.style.cssText;
  im.replaceWith(svg); }, true);
-render();
+phLink(); render(); phOpen();
 const APPICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2550"/><stop offset="1" stop-color="#3a1030"/></linearGradient><radialGradient id="sgl"><stop offset="0" stop-color="#ff5a5a" stop-opacity=".8"/><stop offset="1" stop-color="#ff5a5a" stop-opacity="0"/></radialGradient></defs><rect width="512" height="512" rx="110" fill="url(#sbg)"/><circle cx="256" cy="92" r="70" fill="url(#sgl)"/><g fill="#ff3b3b"><rect x="248" y="52" width="16" height="70" rx="3"/><rect x="226" y="70" width="60" height="15" rx="3"/></g><g fill="#f1e6d6"><path d="M236 128 h40 l8 60 h-56z"/><rect x="214" y="188" width="84" height="70"/><rect x="198" y="258" width="116" height="80"/><rect x="176" y="338" width="160" height="100"/></g><g fill="#5b4a6b"><rect x="246" y="206" width="20" height="36" rx="10"/><rect x="222" y="276" width="18" height="40" rx="9"/><rect x="272" y="276" width="18" height="40" rx="9"/><path d="M226 438 V392 a30 30 0 0 1 60 0 V438z"/></g><g fill="#8a1c2b"><rect x="251" y="350" width="10" height="34"/><rect x="240" y="360" width="32" height="9"/></g><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="248.0" cy="140.7" r="4.5" fill="#3ddc84"/><circle class="tw" cx="240.0" cy="159.4" r="4.5" fill="#ffd166"/><circle class="tw" cx="232.0" cy="178.1" r="4.5" fill="#4dabff"/><circle class="tw" cx="224.0" cy="196.8" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="216.0" cy="215.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="208.0" cy="234.2" r="4.5" fill="#3ddc84"/><circle class="tw" cx="200.0" cy="252.9" r="4.5" fill="#ffd166"/><circle class="tw" cx="192.0" cy="271.6" r="4.5" fill="#4dabff"/><circle class="tw" cx="184.0" cy="290.4" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="176.0" cy="309.1" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="168.0" cy="327.8" r="4.5" fill="#3ddc84"/><circle class="tw" cx="160.0" cy="346.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="152.0" cy="365.2" r="4.5" fill="#4dabff"/><circle class="tw" cx="144.0" cy="383.9" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="136.0" cy="402.6" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="128.0" cy="421.3" r="4.5" fill="#3ddc84"/><circle class="tw" cx="120.0" cy="440.0" r="4.5" fill="#ffd166"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#ffd166"/><circle class="tw" cx="264.0" cy="140.7" r="4.5" fill="#4dabff"/><circle class="tw" cx="272.0" cy="159.4" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="280.0" cy="178.1" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="288.0" cy="196.8" r="4.5" fill="#3ddc84"/><circle class="tw" cx="296.0" cy="215.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="304.0" cy="234.2" r="4.5" fill="#4dabff"/><circle class="tw" cx="312.0" cy="252.9" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="320.0" cy="271.6" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="328.0" cy="290.4" r="4.5" fill="#3ddc84"/><circle class="tw" cx="336.0" cy="309.1" r="4.5" fill="#ffd166"/><circle class="tw" cx="344.0" cy="327.8" r="4.5" fill="#4dabff"/><circle class="tw" cx="352.0" cy="346.5" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="360.0" cy="365.2" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="368.0" cy="383.9" r="4.5" fill="#3ddc84"/><circle class="tw" cx="376.0" cy="402.6" r="4.5" fill="#ffd166"/><circle class="tw" cx="384.0" cy="421.3" r="4.5" fill="#4dabff"/><circle class="tw" cx="392.0" cy="440.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#3ddc84"/><circle class="tw" cx="250.9" cy="146.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="245.8" cy="170.9" r="4.5" fill="#4dabff"/><circle class="tw" cx="240.8" cy="195.4" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="235.7" cy="219.8" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="230.6" cy="244.3" r="4.5" fill="#3ddc84"/><circle class="tw" cx="225.5" cy="268.8" r="4.5" fill="#ffd166"/><circle class="tw" cx="220.5" cy="293.2" r="4.5" fill="#4dabff"/><circle class="tw" cx="215.4" cy="317.7" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="210.3" cy="342.2" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="205.2" cy="366.6" r="4.5" fill="#3ddc84"/><circle class="tw" cx="200.2" cy="391.1" r="4.5" fill="#ffd166"/><circle class="tw" cx="195.1" cy="415.5" r="4.5" fill="#4dabff"/><circle class="tw" cx="190.0" cy="440.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#4dabff"/><circle class="tw" cx="261.1" cy="146.5" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="266.2" cy="170.9" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="271.2" cy="195.4" r="4.5" fill="#3ddc84"/><circle class="tw" cx="276.3" cy="219.8" r="4.5" fill="#ffd166"/><circle class="tw" cx="281.4" cy="244.3" r="4.5" fill="#4dabff"/><circle class="tw" cx="286.5" cy="268.8" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="291.5" cy="293.2" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="296.6" cy="317.7" r="4.5" fill="#3ddc84"/><circle class="tw" cx="301.7" cy="342.2" r="4.5" fill="#ffd166"/><circle class="tw" cx="306.8" cy="366.6" r="4.5" fill="#4dabff"/><circle class="tw" cx="311.8" cy="391.1" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="316.9" cy="415.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="322.0" cy="440.0" r="4.5" fill="#3ddc84"/><circle class="tw" cx="256.0" cy="122.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="148.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="256.0" cy="175.0" r="4.5" fill="#3ddc84"/><circle class="tw" cx="256.0" cy="201.5" r="4.5" fill="#ffd166"/><circle class="tw" cx="256.0" cy="228.0" r="4.5" fill="#4dabff"/><circle class="tw" cx="256.0" cy="254.5" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="281.0" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="256.0" cy="307.5" r="4.5" fill="#3ddc84"/><circle class="tw" cx="256.0" cy="334.0" r="4.5" fill="#ffd166"/><circle class="tw" cx="256.0" cy="360.5" r="4.5" fill="#4dabff"/><circle class="tw" cx="256.0" cy="387.0" r="4.5" fill="#ff8fd8"/><circle class="tw" cx="256.0" cy="413.5" r="4.5" fill="#ff4d4d"/><circle class="tw" cx="256.0" cy="440.0" r="4.5" fill="#3ddc84"/><rect x="96" y="438" width="320" height="14" rx="7" fill="#f2a516"/></svg>`;
 (()=>{ const sp=$('splash'); if(!sp) return; try{ sessionStorage.setItem('splDone','1'); }catch(e){} $('splIcon').innerHTML=APPICON; $('splName').textContent=pick(CHURCH.name)+', '+pick(CHURCH.place); $('splSub').textContent=t('welcome')+' 🙏';
  const done=()=>{ sp.classList.add('out'); setTimeout(()=>sp.remove(),600); }; sp.onclick=done; setTimeout(done, window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?500:1700); })();
 try{ if(!localStorage.getItem('introDone') && !/#(admin|privacy)/.test(location.hash)) setTimeout(introOpen, $('splash')?1800:300); else whoFirst(); }catch(e){}
 addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>40),{passive:true});
-refresh();
+refresh().then(()=>{ phOpen(); phGo=''; });
 }
 </script>
 </body>
