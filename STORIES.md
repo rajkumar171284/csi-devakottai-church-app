@@ -66,3 +66,5 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 - ✅ As a member, I want to read the whole Bible in Tamil and English, find a verse or a word, hear a chapter read aloud, and read without internet.
 - ☐ As a youth member, I want to see everyone's challenge scores (ready in the app; starts when the new Code.gs is pasted).
 - ☐ As a youth member, I want to ask the presbyter a question in private.
+- ✅ As a member, I want the Keerthanai and Pamalai song books in the app, found by number or first words, in big letters and without internet.
+- ✅ As an admin, I want to correct a song or add the words of a song the church has permission for.
