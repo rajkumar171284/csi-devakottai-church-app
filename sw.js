@@ -1,6 +1,6 @@
 // Keeps the app working offline. Change the version when you update the app.
-const CACHE = 'csi-devakottai-v70';
-const FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './church.jpg'];
+const CACHE = 'csi-devakottai-v72';
+const FILES = ['./', './index.html', './songs.json', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './church.jpg'];
 // Church photos and fonts have their own store, so they stay on the phone when the app is updated.
 const MEDIA = 'csi-devakottai-media', MEDIA_MAX = 150;
 // The Bible books a person opens are kept by the page itself (see BIBC in index.html), so they also stay when the app is updated.

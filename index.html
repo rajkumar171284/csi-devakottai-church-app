@@ -860,6 +860,15 @@ img.lit{filter:brightness(1.35) contrast(.95)}
  .prDeck button{transition:transform .28s ease-in,opacity .28s}.prDeck.go button{opacity:0}.prDeck.go button.on{opacity:1;transform:scale(1.08) rotateY(90deg)}
  .prPic.turn{animation:prTurn .45s ease-out}@keyframes prTurn{from{transform:perspective(900px) rotateY(-90deg)}}
 }
+/* v71: song book. The words use their own size (A- / A+), so they can be made larger than the rest of the app. */
+#hySeg{margin:12px 0 8px;flex-flow:row wrap}#hySeg button{flex:1 0 auto;max-width:100%;padding:0 12px}.hyL button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hyL button>b{flex:none;min-width:52px;padding:0 6px;box-sizing:border-box;text-align:center;font:800 21px/40px 'Baloo Thambi 2',sans-serif;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--red2)}
+.hyL span{flex:1;min-width:0;font-size:18px;line-height:1.35;overflow-wrap:anywhere}.hyL small{display:block;font-size:14px;color:var(--mute)}
+.hyL button:focus-visible,#hySong h2:focus-visible{outline:3px solid var(--gold);outline-offset:2px}#hyMore{width:100%;min-height:50px;margin-top:14px}
+#hySong h2{margin:2px 0 4px;outline:none;overflow-wrap:anywhere;line-height:1.25}#hySong .hyK{margin:0;color:var(--mute);font-size:16px}
+.hyBar{position:sticky;top:var(--hyTop,64px);z-index:3;display:flex;gap:8px;padding:10px 0;background:var(--bg)}.hyBar .btn{flex:1;min-height:48px;padding:0 8px;justify-content:center;text-align:center;font-size:18px}
+.hyW{max-width:34em;font-family:'Mukta Malar',sans-serif;line-height:1.65;overflow-wrap:anywhere}.hyW p{margin:0 0 1.1em;white-space:pre-line}
+.hyF{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.hyF .btn{flex:1 1 130px;min-height:50px;justify-content:center;text-align:center;white-space:normal}
 #sendForm .seg{margin:0}html[lang=ta] #sendForm .seg{flex-direction:column}
 /* v64: the youth side: always the night look, swipe cards, timed challenge, verse pictures */
 :root[data-mode=youth]{--red:#a34300;--red2:#ffb03a;--bg:#17131f;--card:#262031;--line:#3b3249;--ink:#fff6ec;--mute:#b9aebf}
@@ -924,7 +933,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 .bbRes a{display:block;overflow-wrap:anywhere;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px}.bbRes b{color:var(--red2);display:block}
 .bbRes:not(:empty){margin-bottom:18px}.bbRes mark{background:light-dark(#ffe08a,#6b500f);color:inherit;border-radius:3px}
 .bbSave progress{width:100%;height:14px;accent-color:var(--red)}
-/* v70: highlight colours, sermon notes, and less empty space at the bottom of every page */
+/* v72: highlight colours, sermon notes, and less empty space at the bottom of every page */
 .bbTx .mk{--hl:light-dark(#fff0b3,#54420c);background:var(--hl)}.bbTx .mk-g{--hl:light-dark(#cdeed3,#1d4a2b)}.bbTx .mk-p{--hl:light-dark(#ffd6e6,#5c2340)}.bbTx .mk-b{--hl:light-dark(#d3e6ff,#1f3b60)}
 .bbTx .mk.sel{background:var(--hl)}
 .bbBar .hls{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}.hl{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;box-sizing:border-box;border:2px solid #0003;background:#ffd84d}.hl.g{background:#6fce83}.hl.p{background:#ff8fbb}.hl.b{background:#74b0ff}
@@ -936,7 +945,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 .snRow{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}.snRow>*{display:block}.snRow small{font-size:15px;color:var(--mute)}.snRow b{font-size:19px;line-height:1.35}.snRow i{font-style:normal;font-weight:600;color:var(--red2)}
 .snVs{padding:10px 0 14px;border-bottom:1px solid var(--line)}.snVs>div{display:flex;align-items:center;justify-content:space-between;gap:10px}.snVs a{font-weight:700;font-size:18px}.snVs p{margin:2px 0 6px;overflow-wrap:anywhere}.snVs .x{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center}.sure{color:#fff!important;background:#b3261e!important;border-color:#b3261e!important;border-radius:12px;padding-inline:10px!important}.snVs .x:focus-visible{outline:3px solid var(--gold)}#snAddF{margin-top:14px}
 .foot{margin-top:18px;padding:4px 0 0;gap:0;line-height:1.5}
-@media(max-width:700px){.foot>span{padding-inline:62px}main{padding-bottom:6px}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
+@media(max-width:700px){.foot>span:nth-last-child(-n+3),.big .foot>span:nth-last-child(-n+2){padding-inline:62px}.big .foot>span:nth-last-child(3){padding-inline:0}main{padding-bottom:6px}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -1081,6 +1090,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
    <div class="card"><h3 id="tOrder"></h3><ol class="order" id="order"></ol></div>
    <div class="card"><h3 id="tRead"></h3><dl id="readings"></dl><h3 id="tNotices" style="margin-top:20px"></h3><ul id="notices" style="padding-inline-start:20px;margin:0"></ul><div class="row"><button class="btn sm" id="ntSpeak"></button><a class="btn sm" id="bulWa" target="_blank" rel="noopener">WhatsApp</a></div></div>
   </div>
+  <a class="card factLink" href="#hymns" id="bulHy"></a>
  </section>
 
  <section id="verse" hidden>
@@ -1105,6 +1115,12 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
     <div class="prActs"><button type="button" class="btn fill" id="prShare"></button><button type="button" class="btn" id="prSpeak"></button><button type="button" class="btn" id="prSave"></button><button type="button" class="btn" id="prAgain" hidden></button></div>
     <p class="note" id="prNote"></p></div>
   </div>
+ </section>
+
+ <section id="hymns" hidden>
+  <div id="hyBook"><h2 id="tHy"></h2><input id="hyQ" class="allQ" type="search" autocomplete="off" enterkeyhint="search">
+   <div class="seg" id="hySeg" role="group"></div><p class="d" id="hyN" role="status"></p><div class="hyL" id="hyL"></div><button type="button" class="btn" id="hyMore"></button><p class="note" id="hyNote"></p></div>
+  <article id="hySong" hidden></article>
  </section>
 
  <section id="facts" hidden>
@@ -1641,9 +1657,9 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 70;
-const PAGES = ['home','events','gallery','kids','youth','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes'];
-const PARENT = {promise:'home',bible:'more',notes:'more',youth:'more',ychal:'youth',ymake:'youth',yev:'youth',kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+const APPVER = 72;
+const PAGES = ['home','events','gallery','kids','youth','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns'];
+const PARENT = {promise:'home',bible:'more',notes:'more',hymns:'more',youth:'more',ychal:'youth',ymake:'youth',yev:'youth',kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
@@ -1661,6 +1677,7 @@ const getP = (o,p) => String(p).split('.').reduce((a,k)=>a==null?a:a[k],o);
 const setP = (o,p,v) => { const ks=String(p).split('.'); let a=o; ks.slice(0,-1).forEach((k,i)=>{ if(a[k]==null) a[k]=/^\d+$/.test(ks[i+1])?[]:{}; a=a[k]; }); a[ks[ks.length-1]]=v; };
 CHURCH.verses = VERSES;
 CHURCH.promises = PROMISES;
+CHURCH.hymns = []; // songs an admin added or changed; the built-in song book is in songs.json
 CHURCH.memory = {ref:'Psalm 119:105',refta:'சங்கீதம் 119:105',en:VERSES[6][2],ta:VERSES[6][3]};
 /* Youth: a short reading for each day and the challenge questions. Admins change them in Admin > Youth. */
 { const vs = i => { const v=VERSES[i]; return {ref:v[0],refta:v[1],en:v[2],ta:v[3]}; };
@@ -2564,6 +2581,7 @@ const SEC = [
  {id:'wroles',path:'women.roles',l:["Women's Fellowship: roles",'பெண்கள் ஐக்கியம்: பொறுப்புகள்'],f:[...P(0,1,'Role','பொறுப்பு'),F(2,'text','Name','பெயர்')]},
  {id:'drama',path:'drama',l:['Drama corner','நாடகப் பகுதி'],f:[DATE,TIME,F('src','img','Photo (optional)','படம் (விருப்பம்)'),...P('en','ta','Drama title','நாடகத் தலைப்பு'),F('group','sel','Who performs','நடிப்பவர்கள்',()=>['kids','youth','women','adults'].map(k=>[k,t('g_'+k)])),...P('den','dta','About the drama','நாடகம் பற்றி','area'),F('cast','area','Cast (one per line)','நடிகர்கள் (வரிக்கு ஒருவர்)'),F('practice','text','Practice times','பயிற்சி நேரங்கள்'),F('script','url','Script link (Google Drive)','ஸ்கிரிப்ட் இணைப்பு (Google Drive)'),F('video','url','Video link (YouTube)','வீடியோ இணைப்பு (YouTube)')]},
  {id:'promises',path:'promises',l:['New Year promise verses','புத்தாண்டு வாக்குத்தத்த வசனங்கள்'],f:[...P(0,1,'Reference','குறிப்பு'),...P(2,3,'Verse','வசனம்','area')]},
+ {id:'hymns',path:'hymns',l:['Song book','பாட்டுப் புத்தகம்'],f:[F('b','sel','Book','புத்தகம்',()=>['K','P','O'].map(k=>[k,t('hy_'+k)])),F('ta','text','First line in Tamil','முதல் வரி (தமிழ்)'),F('n','text','Number in the book','புத்தகத்தில் உள்ள எண்'),F('by','text','Writer, or who gave permission','எழுதியவர் / அனுமதி அளித்தவர்'),F('w','area','Words (leave an empty line between verses)','பாடல் வரிகள் (சரணங்களுக்கு இடையே ஒரு வெற்று வரி)'),F('url','url','Video link (optional)','வீடியோ இணைப்பு (விருப்பம்)'),F('hide','sel','Show in the app','செயலியில் காட்டு',()=>[['',t('hyShow')],['1',t('hyHide')]])]},
  {id:'verses',path:'verses',l:['Daily verses','தினசரி வசனங்கள்'],f:[...P(0,1,'Reference','குறிப்பு'),...P(2,3,'Verse','வசனம்','area'),F(4,'text','Topics: '+Object.keys(TOPICS).join(' '),'தலைப்புகள்: '+Object.keys(TOPICS).join(' '))]}
 ];
 let sec = 'events', editIdx = null, rmAsk = null;
@@ -2602,9 +2620,9 @@ function initSteps(form){
 let toastT=null;
 function toast(msg,kind){ const el=$('toast'); el.className='toast '+(kind||'ok'); el.textContent=(kind==='err'?'⚠ ':kind==='info'?'':'✓ ')+msg; void el.offsetWidth; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),kind==='info'?6000:3000); }
 const amsg = (msg,kind) => { $('aMsg').textContent=msg; toast(msg,kind); };
-const AGROUPS = [['g_cover',['cover'],'home'],['g_high',['highlights','quizweek'],'star'],['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['photos','albums','stories'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['tales','songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_youthA',['youthread','youthquiz'],'youth'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_ourh',['ourabout','ourtime'],'ourhist'],['g_more',['verses','promises','festival','footer'],'verse']];
+const AGROUPS = [['g_cover',['cover'],'home'],['g_high',['highlights','quizweek'],'star'],['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['photos','albums','stories'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['tales','songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_youthA',['youthread','youthquiz'],'youth'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_ourh',['ourabout','ourtime'],'ourhist'],['g_more',['verses','promises','festival','footer'],'verse'],['g_songs',['hymns'],'hymns']];
 let admPane='menu';
-const TOOLS = [['tg1','#a52437',[['g:g_news','g_news','bulletin'],['g:g_events','g_events','events'],['g:g_choir','g_choir','choir'],['g:g_more','g_more','verse']]],
+const TOOLS = [['tg1','#a52437',[['g:g_news','g_news','bulletin'],['g:g_events','g_events','events'],['g:g_choir','g_choir','choir'],['g:g_songs','g_songs','hymns'],['g:g_more','g_more','verse']]],
  ['tg2','#1c7a4a',[['g:g_people','g_people','people'],['g:g_womenA','g_womenA','women'],['g:g_dramaA','g_dramaA','drama'],['regs','a_regs','vbs']]],
  ['tg3','#8a5a00',[['g:g_media','g_media','gallery'],['g:g_cover','g_cover','home'],['g:g_high','g_high','star']]],
  ['tg4','#14699f',[['g:g_kidsA','g_kidsA','kids'],['g:g_youthA','g_youthA','youth']]],['tg5','#6d3aa8',[['church','a_church','contact'],['g:g_ourh','g_ourh','ourhist']]]];
@@ -2650,7 +2668,7 @@ function drawSec(){
  const arr = getP(CHURCH,S.path)||[];
  const sum = it => { const img=S.f.find(f=>f.ty==='img'); return (img&&getP(it,img.k)?`<img src="${esc(getP(it,img.k))}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline-end:8px">`:'') + (S.f.filter(f=>!['img','area'].includes(f.ty)).slice(0,3).map(f=>fmtVal(f,getP(it,f.k))).filter(Boolean).join(' · ') || (x=>x.length>90?x.slice(0,90)+'…':x)(String(getP(it,(S.f.find(f=>f.ty==='area')||{}).k)||''))); };
  const bulk = S.id==='photos' ? (()=>{ const AL=albList(), xy=xmasYear(), xa=xmasSaved(), dflt=xa?xa.id:xy?'__xmas':'__new'; return `<form id="bulkF" class="card" ${editIdx==='bulk'?'':'hidden'} style="margin:0 0 12px"><div class="imgf">${t('bulkF')}<label class="btn pick"><input type="file" accept="image/*" multiple id="bulkFiles">${t('pickPh')}</label><span class="d" id="bulkCount"></span><div class="peG" id="bulkPv"></div><button type="button" class="btn sm" id="bulkLit" aria-pressed="false" hidden style="width:max-content;max-width:100%">${t('peAll')}</button></div><label>${t('alb')}<select id="bulkAlb">${Object.keys(AL).filter(k=>k!=='all').map(k=>`<option value="${esc(k)}"${k===dflt?' selected':''}>${esc(AL[k][L])}</option>`).join('')}${xy&&!xa?`<option value="__xmas" selected>${t('fm_christmas')} ${xy}</option>`:''}<option value="__new"${dflt==='__new'?' selected':''}>${t('newAlb')}</option></select></label><label id="bulkMomL"${dflt==='__new'?' hidden':''}>${t('xmMom')}<select id="bulkMom"><option value="">${t('xmPickM')}</option>${Object.keys(MOMENTS).map(k=>`<option value="${k}">${esc(MOMENTS[k][L])}</option>`).join('')}</select></label><div class="f2" id="bulkNew"${dflt==='__new'?'':' hidden'}><label>${t('newAlbN')}<input id="bulkNEn"></label><label>${t('newAlbN').split(',')[0]} (தமிழ்)<input id="bulkNTa"></label></div><label>${t('cap')}<input id="bulkCap"></label><div class="stepnav"><button class="btn fill" id="bulkGo">${t('saveB')}</button><button type="button" class="btn" data-ed="-2">${t('cancel')}</button></div></form>`; })() : '';
- $('secBody').innerHTML = `<div class="acts" style="margin:0 0 6px"><button class="btn sm fill" data-ed="-1">${t('addNew')}</button>${S.id==='photos'?`<button class="btn sm fill" data-bulk="1">${t('bulkB')}</button>`:''}</div>` + bulk + (editIdx===-1?formHTML(S,null,-1):'') +
+ $('secBody').innerHTML = `<div class="acts" style="margin:0 0 6px"><button class="btn sm fill" data-ed="-1">${t('addNew')}</button>${S.id==='photos'?`<button class="btn sm fill" data-bulk="1">${t('bulkB')}</button>`:''}</div>` + bulk + (editIdx===-1?formHTML(S,S.id==='hymns'?hyPre:null,-1):'') +
   (arr.length ? arr.map((it,i)=>`<div class="wish"><div>${sum(it)||esc(String(it[0]||''))}${tag(it)}</div><div class="acts" style="margin:0;flex:none"><button class="btn sm" data-ed="${i}">${t('edit')}</button><button class="btn sm" data-rm="${i}">${t('svcDel')}</button></div></div>${rmAsk===i?`<div class="rmAsk" role="alertdialog"><span>${t('delAsk')}</span><button class="btn sm fill" data-rmyes="${i}">${t('delYes')}</button><button class="btn sm" data-rmno="1">${t('cancelB')}</button></div>`:''}${editIdx===i?formHTML(S,it,i):''}`).join('') : `<p class="d">${t('empty')}</p>`);
  $('secBody').querySelectorAll('form.steps').forEach(initSteps);
 }
@@ -2828,7 +2846,7 @@ function renderExtras(){
   ${x.src?`<button class="evph" data-open="dramas" data-i="${i}" aria-label="${esc(pick(x))}"><img src="${esc(x.src)}" alt="" loading="lazy"></button>`:''}<p>${esc(L?(x.dta||x.den||''):(x.den||''))}</p><div class="grid2" style="gap:12px"><div><b>${t('cast')}</b><p style="white-space:pre-line;margin:4px 0 0">${esc(x.cast||'')}</p></div><div><b>${t('practice')}</b><p style="margin:4px 0 0">${esc(x.practice||'')}</p></div></div>
   <div class="acts">${x.script?`<a class="btn sm fill" href="${esc(x.script)}" target="_blank" rel="noopener">${t('script')}</a>`:''}${x.video?`<a class="btn sm" href="${esc(x.video)}" target="_blank" rel="noopener">${t('watch')}</a>`:''}<span class="rx">${rxHTML('dr-'+x.id)}</span>${d>=today&&x.date?`<a class="btn sm" download="${esc(icsName(x.date,pick(x)))}" href="${icsHref(x.date,x.time,pick(x),L?(x.dta||x.den||''):(x.den||''))}">${t('remind')}</a>`:''}<a class="btn sm" target="_blank" rel="noopener" href="${wa(withLink(`🎭 *${pick(x)}*\n${fmtDate(d)}, ${d.getFullYear()}, ${fmtTime(x.time)} · ${t('g_'+(x.group||'adults'))}${(L?(x.dta||x.den||''):(x.den||''))?'\n'+(L?(x.dta||x.den||''):(x.den||'')):''}\n(${pick(CHURCH.name)}, ${pick(CHURCH.place)})`,'drama'))}">${t('shareWa')}</a></div></div>`; }).join('') || `<p class="emptyS">${t('noDrama')}</p>`;
  $('dGal').innerHTML = photoHTML(allPhotos().filter(p=>p.alb==='drama'),'drama');
- drawXmas(); drawPromise();
+ drawXmas(); drawPromise(); hyIdx=null; if(!$('hymns').hidden) drawHymns(); $('bulHy').innerHTML=`<span class="fi" aria-hidden="true">🎵</span><span><b>${t('hymns')}</b><small>${t('d_hymns')}</small></span><span class="arr" aria-hidden="true">›</span>`;
  // festival
  const fe=festNow(), FM=(CHURCH.festival||{}).msg||{};
  document.documentElement.classList.remove('th-christmas','th-easter','th-harvest'); if(fe) document.documentElement.classList.add('th-'+fe);
@@ -3232,12 +3250,97 @@ function drawSeg(){
  $('svcCard').hidden=cur!=='svc'; $('evList').hidden=$('evNote').hidden=cur!=='ev';
 }
 /* All: every page in groups, with a search box (English or Tamil) */
-const ALLG = [['ag1','#a52437',['bible','notes','bulletin','verse','promise','sermons','facts']],['ag2','#1c7a4a',['youth','women','choir','drama','vbs']],['ag3','#2556b8',['contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
+const ALLG = [['ag1','#a52437',['bible','notes','hymns','bulletin','verse','promise','sermons','facts']],['ag2','#1c7a4a',['youth','women','choir','drama','vbs']],['ag3','#2556b8',['contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
 function drawAll(){
  const q=$('allQ').value.trim().toLowerCase(), words=p=>[...(T[p]||[]),...(T['d_'+p]||[]),...(T['k_'+p]||[])].join(' ').toLowerCase();
  const pages=BIG?[['ag0','#a52437',['gallery']],...ALLG]:ALLG;
  $('allList').innerHTML = pages.map(g=>[g[0],g[1],g[2].filter(p=>!q||words(p).includes(q))]).filter(g=>g[2].length).map(g=>`<h3 class="agH">${t(g[0])}</h3><div class="agL">${g[2].map(p=>`<a href="#${p}"><i style="background:${g[1]}">${icon(p)}</i><span><b>${t(p)}</b><small>${t('d_'+p)}</small></span></a>`).join('')}</div>`).join('') || `<p class="emptyS">${t('allNo')}</p>`;
 }
+/* ---- Song book (v71): built-in songs from songs.json, plus the songs an admin adds or corrects (CHURCH.hymns) ----
+   A song = {id, b: K Keerthanai | P Pamalai | O other, n: number, ta: first line, w: words, by: writer or permission, url: video}. id is book + number.
+   An admin's song with the same book and number takes the place of the built-in one. */
+Object.assign(T,{hymns:['Song book','பாட்டுப் புத்தகம்'],d_hymns:['Keerthanai, Pamalai and more','கீர்த்தனை, பாமாலை மற்றும் பல'],k_hymns:['song hymn lyrics keerthanai pamalai choir sing','பாடல் கீர்த்தனைகள் பாமாலைகள் ஞானப்பாட்டு'],g_songs:['Song book','பாட்டுப் புத்தகம்'],
+ hy_K:['Keerthanai','கீர்த்தனை'],hy_P:['Pamalai','பாமாலை'],hy_O:['Other songs','மற்ற பாடல்கள்'],hyAll:['All','எல்லாம்'],hyMy:['★ Saved','★ சேமித்தவை'],hyQ:['Song number or first words','பாடல் எண் அல்லது முதல் வார்த்தைகள்'],
+ hyCnt:['%d songs','%d பாடல்கள்'],hyMore:['Show more songs','மேலும் பாடல்கள்'],hyNo:['No song found. Try the number, or only the first word.','பாடல் கிடைக்கவில்லை. எண்ணையோ முதல் வார்த்தையை மட்டுமோ தேடுங்கள்.'],hyNoS:['No saved songs yet. Open a song and tap ☆ Save.','சேமித்த பாடல்கள் இல்லை. ஒரு பாடலைத் திறந்து ☆ சேமி என்பதைத் தொடுங்கள்.'],
+ hyLoad:['Opening the song book…','பாட்டுப் புத்தகம் திறக்கிறது…'],hyBad:['The song book did not open. Check the internet and try again.','பாட்டுப் புத்தகம் திறக்கவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.'],hyTry:['Try again','மீண்டும் முயல்'],hyTit:['Title only','தலைப்பு மட்டும்'],
+ hyNoW:['The words of this song are not in the app yet. Please use your song book.','இந்தப் பாடலின் வரிகள் செயலியில் இன்னும் இல்லை. உங்கள் பாட்டுப் புத்தகத்தைப் பயன்படுத்துங்கள்.'],hySave:['☆ Save','☆ சேமி'],hySvd:['★ Saved','★ சேமித்தது'],hyPrev:['‹ Before','‹ முந்தைய'],hyNext:['Next ›','அடுத்த ›'],
+ hyVid:['▶ Listen on YouTube','▶ YouTube-ல் கேளுங்கள்'],hySm:['Smaller words','எழுத்தைச் சிறிதாக்கு'],hyLg:['Larger words','எழுத்தைப் பெரிதாக்கு'],hyEd:['✎ Correct this song','✎ பாடலைத் திருத்து'],hyAdd:['✎ Add the words','✎ வரிகளைச் சேர்'],hyShow:['Yes','ஆம்'],hyHide:['No, hide it','வேண்டாம், மறை'],
+ hyNote:['Found a mistake in a song? Please tell a church admin.','பாடலில் பிழை உள்ளதா? சபை நிர்வாகியிடம் சொல்லுங்கள்.']});
+ICON.hymns='M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 4.5v17M11 13.5V6l5-1v7M11 13.5a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0zM16 12a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0z';
+const HYSTEP = 60;
+let hyData=null, hyErr=false, hyBusy=false, hySeg='all', hyMax=HYSTEP, hyPre=null, hyIdx=null, hySrc=null, hyLock=null, hyWas='', hyTop=0;
+let hyZ = Math.min(6,Math.max(0,+load('hyZ',1)||0)), hyFav = load('hyFav',[]);
+const hyKey = x => (x.b||'O')+String(x.n||x.id||'').trim();
+const hyId = () => (history.state&&history.state.hy)||'';
+/* Tamil letters to simple English sounds, then both sides are made plain, so "thuya", "tooya" and "தூய" all match. */
+const HYC={க:'k',ங:'n',ச:'s',ஞ:'n',ட:'t',ண:'n',த:'t',ந:'n',ப:'p',ம:'m',ய:'y',ர:'r',ல:'l',வ:'v',ழ:'l',ள:'l',ற:'r',ன:'n',ஜ:'s',ஷ:'s',ஸ:'s',ஹ:'k'};
+const HYV={அ:'a',ஆ:'a',இ:'i',ஈ:'i',உ:'u',ஊ:'u',எ:'e',ஏ:'e',ஐ:'ai',ஒ:'o',ஓ:'o',ஔ:'av','ா':'a','ி':'i','ீ':'i','ு':'u','ூ':'u','ெ':'e','ே':'e','ை':'ai','ொ':'o','ோ':'o','ௌ':'av'};
+const hyRom = s => { let o='', c=false; for(const ch of String(s).normalize('NFC')){ if(HYC[ch]){ if(c) o+='a'; o+=HYC[ch]; c=true; } else if(ch==='்') c=false; else if(HYV[ch]){ o+=HYV[ch]; c=false; } else { if(c) o+='a'; c=false; o+=ch; } } return o+(c?'a':''); };
+const hyPlain = s => hyRom(s).toLowerCase().replace(/[^a-z0-9]/g,'').replace(/zh/g,'l').replace(/sh|ch|c|j/g,'s').replace(/h/g,'').replace(/ae|ea/g,'e').replace(/ee/g,'i').replace(/oo/g,'u').replace(/ou|au|aw/g,'av').replace(/w/g,'v').replace(/[gq]/g,'k').replace(/d/g,'t').replace(/tr/g,'r').replace(/[bf]/g,'p').replace(/y/g,'i').replace(/(.)\1+/g,'$1');
+const hyTam = s => String(s).normalize('NFC').replace(/[^஀-௿0-9a-z]/gi,'').toLowerCase();
+/* One list from both places, in book order, with the search text made once. */
+function hyList(){
+ if(hyIdx && hySrc===CHURCH.hymns && hyIdx.d===hyData) return hyIdx;
+ const m=new Map(); (hyData||[]).forEach(x=>m.set(hyKey(x),x));
+ (CHURCH.hymns||[]).slice().reverse().forEach(x=>{ if(!x) return; const k=hyKey(x), o=m.get(k)||{}, y={...o}; for(const f in x) if(x[f]!=='') y[f]=x[f]; m.set(k,y); });
+ hyIdx=[...m].map(([k,x])=>({...x,k})).filter(x=>x.ta&&!x.hide).sort((a,b)=>'KPO'.indexOf(a.b)-'KPO'.indexOf(b.b)||(parseInt(a.n,10)||1e6)-(parseInt(b.n,10)||1e6)||a.ta.localeCompare(b.ta,'ta'));
+ hyIdx.forEach(x=>{ x.s1=hyTam(x.ta); x.s2=hyPlain(x.ta); x.s3=hyTam(x.w||''); }); hyIdx.d=hyData; hySrc=CHURCH.hymns; return hyIdx;
+}
+/* Order of results: starts with the words, has them in the first line, has them inside the song. */
+function hyFind(q,A){
+ const num=q.match(/^\D{0,12}?(\d+)\s*$/), a=hyTam(q), p=hyPlain(q), tam=/[஀-௿]/.test(q);
+ if(num) return A.filter(x=>String(x.n||'')===String(+num[1])).concat(A.filter(x=>String(x.n||'')!==String(+num[1])&&String(x.n||'').startsWith(String(+num[1]))));
+ if(!a) return A;
+ return A.map(x=>[x, x.s1.startsWith(a)?0 : p.length>1&&x.s2.startsWith(p)?1 : x.s1.includes(a)?2 : p.length>2&&x.s2.includes(p)?3 : tam&&a.length>2&&x.s3.includes(a)?4 : 9]).filter(x=>x[1]<9).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+}
+function hyFetch(){ if(hyData||hyBusy) return; hyBusy=true; hyErr=false;
+ fetch('songs.json').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{ hyData=d; }).catch(()=>{ hyErr=true; }).finally(()=>{ hyBusy=false; if(crPage==='hymns') drawHymns(); }); }
+function hyRows(){
+ const q=$('hyQ').value.trim(), A=hyList(), S=hySeg==='all'?A:hySeg==='my'?A.filter(x=>hyFav.includes(x.k)):A.filter(x=>x.b===hySeg), R=hyFind(q,S);
+ $('hyN').textContent = R.length ? fill(t('hyCnt'),{d:R.length}) : t(hySeg==='my'&&!q?'hyNoS':'hyNo');
+ $('hyL').innerHTML = R.slice(0,hyMax).map(x=>`<button type="button" data-hy="${esc(x.k)}"><b>${esc(x.n||'♪')}</b><span lang="ta">${esc(x.ta)}<small lang="${L?'ta':'en'}">${t('hy_'+x.b)}${x.w?'':' · '+t('hyTit')}</small></span></button>`).join('');
+ $('hyMore').hidden = R.length<=hyMax; $('hyMore').textContent=t('hyMore');
+}
+function drawHymns(){
+ const id=hyId(), A=hyList(), x=id&&A.find(y=>y.k===id); if(crPage==='hymns') drawCrumb();
+ $('tHy').textContent=t('hymns'); $('hyQ').placeholder=t('hyQ'); $('hyQ').setAttribute('aria-label',t('hyQ')); $('hyNote').textContent=t('hyNote');
+ $('hySeg').innerHTML=['all','K','P','O','my'].filter(k=>k.length>1||A.some(y=>y.b===k)).map(k=>`<button type="button" data-hyseg="${k}" aria-pressed="${hySeg===k}">${t(k==='all'?'hyAll':k==='my'?'hyMy':'hy_'+k)}</button>`).join('');
+ $('hyBook').hidden=!!x; $('hySong').hidden=!x;
+ if(!hyData){ hyFetch(); if(!A.length||hyErr){ $('hyN').innerHTML=hyErr?`${t('hyBad')} <button type="button" class="btn sm" data-hytry="1">${t('hyTry')}</button>`:t('hyLoad'); $('hyL').innerHTML=''; $('hyMore').hidden=true; if(!x){ hyWas=''; return; } } }
+ if(!x){ hyRows(); hyAwake(false); if(hyWas){ const b=$('hyL').querySelector(`[data-hy="${CSS.escape(hyWas)}"]`); hyWas=''; scrollTo(0,hyTop); if(b) b.focus({preventScroll:true}); } return; }
+ const S=A.filter(y=>y.b===x.b), i=S.indexOf(x), fav=hyFav.includes(x.k);
+ $('hySong').innerHTML=`<p class="hyK">${t('hy_'+x.b)}${x.n?' '+esc(x.n):''}</p><h2 lang="ta" tabindex="-1">${esc(x.ta)}</h2>
+  <div class="hyBar">${x.w?`<button type="button" class="btn" data-hyz="-1" aria-label="${t('hySm')}"${hyZ<=0?' disabled':''}>A−</button><button type="button" class="btn" data-hyz="1" aria-label="${t('hyLg')}"${hyZ>=6?' disabled':''}>A+</button>`:''}<button type="button" class="btn" data-hyfav="1" aria-pressed="${fav}">${t(fav?'hySvd':'hySave')}</button></div>
+  ${x.w?`<div class="hyW" lang="ta" style="font-size:${[18,21,24,28,33,39,46][hyZ]}px">${String(x.w).trim().split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('')}</div>`:`<p>${t('hyNoW')}</p>`}
+  ${x.by?`<p class="note" lang="ta">${esc(x.by)}</p>`:''}
+  <div class="hyF">${/^https:\/\//.test(x.url||'')?`<a class="btn fill" target="_blank" rel="noopener" href="${esc(x.url)}">${t('hyVid')}</a>`:''}<a class="btn" target="_blank" rel="noopener" href="${wa(`*${x.ta}*\n${t('hy_'+x.b)}${x.n?' '+x.n:''}\n\n${t('openInApp')} ${appUrl('hymns/'+encodeURIComponent(x.k))}`)}">WhatsApp</a>${admin?`<button type="button" class="btn" data-hyed="1">${t(x.w?'hyEd':'hyAdd')}</button>`:''}</div>
+  <div class="hyF"><button type="button" class="btn" data-hygo="${esc((S[i-1]||{}).k||'')}"${i>0?'':' disabled'}>${t('hyPrev')}</button><button type="button" class="btn" data-hygo="${esc((S[i+1]||{}).k||'')}"${S[i+1]?'':' disabled'}>${t('hyNext')}</button></div>`;
+ $('hySong').style.setProperty('--hyTop',Math.round(document.querySelector('.top').getBoundingClientRect().height)+'px'); hyAwake(!!x.w);
+}
+/* Keeps the screen on while the words are open, where the phone allows it. */
+function hyAwake(on){ if(!on){ if(hyLock){ hyLock.release().catch(()=>{}); hyLock=null; } return; } if(hyLock||!navigator.wakeLock) return;
+ navigator.wakeLock.request('screen').then(l=>{ if(crPage!=='hymns'||!hyId()||hyLock){ l.release(); return; } hyLock=l; l.addEventListener('release',()=>{ if(hyLock===l) hyLock=null; }); }).catch(()=>{}); }
+function hyLeave(){ hyAwake(false); hyWas=''; }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&crPage==='hymns'&&hyId()&&!$('hySong').hidden) hyAwake(true); });
+/* A shared link such as #hymns/P22 opens that song; Back then shows the list. */
+function hyLink(){ const m=location.hash.match(/^#hymns\/(.+)$/); if(!m) return; let k=m[1]; try{ k=decodeURIComponent(k); }catch(e){} history.replaceState(null,'','#hymns'); history.pushState({hy:k},'','#hymns'); }
+hyLink(); addEventListener('hashchange',hyLink);
+addEventListener('popstate',()=>{ if(crPage==='hymns'&&location.hash==='#hymns') drawHymns(); });
+$('hyQ').addEventListener('input',()=>{ hyMax=HYSTEP; hyRows(); });
+$('hyMore').onclick=()=>{ hyMax+=HYSTEP; hyRows(); };
+/* "Add new" and "Cancel" in Admin start with an empty form again */
+document.addEventListener('click',e=>{ if(e.target.closest('[data-ed],[data-cancel]')) hyPre=null; },true);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-hy],[data-hyseg],[data-hytry],[data-hyz],[data-hyfav],[data-hyed],[data-hygo]'); if(!b) return; const d=b.dataset, id=hyId();
+ const top=()=>{ drawHymns(); scrollTo(0,0); $('hySong').querySelector('h2')?.focus({preventScroll:true}); };
+ if(d.hy){ hyWas=d.hy; hyTop=scrollY; history.pushState({hy:d.hy},'','#hymns'); top(); }
+ else if(d.hygo){ hyWas=d.hygo; history.replaceState({hy:d.hygo},'','#hymns'); top(); }
+ else if(d.hyseg){ hySeg=d.hyseg; hyMax=HYSTEP; drawHymns(); $('hySeg').querySelector('[aria-pressed=true]').focus(); }
+ else if(d.hytry) { hyErr=false; drawHymns(); }
+ else if(d.hyz){ hyZ=Math.min(6,Math.max(0,hyZ+ +d.hyz)); save('hyZ',hyZ); drawHymns(); ($('hySong').querySelector(`[data-hyz="${d.hyz}"]:not(:disabled)`)||$('hySong').querySelector('[data-hyz]:not(:disabled)')).focus({preventScroll:true}); }
+ else if(d.hyfav){ hyFav=hyFav.includes(id)?hyFav.filter(k=>k!==id):[...hyFav,id]; save('hyFav',hyFav); drawHymns(); $('hySong').querySelector('[data-hyfav]').focus({preventScroll:true}); }
+ else if(d.hyed){ const x=hyList().find(y=>y.k===id), i=(CHURCH.hymns||[]).findIndex(y=>y&&hyKey(y)===id); if(!x) return; hyPre=i<0?{b:x.b,n:x.n||'',ta:x.ta,w:x.w||'',by:x.by||'',url:x.url||''}:null; admGo={pane:'g:g_songs',sec:'hymns',ed:i}; rmAsk=null; location.hash='#admin'; }
+});
 /* ---- Youth side (v64) ---- */
 const YN=6, YT=45, YBG=[['','#fff',['Our church','நம் ஆலயம்']],['#ff7a4d','#2a0d00',['Coral','பவளம்']],['#ffcf5c','#2b1a00',['Yellow','மஞ்சள்']],['#3fbf83','#04240f',['Green','பச்சை']],['#2b3fbf','#fff',['Blue','நீலம்']],['#17131f','#ffcf5c',['Night','இரவு']]];
 let yG=null, yTm=0, yM={bg:0,v:0,top:false,img:null};
@@ -3535,7 +3638,7 @@ $('bbBox').addEventListener('click',async e=>{
 /* The back arrow inside the Bible: chapter, then the book's chapters, then the list of books */
 function bbUp(){ const R=bRoute(), up=R.lv===2?'#bible/'+BOOKS[R.i][0]:'#bible'; if(bbEnt[R.lv]===up) history.back(); else location.replace(up); }
 
-/* ---- v70: sermon notes. Kept on this phone only (localStorage "serNotes"): {"2026-12-27":{t:title, x:notes, v:[{r:"JHN.3.16-18,20", x:note for these verses}]}}
+/* ---- v72: sermon notes. Kept on this phone only (localStorage "serNotes"): {"2026-12-27":{t:title, x:notes, v:[{r:"JHN.3.16-18,20", x:note for these verses}]}}
    Addresses: #notes (all, newest first) and #notes/2026-12-27. The same verse notes show under the verses in the Bible. ---- */
 Object.assign(T,{notes:['Sermon notes','பிரசங்கக் குறிப்புகள்'],d_notes:['Write notes with verses, saved by date','வசனங்களுடன் எழுதுங்கள், தேதிவாரியாகச் சேமிக்கப்படும்'],k_notes:['write notebook sermon message verses','எழுத நோட்டு செய்தி'],
  snNew:["Write today's notes",'இன்றைய குறிப்பை எழுது'],snOpen:["Open today's notes",'இன்றைய குறிப்பைத் திற'],snNone:['No notes yet. In church, open the Bible, tap a verse and choose Note, or start here.','இன்னும் குறிப்புகள் இல்லை. ஆலயத்தில் வேதாகமத்தைத் திறந்து, ஒரு வசனத்தைத் தொட்டு "குறிப்பு" என்பதைத் தேர்ந்தெடுங்கள், அல்லது இங்கே தொடங்குங்கள்.'],
@@ -3544,7 +3647,7 @@ Object.assign(T,{notes:['Sermon notes','பிரசங்கக் குறி
  snHas:['There are already notes on that date. Open them from the list.','அந்தத் தேதியில் ஏற்கெனவே குறிப்புகள் உள்ளன. பட்டியலிலிருந்து திறக்கவும்.'],snFull:['This phone could not save the note. Please free some space.','ஃபோனில் குறிப்பைச் சேமிக்க முடியவில்லை. சிறிது இடத்தைக் காலி செய்யவும்.'],snB:['Note','குறிப்பு'],
  hlY:['Yellow','மஞ்சள்'],hlG:['Green','பச்சை'],hlP:['Pink','இளஞ்சிவப்பு'],hlB:['Blue','நீலம்']});
 ICON.notes='M5 3h11l3 3v15H5zM9 9h6M9 13h6M9 17h4';
-const HL=[['y','hlY'],['g','hlG'],['p','hlP'],['b','hlB']], hlOf = v => v===1?'y':v||''; // marks made before v70 are saved as 1: they are yellow
+const HL=[['y','hlY'],['g','hlG'],['p','hlP'],['b','hlB']], hlOf = v => v===1?'y':v||''; // marks made before v72 are saved as 1: they are yellow
 let snSig='', snFresh=null;
 const snAll = () => load('serNotes',{}), snHas = n => !!(n&&(n.t||n.x||(n.v||[]).length)), snDay = () => { const m=/^#notes\/(\d{4}-\d{2}-\d{2})$/.exec(location.hash); return m?m[1]:''; };
 function snSave(A){ if(!save('serNotes',A)) toast(t('snFull'),'err'); }
@@ -3606,12 +3709,13 @@ function drawCrumb(){
  const p=crPage, tab = tabsNow().includes(p), sub = p==='admin' && admin && admPane!=='menu', deep = p && (!tab || sub);
  $('crumb').hidden = !deep; document.querySelector('.top').classList.toggle('hasCr',!!deep); if(!deep) return;
  $('crumb').setAttribute('aria-label',t('crumbL'));
- const bR = p==='bible' ? bRoute() : {lv:0}, up = sub ? t(admBack||'toolsT') : bR.lv===2 ? bName(bR.i) : bR.lv ? t('bible') : p==='notes' ? t(snDay()?'notes':'bible') : t(crFrom);
+ const inSong = p==='hymns' && hyId(), bR = p==='bible' ? bRoute() : {lv:0}, up = inSong ? t('hymns') : sub ? t(admBack||'toolsT') : bR.lv===2 ? bName(bR.i) : bR.lv ? t('bible') : p==='notes' ? t(snDay()?'notes':'bible') : t(crFrom);
  $('crBackT').textContent = up; $('crBack').setAttribute('aria-label',t('back')+': '+up);
  $('crList').innerHTML = (tab || bR.lv===2 ? '' : p==='notes' ? `<li><a href="#bible">${esc(t('bible'))}</a></li>` : `<li><a href="#${crFrom}">${esc(t(crFrom))}</a></li>`) + (sub ? `<li><button type="button" id="crAdm">${esc(t(admBack||'toolsT'))}</button></li><li aria-current="page">${esc(admPaneName())}</li>` : bR.lv ? `<li><a href="#bible">${esc(t(p))}</a></li>${bR.lv===2?`<li><a href="#bible/${BOOKS[bR.i][0]}">${esc(bName(bR.i))}</a></li>`:''}<li aria-current="page">${bR.lv===2?bR.c:esc(bName(bR.i))}</li>` : p==='notes'&&snDay() ? `<li><a href="#notes">${esc(t(p))}</a></li><li aria-current="page">${esc(snFmt(snDay()))}</li>` : `<li aria-current="page">${esc(t(p))}</li>`);
  if(sub) $('crAdm').onclick = crUp;
 }
 function crUp(){
+ if(crPage==='hymns' && hyId()){ history.back(); return; }
  if(crPage==='admin' && admin && admPane!=='menu' && admBack){ const b=admBack; editIdx=null; if(prevHash==='#'+b) history.back(); else location.replace('#'+b); return; }
  if(crPage==='admin' && admin && admPane!=='menu'){ admPane='menu'; editIdx=null; drawAdmin(); drawCrumb(); scrollTo(0,0); return; }
  if(crPage==='bible' && bRoute().lv){ bbUp(); return; }
@@ -3630,6 +3734,7 @@ function show(){
  if(p!=='ychal') yStop(); if(pg==='youth') drawYouth(p); else $('yBox').innerHTML='';
  if(pg==='kids') kidsView(p);
  if(p==='promise') drawPromise();
+ if(p==='hymns') drawHymns(); else hyLeave();
  if(p==='bible') drawBible(); else if(bbRoute){ bbRoute=bbSig=''; bbTok++; } // coming back draws the page again
  if(p==='notes') drawNotes(); else snSig='';
  $('fest').hidden = p!=='home' || !festNow() || !!(CHURCH.cover||{}).src; // v58: the greeting is on Home only, so other pages start with their own content
