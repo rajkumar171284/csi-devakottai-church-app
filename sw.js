@@ -1,5 +1,5 @@
 // Keeps the app working offline. Change the version when you update the app.
-const CACHE = 'csi-devakottai-v76';
+const CACHE = 'csi-devakottai-v77';
 const FILES = ['./', './index.html', './songs.json', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './church.jpg'];
 // Church photos and fonts have their own store, so they stay on the phone when the app is updated.
 const MEDIA = 'csi-devakottai-media', MEDIA_MAX = 150;
