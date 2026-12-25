@@ -933,6 +933,19 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 .bbRes a{display:block;overflow-wrap:anywhere;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px}.bbRes b{color:var(--red2);display:block}
 .bbRes:not(:empty){margin-bottom:18px}.bbRes mark{background:light-dark(#ffe08a,#6b500f);color:inherit;border-radius:3px}
 .bbSave progress{width:100%;height:14px;accent-color:var(--red)}
+/* v72: highlight colours, sermon notes, and less empty space at the bottom of every page */
+.bbTx .mk{--hl:light-dark(#fff0b3,#54420c);background:var(--hl)}.bbTx .mk-g{--hl:light-dark(#cdeed3,#1d4a2b)}.bbTx .mk-p{--hl:light-dark(#ffd6e6,#5c2340)}.bbTx .mk-b{--hl:light-dark(#d3e6ff,#1f3b60)}
+.bbTx .mk.sel{background:var(--hl)}
+.bbBar .hls{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}.hl{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;box-sizing:border-box;border:2px solid #0003;background:#ffd84d}.hl.g{background:#6fce83}.hl.p{background:#ff8fbb}.hl.b{background:#74b0ff}
+.hl[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}.hl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bbList .mkd{width:16px;height:16px;flex:none;border-radius:50%;margin-inline-end:8px;background:#ffd84d}.bbList .mkd.g{background:#6fce83}.bbList .mkd.p{background:#ff8fbb}.bbList .mkd.b{background:#74b0ff}
+.bbN{margin:4px 0 10px 8px;padding:8px 12px;border-inline-start:4px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0;font-size:16px;line-height:1.4}.bbN a{display:inline-flex;align-items:center;min-height:32px;font-weight:700}.bbN textarea,.snVs textarea{margin-top:4px}
+:is(.bbN,.snF,.snVs) :is(textarea,input){width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:17px;line-height:1.5;padding:10px 12px;min-height:48px}
+.snF,#snV,#snAddF,.snRow{max-width:760px}.snF label{display:block;margin:12px 0 4px;font-weight:700}.snNew{min-height:52px;font-size:18px;margin-bottom:10px}
+.snRow{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}.snRow>*{display:block}.snRow small{font-size:15px;color:var(--mute)}.snRow b{font-size:19px;line-height:1.35}.snRow i{font-style:normal;font-weight:600;color:var(--red2)}
+.snVs{padding:10px 0 14px;border-bottom:1px solid var(--line)}.snVs>div{display:flex;align-items:center;justify-content:space-between;gap:10px}.snVs a{font-weight:700;font-size:18px}.snVs p{margin:2px 0 6px;overflow-wrap:anywhere}.snVs .x{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center}.sure{color:#fff!important;background:#b3261e!important;border-color:#b3261e!important;border-radius:12px;padding-inline:10px!important}.snVs .x:focus-visible{outline:3px solid var(--gold)}#snAddF{margin-top:14px}
+.foot{margin-top:18px;padding:4px 0 0;gap:0;line-height:1.5}
+@media(max-width:700px){.foot>span:nth-last-child(-n+3),.big .foot>span:nth-last-child(-n+2){padding-inline:62px}.big .foot>span:nth-last-child(3){padding-inline:0}main{padding-bottom:6px}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -1091,6 +1104,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
  </section>
 
  <section id="bible" hidden><div id="bbBox"></div></section>
+ <section id="notes" hidden><div id="snBox"></div></section>
 
  <section id="promise" hidden>
   <h2 id="tProm" tabindex="-1" style="outline:none"></h2><p id="prIntro" style="margin-top:-4px"></p><p class="prAdm" id="prAdm" hidden></p>
@@ -1643,9 +1657,9 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 71;
-const PAGES = ['home','events','gallery','kids','youth','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','hymns'];
-const PARENT = {promise:'home',bible:'more',hymns:'more',youth:'more',ychal:'youth',ymake:'youth',yev:'youth',kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+const APPVER = 72;
+const PAGES = ['home','events','gallery','kids','youth','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns'];
+const PARENT = {promise:'home',bible:'more',notes:'more',hymns:'more',youth:'more',ychal:'youth',ymake:'youth',yev:'youth',kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
@@ -1806,7 +1820,7 @@ function chatFacts(){
   'Upcoming events:', ...(ev.length?ev:['- none listed']), 'This week\'s notices:', ...(notices.length?notices:['- none']), 'Sunday readings:', ...reads,
   'Highlights:', ...(hl.length?hl:['- none']), V.start&&(U.over||{}).vbs?`VBS (Vacation Bible School): ${V.start} to ${V.end}, ${V.from}-${V.to}, theme "${V.theme?V.theme.en:''}". Register in the app on the VBS page (All tab, then VBS).`:'',
   'Our church history (only these facts are confirmed; anything marked unconfirmed is not known yet):', ...(C.ourtime||[]).map(h=>`- ${h.year}: ${h.en}. ${h.den||''}${h.ok==='y'?'':' [unconfirmed]'}`),
-  'Bottom menu for church members: Home, Events (service times, events, bulletin), Photos (church photos, likes, comments, members can share a photo or thought), Prayer (send a prayer request), All (every other page, with a search box: the whole Bible in Tamil and English, sermons, choir, VBS, contact, notifications). Kids have their own menu (stories, quiz, songs, stars, colouring): tap the button at the top left and choose Kids. Youth have their own menu too: Today (daily reading with a streak of lights), Challenge (45-second Bible quiz), Create (verse pictures to share), Events and Photos.'].join('\n');
+  'Bottom menu for church members: Home, Events (service times, events, bulletin), Photos (church photos, likes, comments, members can share a photo or thought), Prayer (send a prayer request), All (every other page, with a search box: the whole Bible in Tamil and English with highlight colours, sermon notes kept on the phone, sermons, choir, VBS, contact, notifications). Kids have their own menu (stories, quiz, songs, stars, colouring): tap the button at the top left and choose Kids. Youth have their own menu too: Today (daily reading with a streak of lights), Challenge (45-second Bible quiz), Create (verse pictures to share), Events and Photos.'].join('\n');
 }
 function chatLocal(q){
  q=(q||'').toLowerCase(); const out=[];
@@ -2478,7 +2492,7 @@ function render(){
  const v = verseAt(vOff);
  $('tVerse').textContent = t('vh'); $('vMain').textContent = L?v[3]:v[2]; $('vRef').textContent = L?v[1]:v[0];
  $('vAlt').textContent = (L?v[2]:v[3]) + ' (' + (L?v[0]:v[1]) + ')';
- $('vPrev').textContent = '‹ '+t('prev'); $('vNext').textContent = t('nxt')+' ›'; $('vCopy').textContent = t('copy'); $('vSpeak').textContent = t('listen'); $('vNote').textContent = t('vn'); bibHomeDraw(); if(crPage==='bible') drawBible();
+ $('vPrev').textContent = '‹ '+t('prev'); $('vNext').textContent = t('nxt')+' ›'; $('vCopy').textContent = t('copy'); $('vSpeak').textContent = t('listen'); $('vNote').textContent = t('vn'); bibHomeDraw(); if(crPage==='bible') drawBible(); if(crPage==='notes') drawNotes();
  $('vWa').href = wa(withLink(`${L?v[3]:v[2]} – ${L?v[1]:v[0]}`,'verse'));
  $('tFind').textContent = t('find'); $('findNote').textContent = t('findN');
  $('topics').innerHTML = Object.keys(TOPICS).map(k=>`<button class="chip" data-topic="${k}" aria-pressed="${k===topic}">${TOPICS[k][L]}</button>`).join('');
@@ -2801,7 +2815,7 @@ function renderExtras(){
  $('highs').innerHTML = hs.map((h,i)=>`<button class="high" data-open="highs" data-i="${i}"><span class="hb" aria-hidden="true">${h.b}</span><span class="hm">${h.media}</span><span><small>${esc(h.small)}</small><strong>${esc(h.title)}${tag(h)}</strong><span class="tx">${esc(h.text)}</span></span></button>`).join('');
  const cv=(CHURCH.cover||{}).src||'';
  $('cover').hidden=!cv; $('heroArt').style.display=cv?'none':''; if(cv){ if($('coverImg').getAttribute('src')!==cv) $('coverImg').src=cv; $('coverImg').alt=pick(CHURCH.name)+', '+pick(CHURCH.place); $('coverCap').innerHTML=greetHTML(); } $('title').hidden=$('sub').hidden=!!cv;
- const FT={...(CHURCH.footer||{}),...MAKER}; $('foot').innerHTML = `<span>© ${new Date().getFullYear()} <b>${esc(pick(CHURCH.name))}, ${esc(pick(CHURCH.place))}</b></span>${FT.note&&pick(FT.note)?`<span>${esc(pick(FT.note))}</span>`:''}${FT.by?`<span>${t('madeBy')} <span class="heart">❤</span> ${FT.link?`<a href="${esc(FT.link)}" target="_blank" rel="noopener">${esc(FT.by)}</a>`:`<b>${esc(FT.by)}</b>`}</span>`:''}<nav><a href="#contact">⛪ ${t('chOffice')}</a><a href="#privacy">${t('privacy')}</a>${FT.mail?`<a href="mailto:${esc(FT.mail)}">✉ ${t('appHelp')}</a>`:''}</nav><span style="opacity:.7">${t('appVer')} ${APPVER}</span>`;
+ const FT={...(CHURCH.footer||{}),...MAKER}; $('foot').innerHTML = `<nav><a href="#contact">⛪ ${t('chOffice')}</a><a href="#privacy">${t('privacy')}</a>${FT.mail?`<a href="mailto:${esc(FT.mail)}">✉ ${t('appHelp')}</a>`:''}</nav><span>© ${new Date().getFullYear()} <b>${esc(pick(CHURCH.name))}, ${esc(pick(CHURCH.place))}</b></span>${FT.note&&pick(FT.note)?`<span>${esc(pick(FT.note))}</span>`:''}<span>${FT.by?`${t('madeBy')} <span class="heart">❤</span> ${FT.link?`<a href="${esc(FT.link)}" target="_blank" rel="noopener">${esc(FT.by)}</a>`:`<b>${esc(FT.by)}</b>`}</span><span>`:''}${t('appVer')} ${APPVER}</span>`;
  drawPrivacy(); $('lVOk').textContent=t('vOk'); $('prPriv').textContent=t('prPriv');
  $('cvEdit').hidden=!admin; $('cvEdit').textContent=t('cvPh');
  $('cPhoto').hidden=!cv; if(cv&&$('cPhoto').getAttribute('src')!==cv){ $('cPhoto').src=cv; } $('cPhoto').alt=$('coverImg').alt;
@@ -3061,7 +3075,7 @@ const TT = (()=>{
  return { word, text:s=>s.replace(/[A-Za-z]+/g,word) };
 })();
 let ttOn = load('tamilType', true), ttEl=null, ttRec=null;
-const ttOk = el => el && el.matches && el.matches('input:not([type]),input[type=text],input[type=search],textarea') && !el.closest('#pinForm,#bulkF .imgf,#bbGo') && !el.readOnly &&
+const ttOk = el => el && el.matches && el.matches('input:not([type]),input[type=text],input[type=search],textarea') && !el.closest('#pinForm,#bulkF .imgf,#bbGo,#snAddF') && !el.readOnly &&
  (el.dataset.ta || /Ta$/.test(el.id) || el.classList.contains('sTa') || (L===1 && !el.dataset.en && !/En$/.test(el.id) && !el.classList.contains('sEn')));
 function ttPlace(){ const b=$('taBar'); if(!b||!ttEl||!ttEl.isConnected) return; const r=ttEl.getBoundingClientRect(); const w=b.offsetWidth||260;
  b.style.top=(r.bottom+scrollY+8)+'px'; const lf=Math.max(8,Math.min(r.left+scrollX, scrollX+innerWidth-w-8)); b.style.left=lf+'px'; b.style.setProperty('--ax',Math.max(12,Math.min(w-24,r.left+scrollX-lf+18))+'px'); }
@@ -3236,7 +3250,7 @@ function drawSeg(){
  $('svcCard').hidden=cur!=='svc'; $('evList').hidden=$('evNote').hidden=cur!=='ev';
 }
 /* All: every page in groups, with a search box (English or Tamil) */
-const ALLG = [['ag1','#a52437',['bible','hymns','bulletin','verse','promise','sermons','facts']],['ag2','#1c7a4a',['youth','women','choir','drama','vbs']],['ag3','#2556b8',['contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
+const ALLG = [['ag1','#a52437',['bible','notes','hymns','bulletin','verse','promise','sermons','facts']],['ag2','#1c7a4a',['youth','women','choir','drama','vbs']],['ag3','#2556b8',['contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
 function drawAll(){
  const q=$('allQ').value.trim().toLowerCase(), words=p=>[...(T[p]||[]),...(T['d_'+p]||[]),...(T['k_'+p]||[])].join(' ').toLowerCase();
  const pages=BIG?[['ag0','#a52437',['gallery']],...ALLG]:ALLG;
@@ -3462,7 +3476,7 @@ const BOOK_ALT={JHN:['jn'],MAT:['mt'],MRK:['mk'],LUK:['lk'],JAS:['jas','jm'],PHP
 const NT0=39; // the New Testament starts at this place in BOOKS
 Object.assign(T,{bible:['Holy Bible','பரிசுத்த வேதாகமம்'],d_bible:['Old and New Testament, Tamil and English','பழைய, புதிய ஏற்பாடு; தமிழ், ஆங்கிலம்'],k_bible:['scripture read chapter verse kjv old testament new testament','வேதம் பைபிள் அதிகாரம் வசனம்'],
  bbO:['Old Testament','பழைய ஏற்பாடு'],bbN:['New Testament','புதிய ஏற்பாடு'],bbCont:['Continue reading','தொடர்ந்து வாசிக்க'],bbStart:['Read the Bible','வேதம் வாசிக்க'],bbQ:['John 3:16, or a word','யோவான் 3:16, அல்லது ஒரு சொல்'],bbFind:['Find','தேடு'],
- bbBoth:['Both','இரண்டும்'],bbSm:['Smaller letters','சிறிய எழுத்து'],bbLg:['Larger letters','பெரிய எழுத்து'],bbLang:['Bible language','வேதாகம மொழி'],bbTap:['Tap a verse to copy, share or mark it.','ஒரு வசனத்தைத் தொட்டால் நகலெடுக்கலாம், பகிரலாம், குறிக்கலாம்.'],bbPickCh:['Choose a chapter','அதிகாரத்தைத் தேர்ந்தெடுக்கவும்'],
+ bbBoth:['Both','இரண்டும்'],bbSm:['Smaller letters','சிறிய எழுத்து'],bbLg:['Larger letters','பெரிய எழுத்து'],bbLang:['Bible language','வேதாகம மொழி'],bbTap:['Tap a verse to colour it, write a note, copy or share.','ஒரு வசனத்தைத் தொட்டால் வண்ணமிடலாம், குறிப்பு எழுதலாம், நகலெடுக்கலாம், பகிரலாம்.'],bbPickCh:['Choose a chapter','அதிகாரத்தைத் தேர்ந்தெடுக்கவும்'],
  bbMark:['Mark','குறி'],bbUnmark:['Remove mark','குறியை நீக்கு'],bbClose:['Close','மூடு'],bbMarks:['My marked verses','நான் குறித்த வசனங்கள்'],bbV:['Verse %d','வசனம் %d'],bbLoad:['Opening…','திறக்கிறது…'],
  bbFail:['This book is not on your phone yet, and there is no internet now. Connect and try again.','இந்தப் புத்தகம் இன்னும் உங்கள் ஃபோனில் இல்லை; இப்போது இணையமும் இல்லை. இணைத்த பின் மீண்டும் முயலவும்.'],bbTry:['Try again','மீண்டும் முயல்க'],
  bbSaveH:['Read without internet','இணையம் இல்லாமல் வாசிக்க'],bbSaveD:['Each book you open stays on this phone. You can also save the whole Bible at once (about %d MB).','நீங்கள் திறக்கும் ஒவ்வொரு புத்தகமும் ஃபோனில் இருக்கும். முழு வேதாகமத்தையும் ஒரே முறையில் சேமிக்கலாம் (சுமார் %d MB).'],bbSaveB:['Save the whole Bible','முழு வேதாகமத்தையும் சேமி'],
@@ -3525,8 +3539,9 @@ function bbHomeP(box){
  const l=load('bibLast',null), li=l?bIdx(l.b):-1, mk=Object.keys(bMarks());
  box.innerHTML=`<h2>${t('bible')}</h2><form class="bbGo" id="bbGo" role="search"><input id="bbQ" class="allQ" type="search" autocomplete="off" enterkeyhint="search" value="${esc(bbQv)}" placeholder="${esc(t('bbQ'))}" aria-label="${esc(t('bbQ'))}"><button class="btn fill">${t('bbFind')}</button></form><div id="bbRes" class="bbRes" aria-live="polite">${bbFindRes}</div>
  ${li<0?'':`<a class="bbCont" href="#bible/${l.b}/${l.c}">${icon('bible')}<span><b>${t('bbCont')}</b><small>${esc(bName(li))} ${l.c}</small></span></a>`}
+ <p style="margin:0 0 14px"><a class="btn" href="#notes">✎ ${t('notes')}</a></p>
  <div class="seg" role="group" style="flex-direction:row"><button type="button" data-bb="ot">${t('bbO')}</button><button type="button" data-bb="nt">${t('bbN')}</button></div><div class="bbList" id="bbList"></div>
- ${mk.length?`<details class="card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">${t('bbMarks')} (${mk.length})</summary><div class="bbList" style="margin-top:12px">${mk.map(k=>{ const [b,c,v]=k.split('.'), i=bIdx(b); return i<0?'':`<a href="#bible/${b}/${c}/${v}">${esc(bName(i))} ${+c}:${+v}</a>`; }).join('')}</div></details>`:''}
+ ${mk.length?`<details class="card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">${t('bbMarks')} (${mk.length})</summary><div class="bbList" style="margin-top:12px">${mk.map(k=>{ const [b,c,v]=k.split('.'), i=bIdx(b); return i<0?'':`<a href="#bible/${b}/${c}/${v}"><i class="mkd ${hlOf(bMarks()[k])}" aria-hidden="true"></i>${esc(bName(i))} ${+c}:${+v}</a>`; }).join('')}</div></details>`:''}
  <div class="card bbSave" id="bbSave" style="margin-top:18px"></div><p class="note">${t('bbSrc')}</p>`;
  bbBooks(); bbSaveBox();
 }
@@ -3575,16 +3590,17 @@ async function bbChap(box,R){
  const D=ls.map(l=>BM[l+'/'+code][R.c-1]), mk=bMarks(), n=D[0].length, pv=bStep(R.i,R.c,-1), nx=bStep(R.i,R.c,1), nav=(p,a,b)=>p?`<a class="btn" href="${bHash(p)}" data-bbstep="1">${a}${esc(bRef(p))}${b}</a>`:'<span></span>';
  save('bibLast',{b:code,c:R.c}); bibHomeDraw();
  box.innerHTML=`<h2>${esc(bRef({i:R.i,c:R.c},ls[0]==='ta'?1:0))}</h2><div class="bbTools">${bbLangSeg()}<button type="button" class="btn" data-bb="sm" aria-label="${esc(t('bbSm'))}">A−</button><button type="button" class="btn" data-bb="lg" aria-label="${esc(t('bbLg'))}">A+</button><button type="button" class="btn fill" id="bbSay">${t('listen')}</button></div>
- <p class="note" style="margin-top:0">${t('bbTap')}</p><div class="bbTx" id="bbTx" style="--bz:${load('bibSz',1)}">${D[0].map((v,k)=>`<p data-bv="${k+1}" class="${mk[`${code}.${R.c}.${k+1}`]?'mk':''}${R.a&&k+1>=R.a&&k+1<=R.z?' hit':''}"><button type="button" class="bn" aria-label="${esc(fill(t('bbV'),{d:k+1}))}" aria-pressed="false">${k+1}</button><span lang="${ls[0]}">${esc(v)}</span>${D[1]?`<span class="b2" lang="en">${esc(D[1][k]||'')}</span>`:''}</p>`).join('')}</div>
+ <p class="note" style="margin-top:0">${t('bbTap')}</p><div class="bbTx" id="bbTx" style="--bz:${load('bibSz',1)}">${D[0].map((v,k)=>`<p data-bv="${k+1}" class="${mk[`${code}.${R.c}.${k+1}`]?'mk mk-'+hlOf(mk[`${code}.${R.c}.${k+1}`]):''}${R.a&&k+1>=R.a&&k+1<=R.z?' hit':''}"><button type="button" class="bn" aria-label="${esc(fill(t('bbV'),{d:k+1}))}" aria-pressed="false">${k+1}</button><span lang="${ls[0]}">${esc(v)}</span>${D[1]?`<span class="b2" lang="en">${esc(D[1][k]||'')}</span>`:''}</p>`).join('')}</div>
  <div class="bbBar" id="bbBar" hidden></div><div class="bbNav">${nav(pv,'‹ ','')}${nav(nx,'',' ›')}</div><p class="note">${t('bbSrc')}</p>`;
+ bbNotes();
  // open at the asked verse, unless the person came back here with the Back button (then the old place is kept)
  const back=navPop&&history.state&&history.state.nk, go=()=>{ if(tok!==bbTok) return; const y=scrollMem[navKey]; if(back&&y) scrollTo(0,y); else if(R.a&&R.a<=n) $('bbTx').querySelector(`[data-bv="${R.a}"]`).scrollIntoView({block:'start'}); };
  setTimeout(go,ready?100:0);
 }
 function bbBarDraw(){
  const R=bRoute(), code=BOOKS[R.i][0], bar=$('bbBar'); $('bbTx').querySelectorAll('[data-bv]').forEach(p=>{ const on=bbSel.includes(+p.dataset.bv); p.classList.toggle('sel',on); p.firstElementChild.setAttribute('aria-pressed',on); });
- bar.hidden=!bbSel.length; if(!bbSel.length) return; const mk=bMarks(), all=bbSel.every(v=>mk[`${code}.${R.c}.${v}`]);
- bar.innerHTML=`<b>${esc(bbSelRef(R,bLangs()[0]==='ta'?1:0))}</b><div><button type="button" class="btn sm" data-bb="copy">${t('copy')}</button><a class="btn sm" target="_blank" rel="noopener" href="${esc(wa(withLink(bbSelTxt(R),bHash({i:R.i,c:R.c,a:bbSel[0],z:bbSel[bbSel.length-1]}).slice(1))))}">WhatsApp</a><button type="button" class="btn sm" data-bb="mark">${t(all?'bbUnmark':'bbMark')}</button></div><button type="button" class="x" data-bb="unsel" aria-label="${esc(t('bbClose'))}">✕</button>`;
+ bar.hidden=!bbSel.length; if(!bbSel.length) return; const mk=bMarks(), cs=bbSel.map(v=>hlOf(mk[`${code}.${R.c}.${v}`]));
+ bar.innerHTML=`<b>${esc(bbSelRef(R,bLangs()[0]==='ta'?1:0))}</b><div><button type="button" class="btn sm" data-bb="copy">${t('copy')}</button><a class="btn sm" target="_blank" rel="noopener" href="${esc(wa(withLink(bbSelTxt(R),bHash({i:R.i,c:R.c,a:bbSel[0],z:bbSel[bbSel.length-1]}).slice(1))))}">WhatsApp</a><button type="button" class="btn sm" data-bb="note">✎ ${t('snB')}</button></div><div class="hls" role="group" aria-label="${esc(t('bbMark'))}">${HL.map(([c,n])=>`<button type="button" class="hl ${c}" data-bb="mark" data-hl="${c}" aria-label="${esc(t(n))}" aria-pressed="${cs.every(x=>x===c)}"></button>`).join('')}${cs.some(x=>x)?`<button type="button" class="btn sm" data-bb="mark" data-hl="">${t('bbUnmark')}</button>`:''}</div><button type="button" class="x" data-bb="unsel" aria-label="${esc(t('bbClose'))}">✕</button>`;
 }
 /* "John 3:16-18, 20" */
 function bbSelRef(R,l){ const g=[]; bbSel.forEach(v=>{ const x=g[g.length-1]; if(x&&x[1]===v-1) x[1]=v; else g.push([v,v]); }); return `${bName(R.i,l)} ${R.c}:${g.map(x=>x[0]===x[1]?x[0]:x[0]+'-'+x[1]).join(', ')}`; }
@@ -3614,12 +3630,77 @@ $('bbBox').addEventListener('click',async e=>{
  if(k==='savefind'){ const q=bbQv; if(bbBusy) return; b.disabled=true; $('bbSave').scrollIntoView({block:'center'}); if(await bbSaveAll()&&q===bbQv){ if($('bbRes')) scrollTo(0,0); bbSearch(q); } else b.disabled=false; return; }
  if(k==='sm'||k==='lg'){ const z=Math.min(2,Math.max(.8,Math.round((load('bibSz',1)+(k==='lg'?.15:-.15))*100)/100)); save('bibSz',z); $('bbTx').style.setProperty('--bz',z); return; }
  if(k==='copy'){ try{ await navigator.clipboard.writeText(bbSelTxt(bRoute())); toast(t('copied')); }catch(x){} return; }
- if(k==='mark'){ const R=bRoute(), mk=bMarks(), ks=bbSel.map(v=>`${BOOKS[R.i][0]}.${R.c}.${v}`), all=ks.every(x=>mk[x]); ks.forEach(x=>{ if(all) delete mk[x]; else mk[x]=1; }); save('bibMarks',mk); ks.forEach(x=>$('bbTx').querySelector(`[data-bv="${x.split('.')[2]}"]`).classList.toggle('mk',!all)); bbSel=[]; bbBarDraw(); return; }
+ if(k==='note'){ bbNoteNew(); return; }
+ if(k==='mark'){ const R=bRoute(), mk=bMarks(), c=d.hl; bbSel.forEach(v=>{ const x=`${BOOKS[R.i][0]}.${R.c}.${v}`, p=$('bbTx').querySelector(`[data-bv="${v}"]`); if(c) mk[x]=c; else delete mk[x]; p.classList.remove('mk','mk-y','mk-g','mk-p','mk-b'); if(c) p.classList.add('mk','mk-'+c); }); save('bibMarks',mk); bbSel=[]; bbBarDraw(); return; }
  if(k==='unsel'){ bbSel=[]; bbBarDraw(); return; }
  const p=e.target.closest('[data-bv]'); if(p&&!String(getSelection()||'')){ const v=+p.dataset.bv; bbSel=bbSel.includes(v)?bbSel.filter(x=>x!==v):[...bbSel,v].sort((a,c)=>a-c); bbBarDraw(); }
 });
 /* The back arrow inside the Bible: chapter, then the book's chapters, then the list of books */
 function bbUp(){ const R=bRoute(), up=R.lv===2?'#bible/'+BOOKS[R.i][0]:'#bible'; if(bbEnt[R.lv]===up) history.back(); else location.replace(up); }
+
+/* ---- v72: sermon notes. Kept on this phone only (localStorage "serNotes"): {"2026-12-27":{t:title, x:notes, v:[{r:"JHN.3.16-18,20", x:note for these verses}]}}
+   Addresses: #notes (all, newest first) and #notes/2026-12-27. The same verse notes show under the verses in the Bible. ---- */
+Object.assign(T,{notes:['Sermon notes','பிரசங்கக் குறிப்புகள்'],d_notes:['Write notes with verses, saved by date','வசனங்களுடன் எழுதுங்கள், தேதிவாரியாகச் சேமிக்கப்படும்'],k_notes:['write notebook sermon message verses','எழுத நோட்டு செய்தி'],
+ snNew:["Write today's notes",'இன்றைய குறிப்பை எழுது'],snOpen:["Open today's notes",'இன்றைய குறிப்பைத் திற'],snNone:['No notes yet. In church, open the Bible, tap a verse and choose Note, or start here.','இன்னும் குறிப்புகள் இல்லை. ஆலயத்தில் வேதாகமத்தைத் திறந்து, ஒரு வசனத்தைத் தொட்டு "குறிப்பு" என்பதைத் தேர்ந்தெடுங்கள், அல்லது இங்கே தொடங்குங்கள்.'],
+ snDate:['Date','தேதி'],snT:['Sermon title or preacher','பிரசங்கத் தலைப்பு அல்லது பிரசங்கியார்'],snX:['Notes','குறிப்புகள்'],snVs:['Verses','வசனங்கள்'],snAdd:['Add a verse, e.g. John 3:16','வசனம் சேர்க்க, எ.கா. யோவான் 3:16'],snAddB:['Add','சேர்'],snBadV:['Please write it like John 3:16','யோவான் 3:16 என்பதுபோல் எழுதவும்'],snVx:['Note for this verse','இந்த வசனத்துக்கான குறிப்பு'],
+ snPhone:['Saved as you write, on this phone only. Use Share to keep a copy in WhatsApp.','எழுதும்போதே சேமிக்கப்படும்; இந்த ஃபோனில் மட்டும் இருக்கும். ஒரு நகலை WhatsApp-ல் வைக்க, பகிர் என்பதைத் தொடவும்.'],snDel:['Delete these notes','இந்தக் குறிப்புகளை நீக்கு'],snSure:['Tap again to delete','நீக்க மீண்டும் தொடவும்'],snGone:['Notes deleted','குறிப்புகள் நீக்கப்பட்டன'],snRm:['Remove %t','%t நீக்கு'],
+ snHas:['There are already notes on that date. Open them from the list.','அந்தத் தேதியில் ஏற்கெனவே குறிப்புகள் உள்ளன. பட்டியலிலிருந்து திறக்கவும்.'],snFull:['This phone could not save the note. Please free some space.','ஃபோனில் குறிப்பைச் சேமிக்க முடியவில்லை. சிறிது இடத்தைக் காலி செய்யவும்.'],snB:['Note','குறிப்பு'],
+ hlY:['Yellow','மஞ்சள்'],hlG:['Green','பச்சை'],hlP:['Pink','இளஞ்சிவப்பு'],hlB:['Blue','நீலம்']});
+ICON.notes='M5 3h11l3 3v15H5zM9 9h6M9 13h6M9 17h4';
+const HL=[['y','hlY'],['g','hlG'],['p','hlP'],['b','hlB']], hlOf = v => v===1?'y':v||''; // marks made before v72 are saved as 1: they are yellow
+let snSig='', snFresh=null;
+const snAll = () => load('serNotes',{}), snHas = n => !!(n&&(n.t||n.x||(n.v||[]).length)), snDay = () => { const m=/^#notes\/(\d{4}-\d{2}-\d{2})$/.exec(location.hash); return m?m[1]:''; };
+function snSave(A){ if(!save('serNotes',A)) toast(t('snFull'),'err'); }
+function snEdit(d,f){ const A=snAll(), n=A[d]||{t:'',x:'',v:[]}; f(n); if(snHas(n)) A[d]=n; else delete A[d]; snSave(A); }
+const snFmt = d => { const x=localDate(d); return `${fmtDate(x)} ${x.getFullYear()}`; };
+/* "JHN.3.16-18,20" */
+const snRef = (r,l=L) => { const [b,c,v]=r.split('.'); return `${bName(bIdx(b),l)} ${c}:${v.replace(/,/g,', ')}`; };
+const snNums = r => r.split('.')[2].split(',').flatMap(x=>{ const [a,z]=x.split('-').map(Number); return Array.from({length:(z||a)-a+1},(_,k)=>a+k); });
+const snHash = r => { const [b,c,v]=r.split('.'); return `#bible/${b}/${c}/${v.split(',')[0]}`; };
+async function snText(r){ const [b,c]=r.split('.'), l=bLangs()[0], ch=(await bGet(l,b))[c-1]; return snNums(r).map(v=>ch[v-1]||'').join(' ').trim(); }
+function drawNotes(){
+ const d=snDay(), sig=location.hash+'|'+L+'|'+bLang(); if(sig===snSig) return; snSig=sig; const box=$('snBox'), A=snAll();
+ if(!d){
+  const today=ymd(midnight()), ds=Object.keys(A).filter(k=>snHas(A[k])).sort().reverse();
+  box.innerHTML=`<h2>${t('notes')}</h2><a class="btn fill snNew" href="#notes/${today}">${t(A[today]?'snOpen':'snNew')}</a>`+(ds.length?ds.map(k=>{ const n=A[k]; return `<a class="snRow" href="#notes/${k}"><small>${esc(snFmt(k))}</small><b>${esc(n.t||t('notes'))}</b>${n.x?`<span>${esc(n.x.slice(0,90))}</span>`:''}${n.v.length?`<i>${n.v.map(v=>esc(snRef(v.r))).join(' · ')}</i>`:''}</a>`; }).join(''):`<p class="emptyS">${t('snNone')}</p>`)+`<p class="note">${t('snPhone')}</p>`; return;
+ }
+ const n=A[d]||{t:'',x:'',v:[]};
+ box.innerHTML=`<h2>${esc(snFmt(d))}</h2><div class="snF"><label for="snD">${t('snDate')}</label><input type="date" id="snD" value="${d}"><label for="snT">${t('snT')}</label><input id="snT" value="${esc(n.t)}" autocomplete="off"><label for="snX">${t('snX')}</label><textarea id="snX" rows="6">${esc(n.x)}</textarea></div>
+ <h3 style="margin-top:18px">${t('snVs')}</h3><div id="snV"></div><form class="bbGo" id="snAddF"><input id="snQ" class="allQ" autocomplete="off" placeholder="${esc(t('snAdd'))}" aria-label="${esc(t('snAdd'))}"><button class="btn">${t('snAddB')}</button></form>
+ <div class="row"><button type="button" class="btn fill" data-sn="share">${t('shareB')}</button><button type="button" class="btn" data-sn="del">${t('snDel')}</button></div><p class="note">${t('snPhone')}</p>`;
+ snVerses(d);
+}
+function snVerses(d){
+ const V=(snAll()[d]||{v:[]}).v;
+ $('snV').innerHTML=V.map((v,i)=>`<div class="snVs"><div><a href="${snHash(v.r)}">${esc(snRef(v.r))}</a><button type="button" class="x" data-sn="rm" data-i="${i}" aria-label="${esc(t('snRm').replace('%t',snRef(v.r)))}">✕</button></div><p data-sntx="${esc(v.r)}"></p><textarea rows="2" data-snr="${esc(v.r)}" aria-label="${esc(t('snVx'))}" placeholder="${esc(t('snVx'))}">${esc(v.x)}</textarea></div>`).join('');
+ V.forEach(v=>snText(v.r).then(x=>{ const p=$('snV')&&$('snV').querySelector(`[data-sntx="${v.r}"]`); if(p) p.textContent=x; }).catch(()=>{}));
+}
+const snPut = e => { const d=snDay(), el=e.target; if(!d) return; if(el.id==='snT'||el.id==='snX') snEdit(d,n=>{ n[el.id==='snT'?'t':'x']=el.value; }); else if(el.dataset.snr) snEdit(d,n=>{ const v=n.v.find(x=>x.r===el.dataset.snr); if(v) v.x=el.value; }); };
+$('snBox').addEventListener('input',snPut); $('snBox').addEventListener('focusout',snPut);
+$('snBox').addEventListener('change',e=>{ if(e.target.id!=='snD') return; const d=snDay(), to=e.target.value, A=snAll(); if(!to||to===d) return; if(snHas(A[to])){ toast(t('snHas'),'info'); e.target.value=d; return; } if(A[d]){ A[to]=A[d]; delete A[d]; snSave(A); } location.replace('#notes/'+to); });
+$('snBox').addEventListener('submit',e=>{ e.preventDefault(); const p=bParse($('snQ').value).find(x=>x.c&&x.a&&x.c<=BOOKS[x.i][3]); if(!p){ toast(t('snBadV'),'info'); return; }
+ const r=`${BOOKS[p.i][0]}.${p.c}.${p.a}${p.z>p.a?'-'+p.z:''}`, d=snDay(); snText(r).catch(()=>'?').then(x=>{ if(!x){ toast(t('snBadV'),'info'); return; } snEdit(d,n=>{ if(!n.v.some(v=>v.r===r)) n.v.push({r,x:''}); }); if(snDay()===d){ snVerses(d); $('snQ').value=''; } }); });
+$('snBox').addEventListener('click',async e=>{ const b=e.target.closest('[data-sn]'); if(!b) return; const d=snDay(), k=b.dataset.sn;
+ if((k==='rm'||k==='del')&&!b.dataset.sure){ b.dataset.sure=1; const old=b.textContent; b.textContent=t('snSure'); b.classList.add('sure'); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent=old; b.classList.remove('sure'); } },4000); return; }
+ if(k==='rm'){ snEdit(d,n=>{ n.v.splice(+b.dataset.i,1); }); snVerses(d); }
+ else if(k==='del'){ const A=snAll(); delete A[d]; snSave(A); toast(t('snGone')); snUp(); }
+ else if(k==='share'){ const n=snAll()[d]; if(!n) return; const vs=[]; for(const v of n.v){ let x=''; try{ x=await snText(v.r); }catch(err){} vs.push(`*${snRef(v.r)}*${x?'\n'+x:''}${v.x?'\n✎ '+v.x:''}`); }
+  const text=[`*${t('notes')}: ${snFmt(d)}*`+(n.t?'\n'+n.t:''),n.x,...vs].filter(Boolean).join('\n\n'); if(navigator.share){ try{ await navigator.share({text}); }catch(err){ if(err&&err.name!=='AbortError') window.open(wa(text),'_blank'); } } else window.open(wa(text),'_blank'); } });
+function snUp(){ const up=snDay()?'#notes':'#bible'; if(prevHash===up) history.back(); else location.replace(up); }
+/* Verse notes inside a Bible chapter: each one sits under its last verse */
+function bbNotes(){
+ const R=bRoute(), pre=`${BOOKS[R.i][0]}.${R.c}.`, A=snAll(); $('bbTx').querySelectorAll('.bbN').forEach(x=>x.remove());
+ Object.keys(A).sort().reverse().forEach(d=>A[d].v.forEach(v=>{ if(!v.r.startsWith(pre)) return; const ns=snNums(v.r), p=$('bbTx').querySelector(`[data-bv="${ns[ns.length-1]}"]`); if(!p) return;
+  p.insertAdjacentHTML('afterend',`<div class="bbN"><a href="#notes/${d}">✎ ${esc(snFmt(d))}</a>${ns.length>1?` <small>${esc(snRef(v.r))}</small>`:''}<textarea rows="2" data-d="${d}" data-r="${esc(v.r)}" aria-label="${esc(t('snVx')+' '+snRef(v.r))}" placeholder="${esc(t('snVx'))}">${esc(v.x)}</textarea></div>`); }));
+}
+function bbNoteNew(){
+ const R=bRoute(), r=`${BOOKS[R.i][0]}.${R.c}.${bbSelRef(R,0).split(':')[1].replace(/ /g,'')}`, d=ymd(midnight());
+ snEdit(d,n=>{ if(!n.v.some(v=>v.r===r)){ n.v.push({r,x:''}); snFresh=d+r; } }); bbSel=[]; bbBarDraw(); bbNotes();
+ const el=$('bbTx').querySelector(`textarea[data-d="${d}"][data-r="${r}"]`); if(el){ el.focus({preventScroll:true}); el.scrollIntoView({block:'center'}); }
+}
+const bbNotePut = e => { const {d,r}=e.target.dataset; if(d&&r) snEdit(d,n=>{ const v=n.v.find(x=>x.r===r); if(v) v.x=e.target.value; }); };
+$('bbBox').addEventListener('input',bbNotePut);
+$('bbBox').addEventListener('focusout',e=>{ const {d,r}=e.target.dataset; if(!d||!r) return; bbNotePut(e); if(!e.target.value.trim()&&snFresh===d+r){ snEdit(d,n=>{ n.v=n.v.filter(x=>x.r!==r); }); e.target.closest('.bbN').remove(); } snFresh=null; }); // a note box opened by mistake goes away
 
 /* Breadcrumb bar on deeper pages: "← Kids › Story time". Parent = the tab the person came from (or the usual parent when opened from a link). */
 let lastTab=null, crFrom=null, crPage=null, prevHash='';
@@ -3628,9 +3709,9 @@ function drawCrumb(){
  const p=crPage, tab = tabsNow().includes(p), sub = p==='admin' && admin && admPane!=='menu', deep = p && (!tab || sub);
  $('crumb').hidden = !deep; document.querySelector('.top').classList.toggle('hasCr',!!deep); if(!deep) return;
  $('crumb').setAttribute('aria-label',t('crumbL'));
- const inSong = p==='hymns' && hyId(), bR = p==='bible' ? bRoute() : {lv:0}, up = inSong ? t('hymns') : sub ? t(admBack||'toolsT') : bR.lv===2 ? bName(bR.i) : bR.lv ? t('bible') : t(crFrom);
+ const inSong = p==='hymns' && hyId(), bR = p==='bible' ? bRoute() : {lv:0}, up = inSong ? t('hymns') : sub ? t(admBack||'toolsT') : bR.lv===2 ? bName(bR.i) : bR.lv ? t('bible') : p==='notes' ? t(snDay()?'notes':'bible') : t(crFrom);
  $('crBackT').textContent = up; $('crBack').setAttribute('aria-label',t('back')+': '+up);
- $('crList').innerHTML = (tab || bR.lv===2 ? '' : `<li><a href="#${crFrom}">${esc(t(crFrom))}</a></li>`) + (sub ? `<li><button type="button" id="crAdm">${esc(t(admBack||'toolsT'))}</button></li><li aria-current="page">${esc(admPaneName())}</li>` : bR.lv ? `<li><a href="#bible">${esc(t(p))}</a></li>${bR.lv===2?`<li><a href="#bible/${BOOKS[bR.i][0]}">${esc(bName(bR.i))}</a></li>`:''}<li aria-current="page">${bR.lv===2?bR.c:esc(bName(bR.i))}</li>` : `<li aria-current="page">${esc(t(p))}</li>`);
+ $('crList').innerHTML = (tab || bR.lv===2 ? '' : p==='notes' ? `<li><a href="#bible">${esc(t('bible'))}</a></li>` : `<li><a href="#${crFrom}">${esc(t(crFrom))}</a></li>`) + (sub ? `<li><button type="button" id="crAdm">${esc(t(admBack||'toolsT'))}</button></li><li aria-current="page">${esc(admPaneName())}</li>` : bR.lv ? `<li><a href="#bible">${esc(t(p))}</a></li>${bR.lv===2?`<li><a href="#bible/${BOOKS[bR.i][0]}">${esc(bName(bR.i))}</a></li>`:''}<li aria-current="page">${bR.lv===2?bR.c:esc(bName(bR.i))}</li>` : p==='notes'&&snDay() ? `<li><a href="#notes">${esc(t(p))}</a></li><li aria-current="page">${esc(snFmt(snDay()))}</li>` : `<li aria-current="page">${esc(t(p))}</li>`);
  if(sub) $('crAdm').onclick = crUp;
 }
 function crUp(){
@@ -3638,10 +3719,11 @@ function crUp(){
  if(crPage==='admin' && admin && admPane!=='menu' && admBack){ const b=admBack; editIdx=null; if(prevHash==='#'+b) history.back(); else location.replace('#'+b); return; }
  if(crPage==='admin' && admin && admPane!=='menu'){ admPane='menu'; editIdx=null; drawAdmin(); drawCrumb(); scrollTo(0,0); return; }
  if(crPage==='bible' && bRoute().lv){ bbUp(); return; }
+ if(crPage==='notes'){ snUp(); return; }
  if(prevHash==='#'+crFrom) history.back(); else location.replace('#'+crFrom);
 }
 function show(){
- const TB = tabsNow(), h = location.hash.slice(1).replace(/^bible\/.*/,'bible'), kid = modeNow()==='kids';
+ const TB = tabsNow(), h = location.hash.slice(1).replace(/^(bible|notes)\/.*/,'$1'), kid = modeNow()==='kids';
  if(kid && h && !KIDS_OK.includes(h) && (PAGES.includes(h)||ALIAS[h])){ if(!(navPop&&history.state&&history.state.nk) && crPage && h!=='home') gateOpen(h); history.replaceState(history.state,'','#kids'); }
  const p = PAGES.includes(h)||ALIAS[h] ? h : TB[0], pg = ALIAS[p]||p;
  if(crPage!==p && pg==='admin'){ const was=admPane; admPane = p==='approve' ? 'appr' : p==='send'||p==='desk' ? p : admGo ? admGo.pane : ALIAS[crPage]==='admin' ? 'menu' : admPane; if(p==='admin'&&admGo){ sec=admGo.sec; editIdx=admGo.ed; admGo=null; } else if(was!==admPane) editIdx=null; if(admin){ crPage=null; drawAdmin(); drawSec(); } }
@@ -3654,10 +3736,11 @@ function show(){
  if(p==='promise') drawPromise();
  if(p==='hymns') drawHymns(); else hyLeave();
  if(p==='bible') drawBible(); else if(bbRoute){ bbRoute=bbSig=''; bbTok++; } // coming back draws the page again
+ if(p==='notes') drawNotes(); else snSig='';
  $('fest').hidden = p!=='home' || !festNow() || !!(CHURCH.cover||{}).src; // v58: the greeting is on Home only, so other pages start with their own content
  drawCrumb();
  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.hash==='#'+tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
- $('chatFab').hidden = pg==='admin' || p==='promise' || p==='bible' || kid || !$('chatPop').hidden; $('foot').hidden = kid; document.title = p===TB[0] ? 'CSI Church Devakottai' : `${t(p)} · CSI Church Devakottai`;
+ $('chatFab').hidden = pg==='admin' || p==='promise' || p==='bible' || p==='notes' || kid || !$('chatPop').hidden; $('foot').hidden = kid; document.title = p===TB[0] ? 'CSI Church Devakottai' : `${t(p)} · CSI Church Devakottai`;
 }
 let chatPushed=false;
 function chatPop(open){
@@ -3668,7 +3751,7 @@ function chatPop(open){
 function chatPopNow(open){
  const card=$('chatCard');
  if(open){ $('chatPop').hidden=false; $('chatFab').hidden=true; document.body.classList.add('chatOpen'); $('chatPopT').textContent=t('helph'); $('chatPopS').textContent=t('popS'); drawChat(); setTimeout(()=>{ if(window.matchMedia&&matchMedia('(min-width:701px)').matches) $('chatQ').focus(); },50); }
- else { $('chatPop').hidden=true; document.body.classList.remove('chatOpen'); $('chatFab').hidden = modeNow()==='kids' || crPage==='promise' || crPage==='bible' || (ALIAS[crPage]||crPage)==='admin'; }
+ else { $('chatPop').hidden=true; document.body.classList.remove('chatOpen'); $('chatFab').hidden = modeNow()==='kids' || crPage==='promise' || crPage==='bible' || crPage==='notes' || (ALIAS[crPage]||crPage)==='admin'; }
 }
 const setL = x => { L=x; save('lang',x?'ta':'en'); render(); notiPush(); };
 $('bEn').onclick = ()=>setL(0); $('bTa').onclick = ()=>setL(1);
