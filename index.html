@@ -72,7 +72,7 @@ html{scroll-padding-top:150px}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tabs{display:flex;gap:4px;max-width:1240px;margin:14px auto 0}
 .tabs a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:600;display:flex;align-items:center;gap:8px;min-height:44px}
-.tabs a[aria-current=page]{background:var(--bg);color:var(--red2)}
+.tabs [aria-current=page]{background:var(--bg);color:var(--red2)}
 .tabs svg{width:20px;height:20px;flex:none}
 main{max-width:1240px;margin:auto;padding:24px max(3vw,16px)}
 .foot{margin-top:36px;padding:18px 0 6px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--mute);display:grid;gap:4px}
@@ -709,7 +709,7 @@ img.lit{filter:brightness(1.35) contrast(.95)}
 .mChip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hStars{margin-inline-start:auto;color:#fff;text-decoration:none;font:800 20px/44px 'Baloo Thambi 2',sans-serif;padding:0 8px}.hStars span{color:#ffd166}
 .bar .pill{margin-inline-start:0}
-.tabs button{all:unset;cursor:pointer;color:#fff;padding:10px 16px;font-weight:600;display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box}
+.tabs button{all:unset;cursor:pointer;color:#fff;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:600;display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box}
 .tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .tabs .tAdd i{display:grid;place-items:center;background:var(--gold);color:#2b1a00;border-radius:12px;padding:4px 8px}.tabs .tAdd svg{stroke-width:3}
 .tabs a{position:relative}.tN{min-width:21px;height:21px;border-radius:99px;background:#c81e3a;color:#fff;font:700 13px/21px 'Mukta Malar',sans-serif;text-align:center}
@@ -717,17 +717,14 @@ img.lit{filter:brightness(1.35) contrast(.95)}
  .top{padding:8px max(4vw,12px)}.scrolled .top{padding:8px max(4vw,12px)}
  .bar>img,#hName{display:none}.mChip{margin-inline-end:auto}.hStars{margin:0}
  .pill{border-color:#ffffff80}.pill button[aria-pressed=true]:not(#bBig){display:none}.pill button{padding:0 14px}
- .tabs{background:var(--bg);border-top:2px solid var(--line);padding:0 4px calc(4px + env(safe-area-inset-bottom));gap:0}
- .tabs :is(a,button){flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:13px 0 3px;border-radius:0;color:var(--mute);font-size:13px;font-weight:700;line-height:1.15;white-space:nowrap;text-align:center}
- .tabs a[aria-current=page]{background:none;color:var(--red2)}
- .tabs a svg{width:27px;height:27px}
- .tabs a::after,.tabs button::after{content:'';position:absolute;top:2px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--line)}
- .tabs a::before{content:'';position:absolute;top:-2px;left:50%;width:2px;height:5px;margin-left:-1px;background:var(--mute)}
- .tabs button::after{content:none}
- .tabs a[aria-current=page]::after{width:11px;height:11px;margin-left:-5.5px;background:var(--bulb);box-shadow:0 0 0 4px color-mix(in srgb,var(--bulb) 25%,transparent),0 0 16px 4px var(--bulb)}
- .tabs :nth-child(1){--bulb:#e5383b}.tabs :nth-child(2){--bulb:#f2a516}.tabs :nth-child(3){--bulb:#1fa35c}.tabs :nth-child(4){--bulb:#3b7bf0}.tabs :nth-child(5){--bulb:#9b5de5}
- .tabs .tAdd{padding-top:8px}.tabs .tAdd i{width:48px;height:34px;padding:0;box-sizing:border-box}.tabs .tAdd svg{width:24px;height:24px}
- .tN{position:absolute;top:8px;left:calc(50% + 7px)}
+ .tabs{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:4px;gap:0;border-radius:24px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--line),0 6px 22px #0000003d}
+ .tabs :is(a,button){flex:1 1 0;min-width:0;position:relative;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:3px 0;border-radius:20px;color:var(--mute);font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;text-align:center}
+ body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(46px + env(safe-area-inset-bottom));z-index:9;pointer-events:none;background:linear-gradient(transparent,var(--bg) 75%)}
+ .tabs i{display:grid;place-items:center;width:52px;height:30px;border-radius:99px;transition:background .2s,color .2s}
+ .tabs svg{width:25px;height:25px}
+ .tabs [aria-current=page]{background:none;color:var(--red2)}.tabs [aria-current=page] i{background:var(--red);color:#fff}
+ .tabs .tAdd i{width:52px;height:30px;padding:0;border-radius:99px}.tabs .tAdd svg{width:22px;height:22px}
+ .tN{position:absolute;top:0;left:calc(50% + 9px)}
  :lang(ta) .tabs :is(a,button){font-size:12px;letter-spacing:-.2px}
  .big .tabs :is(a,button){font-size:15px}.big:lang(ta) .tabs :is(a,button){font-size:13.5px}
  .top .crumb{margin:8px calc(-1*max(4vw,12px)) -8px}
@@ -770,7 +767,29 @@ img.lit{filter:brightness(1.35) contrast(.95)}
 .agL a{display:flex;align-items:center;gap:14px;padding:10px 0;min-height:60px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
 .agL i{width:44px;height:44px;flex:none;border-radius:14px;color:#fff;display:grid;place-items:center}.agL svg{width:24px;height:24px}
 .agL b{display:block;font-size:17px;line-height:1.3}.agL small{display:block;font-size:15px;line-height:1.35;color:var(--mute)}
-#more .thm{margin-top:28px}
+/* v74: the Menu opens as a large panel over the page */
+.nvBox .cmCard{width:min(860px,100%);max-height:none;height:calc(100dvh - 44px - env(safe-area-inset-top));border-radius:28px 28px 0 0;position:relative}
+.nvBox .cmHd{border:0;padding:20px 12px 4px 20px;touch-action:none}.nvBox .cmHd::before{content:'';position:absolute;top:9px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:var(--mute);opacity:.5}
+.nvBox .cmHd h3{font-size:27px;margin:0}.nvBox .cmHd button{width:48px;height:48px;background:var(--card)}
+.nvB{overflow:auto;overscroll-behavior:contain;padding:8px 18px calc(24px + env(safe-area-inset-bottom))}
+.nvTop{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+.nvTop a{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:96px;box-sizing:border-box;padding:14px 16px;border-radius:22px;color:#fff;background:#a52437;text-decoration:none;font:800 21px/1.2 'Baloo Thambi 2',sans-serif;overflow-wrap:anywhere}.nvTop svg{width:30px;height:30px}
+.nvTop a:first-child:nth-last-child(3),.nvTop a:first-child:nth-last-child(3)~a{font-size:18px;padding:14px 12px}html[lang=ta] .nvTop a:first-child:nth-last-child(3),html[lang=ta] .nvTop a:first-child:nth-last-child(3)~a{font-size:13.5px;padding:14px 9px}
+.big .nvTop{grid-auto-flow:row}.big .nvTop a,html[lang=ta].big .nvTop a,html[lang=ta].big .nvTop a:first-child:nth-last-child(3)~a,html[lang=ta].big .nvTop a:first-child:nth-last-child(3){flex-direction:row;justify-content:flex-start;align-items:center;min-height:62px;font-size:20px;padding:10px 16px}
+:root[data-mode=youth] .nvB .thm{display:none}
+@media(max-width:345px){html[lang=ta]:not(.big) .nvG a{font-size:13px;letter-spacing:-.4px}html[lang=ta]:not(.big) .nvTop a:first-child:nth-last-child(3),html[lang=ta]:not(.big) .nvTop a:first-child:nth-last-child(3)~a{font-size:12.5px;padding:14px 7px}}
+.nvTop a:nth-child(2){background:#1c7a4a}.nvTop a:nth-child(3){background:#2556b8}
+.nvG{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px 6px}
+.nvG a{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 2px;border-radius:18px;color:var(--ink);text-decoration:none;text-align:center;font-weight:600;font-size:15px;line-height:1.25;min-width:0;overflow-wrap:break-word}
+.nvG i{width:58px;height:58px;border-radius:20px;color:#fff;display:grid;place-items:center;flex:none}.nvG svg{width:29px;height:29px}
+.nvG a>span{max-width:100%}.nvB .agH{margin:22px 0 6px}html[lang=ta] .nvG a{font-size:14px}
+.big .nvBox .cmCard{height:calc((100dvh - 44px - env(safe-area-inset-top))/1.15)}.big .nvG{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.big .nvG a{font-size:16.5px}
+.nvBox :is(a,button):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nvB .thm{margin-top:24px}.nvW{width:100%;margin-top:18px;min-height:52px;justify-content:center}
+@media(min-width:701px){.nvBox .cmCard{height:auto;max-height:min(88dvh,820px);border-radius:28px}.big .nvBox .cmCard{height:auto;max-height:76dvh}.nvBox .cmHd::before{content:none}}
+@media(prefers-reduced-motion:no-preference){.nvBox .cmCard{animation:nvUp .28s cubic-bezier(.2,.8,.3,1)}@keyframes nvUp{from{transform:translateY(60%)}}}
+.hQ{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.hQ[hidden]{display:none}
+.hQ a{display:flex;align-items:center;gap:12px;min-height:60px;box-sizing:border-box;padding:8px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 18px/1.2 'Baloo Thambi 2',sans-serif}.hQ svg{width:28px;height:28px;flex:none;color:var(--red2)}html[lang=ta] .hQ a{font-size:16px;gap:9px;padding-inline:11px}
 #kRec{display:flex;gap:14px;align-items:center}#kRec svg{width:30px;height:30px;flex:none}
 /* Who is using the phone */
 .who{position:fixed;inset:0;z-index:85;overflow:auto;background:#1b0f1c;color:#fff}.who[hidden]{display:none}
@@ -872,7 +891,7 @@ img.lit{filter:brightness(1.35) contrast(.95)}
 #sendForm .seg{margin:0}html[lang=ta] #sendForm .seg{flex-direction:column}
 /* v64: the youth side: always the night look, swipe cards, timed challenge, verse pictures */
 :root[data-mode=youth]{--red:#a34300;--red2:#ffb03a;--bg:#17131f;--card:#262031;--line:#3b3249;--ink:#fff6ec;--mute:#b9aebf}
-:root[data-mode=youth] .top{background-color:#17131f}
+:root[data-mode=youth] .top{background-color:#17131f}@media(max-width:700px){:root[data-mode=youth] .tabs{background:#262031f2}:root[data-mode=youth] .tabs [aria-current=page] i{background:#ffb03a;color:#241600}}
 .m-youth{background:#ffb03a!important;color:#241600!important}
 #youth h2 small{float:inline-end;font:500 15px/2.2 "Mukta Malar",sans-serif;color:var(--mute)}
 .yStr{display:block;width:100%;max-width:520px;height:auto;margin:-4px 0 6px}
@@ -1010,6 +1029,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
    </svg>
   </div>
   <div class="simple" id="simple" hidden></div>
+  <div class="hQ" id="hQ"></div>
   <div class="prCard" id="prCard" hidden></div>
   <div class="verse todayV" id="todayCard"><h3 id="tToday"></h3><p class="tvTx" id="todayV"></p><div class="row"><button class="btn sm" id="todaySpeak"></button><a class="btn sm" id="todayWa" target="_blank" rel="noopener"></a><a class="tvMore" id="todayMore" href="#verse"></a></div></div>
   <a class="bbCont" id="bibHome" href="#bible"></a>
@@ -1091,7 +1111,6 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 
  <section id="gallery" hidden><div class="galTop"><h2 id="tGal"></h2><div class="galV" id="galV" role="group"></div></div><div class="galAdm" id="galAdm"></div><div class="stories" id="galF"></div><button type="button" class="galNew" id="galNew" hidden></button><div id="gal"></div></section>
 
- <section id="more" hidden><h2 id="tMore"></h2><input id="allQ" class="allQ" type="search" autocomplete="off"><div id="allList"></div><div class="thm" id="thm" role="group"></div><p class="note" id="moreNote"></p></section>
 
  <section id="bulletin" hidden>
   <h2 id="tBul"></h2><p id="bulDate" class="note" style="margin-top:-6px"></p>
@@ -1200,6 +1219,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 <div class="cmBox" id="cmBox" hidden role="dialog" aria-modal="true" aria-labelledby="cmT"><div class="cmCard"><div class="cmHd"><h3 id="cmT"></h3><button type="button" id="cmX">✕</button></div><div id="cmList" aria-live="polite"></div><form id="cmF"><label><span id="lCmN"></span><input id="cmN" maxlength="40" autocomplete="name"></label><label><span id="lCmX"></span><textarea id="cmTx" maxlength="300" required></textarea></label><div class="cmSend"><p class="d" id="cmNote"></p><button class="btn fill" id="cmGo"></button></div></form></div></div>
 <div class="cmBox" id="mpBox" hidden role="dialog" aria-modal="true" aria-labelledby="mpT"><div class="cmCard"><div class="cmHd"><h3 id="mpT"></h3><button type="button" id="mpX">✕</button></div><form class="mpForm" id="mpF"><label><span id="lMpN"></span><input id="mpN" maxlength="40" autocomplete="name"></label><label><span id="lMpX"></span><textarea id="mpTx" maxlength="800"></textarea></label><div class="mpPv" id="mpPv"></div><div class="imgf" id="mpPickB"><label class="btn pick"><input type="file" accept="image/*" multiple id="mpFile"><span id="mpPickL"></span></label></div><label class="chk" id="mpOkBox" hidden><input type="checkbox" id="mpOk"><span id="lMpOk"></span></label><p class="d" id="mpNote" style="margin:0"></p><button class="btn fill" id="mpGo"></button></form></div></div>
 <div class="pe" id="peBox" hidden role="dialog" aria-modal="true" aria-labelledby="peT"><div class="peHd"><button type="button" id="peX"></button><h3 id="peT"></h3><button type="button" id="peOk"></button></div><div class="peSt" id="peSt"><canvas id="peCv"></canvas><div class="peCrop" id="peCrop" tabindex="0" role="group"><i></i><i></i><i></i><i></i></div></div><p class="peNote" id="peNote" aria-live="polite"></p><div class="peBar"><button type="button" id="peTurn"></button><button type="button" id="peLit"></button><button type="button" id="peHD"></button><button type="button" id="peUndo"></button></div></div>
+<div class="cmBox nvBox" id="nvBox" hidden role="dialog" aria-modal="true" aria-labelledby="tMore"><div class="cmCard"><div class="cmHd"><h3 id="tMore"></h3><button type="button" id="nvX">✕</button></div><div class="nvB" id="nvB"><input id="allQ" class="allQ" type="search" autocomplete="off"><div id="allList"></div><div class="thm" id="thm" role="group"></div><button type="button" class="btn nvW" id="nvWho"></button><p class="note" id="moreNote"></p></div></div></div>
 <div class="cmBox mSheet" id="mdBox" hidden role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="cmCard"><div class="cmHd"><h3 id="mdT"></h3><button type="button" id="mdX">✕</button></div><div class="mdBody" id="mdBody"></div></div></div>
 <div class="who" id="who" hidden role="dialog" aria-modal="true" aria-labelledby="whoT"><div class="whoIn"><div class="whoPic" id="whoPic"></div><div class="whoL" id="whoL"></div><h2 id="whoT"></h2><p id="whoP"></p><div id="whoB"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1641,7 +1661,7 @@ const ICON = {facts:'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 /* v60: one app, a bottom menu for each kind of user. No login for members: the phone remembers who uses it ('mode'). */
-const MTABS = {youth:['youth','ychal','ymake','yev','gallery'],member:['home','events','gallery','prayer','more'],kids:['kids','tales','quiz','songs','stars'],admin:['desk','approve','add','send','admin']};
+const MTABS = {youth:['youth','ychal','bible','ymake','more'],member:['home','bible','hymns','gallery','more'],kids:['kids','tales','quiz','songs','stars'],admin:['desk','approve','add','send','admin']};
 const ALIAS = {ychal:'youth',ymake:'youth',yev:'youth',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'admin'}; // addresses that show part of a page
 const KIDS_OK = ['kids','tales','quiz','songs','stars','colour','myverse','history','facts','vbs','choir','drama']; // pages open in the kids side
 const KVIEW = {kids:['kWorld','kidTiles','vbsMini'],colour:['kCol'],myverse:['kMem'],quiz:['kQuiz','kLb'],songs:['kSongs','kRec'],stars:['kidStars','kMem']};
@@ -1658,7 +1678,7 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  seeMem:['See Home as members do','உறுப்பினர் பார்க்கும் முகப்பு'],apH:['Waiting for you','உங்கள் அனுமதிக்காக'],sndH:['Send to phones','ஃபோன்களுக்கு அனுப்பு'],tlH:['All tools','எல்லாக் கருவிகளும்'],tlQ:['Search: birthday, sermon, phone…','தேடுக: பிறந்தநாள், பிரசங்கம், எண்…'],
  tg1:['Sunday and worship','ஞாயிறு ஆராதனை'],tg2:['People','மக்கள்'],tg3:['Photos and Home','படங்கள், முகப்பு'],tg4:['Kids and youth','சிறுவர், வாலிபர்'],tg5:['Church and app','ஆலயம், செயலி'],colour:['Colouring','வண்ணம் தீட்டு'],myverse:['My verse','என் வசனம்'],kLamb:['Hi! Where shall we go?','ஹாய்! எங்கே போகலாம்?'],kCl:['Colouring','வண்ணம்'],kQz:['Bible quiz','வேத வினா'],qOf:['Question %d of %n','கேள்வி %d / %n'],qYes:['Yes! That is right.','சரி! அருமை.'],qNope:['Good try. The green one is right.','நல்ல முயற்சி. பச்சை நிறம் சரியான விடை.'],qNext:['Next question','அடுத்த கேள்வி'],qSee:['See my score','என் மதிப்பெண்'],
  qNm:['Type your name to save your score and get your stars.','மதிப்பெண்ணைச் சேமித்து நட்சத்திரங்களைப் பெற உன் பெயரை எழுது.'],qGot:['Saved! Stars you got: %d','சேமிக்கப்பட்டது! கிடைத்த நட்சத்திரங்கள்: %d'],qAgain:['Play again','மீண்டும் விளையாடு'],quizNo:['A new quiz is coming soon.','புதிய வினாடி வினா விரைவில் வரும்.'],
- nextSvc:['Next service','அடுத்த ஆராதனை'],wayTo:['Show the way','வழி காட்டு'],kDoor:["Open kids' world",'சிறுவர் உலகம்'],weekT:['Coming up this week','இந்த வாரம்'],seeAll:['See all','எல்லாம் காண்க'],allQ:['Search: sermon, choir, contact…','தேடுக: பிரசங்கம், பாடகர், தொடர்பு…'],allNo:['Nothing found. Try another word.','எதுவும் கிடைக்கவில்லை. வேறு சொல்லை முயலவும்.'],
+ nextSvc:['Next service','அடுத்த ஆராதனை'],wayTo:['Show the way','வழி காட்டு'],kDoor:["Open kids' world",'சிறுவர் உலகம்'],weekT:['Coming up this week','இந்த வாரம்'],seeAll:['See all','எல்லாம் காண்க'],allQ:['Search: sermon, choir, contact…','தேடுக: பிரசங்கம், பாடகர், தொடர்பு…'],nvW:['Change side: family, youth or kids','மாற்று: குடும்பம், வாலிபர், சிறுவர்'],nv_tour:['Help','உதவி'],nv_privacy:['Privacy','தனியுரிமை'],nv_history:['Bible lands','வேதாகம நாடுகள்'],bbT:['Bible','வேதாகமம்'],allNo:['Nothing found. Try another word.','எதுவும் கிடைக்கவில்லை. வேறு சொல்லை முயலவும்.'],
  segS:['Services','ஆராதனை'],menuL:['Menu','மெனு'],closeB:['Close','மூடு'],playT:['Play','விளையாடு'],talesT:['Stories','கதைகள்'],quizT:['Quiz','வினா'],songsT:['Songs','பாடல்கள்'],starsT:['Stars','பரிசுகள்'],stars:['My stars','என் நட்சத்திரங்கள்'],toolsT:['Tools','கருவிகள்'],apprT:['Approve','அனுமதி'],sendTb:['Send','அனுப்பு'],addTb:['Add','சேர்'],
  approve:['Approve','அனுமதி'],send:['Send a notification','அறிவிப்பு அனுப்பு'],
  whoT:['Who is using this phone?','இந்த ஃபோனைப் பயன்படுத்துவது யார்?'],whoP:['The menu at the bottom changes to suit you. You can switch any time at the top left.','கீழே உள்ள மெனு உங்களுக்கு ஏற்ப மாறும். மேலே இடது பக்கத்தில் எப்போதும் மாற்றலாம்.'],mdT:['Who is using the app?','செயலியைப் பயன்படுத்துவது யார்?'],
@@ -1667,18 +1687,19 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  addT:['What do you want to add?','எதைச் சேர்க்க வேண்டும்?'],a1:['Event','நிகழ்வு'],a2:['Photos','படங்கள்'],a3:['Notice','அறிவிப்பு'],a4:['Birthday or anniversary','பிறந்தநாள், திருமணநாள்'],a5:['Highlight on Home','முகப்புச் சிறப்புச் செய்தி'],a6:['Sermon','பிரசங்கம்'],
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
-ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 73;
-const PAGES = ['home','events','gallery','kids','youth','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns'];
-const PARENT = {promise:'home',bible:'more',notes:'more',hymns:'more',youth:'more',ychal:'youth',ymake:'youth',yev:'youth',kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+ICON.more='M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z';ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
+const APPVER = 74;
+const PAGES = ['home','events','gallery','kids','youth','prayer','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns'];
+const PARENT = {promise:'home',bible:'home',notes:'home',hymns:'home',youth:'home',ychal:'youth',ymake:'youth',yev:'youth',kids:'home',gallery:'home',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'home',alerts:'home',ourhist:'home',privacy:'home',facts:'home',tales:'kids',history:'kids',women:'home',drama:'home',bulletin:'events',verse:'home',sermons:'home',contact:'home',admin:'home',helper:'home',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
 const save = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); return true }catch(e){ return false } };
 let L = load('lang','en')==='ta'?1:0, BIG = load('big',false), vOff = 0, topic = 'fear', alb = 'all', admin = false, quizAns = {}, certName = 'Jebin';
 let MODE = load('mode',''), MODE_ONCE = '', evSeg = '', admGo = null;
-if(MODE==='kids' && location.hash.length>1 && !KIDS_OK.includes(location.hash.slice(1))) MODE_ONCE='member'; // opened from a notification or a shared link
+if(MODE==='kids' && location.hash.length>1 && location.hash!=='#more' && !KIDS_OK.includes(location.hash.slice(1))) MODE_ONCE='member'; // opened from a notification or a shared link
 const modeNow = () => admin&&MODE==='admin' ? 'admin' : MODE_ONCE || (MODE==='kids'||MODE==='youth' ? MODE : 'member');
+/* The bottom menu. 'more' is the Menu button: it opens the panel and is not a page. */
 const tabsNow = () => { const x=MTABS[modeNow()]; return BIG&&modeNow()==='member' ? x.filter(k=>k!=='gallery') : x; };
 const EMPTY = () => ({rx:{},stars:0,memWeek:'',over:{},church:null,services:null,events:[],photos:[],notices:[],wishes:[],prayers:[],praying:{},coming:{},regs:[],scores:[]});
 const U = Object.assign(EMPTY(), load('userData',{}));
@@ -1831,7 +1852,7 @@ function chatFacts(){
   'Upcoming events:', ...(ev.length?ev:['- none listed']), 'This week\'s notices:', ...(notices.length?notices:['- none']), 'Sunday readings:', ...reads,
   'Highlights:', ...(hl.length?hl:['- none']), V.start&&(U.over||{}).vbs?`VBS (Vacation Bible School): ${V.start} to ${V.end}, ${V.from}-${V.to}, theme "${V.theme?V.theme.en:''}". Register in the app on the VBS page (All tab, then VBS).`:'',
   'Our church history (only these facts are confirmed; anything marked unconfirmed is not known yet):', ...(C.ourtime||[]).map(h=>`- ${h.year}: ${h.en}. ${h.den||''}${h.ok==='y'?'':' [unconfirmed]'}`),
-  'Bottom menu for church members: Home, Events (service times, events, bulletin), Photos (church photos, likes, comments, members can share a photo or thought), Prayer (send a prayer request), All (every other page, with a search box: the whole Bible in Tamil and English with highlight colours and a mic button that opens a spoken verse, sermon notes kept on the phone, sermons, choir, VBS, contact, notifications). Kids have their own menu (stories, quiz, songs, stars, colouring): tap the button at the top left and choose Kids. Youth have their own menu too: Today (daily reading with a streak of lights), Challenge (45-second Bible quiz), Create (verse pictures to share), Events and Photos.'].join('\n');
+  'Bottom menu for church members: Home, Bible (the whole Bible in Tamil and English with highlight colours and a mic button that opens a spoken verse), Songs (the song book), Photos (church photos, likes, comments, members can share a photo or thought), Menu (opens a large panel with every other page and a search box: Events with service times and bulletin, Prayer to send a prayer request, sermon notes kept on the phone, sermons, choir, VBS, contact, notifications). Kids have their own menu (stories, quiz, songs, stars, colouring): tap the button at the top left and choose Kids. Youth have their own menu too: Today (daily reading with a streak of lights), Challenge (45-second Bible quiz), Bible, Create (verse pictures to share) and Menu (Events, Photos, Songs and more).'].join('\n');
 }
 function chatLocal(q){
  q=(q||'').toLowerCase(); const out=[];
@@ -2486,7 +2507,7 @@ function render(){
  drawGallery();
  // more
  { const tm=themeNow(); $('thm').setAttribute('aria-label',t('thmH')); $('thm').innerHTML=`<h3>${esc(t('thmH'))}</h3><div>${['auto','light','dark'].map(k=>`<button class="chip" data-thm="${k}" aria-pressed="${k===tm}">${esc(t('thm_'+k))}</button>`).join('')}</div><p>${esc(t('thmN_'+tm))}</p>`; }
- $('tMore').textContent = t('morh'); $('allQ').placeholder = t('allQ'); $('allQ').setAttribute('aria-label',t('allQ')); drawAll(); $('moreNote').textContent = t('moreN');
+ $('tMore').textContent = t('menuL'); $('nvX').setAttribute('aria-label',t('closeB')); $('nvWho').textContent = t('nvW'); $('allQ').placeholder = t('allQ'); $('allQ').setAttribute('aria-label',t('allQ')); drawAll(); $('moreNote').textContent = t('moreN');
  // bulletin
  const B = CHURCH.bulletin, sun = new Date(); sun.setDate(sun.getDate()+((7-sun.getDay())%7));
  $('tBul').innerHTML = esc(t('bul')) + tag(B);
@@ -2816,7 +2837,7 @@ function renderExtras(){
  // v52: keep the sideways scroll position of the stories and highlights rows across redraws
  const keepX={stories:$('stories').scrollLeft,highs:$('highs').scrollLeft};
  const phone=realPhone();
- $('simple').hidden = !BIG;
+ $('simple').hidden = !BIG; $('hQ').hidden = BIG; $('hQ').innerHTML = ['events','prayer'].map(p=>`<a href="#${p}">${icon(p)}${t(p)}</a>`).join('');
  $('simple').innerHTML = [['verse',t('today')],['prayer',t('prayer')],['events',t('events')]].map(([k,l])=>`<a href="#${k}">${icon(k)}${esc(l)}</a>`).join('') + (phone ? `<a href="tel:${esc(phone.replace(/\s/g,''))}">${icon('call')}${t('callCh')}<small style="font:400 15px 'Mukta Malar',sans-serif">${esc(phone)}</small></a>` : `<a href="#contact">${icon('contact')}${esc(t('contact'))}</a>`);
  const today0 = midnight(), HK={trophy:'🏆',crown:'👑',star:'⭐',medal:'🏅',party:'🎉'};
  const hs = (CHURCH.highlights||[]).filter(h=>!h.until||localDate(h.until)>=today0).map(h=>({b:HK[h.kind]||'🏆',small:t('hk_'+(h.kind||'trophy')).replace(/^\S+\s/,''),title:pick(h),text:L?(h.tta||h.ten||''):(h.ten||''),media:h.src?`<img src="${esc(h.src)}" alt="">`:art(h.art||0),sample:h.sample,rx:'hl-'+h.id}));
@@ -3202,11 +3223,11 @@ function drawMode(){
  const mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.content={youth:'#17131f',member:'#8a1c2b',kids:'#14699f',admin:'#262c60'}[m];
  if(!$('who').hidden) drawWho();
 }
-const tabT = p => t(({youth:'desk',admin:'toolsT',kids:'playT',quiz:'quizT',songs:'songsT',tales:'talesT',approve:'apprT',send:'sendTb',add:'addTb',stars:'starsT'})[p]||p);
+const tabT = p => t(({youth:'desk',more:'menuL',bible:'bbT',hymns:'songsT',admin:'toolsT',kids:'playT',quiz:'quizT',songs:'songsT',tales:'talesT',approve:'apprT',send:'sendTb',add:'addTb',stars:'starsT'})[p]||p);
 function drawTabs(){
  const n = admin ? (LIVE?((ADMIN&&ADMIN.pending)||[]).length:U.prayers.length)+pendAll() : 0;
  $('tabs').setAttribute('aria-label',t('menuL'));
- $('tabs').innerHTML = tabsNow().map(p=>p==='add' ? `<button type="button" class="tAdd" data-addsheet="1"><i>${icon('plus')}</i>${tabT(p)}</button>` : `<a href="#${p}">${icon(p==='admin'?'tools':p)}${tabT(p)}${p==='approve'&&n?`<b class="tN">${n}</b>`:''}</a>`).join('');
+ $('tabs').innerHTML = tabsNow().map(p=>p==='add' ? `<button type="button" class="tAdd" data-addsheet="1"><i>${icon('plus')}</i>${tabT(p)}</button>` : p==='more' ? `<button type="button" id="nvBtn" aria-haspopup="dialog"><i>${icon(p)}</i>${tabT(p)}</button>` : `<a href="#${p}"><i>${icon(p==='admin'?'tools':p==='hymns'?'choir':p)}</i>${tabT(p)}${p==='approve'&&n?`<b class="tN">${n}</b>`:''}</a>`).join('');
 }
 function drawWho(){
  const cv=(CHURCH.cover||{}).src; $('whoPic').style.backgroundImage = cv?`url("${String(cv).replace(/["\\\n]/g,'')}")`:'';
@@ -3260,13 +3281,24 @@ function drawSeg(){
  $('evSeg').innerHTML=`<button type="button" data-evseg="svc" aria-pressed="${cur==='svc'}">${t('segS')}</button><button type="button" data-evseg="ev" aria-pressed="${cur==='ev'}">${t('events')}</button><a href="#bulletin">${t('bulletin')}</a>`;
  $('svcCard').hidden=cur!=='svc'; $('evList').hidden=$('evNote').hidden=cur!=='ev';
 }
-/* All: every page in groups, with a search box (English or Tamil) */
-const ALLG = [['ag1','#a52437',['bible','notes','hymns','bulletin','verse','promise','sermons','facts']],['ag2','#1c7a4a',['youth','women','choir','drama','vbs']],['ag3','#2556b8',['contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
+/* Menu: every page in groups, in a large panel, with a search box (English or Tamil) */
+const ALLG = [['ag1','#a52437',['bible','hymns','notes','bulletin','verse','promise','sermons','facts']],['ag2','#1c7a4a',['youth','women','choir','drama','vbs']],['ag3','#2556b8',['events','prayer','gallery','contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
+const nvTops = () => modeNow()==='youth' ? ['yev','gallery','hymns'] : BIG ? ['events','prayer','gallery'] : ['events','prayer'];
 function drawAll(){
- const q=$('allQ').value.trim().toLowerCase(), words=p=>[...(T[p]||[]),...(T['d_'+p]||[]),...(T['k_'+p]||[])].join(' ').toLowerCase();
- const pages=BIG?[['ag0','#a52437',['gallery']],...ALLG]:ALLG;
- $('allList').innerHTML = pages.map(g=>[g[0],g[1],g[2].filter(p=>!q||words(p).includes(q))]).filter(g=>g[2].length).map(g=>`<h3 class="agH">${t(g[0])}</h3><div class="agL">${g[2].map(p=>`<a href="#${p}"><i style="background:${g[1]}">${icon(p)}</i><span><b>${t(p)}</b><small>${t('d_'+p)}</small></span></a>`).join('')}</div>`).join('') || `<p class="emptyS">${t('allNo')}</p>`;
+ const q=$('allQ').value.trim().toLowerCase(), words=p=>[...(T[p]||[]),...(T['d_'+p]||[]),...(T['k_'+p]||[])].join(' ').toLowerCase(), top=nvTops(), y=modeNow()==='youth';
+ // Without a search, pages that are on the bottom menu or in the big buttons are not listed again.
+ const skip=q?[]:[...tabsNow(),...top,...(y?['events']:[])];
+ $('allList').innerHTML = (q?'':`<div class="nvTop">${top.map(p=>`<a href="#${p}">${icon(p==='hymns'?'choir':p)}<span>${p==='hymns'?t('songsT'):t(p)}</span></a>`).join('')}</div>`) +
+  (ALLG.map(g=>[g[0],g[1],g[2].filter(p=>!skip.includes(p)&&(!q||words(p).includes(q)))]).filter(g=>g[2].length).map(g=>`<h4 class="agH">${t(g[0])}</h4><div class="nvG">${g[2].map(p=>`<a href="#${p}"><i style="background:${g[1]}">${icon(p)}</i><span>${t(T['nv_'+p]?'nv_'+p:p)}</span></a>`).join('')}</div>`).join('') || `<p class="emptyS">${t('allNo')}</p>`);
 }
+function nvOpen(){ if(shOn) return; $('allQ').value=''; drawAll(); shOpen('nvBox'); $('nvB').scrollTop=0; }
+$('nvX').onclick = shClose;
+$('nvWho').onclick = () => mdThen(modeOpen);
+$('tabs').addEventListener('click',e=>{ if(e.target.closest('#nvBtn')) nvOpen(); else if(e.target.closest('a[href="#hymns"]')&&crPage==='hymns'&&hyId()){ e.preventDefault(); history.back(); } });
+$('nvBox').addEventListener('click',e=>{ if(e.target===$('nvBox')){ shClose(); return; } const a=e.target.closest('a[href^="#"]'); if(!a) return; e.preventDefault(); const h=a.hash; mdThen(()=>{ if(location.hash===h) scrollTo(0,0); else location.hash=h; }); });
+/* Pulling the top of the panel down closes it. */
+{ const hd=$('nvBox').querySelector('.cmHd'), cd=hd.parentNode; let y0=null; hd.addEventListener('touchstart',e=>{ y0=e.touches[0].clientY; },{passive:true}); hd.addEventListener('touchmove',e=>{ if(y0!==null) cd.style.transform=`translateY(${Math.max(0,e.touches[0].clientY-y0)}px)`; },{passive:true});
+ const up=e=>{ if(y0===null) return; const d=e.type==='touchend'?e.changedTouches[0].clientY-y0:0; y0=null; cd.style.transform=''; if(d>90&&shOn==='nvBox') shClose(); }; hd.addEventListener('touchend',up); hd.addEventListener('touchcancel',up); }
 /* ---- Song book (v71): built-in songs from songs.json, plus the songs an admin adds or corrects (CHURCH.hymns) ----
    A song = {id, b: K Keerthanai | P Pamalai | O other, n: number, ta: first line, w: words, by: writer or permission, url: video}. id is book + number.
    An admin's song with the same book and number takes the place of the built-in one. */
@@ -3817,7 +3849,7 @@ addEventListener('hashchange',()=>{ if(gvOpen()) gvHide(); });
 let lastTab=null, crFrom=null, crPage=null, prevHash='';
 const admPaneName = () => admPane.startsWith('g:') ? t(admPane.slice(2)) : ({church:t('a_church'),send:t('a_send'),pend:t('a_pend'),cm:t('a_cm'),regs:t('a_regs')})[admPane]||'';
 function drawCrumb(){
- const p=crPage, tab = tabsNow().includes(p), sub = p==='admin' && admin && admPane!=='menu', deep = p && (!tab || sub);
+ const p=crPage, tab = tabsNow().includes(p), sub = p==='admin' && admin && admPane!=='menu', deep = p && (!tab || sub || (p==='hymns'&&hyId()) || (p==='bible'&&bRoute().lv));
  $('crumb').hidden = !deep; document.querySelector('.top').classList.toggle('hasCr',!!deep); if(!deep) return;
  $('crumb').setAttribute('aria-label',t('crumbL'));
  const inSong = p==='hymns' && hyId(), bR = p==='bible' ? bRoute() : {lv:0}, up = inSong ? t('hymns') : sub ? t(admBack||'toolsT') : bR.lv===2 ? bName(bR.i) : bR.lv ? t('bible') : p==='notes' ? t(snDay()?'notes':'bible') : t(crFrom);
@@ -3836,6 +3868,7 @@ function crUp(){
 function show(){
  const TB = tabsNow(), h = location.hash.slice(1).replace(/^(bible|notes)\/.*/,'$1'), kid = modeNow()==='kids';
  if(kid && h && !KIDS_OK.includes(h) && (PAGES.includes(h)||ALIAS[h])){ if(!(navPop&&history.state&&history.state.nk) && crPage && h!=='home') gateOpen(h); history.replaceState(history.state,'','#kids'); }
+ if(h==='more'){ history.replaceState(history.state,'','#'+TB[0]); if(MODE&&TB.includes('more')) setTimeout(nvOpen,0); } // old links to the All page
  const p = PAGES.includes(h)||ALIAS[h] ? h : TB[0], pg = ALIAS[p]||p;
  if(crPage!==p && pg==='admin'){ const was=admPane; admPane = p==='approve' ? 'appr' : p==='send'||p==='desk' ? p : admGo ? admGo.pane : ALIAS[crPage]==='admin' ? 'menu' : admPane; if(p==='admin'&&admGo){ sec=admGo.sec; editIdx=admGo.ed; admGo=null; } else if(was!==admPane) editIdx=null; if(admin){ crPage=null; drawAdmin(); drawSec(); } }
  if(TB.includes(p)) lastTab=p; else if(crPage!==p || !TB.includes(crFrom)) crFrom = (TB.includes(lastTab)&&lastTab) || (TB.includes(PARENT[p])&&PARENT[p]) || TB[0];
@@ -3851,6 +3884,7 @@ function show(){
  $('fest').hidden = p!=='home' || !festNow() || !!(CHURCH.cover||{}).src; // v58: the greeting is on Home only, so other pages start with their own content
  drawCrumb();
  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.hash==='#'+tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+ if($('nvBtn')){ if(TB.includes(p)) $('nvBtn').removeAttribute('aria-current'); else { document.querySelectorAll('.tabs a').forEach(a=>a.removeAttribute('aria-current')); $('nvBtn').setAttribute('aria-current','page'); } }
  $('chatFab').hidden = pg==='admin' || p==='promise' || p==='bible' || p==='notes' || kid || !$('chatPop').hidden; $('foot').hidden = kid; document.title = p===TB[0] ? 'CSI Church Devakottai' : `${t(p)} · CSI Church Devakottai`;
 }
 let chatPushed=false;
@@ -4043,7 +4077,7 @@ $('aCh').onsubmit = e=>{ e.preventDefault(); readSvc(); const v=id=>$(id).value.
  const ok=persist(); applyChurch(); fillChurchForm(); render(); done(ok);
  if(LIVE){ amsg(t('saving'),'info'); Promise.all([post({action:'save',key:ADMINKEY,path:'church',value:U.church}),post({action:'save',key:ADMINKEY,path:'services',value:U.services})]).then(rs=>rs.every(r=>r.ok)?amsg(t('savedAll')):amsg(t('saveErr'),'err')); } };
 $('cvEdit').onclick = ()=>{ admPane='g:g_cover'; editIdx=null; sec='cover'; };
-addEventListener('hashchange',e=>{ try{ prevHash=new URL(e.oldURL).hash; }catch(x){ prevHash=''; } if(location.hash==='#tour'){ history.replaceState(null,'',modeNow()==='member'?'#more':'#'+tabsNow()[0]); introOpen(); show(); return; } if(location.hash==='#admin'&&admPane==='g:g_cover'&&admin){ drawAdmin(); drawSec(); } show(); navScroll(); });
+addEventListener('hashchange',e=>{ try{ prevHash=new URL(e.oldURL).hash; }catch(x){ prevHash=''; } if(location.hash==='#tour'){ history.replaceState(null,'','#'+tabsNow()[0]); introOpen(); show(); return; } if(location.hash==='#admin'&&admPane==='g:g_cover'&&admin){ drawAdmin(); drawSec(); } show(); navScroll(); });
 /* v53: remember the vertical scroll position of each history entry; Back returns to it, new pages start at the top */
 var navPop=false;
 try{ history.scrollRestoration='manual'; }catch(e){}
