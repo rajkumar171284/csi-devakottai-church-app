@@ -52,4 +52,7 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 - ✅ As a child, I want a picture world that opens stories, my verse, colouring and the quiz, and follows day and night.
 - ✅ As a child, I want one big quiz question at a time, song words, and a shelf that shows how near my next badge is.
 - ✅ As an admin, I want to add the words of any Sunday School song.
-- ☐ As an admin, I want a Today page that shows what needs me (step 3).
+- ✅ As an admin, I want a Today page that shows what is waiting, a Sunday checklist, and church details still missing.
+- ✅ As an admin, I want to see how a notification will look before I send it.
+- ✅ As an admin, I want all tools in clear groups with a search box.
+- ☐ As a youth member, I want my own side of the app (preview first).
