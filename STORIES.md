@@ -37,3 +37,8 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 - ✅ As a member, I want "This week at church" stories at the top of Home, which I can tap through full screen.
 - ✅ As a member, I want to react 🙏 or ❤ to photos, stories and notices, so I can encourage others without typing.
 - ✅ As an admin, I want to post and edit stories from Admin.
+
+## Christmas photos
+- ✅ As a member, I want a Christmas photo card on Home (1 December to 6 January) that plays our photos and opens the full album.
+- ✅ As a member, I want the Christmas album grouped by moment: Carols, Midnight service, Christmas Day, Kids' programme.
+- ✅ As an admin, I want one button on Home to add many Christmas photos at once; only admins can add them.
