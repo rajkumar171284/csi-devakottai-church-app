@@ -946,6 +946,15 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 .snVs{padding:10px 0 14px;border-bottom:1px solid var(--line)}.snVs>div{display:flex;align-items:center;justify-content:space-between;gap:10px}.snVs a{font-weight:700;font-size:18px}.snVs p{margin:2px 0 6px;overflow-wrap:anywhere}.snVs .x{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center}.sure{color:#fff!important;background:#b3261e!important;border-color:#b3261e!important;border-radius:12px;padding-inline:10px!important}.snVs .x:focus-visible{outline:3px solid var(--gold)}#snAddF{margin-top:14px}
 .foot{margin-top:18px;padding:4px 0 0;gap:0;line-height:1.5}
 @media(max-width:700px){.foot>span:nth-last-child(-n+3),.big .foot>span:nth-last-child(-n+2){padding-inline:62px}.big .foot>span:nth-last-child(3){padding-inline:0}main{padding-bottom:6px}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
+/* v73: go to a verse by voice */
+.gvFab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--red);color:#fff;box-shadow:0 6px 20px #0006}.gvFab svg{width:30px;height:30px}
+.gvFab[hidden],.gv[hidden]{display:none}.gvFab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gv{position:fixed;left:0;right:0;margin:auto;width:min(560px,calc(100% - 24px));bottom:calc(80px + env(safe-area-inset-bottom));z-index:41;padding:14px 16px 16px;border-radius:20px;background:var(--bg);color:var(--ink);border:2px solid var(--red2);box-shadow:0 10px 40px #0007;overflow-wrap:anywhere}
+.gvH{display:flex;align-items:center;gap:10px}.gvH h3{flex:1;font-size:21px}.gvH .x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:20px}.gvH .x:focus-visible{outline:3px solid var(--gold)}
+.gvH i{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--red2)}.gvH svg{width:24px;height:24px}.gv.on .gvH i{background:var(--red);color:#fff}
+.gv .seg{flex-direction:row;margin:10px 0}.gv p{margin:6px 0 10px;font-size:17px;line-height:1.45}#gvMsg{font-weight:700}#gvOut .btn{min-height:50px;font-size:17px}.gv .bbGo{margin:12px 0 0}.gv .bbGo input{min-width:0}
+.big .gv p{font-size:20px}@media(min-width:701px){.gv,.gvFab{bottom:24px}}
+@media(prefers-reduced-motion:no-preference){.gv.on .gvH i{animation:gvP 1.2s ease-in-out infinite}@keyframes gvP{50%{box-shadow:0 0 0 9px #a5243733}}}
 </style>
 </head>
 <body>
@@ -1182,6 +1191,8 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
  </section>
 <footer class="foot" id="foot"></footer>
 </main>
+<button type="button" class="gvFab" id="gvFab" hidden></button>
+<div class="gv" id="gv" role="dialog" aria-labelledby="gvT" hidden><div class="gvH"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v4M8.5 22h7"/></svg></i><h3 id="gvT"></h3><button type="button" class="x" id="gvX">✕</button></div><div class="seg" id="gvL" role="group"></div><p id="gvMsg" role="status"></p><div id="gvOut"></div><form class="bbGo" id="gvF"><input id="gvQ" class="allQ" type="text" autocomplete="off" enterkeyhint="go"><button class="btn" id="gvGo"></button></form></div>
 <div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-label="Welcome"><button class="inSkip" id="inSkip"></button><div class="inTrack" id="inTrack"></div><div class="inDots" id="inDots"></div><div class="inNav"><button class="btn" id="inBack"></button><button class="btn fill" id="inNext"></button></div></div>
 <button class="chatFab" id="chatFab" aria-label="Ask the helper"><span>💬</span><b id="chatFabL"></b></button>
 <div class="chatPop" id="chatPop" hidden role="dialog" aria-modal="false" aria-label="Church helper"><div class="chatPopTop"><span class="cpAv">⛪</span><div><b id="chatPopT"></b><small id="chatPopS"></small></div><button class="lbBtn" id="chatPopX" aria-label="Close">✕</button></div><div id="chatPopBody"></div></div>
@@ -1657,7 +1668,7 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 72;
+const APPVER = 73;
 const PAGES = ['home','events','gallery','kids','youth','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns'];
 const PARENT = {promise:'home',bible:'more',notes:'more',hymns:'more',youth:'more',ychal:'youth',ymake:'youth',yev:'youth',kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1820,7 +1831,7 @@ function chatFacts(){
   'Upcoming events:', ...(ev.length?ev:['- none listed']), 'This week\'s notices:', ...(notices.length?notices:['- none']), 'Sunday readings:', ...reads,
   'Highlights:', ...(hl.length?hl:['- none']), V.start&&(U.over||{}).vbs?`VBS (Vacation Bible School): ${V.start} to ${V.end}, ${V.from}-${V.to}, theme "${V.theme?V.theme.en:''}". Register in the app on the VBS page (All tab, then VBS).`:'',
   'Our church history (only these facts are confirmed; anything marked unconfirmed is not known yet):', ...(C.ourtime||[]).map(h=>`- ${h.year}: ${h.en}. ${h.den||''}${h.ok==='y'?'':' [unconfirmed]'}`),
-  'Bottom menu for church members: Home, Events (service times, events, bulletin), Photos (church photos, likes, comments, members can share a photo or thought), Prayer (send a prayer request), All (every other page, with a search box: the whole Bible in Tamil and English with highlight colours, sermon notes kept on the phone, sermons, choir, VBS, contact, notifications). Kids have their own menu (stories, quiz, songs, stars, colouring): tap the button at the top left and choose Kids. Youth have their own menu too: Today (daily reading with a streak of lights), Challenge (45-second Bible quiz), Create (verse pictures to share), Events and Photos.'].join('\n');
+  'Bottom menu for church members: Home, Events (service times, events, bulletin), Photos (church photos, likes, comments, members can share a photo or thought), Prayer (send a prayer request), All (every other page, with a search box: the whole Bible in Tamil and English with highlight colours and a mic button that opens a spoken verse, sermon notes kept on the phone, sermons, choir, VBS, contact, notifications). Kids have their own menu (stories, quiz, songs, stars, colouring): tap the button at the top left and choose Kids. Youth have their own menu too: Today (daily reading with a streak of lights), Challenge (45-second Bible quiz), Create (verse pictures to share), Events and Photos.'].join('\n');
 }
 function chatLocal(q){
  q=(q||'').toLowerCase(); const out=[];
@@ -3075,7 +3086,7 @@ const TT = (()=>{
  return { word, text:s=>s.replace(/[A-Za-z]+/g,word) };
 })();
 let ttOn = load('tamilType', true), ttEl=null, ttRec=null;
-const ttOk = el => el && el.matches && el.matches('input:not([type]),input[type=text],input[type=search],textarea') && !el.closest('#pinForm,#bulkF .imgf,#bbGo,#snAddF') && !el.readOnly &&
+const ttOk = el => el && el.matches && el.matches('input:not([type]),input[type=text],input[type=search],textarea') && !el.closest('#pinForm,#bulkF .imgf,#bbGo,#snAddF,#gvF') && !el.readOnly &&
  (el.dataset.ta || /Ta$/.test(el.id) || el.classList.contains('sTa') || (L===1 && !el.dataset.en && !/En$/.test(el.id) && !el.classList.contains('sEn')));
 function ttPlace(){ const b=$('taBar'); if(!b||!ttEl||!ttEl.isConnected) return; const r=ttEl.getBoundingClientRect(); const w=b.offsetWidth||260;
  b.style.top=(r.bottom+scrollY+8)+'px'; const lf=Math.max(8,Math.min(r.left+scrollX, scrollX+innerWidth-w-8)); b.style.left=lf+'px'; b.style.setProperty('--ax',Math.max(12,Math.min(w-24,r.left+scrollX-lf+18))+'px'); }
@@ -3599,7 +3610,7 @@ async function bbChap(box,R){
 }
 function bbBarDraw(){
  const R=bRoute(), code=BOOKS[R.i][0], bar=$('bbBar'); $('bbTx').querySelectorAll('[data-bv]').forEach(p=>{ const on=bbSel.includes(+p.dataset.bv); p.classList.toggle('sel',on); p.firstElementChild.setAttribute('aria-pressed',on); });
- bar.hidden=!bbSel.length; if(!bbSel.length) return; const mk=bMarks(), cs=bbSel.map(v=>hlOf(mk[`${code}.${R.c}.${v}`]));
+ bar.hidden=!bbSel.length; gvFab(); if(!bbSel.length) return; const mk=bMarks(), cs=bbSel.map(v=>hlOf(mk[`${code}.${R.c}.${v}`]));
  bar.innerHTML=`<b>${esc(bbSelRef(R,bLangs()[0]==='ta'?1:0))}</b><div><button type="button" class="btn sm" data-bb="copy">${t('copy')}</button><a class="btn sm" target="_blank" rel="noopener" href="${esc(wa(withLink(bbSelTxt(R),bHash({i:R.i,c:R.c,a:bbSel[0],z:bbSel[bbSel.length-1]}).slice(1))))}">WhatsApp</a><button type="button" class="btn sm" data-bb="note">✎ ${t('snB')}</button></div><div class="hls" role="group" aria-label="${esc(t('bbMark'))}">${HL.map(([c,n])=>`<button type="button" class="hl ${c}" data-bb="mark" data-hl="${c}" aria-label="${esc(t(n))}" aria-pressed="${cs.every(x=>x===c)}"></button>`).join('')}${cs.some(x=>x)?`<button type="button" class="btn sm" data-bb="mark" data-hl="">${t('bbUnmark')}</button>`:''}</div><button type="button" class="x" data-bb="unsel" aria-label="${esc(t('bbClose'))}">✕</button>`;
 }
 /* "John 3:16-18, 20" */
@@ -3702,6 +3713,106 @@ const bbNotePut = e => { const {d,r}=e.target.dataset; if(d&&r) snEdit(d,n=>{ co
 $('bbBox').addEventListener('input',bbNotePut);
 $('bbBox').addEventListener('focusout',e=>{ const {d,r}=e.target.dataset; if(!d||!r) return; bbNotePut(e); if(!e.target.value.trim()&&snFresh===d+r){ snEdit(d,n=>{ n.v=n.v.filter(x=>x.r!==r); }); e.target.closest('.bbN').remove(); } snFresh=null; }); // a note box opened by mistake goes away
 
+/* ---- v73: go to a verse by voice. The member taps the mic on a Bible page and says "John 3 16" or "யோவான் மூன்று பதினாறு". Typing in the same box works too.
+   bHear() turns what the phone heard into places; the verse is opened only when one place fits, otherwise the member chooses. ---- */
+Object.assign(T,{gvB:['Say a verse','வசனத்தைச் சொல்லுங்கள்'],gvEg:['Say, for example: John 3 16','உதாரணமாகச் சொல்லுங்கள்: யோவான் மூன்று பதினாறு'],gvOn:['Listening…','கேட்கிறது…'],gvGot:['Heard: “%t”','கேட்டது: “%t”'],gvWhich:['Which one?','எது?'],gvAgain:['Say it again','மீண்டும் சொல்லுங்கள்'],
+ gvNo:['I could not find that verse. Say the book, the chapter and the verse, or type it.','அந்த வசனம் கிடைக்கவில்லை. புத்தகம், அதிகாரம், வசனம் என்று சொல்லுங்கள், அல்லது தட்டச்சு செய்யுங்கள்.'],gvQuiet:['I did not hear anything. Hold the phone closer and try again.','எதுவும் கேட்கவில்லை. ஃபோனை அருகில் வைத்து மீண்டும் முயலுங்கள்.'],
+ gvNet:['Voice needs internet on this phone. Please type the verse.','இந்த ஃபோனில் குரலுக்கு இணையம் தேவை. வசனத்தைத் தட்டச்சு செய்யுங்கள்.'],gvMic:['The microphone is blocked. Allow it in the phone settings for this app, or type the verse.','மைக் தடுக்கப்பட்டுள்ளது. ஃபோன் அமைப்பில் இந்தச் செயலிக்கு அனுமதியுங்கள், அல்லது தட்டச்சு செய்யுங்கள்.'],gvType:['Type the verse, for example John 3:16','வசனத்தைத் தட்டச்சு செய்யுங்கள், எ.கா. யோவான் 3:16'],gvGo:['Open','திற']});
+ICON.mic='M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v4M8.5 22h7';
+/* English book names as a Tamil phone writes them */
+const BOOK_TA={GEN:'ஜெனசிஸ்',EXO:'எக்ஸோடஸ்',LEV:'லெவிடிகஸ்',NUM:'நம்பர்ஸ்',DEU:'டியூட்டரானமி',JOS:'ஜோஸ்வா',JDG:'ஜட்ஜஸ்',RUT:'ரூத்',NEH:'நெஹமியா',JOB:'ஜோப்',PSA:'சாம்ஸ்',PRO:'ப்ராவர்ப்ஸ்',ISA:'ஐசாயா',JER:'ஜெரமையா',EZK:'எசக்கியேல்',DAN:'டேனியல்',HOS:'ஹோசியா',JON:'ஜோனா',MAT:'மேத்யூ',MRK:'மார்க்',LUK:'லூக்',JHN:'ஜான்',ACT:'ஆக்ட்ஸ்',ROM:'ரோமன்ஸ்','1CO':'1கொரிந்தியன்ஸ்','2CO':'2கொரிந்தியன்ஸ்',GAL:'கலேஷியன்ஸ்',EPH:'எபேசியன்ஸ்',PHP:'பிலிப்பியன்ஸ்',COL:'கொலோசியன்ஸ்',HEB:'ஹீப்ரூஸ்',JAS:'ஜேம்ஸ்','1PE':'1பீட்டர்','2PE':'2பீட்டர்','1JN':'1ஜான்','2JN':'2ஜான்','3JN':'3ஜான்',REV:'ரெவலேஷன்'};
+/* Spoken numbers. NW: a word and its value. NC: joining forms such as "இருபத்தி", "நூற்றி", "twenty", which take the next smaller number with them. */
+const NW={}, NC={};
+(()=>{
+ const put=(o,v,s)=>s.split(' ').forEach(w=>{ o[w]=v; });
+ ['ஒன்று ஒன்னு ஒண்ணு ஒண்ணாம்','இரண்டு ரெண்டு இரெண்டு','மூன்று மூணு மூனு','நான்கு நாலு நாங்கு','ஐந்து அஞ்சு','ஆறு','ஏழு','எட்டு','ஒன்பது ஒம்பது ஒன்பத்து','பத்து','பதினொன்று பதினொன்னு பதினொண்ணு பதினோரு','பன்னிரண்டு பன்னெண்டு பனிரெண்டு பன்னிரெண்டு','பதிமூன்று பதிமூணு பதிமூனு','பதினான்கு பதினாலு','பதினைந்து பதினஞ்சு பதினைஞ்சு','பதினாறு','பதினேழு','பதினெட்டு','பத்தொன்பது பத்தொம்பது'].forEach((s,i)=>put(NW,i+1,s));
+ const U=[[1,'ஒன்று ஒன்னு ஒண்ணு'],[2,'இரண்டு ரெண்டு இரெண்டு'],[3,'மூன்று மூணு மூனு'],[4,'நான்கு நாலு'],[5,'ஐந்து அஞ்சு'],[6,'ஆறு'],[7,'ஏழு'],[8,'எட்டு'],[9,'ஒன்பது ஒம்பது']];
+ const sign={'ஒ':'ொ','இ':'ி','ஐ':'ை','அ':'','ஆ':'ா','ஏ':'ே','எ':'ெ'}; // a vowel at the start of the second word joins the last letter of the first
+ const tens=(v,full,stem,last)=>{ put(NW,v,full); stem.split(' ').forEach(s=>{ put(NC,v,`${s}${last}ி ${s}${last}ு`); U.forEach(([n,ws])=>ws.split(' ').forEach(w=>{ NW[s+last+'ி'+w]=NW[s+last+'ு'+w]=v+n; if(w[0] in sign) NW[s+last+sign[w[0]]+w.slice(1)]=v+n; })); }); };
+ tens(20,'இருபது இருவது','இருபத் இருவத்','த'); tens(30,'முப்பது','முப்பத்','த'); tens(40,'நாற்பது நாப்பது','நாற்பத் நாப்பத்','த'); tens(50,'ஐம்பது அம்பது','ஐம்பத் அம்பத்','த'); tens(60,'அறுபது அறுவது','அறுபத் அறுவத்','த'); tens(70,'எழுபது எழுவது','எழுபத் எழுவத்','த'); tens(80,'எண்பது எம்பது','எண்பத் எம்பத்','த'); tens(90,'தொண்ணூறு தொன்னூறு','தொண்ணூற் தொன்னூற்','ற'); tens(100,'நூறு','நூற்','ற');
+ 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ').forEach((w,i)=>{ NW[w]=i+1; });
+ 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').forEach((w,i)=>{ NC[w]=(i+2)*10; }); NC.hundred=100; NW.first=1; NW.second=2; NW.third=3; NW['முதல்']=NW['முதலாம்']=NW['முதலாவது']=1;
+ Object.assign(NW,{'1st':1,'2nd':2,'3rd':3,to:2,too:2,'for':4});
+})();
+const SAY_SKIP=/^(the|book|of|chapter|chapters|verse|verses|gospel|according|epistle|letter|psalter|open|go|please|and|saint|st|அதிகாரம்|அதிகாரத்தில்|அதிகாரத்தின்|வசனம்|வசனங்கள்|வசனத்தை|வசனத்தில்|வரை|வரைக்கும்|சுவிசேஷம்|சுவிசேஷத்தில்|புத்தகம்|புஸ்தகம்|புத்தகத்தில்|எழுதின|எழுதிய|நிருபம்|நிருபத்தில்|ஆம்|ம்|வது|ஆவது|திறக்கவும்|திற)$/;
+/* One word to a number, or 0. Also "மூன்றாம்" and "16-ம்". */
+function sayNum(w){ if(/^\d+$/.test(w)) return +w; const n=/^(\d+)-?(?:ம்|ஆம்|வது|ஆவது|th|st|nd|rd)$/.exec(w); if(n) return +n[1]; if(NW[w]) return NW[w]; const o=w.replace(/(ாம்|ாவது)$/,'ு'); return o!==w&&NW[o]||0; }
+/* Words to tokens: numbers, book words and '-' for "to". Joining forms add the next smaller number; "இருபது மூன்று" stays two numbers (chapter 20, verse 3). */
+function sayTok(s){
+ const W=s.toLowerCase().normalize('NFC').replace(/[–—]/g,'-').replace(/(\d)\s*[:.]\s*(?=\d)/g,'$1 ').replace(/(\d)\s*-\s*(?=\d)/g,'$1 - ').replace(/[,.;:!?"'“”‘’]/g,' ').replace(/(\d)(?=(?!ம்|வது)[\u0b80-\u0bff])/g,'$1 ').split(/\s+/).filter(Boolean), out=[]; let c=null, book=false, num=0; // num: numbers after the book name
+ const add=n=>{ out.push(n); if(book) num++; }, flush=()=>{ if(c!=null) add(c); c=null; };
+ W.forEach((w,i)=>{
+  const nxt=W[i+1]||'';
+  if(w==='-'||/^(through|till|until)$/.test(w)||((w==='to'||w==='முதல்')&&(num>=2||c!=null&&num>=1)&&nxt)){ flush(); if(num) out.push('-'); return; }
+  if(NC[w]){ const v=NC[w]; if(v===100&&typeof out[out.length-1]==='number'&&c==null&&out[out.length-1]<3&&/^hundred$/.test(w)){ c=out.pop()*100; if(book) num--; } else if(c!=null&&c>=100&&v<100&&c%100===0) c+=v; else { flush(); c=v; } return; }
+  if(SAY_SKIP.test(w)){ if(w!=='and'&&!/^(ம்|ஆம்|வது)$/.test(w)) flush(); return; }
+  const n=(w==='to'||w==='too'||w==='for')&&!book ? 0 : sayNum(w);
+  if(n){ if(c!=null&&((c%100===0&&n<100)||(c%10===0&&n<10))&&!/^\d/.test(w)){ add(c+n); c=null; } else { flush(); add(n); } return; }
+  flush(); out.push(w); book=true;
+ }); flush(); return out;
+}
+const sayDist=(a,b)=>{ let p=Array.from({length:b.length+1},(_,i)=>i); for(let i=1;i<=a.length;i++){ const q=[i]; for(let j=1;j<=b.length;j++) q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=q; } return p[b.length]; };
+/* The books a spoken name could mean, best first. Phones spell names in many ways, so near matches count too. */
+function sayBook(w,pre){
+ const n=x=>x.toLowerCase().replace(/[\s.]+/g,''), q=n(w); if(q.length<2) return [];
+ const S=BOOKS.map((b,i)=>{ let best=1; [b[1],b[2],BOOK_TA[b[0]]||'',...(BOOK_ALT[b[0]]||[])].forEach(x=>{ x=n(x); if(!x) return; const num=/^[123]/.test(x)?+x[0]:0; if(num) x=x.slice(1); if(pre&&num!==pre) return; if(x.length<3&&x!==q) return;
+   const d=x===q?0:(q.length>3&&x.startsWith(q))||(x.length>3&&q.startsWith(x))?.12:sayDist(q,x)/Math.max(q.length,x.length); best=Math.min(best,d+(num&&!pre?.02:0)); }); return [best,i]; }).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const top=S[0][0]; if(top>.4) return pre?sayBook(w,0):[]; return S.filter(x=>x[0]<=top+(top>.02?.06:.001)).slice(0,4).map(x=>x[1]);
+}
+const sayLen = async (i,c) => { for(const l of [...bLangs(),'ta','en']) if(BM[l+'/'+BOOKS[i][0]]) return BM[l+'/'+BOOKS[i][0]][c-1].length; try{ return (await bGet(bLangs()[0],BOOKS[i][0]))[c-1].length; }catch(e){ return 176; } };
+/* What the phone heard, to places that exist: [{i,c,a,z}] */
+async function bHear(s){
+ const K=sayTok(s), w0=K.findIndex(x=>typeof x==='string'&&x!=='-'); if(w0<0) return [];
+ let e=w0; while(e<K.length&&typeof K[e]==='string'&&K[e]!=='-') e++;
+ const pre=w0&&K[w0-1]<=3?K[w0-1]:0, N=[]; let dash=false, z=0; for(const x of K.slice(e)){ if(x==='-') dash=true; else if(typeof x==='string') break; else if(dash){ z=x; break; } else N.push(x); }
+ const out=[], ok=async(i,c,a,y)=>{ if(!(c>=1&&c<=BOOKS[i][3])) return false; if(a&&a>await sayLen(i,c)) return false; if(!out.some(p=>p.i===i&&p.c===c&&p.a===(a||0))) out.push({i,c,a:a||0,z:y>a&&y<=await sayLen(i,c)?y:a||0}); return true; };
+ for(const i of sayBook(K.slice(w0,e).join(' '),pre)){
+  if(!N.length){ out.push({i,c:0,a:0,z:0}); continue; }
+  let [c,a,b]=N; if(BOOKS[i][3]===1&&!a&&c>1){ a=c; c=1; }
+  if(b&&!z&&c%100===0&&a<100&&await ok(i,c+a,b,0)) continue; // "100 19 5"
+  if(await ok(i,c,a,z||0)) continue;
+  const d=N.slice(0,3).join(''); // "John 316" or "one nineteen": try every way to split the digits
+  for(let k=d.length;k>0;k--) if(k===d.length||d[k]!=='0') await ok(i,+d.slice(0,k),+d.slice(k)||0,z);
+ }
+ return out;
+}
+let gvRec=null, gvLang='', gvTok=0;
+const gvOpen = () => !$('gv').hidden;
+function gvShow(){
+ if(!gvLang) gvLang=bLang()==='both'?(L?'ta':'en'):bLang();
+ $('gvFab').hidden=true; $('gv').hidden=false; $('gvT').textContent=t('gvB'); $('gvX').setAttribute('aria-label',t('bbClose')); $('gvQ').placeholder=t('gvType'); $('gvQ').setAttribute('aria-label',t('gvType')); $('gvQ').value=''; $('gvGo').textContent=t('gvGo');
+ speakStop(); if(SR) gvListen(); else { gvLangs(); $('gvMsg').textContent=t('gvType'); $('gvOut').innerHTML=''; $('gvQ').focus(); }
+}
+function gvLangs(){ $('gvL').hidden=!SR; $('gvL').innerHTML=[['ta','தமிழ்'],['en','English']].map(([k,x])=>`<button type="button" data-gvl="${k}" lang="${k}" aria-pressed="${gvLang===k}">${x}</button>`).join(''); }
+function gvStop(){ gvTok++; if(gvRec){ const r=gvRec; gvRec=null; try{ r.abort(); }catch(e){} } $('gv').classList.remove('on'); }
+function gvHide(){ gvStop(); $('gv').hidden=true; gvFab(); }
+const gvFab = () => { $('gvFab').hidden=crPage!=='bible'||gvOpen()||bbSel.length>0; $('gvFab').innerHTML=icon('mic'); $('gvFab').setAttribute('aria-label',t('gvB')); };
+function gvListen(){
+ gvStop(); gvLangs(); const tok=gvTok, r=gvRec=new SR(); let got=false, err=''; r.lang=gvLang==='ta'?'ta-IN':'en-IN'; r.interimResults=true; r.maxAlternatives=5;
+ $('gvMsg').textContent=t('gvOn'); $('gvOut').innerHTML=`<p>${esc(T.gvEg[gvLang==='ta'?1:0])}</p>`; $('gv').classList.add('on');
+ r.onresult=e=>{ if(tok!==gvTok) return; const x=e.results[e.results.length-1]; $('gvMsg').textContent=t('gvGot').replace('%t',()=>x[0].transcript.trim()); if(x.isFinal){ got=true; gvFind(Array.from(x,y=>y.transcript)); } };
+ r.onerror=e=>{ err=e.error||'x'; };
+ r.onend=()=>{ if(tok!==gvTok) return; gvRec=null; $('gv').classList.remove('on'); if(got) return; $('gvMsg').textContent=t(/not-allowed|service|audio-capture/.test(err)?'gvMic':/network/.test(err)?'gvNet':'gvQuiet'); gvRetry(); };
+ try{ r.start(); }catch(e){ gvRec=null; $('gv').classList.remove('on'); $('gvMsg').textContent=t('gvQuiet'); gvRetry(); }
+}
+const gvRetry = () => { $('gvOut').innerHTML=SR?`<button type="button" class="btn fill" data-gv="again">${icon('mic').replace('<svg','<svg width="22" height="22"')} ${t('gvAgain')}</button>`:''; };
+/* The phone gives a few guesses; the first one that names a real verse is used. */
+async function gvFind(list){
+ const tok=gvTok; let best=[]; for(const s of list){ const P=await bHear(s); if(tok!==gvTok) return; if(P.length&&P[0].c&&(!best.length||!best[0].c||(P.length===1&&best.length>1))) best=P; else if(P.length&&!best.length) best=P; if(best.length===1&&best[0].a) break; }
+ if(best.length===1){ gvJump(bHash(best[0])); return; }
+ if(!best.length){ $('gvMsg').textContent+=' '+t('gvNo'); gvRetry(); return; }
+ $('gvOut').innerHTML=`<p>${t('gvWhich')}</p><div class="chips">${best.slice(0,6).map(p=>`<button type="button" class="btn" data-gvh="${bHash(p)}">${esc(bRef(p,gvLang==='ta'?1:0))}</button>`).join('')}</div>`;
+}
+/* From one chapter to another the new one takes the old one's place, so one Back leaves the Bible and not every verse the pastor named. */
+function gvJump(h){ gvHide(); if(location.hash===h){ bbSig=''; drawBible(); return; } if(bRoute().lv===2){ bbSwap=true; bbEnt[2]=''; location.replace(h); } else location.hash=h; }
+$('gvFab').onclick=gvShow; $('gvX').onclick=()=>{ gvHide(); $('gvFab').focus({preventScroll:true}); };
+$('gvF').addEventListener('submit',e=>{ e.preventDefault(); const q=$('gvQ').value.trim(); if(!q) return; gvStop(); $('gvQ').blur(); $('gvMsg').textContent=q+'.'; const P=bParse(q).filter(p=>p.c&&p.c<=BOOKS[p.i][3]); if(P.length===1&&P[0].a) gvJump(bHash(P[0])); else gvFind([q]); });
+$('gvQ').addEventListener('focus',()=>{ if(gvRec){ gvStop(); $('gvMsg').textContent=t('gvType'); gvRetry(); } });
+$('gv').addEventListener('click',e=>{ const b=e.target.closest('button'), d=b?b.dataset:{}; if(d.gvl){ gvLang=d.gvl; gvListen(); } else if(d.gv) gvListen(); else if(d.gvh) gvJump(d.gvh); });
+$('gv').addEventListener('keydown',e=>{ if(e.key==='Escape') $('gvX').click(); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&gvOpen()) gvHide(); });
+addEventListener('hashchange',()=>{ if(gvOpen()) gvHide(); });
+
 /* Breadcrumb bar on deeper pages: "← Kids › Story time". Parent = the tab the person came from (or the usual parent when opened from a link). */
 let lastTab=null, crFrom=null, crPage=null, prevHash='';
 const admPaneName = () => admPane.startsWith('g:') ? t(admPane.slice(2)) : ({church:t('a_church'),send:t('a_send'),pend:t('a_pend'),cm:t('a_cm'),regs:t('a_regs')})[admPane]||'';
@@ -3736,7 +3847,7 @@ function show(){
  if(p==='promise') drawPromise();
  if(p==='hymns') drawHymns(); else hyLeave();
  if(p==='bible') drawBible(); else if(bbRoute){ bbRoute=bbSig=''; bbTok++; } // coming back draws the page again
- if(p==='notes') drawNotes(); else snSig='';
+ gvFab(); if(p==='notes') drawNotes(); else snSig='';
  $('fest').hidden = p!=='home' || !festNow() || !!(CHURCH.cover||{}).src; // v58: the greeting is on Home only, so other pages start with their own content
  drawCrumb();
  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.hash==='#'+tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });

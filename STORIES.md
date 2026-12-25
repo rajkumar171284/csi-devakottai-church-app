@@ -65,6 +65,7 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 - ✅ As an admin, I want to crop, turn and brighten a photo before I upload it, and save special photos in HD.
 - ✅ As a member, I want to read the whole Bible in Tamil and English, find a verse or a word, hear a chapter read aloud, and read without internet.
 - ✅ As a member, I want to highlight verses in four colours and write sermon notes with verses, saved by date.
+- ✅ As a member, I want to say a verse in Tamil or English and have the Bible open there, so I can follow the message.
 - ☐ As a youth member, I want to see everyone's challenge scores (ready in the app; starts when the new Code.gs is pasted).
 - ☐ As a youth member, I want to ask the presbyter a question in private.
 - ✅ As a member, I want the Keerthanai and Pamalai song books in the app, found by number or first words, in big letters and without internet.
