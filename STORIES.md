@@ -55,4 +55,7 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 - ✅ As an admin, I want a Today page that shows what is waiting, a Sunday checklist, and church details still missing.
 - ✅ As an admin, I want to see how a notification will look before I send it.
 - ✅ As an admin, I want all tools in clear groups with a search box.
-- ☐ As a youth member, I want my own side of the app (preview first).
+- ✅ As a youth member, I want my own side of the app, with a daily reading, a timed Bible challenge, verse pictures, youth events and photos.
+- ✅ As an admin, I want to change the youth readings and challenge questions, and mark an event as a youth event.
+- ☐ As a youth member, I want to see everyone's challenge scores (ready in the app; starts when the new Code.gs is pasted).
+- ☐ As a youth member, I want to ask the presbyter a question in private.

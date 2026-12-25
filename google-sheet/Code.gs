@@ -18,6 +18,7 @@ const SHEETS = {
   pending_prayers: ['id', 'time', 'name', 'request', 'phone id'],// waits for admin approval
   vbs_registrations: ['time', 'child', 'age', 'parent phone'], // PRIVATE: never sent to members
   quiz_scores: ['time', 'name', 'score'],
+  youth_scores: ['time', 'name', 'score'],           // youth Challenge board
   phones: ['token', 'added', 'alerts', 'admin', 'phone id', 'language', 'birthday', 'anniversary'], // phones that turned on notifications (private)
   rsvps: ['event', 'phone id', 'time'],              // who tapped "I'm coming" (private, for the day-before reminder)
   prayer_owners: ['prayer id', 'phone id'],          // who sent each approved prayer (private, for "someone prayed")
@@ -117,6 +118,7 @@ function doGet(e) {
   const cutoff = Date.now() - 15 * 864e5; // last 2 weeks, for the weekly winner and weekly leaderboard
   const recent = allScores.filter(x => x.t >= cutoff).slice(-300);
   const res = { ok: true, church: d.church || null, services: d.services || null, over, counts, scores, recent,
+    youth: rows_('youth_scores').slice(-300).map(r => ({ n: String(r[1]), s: Number(r[2]) || 0, t: new Date(r[0]).getTime() || 0 })).filter(x => x.t >= cutoff),
     comments: rows_('comments').slice(-600).map(comment_), posts: rows_('posts').slice(-150).reverse().map(post_) };
   if (p.key !== undefined) {
     res.admin = isAdmin_(p.key);
@@ -164,6 +166,7 @@ function doPost(e) {
       }
       case 'vbs': sheet_('vbs_registrations').appendRow([new Date(), txt(b.n, 80), txt(b.a, 3), txt(b.p, 20)]); return out_({ ok: true });
       case 'score': sheet_('quiz_scores').appendRow([new Date(), txt(b.n, 40), Math.max(0, Math.min(5, Number(b.s) || 0))]); return out_({ ok: true });
+      case 'yscore': sheet_('youth_scores').appendRow([new Date(), txt(b.n, 40), Math.max(0, Math.min(105, Math.round(Number(b.s)) || 0))]); return out_({ ok: true });
       case 'subscribe': {
         const tok = clip(b.token, 400); if (!tok) return out_({ ok: false, error: 'no token' });
         const pid = clip(b.pid, 40), md = x => /^\d\d-\d\d$/.test(String(x || '')) ? "'" + x : '';

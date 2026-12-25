@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CSI Church Devakottai</title>
 <meta name="theme-color" content="#8a1c2b">
-<script>/* v49 day/night: Auto = light 6 AM to 6 PM, dark otherwise (phone time) */function themeNow(){var m="auto";try{m=JSON.parse(localStorage.getItem("theme"))||"auto"}catch(e){}var h=new Date().getHours();var d=m==="auto"?(h>=6&&h<18?"light":"dark"):m;document.documentElement.dataset.theme=d;return m}themeNow();/* v60: colours for who is using the phone */try{document.documentElement.dataset.mode=JSON.parse(localStorage.getItem("mode"))||"member"}catch(e){document.documentElement.dataset.mode="member"}</script>
+<script>/* v49 day/night: Auto = light 6 AM to 6 PM, dark otherwise (phone time) */function themeNow(){var m="auto";try{m=JSON.parse(localStorage.getItem("theme"))||"auto"}catch(e){}var h=new Date().getHours();var d=m==="auto"?(h>=6&&h<18?"light":"dark"):m;if(document.documentElement.dataset.mode==="youth")d="dark";/* v63: the youth side is always dark */document.documentElement.dataset.theme=d;return m}/* v60: colours for who is using the phone */try{document.documentElement.dataset.mode=JSON.parse(localStorage.getItem("mode"))||"member"}catch(e){document.documentElement.dataset.mode="member"}themeNow();</script>
 <meta name="description" content="Service timings, events, prayer, kids corner, VBS and daily Bible verse for CSI Church, Devakottai.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CSI Church, Devakottai">
@@ -817,6 +817,37 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
 #pend .wish{display:block;padding:14px 0}#pend .wish>div:first-child{font-size:17px}#pend .acts,#pendMp .acts,#pendCm .acts{display:flex;gap:10px;margin-top:12px!important}:is(#pend,#pendMp,#pendCm) .acts .btn{flex:1;min-height:50px;font-size:16px;justify-content:center;text-align:center}
 .snP{border-radius:22px;padding:86px 14px 20px;background:#1b0f1c 50% 12%/cover;margin-bottom:18px}.snP>div{background:#fffffff2;color:#22161a;border-radius:18px;padding:12px 14px;overflow-wrap:anywhere;line-height:1.35}.snP small{display:block;color:#65535a;font-size:14px}.snP b{display:block;font-size:17px}
 #sendForm .seg{margin:0}html[lang=ta] #sendForm .seg{flex-direction:column}
+/* v63: the youth side: always the night look, swipe cards, timed challenge, verse pictures */
+:root[data-mode=youth]{--red:#a34300;--red2:#ffb03a;--bg:#17131f;--card:#262031;--line:#3b3249;--ink:#fff6ec;--mute:#b9aebf}
+:root[data-mode=youth] .top{background-color:#17131f}
+.m-youth{background:#ffb03a!important;color:#241600!important}
+#youth h2 small{float:inline-end;font:500 15px/2.2 "Mukta Malar",sans-serif;color:var(--mute)}
+.yStr{display:block;width:100%;max-width:520px;height:auto;margin:-4px 0 6px}
+.yRow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:14px calc(-1*max(3vw,16px)) 0;padding:0 max(3vw,16px)}.yRow::-webkit-scrollbar{display:none}
+.yc{flex:0 0 min(86%,380px);scroll-snap-align:center;box-sizing:border-box;min-height:400px;border-radius:28px;padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;position:relative;overflow:hidden}
+.yc p{margin:0;font-size:17.5px;line-height:1.5}.yc .yt{font:800 28px/1.16 'Baloo Thambi 2',sans-serif;overflow-wrap:anywhere}.yc .yt.md{font-size:23px;line-height:1.25}.yc .yt.sm{font-size:19px;line-height:1.35}
+html[lang=ta] .yc .yt{font-size:23px;line-height:1.3}html[lang=ta] .yc .yt.md{font-size:19px}html[lang=ta] .yc .yt.sm{font-size:16.5px;line-height:1.45}
+.yc.y0{justify-content:flex-end;color:#fff;background:#17131f 50% 10%/cover}.yc.y0::before{content:'';position:absolute;inset:0;background:linear-gradient(#0f0a1626 15%,#0f0a16f0 70%)}.yc.y0>*{position:relative}
+.yc.y1{background:#ff7a4d;color:#2a0d00}.yc.y2{background:#ffcf5c;color:#2b1a00}.yc.y3{background:#3fbf83;color:#04240f}
+.yB{all:unset;box-sizing:border-box;cursor:pointer;min-height:54px;padding:8px 20px;border-radius:18px;text-align:center;font:700 19px/1.25 'Baloo Thambi 2',sans-serif;display:grid;place-items:center;background:#17131f;color:#fff}
+.yB.ln{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.yB:focus-visible,.yO:focus-visible,.ySw button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.yHero{background:#ff7a4d;color:#2a0d00;border-radius:28px;padding:26px 22px;display:grid;gap:12px;margin-bottom:26px}.yHero .yt{font:800 clamp(30px,10vw,44px)/1.1 'Baloo Thambi 2',sans-serif;margin:0}.yHero p{margin:0;font-size:18px}
+.yBrd{list-style:none;margin:0;padding:0}.yBrd li{display:flex;gap:14px;align-items:center;min-height:52px;border-bottom:1px solid var(--line);font-size:18px}.yBrd li>:first-child{width:28px;font:800 22px 'Baloo Thambi 2',sans-serif;color:var(--red2)}.yBrd li>:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.yTop{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.yTop b:last-child{font:800 28px 'Baloo Thambi 2',sans-serif;color:var(--red2)}
+.yBar{height:12px;border-radius:99px;background:var(--card);overflow:hidden;margin:6px 0 18px}.yBar i{display:block;height:100%;border-radius:99px;background:#ffb03a;transform-origin:0 50%;animation:yTick 45s linear forwards}@keyframes yTick{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.yQ{font:800 clamp(23px,7vw,32px)/1.2 'Baloo Thambi 2',sans-serif;margin:0 0 16px;min-height:3.6em}
+.yO{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;width:100%;min-height:64px;padding:10px 20px;margin-top:12px;border-radius:18px;background:var(--card);font:700 21px/1.25 'Baloo Thambi 2',sans-serif}.yO.ok{background:#3fbf83;color:#04240f}.yO.no{background:#ff5a5f;color:#2b0003}
+.yEnd{text-align:center;display:grid;gap:14px;justify-items:center;margin-bottom:26px}.yEnd .n{font:800 96px/1 'Baloo Thambi 2',sans-serif;color:var(--red2)}.yEnd b{font:800 24px/1.25 'Baloo Thambi 2',sans-serif}.yEnd p{margin:0}.yEnd form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.yCv{display:block;width:100%;max-width:460px;height:auto;border-radius:26px;margin:0 auto 14px}
+.ySw{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}.ySw>*{width:52px;height:52px;border-radius:16px;box-sizing:border-box}.ySw button{all:unset;box-sizing:border-box;cursor:pointer;width:52px;height:52px;border-radius:16px;background-size:cover;background-position:50% 14%;border:1px solid #8d7fa0}.ySw [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.ySw label{border:2px solid var(--red2);color:var(--red2);display:grid;place-items:center;cursor:pointer;position:relative}.ySw label svg{width:26px;height:26px}.ySw input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.ySw label:focus-within{outline:3px solid #fff;outline-offset:3px}
+.yAct{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:0 auto}.yAct .go{grid-column:1/-1;background:#ffb03a;color:#241600}
+.yEv{border-radius:26px;padding:20px;display:grid;gap:12px;margin-bottom:14px}.yEv.y1{background:#ff7a4d;color:#2a0d00}.yEv.y2{background:#ffcf5c;color:#2b1a00}.yEv.y3{background:#3fbf83;color:#04240f}.yEv.yx{background:var(--card)}
+.yEv .h{display:flex;gap:14px;align-items:flex-start}.yEv .h>b{font:800 52px/.9 'Baloo Thambi 2',sans-serif;flex:none;text-align:center}.yEv .h>b small{display:block;font:700 16px/1.3 "Mukta Malar",sans-serif}.yEv .h span{font-weight:700;line-height:1.3;min-width:0}.yEv .h strong{display:block;font:800 24px/1.2 'Baloo Thambi 2',sans-serif}.yEv p{margin:0;font-size:17px}.yEv .f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-weight:700}.yEv .yB[aria-pressed=false]{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:root[data-mode=youth] .chatFab b{display:none}:root[data-mode=youth] .chatFab{padding:0 16px}body:has(.yBar) .chatFab{display:none}
+html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:break-word}
+@media(max-width:345px){html[lang=ta] .yc .yt{font-size:20px}html[lang=ta] .yc .yt.md{font-size:17.5px}html[lang=ta] .yc .yt.sm{font-size:15.5px}.yc{padding:20px 18px}}
+@media(prefers-reduced-motion:reduce){.yRow{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -887,6 +918,8 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
  </section>
 
  <section id="events" hidden><h2 id="tEvents"></h2><div class="seg" id="evSeg" role="group"></div><div class="card" id="svcCard" style="margin-top:0"><h3 id="tTimes"></h3><ul class="times" id="times"></ul></div><div class="card" id="evList" style="margin-top:0"></div><p class="note" id="evNote"></p></section>
+
+ <section id="youth" hidden><div id="yBox"></div></section>
 
  <section id="prayer" hidden>
   <h2 id="tPrayer"></h2>
@@ -1441,15 +1474,22 @@ const ICON = {facts:'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM
  sermons:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',choir:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',vbs:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z',admin:'M4 21v-2a4 4 0 0 1 4-4h4M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 14v8M14 18h8',helper:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 /* v60: one app, a bottom menu for each kind of user. No login for members: the phone remembers who uses it ('mode'). */
-const MTABS = {member:['home','events','gallery','prayer','more'],kids:['kids','tales','quiz','songs','stars'],admin:['desk','approve','add','send','admin']};
-const ALIAS = {quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'admin'}; // addresses that show part of a page
+const MTABS = {youth:['youth','ychal','ymake','yev','gallery'],member:['home','events','gallery','prayer','more'],kids:['kids','tales','quiz','songs','stars'],admin:['desk','approve','add','send','admin']};
+const ALIAS = {ychal:'youth',ymake:'youth',yev:'youth',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'admin'}; // addresses that show part of a page
 const KIDS_OK = ['kids','tales','quiz','songs','stars','colour','myverse','history','facts','vbs','choir','drama']; // pages open in the kids side
 const KVIEW = {kids:['kWorld','kidTiles','vbsMini'],colour:['kCol'],myverse:['kMem'],quiz:['kQuiz','kLb'],songs:['kSongs','kRec'],stars:['kidStars','kMem']};
-Object.assign(T,{desk:['Today','இன்று'],waitN:['%d things are waiting','%d காரியங்கள் காத்திருக்கின்றன'],waitN1:['1 thing is waiting','1 காரியம் காத்திருக்கிறது'],waitP:['Prayer requests','ஜெப விண்ணப்பங்கள்'],waitM:['Photos and thoughts','படங்கள், எண்ணங்கள்'],waitC:['Comments','கருத்துகள்'],upTo:['You are up to date','எல்லாம் முடிந்தது'],waitR:['Nothing is waiting for you.','உங்களுக்காக எதுவும் காத்திருக்கவில்லை.'],openAp:['Look and approve','பார்த்து அனுமதி'],
+Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, challenge, verse pictures','தினசரி வசனம், சவால், வசனப் படங்கள்'],m_youth:['Youth','வாலிபர்'],md_youth:['Daily verse, challenge, verse pictures','தினசரி வசனம், சவால், வசனப் படங்கள்'],k_youth:['young people streak status picture college','இளைஞர்'],
+ ychal:['Challenge','சவால்'],ymake:['Create','உருவாக்கு'],yev:['Events','நிகழ்வுகள்'],yS0:['Light your first bulb','முதல் விளக்கை ஏற்று'],yS1:['1 day in a row','தொடர்ந்து 1 நாள்'],ySn:['%d days in a row','தொடர்ந்து %d நாட்கள்'],ySd:['Read each day and light one more bulb. Seven days light the whole string.','தினமும் வாசித்தால் ஒரு விளக்கு எரியும். ஏழு நாளில் எல்லா விளக்குகளும் எரியும்.'],
+ yR:['2-minute reading','2 நிமிட வாசிப்பு'],yQh:['Think','யோசி'],yAh:['Do one thing today','இன்று ஒன்று செய்'],yDone:['I have read it','வாசித்துவிட்டேன்'],yDid:['✓ Done for today','✓ இன்று முடிந்தது'],yLit:['One more bulb is lit. See you tomorrow!','இன்னொரு விளக்கு எரிகிறது. நாளை சந்திப்போம்!'],yPic:['Make it a picture','படமாக்கு'],
+ yCh:['45 seconds. %n questions.','45 நொடி. %n கேள்விகள்.'],yCd:['Every right answer is 10 points. If you finish early, each second left is 1 more point.','சரியான விடைக்கு 10 புள்ளி. சீக்கிரம் முடித்தால் மீதி ஒவ்வொரு நொடிக்கும் 1 புள்ளி.'],yGo:['Start','தொடங்கு'],yBest:['My best scores','என் சிறந்த மதிப்பெண்கள்'],yBoard:['Youth board this week','இந்த வார வாலிபர் பட்டியல்'],yNoB:['Play once and your score shows here.','ஒருமுறை விளையாடினால் உங்கள் மதிப்பெண் இங்கே வரும்.'],
+ yAll:['Every answer right. Hard to beat!','எல்லா விடையும் சரி. வெல்வது கடினம்!'],yTry:['%d of %n right. Try again for more.','%n-க்கு %d சரி. மீண்டும் முயன்று பார்.'],yLeft:['%d seconds left','மீதி %d நொடி'],yDare:['Dare a friend','நண்பருக்குச் சவால் விடு'],yDareTx:['I scored %d in the church Bible Challenge. Can you beat me?','சபை வேத சவாலில் நான் %d புள்ளி எடுத்தேன். என்னை வெல்ல முடியுமா?'],ySaveN:['Put me on the board','பட்டியலில் சேர்'],yNoQ:['New questions are coming soon.','புதிய கேள்விகள் விரைவில் வரும்.'],
+ yMk:['Make a verse picture','வசனப் படம் உருவாக்கு'],yOwn:['Use my photo','என் படம்'],yBg:['Background','பின்னணி'],yNext:['Another verse','வேறு வசனம்'],yMove:['Move the words','இடம் மாற்று'],yShare:['Share or save','பகிர் / சேமி'],yBadPh:['This photo could not be opened. Try another one.','இந்தப் படத்தைத் திறக்க முடியவில்லை. வேறொன்றை முயலவும்.'],
+ yEvH:['Youth events','வாலிபர் நிகழ்வுகள்'],yEvO:['Also at church','சபையின் மற்ற நிகழ்வுகள்'],yEvN:['No youth events yet. When an admin adds one, it shows here.','இன்னும் வாலிபர் நிகழ்வு இல்லை. நிர்வாகி சேர்த்ததும் இங்கே வரும்.'],yImIn:["You're in",'வருகிறீர்கள்'],evFor:['For','யாருக்கு'],evAll:['Everyone','அனைவருக்கும்'],g_youthA:['Youth readings and challenge','வாலிபர் வாசிப்பு, சவால்'],
+ desk:['Today','இன்று'],waitN:['%d things are waiting','%d காரியங்கள் காத்திருக்கின்றன'],waitN1:['1 thing is waiting','1 காரியம் காத்திருக்கிறது'],waitP:['Prayer requests','ஜெப விண்ணப்பங்கள்'],waitM:['Photos and thoughts','படங்கள், எண்ணங்கள்'],waitC:['Comments','கருத்துகள்'],upTo:['You are up to date','எல்லாம் முடிந்தது'],waitR:['Nothing is waiting for you.','உங்களுக்காக எதுவும் காத்திருக்கவில்லை.'],openAp:['Look and approve','பார்த்து அனுமதி'],
  sunH:['Ready for Sunday?','ஞாயிறுக்குத் தயாரா?'],sunD:['Tick each one when it is ready. The ticks stay on this phone and start again every week.','தயாரானதும் தொடவும். குறிகள் இந்த ஃபோனில் மட்டும் இருக்கும்; வாரந்தோறும் புதிதாகத் தொடங்கும்.'],sun0:['Order of worship','ஆராதனை முறை'],sun1:['Hymn numbers','பாடல் எண்கள்'],sun2:['Bible readings','வேத வாசிப்புகள்'],sun3:['Notices','அறிவிப்புகள்'],tkOk:['Ready','தயார்'],tkNo:['To do','மீதி'],
  fixH:['Still to fill in','இன்னும் நிரப்ப வேண்டியவை'],fixD:['Finish these so members see the right details.','உறுப்பினர்கள் சரியான விவரங்களைக் காண இவற்றை முடிக்கவும்.'],fx_phone:['Church phone number','ஆலயத் தொலைபேசி எண்'],fx_email:['Church email','ஆலய மின்னஞ்சல்'],fx_pastor:["Presbyter's name",'சபைக் குருவின் பெயர்'],fx_test:['A service called "Test" is showing','"Test" என்ற ஆராதனை தெரிகிறது'],fx_events:['Coming events','வரும் நிகழ்வுகள்'],fx_wishes:['Birthdays and anniversaries','பிறந்தநாள், திருமணநாள்'],fx_order:['Sunday bulletin','ஞாயிறு அறிக்கை'],fixAdd:['Add','சேர்'],fixRm:['Remove','நீக்கு'],
  seeMem:['See Home as members do','உறுப்பினர் பார்க்கும் முகப்பு'],apH:['Waiting for you','உங்கள் அனுமதிக்காக'],sndH:['Send to phones','ஃபோன்களுக்கு அனுப்பு'],tlH:['All tools','எல்லாக் கருவிகளும்'],tlQ:['Search: birthday, sermon, phone…','தேடுக: பிறந்தநாள், பிரசங்கம், எண்…'],
- tg1:['Sunday and worship','ஞாயிறு ஆராதனை'],tg2:['People','மக்கள்'],tg3:['Photos and Home','படங்கள், முகப்பு'],tg4:['Kids','சிறுவர்'],tg5:['Church and app','ஆலயம், செயலி'],colour:['Colouring','வண்ணம் தீட்டு'],myverse:['My verse','என் வசனம்'],kLamb:['Hi! Where shall we go?','ஹாய்! எங்கே போகலாம்?'],kCl:['Colouring','வண்ணம்'],kQz:['Bible quiz','வேத வினா'],qOf:['Question %d of %n','கேள்வி %d / %n'],qYes:['Yes! That is right.','சரி! அருமை.'],qNope:['Good try. The green one is right.','நல்ல முயற்சி. பச்சை நிறம் சரியான விடை.'],qNext:['Next question','அடுத்த கேள்வி'],qSee:['See my score','என் மதிப்பெண்'],
+ tg1:['Sunday and worship','ஞாயிறு ஆராதனை'],tg2:['People','மக்கள்'],tg3:['Photos and Home','படங்கள், முகப்பு'],tg4:['Kids and youth','சிறுவர், வாலிபர்'],tg5:['Church and app','ஆலயம், செயலி'],colour:['Colouring','வண்ணம் தீட்டு'],myverse:['My verse','என் வசனம்'],kLamb:['Hi! Where shall we go?','ஹாய்! எங்கே போகலாம்?'],kCl:['Colouring','வண்ணம்'],kQz:['Bible quiz','வேத வினா'],qOf:['Question %d of %n','கேள்வி %d / %n'],qYes:['Yes! That is right.','சரி! அருமை.'],qNope:['Good try. The green one is right.','நல்ல முயற்சி. பச்சை நிறம் சரியான விடை.'],qNext:['Next question','அடுத்த கேள்வி'],qSee:['See my score','என் மதிப்பெண்'],
  qNm:['Type your name to save your score and get your stars.','மதிப்பெண்ணைச் சேமித்து நட்சத்திரங்களைப் பெற உன் பெயரை எழுது.'],qGot:['Saved! Stars you got: %d','சேமிக்கப்பட்டது! கிடைத்த நட்சத்திரங்கள்: %d'],qAgain:['Play again','மீண்டும் விளையாடு'],quizNo:['A new quiz is coming soon.','புதிய வினாடி வினா விரைவில் வரும்.'],
  nextSvc:['Next service','அடுத்த ஆராதனை'],wayTo:['Show the way','வழி காட்டு'],kDoor:["Open kids' world",'சிறுவர் உலகம்'],weekT:['Coming up this week','இந்த வாரம்'],seeAll:['See all','எல்லாம் காண்க'],allQ:['Search: sermon, choir, contact…','தேடுக: பிரசங்கம், பாடகர், தொடர்பு…'],allNo:['Nothing found. Try another word.','எதுவும் கிடைக்கவில்லை. வேறு சொல்லை முயலவும்.'],
  segS:['Services','ஆராதனை'],menuL:['Menu','மெனு'],closeB:['Close','மூடு'],playT:['Play','விளையாடு'],talesT:['Stories','கதைகள்'],quizT:['Quiz','வினா'],songsT:['Songs','பாடல்கள்'],starsT:['Stars','பரிசுகள்'],stars:['My stars','என் நட்சத்திரங்கள்'],toolsT:['Tools','கருவிகள்'],apprT:['Approve','அனுமதி'],sendTb:['Send','அனுப்பு'],addTb:['Add','சேர்'],
@@ -1460,10 +1500,10 @@ Object.assign(T,{desk:['Today','இன்று'],waitN:['%d things are waiting'
  addT:['What do you want to add?','எதைச் சேர்க்க வேண்டும்?'],a1:['Event','நிகழ்வு'],a2:['Photos','படங்கள்'],a3:['Notice','அறிவிப்பு'],a4:['Birthday or anniversary','பிறந்தநாள், திருமணநாள்'],a5:['Highlight on Home','முகப்புச் சிறப்புச் செய்தி'],a6:['Sermon','பிரசங்கம்'],
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
-ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 62;
-const PAGES = ['home','events','gallery','kids','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts'];
-const PARENT = {kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
+const APPVER = 63;
+const PAGES = ['home','events','gallery','kids','youth','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts'];
+const PARENT = {youth:'more',ychal:'youth',ymake:'youth',yev:'youth',kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'more',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
@@ -1471,7 +1511,7 @@ const save = (k,v) => { try{ localStorage.setItem(k,JSON.stringify(v)); return t
 let L = load('lang','en')==='ta'?1:0, BIG = load('big',false), vOff = 0, topic = 'fear', alb = 'all', admin = false, quizAns = {}, certName = 'Jebin';
 let MODE = load('mode',''), MODE_ONCE = '', evSeg = '', admGo = null;
 if(MODE==='kids' && location.hash.length>1 && !KIDS_OK.includes(location.hash.slice(1))) MODE_ONCE='member'; // opened from a notification or a shared link
-const modeNow = () => admin&&MODE==='admin' ? 'admin' : MODE_ONCE || (MODE==='kids'?'kids':'member');
+const modeNow = () => admin&&MODE==='admin' ? 'admin' : MODE_ONCE || (MODE==='kids'||MODE==='youth' ? MODE : 'member');
 const tabsNow = () => { const x=MTABS[modeNow()]; return BIG&&modeNow()==='member' ? x.filter(k=>k!=='gallery') : x; };
 const EMPTY = () => ({rx:{},stars:0,memWeek:'',over:{},church:null,services:null,events:[],photos:[],notices:[],wishes:[],prayers:[],praying:{},coming:{},regs:[],scores:[]});
 const U = Object.assign(EMPTY(), load('userData',{}));
@@ -1481,6 +1521,48 @@ const getP = (o,p) => String(p).split('.').reduce((a,k)=>a==null?a:a[k],o);
 const setP = (o,p,v) => { const ks=String(p).split('.'); let a=o; ks.slice(0,-1).forEach((k,i)=>{ if(a[k]==null) a[k]=/^\d+$/.test(ks[i+1])?[]:{}; a=a[k]; }); a[ks[ks.length-1]]=v; };
 CHURCH.verses = VERSES;
 CHURCH.memory = {ref:'Psalm 119:105',refta:'சங்கீதம் 119:105',en:VERSES[6][2],ta:VERSES[6][3]};
+/* Youth: a short reading for each day and the challenge questions. Admins change them in Admin > Youth. */
+{ const vs = i => { const v=VERSES[i]; return {ref:v[0],refta:v[1],en:v[2],ta:v[3]}; };
+CHURCH.youthread = [
+ {ref:'1 Timothy 4:12',refta:'1 தீமோத்தேயு 4:12',en:'Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity.',ta:'உன் இளமையைக்குறித்து ஒருவனும் உன்னை அசட்டைபண்ணாதபடிக்கு, நீ வார்த்தையிலும், நடக்கையிலும், அன்பிலும், ஆவியிலும், விசுவாசத்திலும், கற்பிலும், விசுவாசிகளுக்கு மாதிரியாயிரு.',b:"Timothy was young, and Paul trusted him with a whole church. Paul did not tell him to wait until he was older. He told him to show people how to live.",bta:"தீமோத்தேயு இளைஞன். பவுல் ஒரு சபையையே அவனிடம் ஒப்படைத்தார். வயதாகும் வரை காத்திரு என்று சொல்லவில்லை; எப்படி வாழ்வது என்று காட்டச் சொன்னார்.",q:"Who is watching how you live?",qta:"உன் வாழ்க்கையை யார் கவனிக்கிறார்கள்?",a:"Send one kind message to someone who is alone.",ata:"தனிமையில் இருக்கும் ஒருவருக்கு அன்பான செய்தி ஒன்று அனுப்பு."},
+ {...vs(8),b:"Moses was dead, and Joshua had to lead. God did not say it would be easy. He said, I am with you wherever you go.",bta:"மோசே இறந்துவிட்டார்; யோசுவா தலைமை ஏற்க வேண்டும். எளிதாக இருக்கும் என்று தேவன் சொல்லவில்லை. நீ போகும் இடமெல்லாம் நான் உன்னோடு இருக்கிறேன் என்றார்.",q:"What new thing are you afraid to begin?",qta:"எந்தப் புதிய காரியத்தைத் தொடங்கப் பயப்படுகிறாய்?",a:"Take the first small step today.",ata:"இன்று அதில் முதல் சிறிய அடியை எடுத்து வை."},
+ {...vs(2),b:"Paul wrote this from prison. He had learned to be content with little and with much. His strength came from Christ, not from an easy life.",bta:"பவுல் இதைச் சிறையிலிருந்து எழுதினார். குறைவிலும் நிறைவிலும் திருப்தியாக இருக்கக் கற்றிருந்தார். அவர் பெலன் கிறிஸ்துவிடமிருந்து வந்தது.",q:"Where do you need His strength this week?",qta:"இந்த வாரம் எதில் அவருடைய பெலன் உனக்குத் தேவை?",a:"Pray for one minute before your hardest task.",ata:"கடினமான வேலைக்கு முன் ஒரு நிமிடம் ஜெபி."},
+ {...vs(3),b:"Exams, work, family, money: a load nobody else can see. Jesus does not ask you to hide it. He asks you to bring it to Him.",bta:"தேர்வு, வேலை, குடும்பம், பணம்: பிறருக்குத் தெரியாத பாரம். அதை மறைக்க இயேசு சொல்லவில்லை; தம்மிடம் கொண்டுவரச் சொல்கிறார்.",q:"What is the heaviest thing you carry now?",qta:"இப்போது நீ சுமக்கும் பெரிய பாரம் எது?",a:"Tell Him about it in your own words, or tell someone you trust.",ata:"உன் சொந்த வார்த்தைகளில் அவரிடம் சொல்; அல்லது நம்பும் ஒருவரிடம் பேசு."},
+ {...vs(6),b:"A lamp at your feet shows only the next step, not the whole road. God often leads like that, one step at a time.",bta:"கால்களுக்கு முன் உள்ள விளக்கு அடுத்த அடியை மட்டுமே காட்டும்; முழுப் பாதையை அல்ல. தேவன் அப்படித்தான் ஒவ்வொரு அடியாக நடத்துகிறார்.",q:"What is the next right step for you?",qta:"உனக்கு அடுத்த சரியான அடி எது?",a:"Read one psalm before you open any other app.",ata:"வேறு செயலியைத் திறக்கும் முன் ஒரு சங்கீதம் வாசி."},
+ {...vs(10),b:"Jesus was speaking to people worried about food and clothes. He did not call those needs small. He told them what to put first.",bta:"உணவு, உடை பற்றிக் கவலைப்பட்டவர்களிடம் இயேசு பேசினார். அந்தத் தேவைகள் சிறியவை என்று சொல்லவில்லை. முதலில் எதை வைக்க வேண்டும் என்று சொன்னார்.",q:"What comes first in your day now?",qta:"இப்போது உன் நாளில் முதலிடம் எதற்கு?",a:"Give God the first ten minutes of tomorrow.",ata:"நாளை முதல் பத்து நிமிடத்தைத் தேவனுக்குக் கொடு."},
+ {...vs(5),b:"God said this to people far from home who felt forgotten. He gave them no list to finish. He gave them a promise: I will hold you.",bta:"வீட்டை விட்டுத் தூரத்தில், மறக்கப்பட்டதாக உணர்ந்த மக்களுக்கு தேவன் இதைச் சொன்னார். நான் உன்னைத் தாங்குவேன் என்று வாக்குக் கொடுத்தார்.",q:"Who do you know that lives far from home?",qta:"வீட்டை விட்டுத் தூரத்தில் இருக்கும் யாரை உனக்குத் தெரியும்?",a:"Call or message them today.",ata:"இன்று அவர்களுக்கு அழைப்போ செய்தியோ அனுப்பு."},
+ {...vs(7),b:"Joseph was sold by his brothers and put in prison, and years later he fed them. The verse does not say all things are good. It says God works in them for good.",bta:"யோசேப்பைச் சகோதரர்கள் விற்றார்கள்; சிறையில் இருந்தான்; பின்பு அவர்களுக்கே உணவளித்தான். எல்லாம் நல்லது என்று வசனம் சொல்லவில்லை; தேவன் நன்மைக்காக நடத்துகிறார் என்கிறது.",q:"Which hard thing taught you something good?",qta:"எந்தக் கஷ்டம் உனக்கு நல்லதைக் கற்றுக்கொடுத்தது?",a:"Write down one thing you thank God for.",ata:"தேவனுக்கு நன்றி சொல்லும் ஒன்றை எழுதி வை."},
+ {...vs(9),b:"Thomas said, we do not know the way. It was an honest question, and Jesus did not scold him. He gave him one of the clearest answers in the Bible.",bta:"வழி எங்களுக்குத் தெரியாது என்றார் தோமா. அது உண்மையான கேள்வி; இயேசு அவரைக் கடிந்துகொள்ளவில்லை. தெளிவான பதிலைத் தந்தார்.",q:"What honest question do you have for God?",qta:"தேவனிடம் கேட்க விரும்பும் உண்மையான கேள்வி எது?",a:"Ask it in prayer, then ask your presbyter or a leader.",ata:"அதை ஜெபத்தில் கேள்; பின்பு குருவிடமோ தலைவரிடமோ கேள்."},
+ {...vs(1),b:"David knew sheep. He had fought a lion and a bear for them. When he called God his shepherd, he knew what that care costs.",bta:"தாவீதுக்கு ஆடுகளைத் தெரியும். அவற்றுக்காகச் சிங்கத்தோடும் கரடியோடும் போராடினான். தேவனை மேய்ப்பர் என்றபோது அந்த அன்பின் விலை அவனுக்குத் தெரியும்.",q:"Who has cared for you like that?",qta:"அப்படி உன்னைக் கவனித்துக்கொண்டவர் யார்?",a:"Say thank you to that person today.",ata:"இன்று அவருக்கு நன்றி சொல்."},
+ {...vs(4),b:"A refuge is a place you run to. The psalm does not say trouble will stay away. It says God is already there when it comes.",bta:"அடைக்கலம் என்பது ஓடிச் செல்லும் இடம். ஆபத்து வராது என்று சங்கீதம் சொல்லவில்லை; அது வரும்போது தேவன் அங்கே இருக்கிறார் என்கிறது.",q:"Where do you run first when things go wrong?",qta:"பிரச்சினை வந்தால் முதலில் எங்கே ஓடுகிறாய்?",a:"Learn this verse by heart. It is short.",ata:"இந்த வசனத்தை மனப்பாடம் செய்."},
+ {...vs(11),b:"People sang this psalm on the long walk up to Jerusalem. The road had hills and danger. They looked past the hills to the One who made them.",bta:"எருசலேமுக்கு ஏறிச் செல்லும் நீண்ட பயணத்தில் மக்கள் இதைப் பாடினார்கள். மலைகளைத் தாண்டி, அவற்றைப் படைத்தவரை நோக்கினார்கள்.",q:"What looks like a mountain to you now?",qta:"இப்போது உனக்கு மலை போலத் தெரிவது எது?",a:"Walk outside for five minutes and pray as you walk.",ata:"ஐந்து நிமிடம் வெளியே நடந்துகொண்டே ஜெபி."}
+];
+CHURCH.youthquiz = [
+ ["Who asked God for a sign with a fleece of wool?","ஆட்டுத்தோலை வைத்து தேவனிடம் அடையாளம் கேட்டவர் யார்?",[["Gideon", "கிதியோன்"],["Samson", "சிம்சோன்"],["Jephthah", "யெப்தா"]],0],
+ ["Which king saw the writing on the wall?","சுவரில் எழுதிய எழுத்தைக் கண்ட ராஜா யார்?",[["Belshazzar", "பெல்ஷாத்சார்"],["Nebuchadnezzar", "நேபுகாத்நேச்சார்"],["Darius", "தரியு"]],0],
+ ["How old was Josiah when he became king?","யோசியா ராஜாவானபோது அவர் வயது என்ன?",[["8", "8"],["12", "12"],["16", "16"]],0],
+ ["Who fell from a window while Paul was preaching?","பவுல் பிரசங்கிக்கையில் ஜன்னலிலிருந்து விழுந்தவர் யார்?",[["Eutychus", "ஐத்திகு"],["Silas", "சீலா"],["Demas", "தேமா"]],0],
+ ["On which island did Paul land after the shipwreck?","கப்பல் சேதத்துக்குப் பின் பவுல் கரை சேர்ந்த தீவு எது?",[["Malta", "மெலித்தா"],["Cyprus", "சீப்புரு"],["Crete", "கிரேத்தா"]],0],
+ ["Who was the mother of Samuel?","சாமுவேலின் தாய் யார்?",[["Hannah", "அன்னாள்"],["Ruth", "ரூத்"],["Naomi", "நகோமி"]],0],
+ ["Who was chosen in place of Judas Iscariot?","யூதாஸ்காரியோத்தின் இடத்தில் சேர்க்கப்பட்ட அப்போஸ்தலர் யார்?",[["Matthias", "மத்தியா"],["Barnabas", "பர்னபா"],["Stephen", "ஸ்தேவான்"]],0],
+ ["Which city did Paul come from?","பவுல் எந்த ஊரைச் சேர்ந்தவர்?",[["Tarsus", "தர்சு"],["Antioch", "அந்தியோகியா"],["Damascus", "தமஸ்கு"]],0],
+ ["How many days had Lazarus been in the tomb?","லாசரு கல்லறையில் எத்தனை நாள் இருந்தார்?",[["4", "4"],["2", "2"],["3", "3"]],0],
+ ["Which book comes right after Acts?","அப்போஸ்தலர் நடபடிகளுக்கு அடுத்த புத்தகம் எது?",[["Romans", "ரோமர்"],["1 Corinthians", "1 கொரிந்தியர்"],["John", "யோவான்"]],0],
+ ["Who led the rebuilding of the walls of Jerusalem?","எருசலேமின் அலங்கத்தைக் கட்டத் தலைமை ஏற்றவர் யார்?",[["Nehemiah", "நெகேமியா"],["Haggai", "ஆகாய்"],["Samuel", "சாமுவேல்"]],0],
+ ["Which queen risked her life to save her people?","தன் மக்களைக் காக்க உயிரைப் பணயம் வைத்த ராணி யார்?",[["Esther", "எஸ்தர்"],["Vashti", "வஸ்தி"],["Jezebel", "யேசபேல்"]],0],
+ ["Which son of Saul was David's close friend?","தாவீதின் நெருங்கிய நண்பரான சவுலின் மகன் யார்?",[["Jonathan", "யோனத்தான்"],["Absalom", "அப்சலோம்"],["Joab", "யோவாப்"]],0],
+ ["Which prophet went up to heaven in a whirlwind?","சுழல்காற்றில் பரலோகத்துக்கு ஏறிப்போன தீர்க்கதரிசி யார்?",[["Elijah", "எலியா"],["Elisha", "எலிசா"],["Isaiah", "ஏசாயா"]],0],
+ ["How many books are in the New Testament?","புதிய ஏற்பாட்டில் எத்தனை புத்தகங்கள்?",[["27", "27"],["39", "39"],["24", "24"]],0],
+ ["Who climbed a sycamore tree to see Jesus?","இயேசுவைக் காண காட்டத்தி மரத்தில் ஏறியவர் யார்?",[["Zacchaeus", "சகேயு"],["Bartimaeus", "பர்திமேயு"],["Nicodemus", "நிக்கொதேமு"]],0],
+ ["Which disciple had been a tax collector?","முன்பு வரி வசூலித்த சீடர் யார்?",[["Matthew", "மத்தேயு"],["Andrew", "அந்திரேயா"],["Philip", "பிலிப்பு"]],0],
+ ["Who was the first Christian martyr?","முதல் கிறிஸ்தவ இரத்தசாட்சி யார்?",[["Stephen", "ஸ்தேவான்"],["Peter", "பேதுரு"],["Philip", "பிலிப்பு"]],0],
+ ["Where were the disciples first called Christians?","சீடர்கள் முதலில் கிறிஸ்தவர்கள் என்று அழைக்கப்பட்ட ஊர் எது?",[["Antioch", "அந்தியோகியா"],["Jerusalem", "எருசலேம்"],["Rome", "ரோம்"]],0],
+ ["Who sold purple cloth and believed in Philippi?","பிலிப்பியில் விசுவாசித்த, இரத்தாம்பரம் விற்றவர் யார்?",[["Lydia", "லீதியாள்"],["Dorcas", "தொற்காள்"],["Priscilla", "பிரிஸ்கில்லாள்"]],0],
+ ["Which woman judge went to battle with Barak?","பாராக்குடன் போருக்குச் சென்ற பெண் நியாயாதிபதி யார்?",[["Deborah", "தெபொராள்"],["Miriam", "மிரியாம்"],["Rahab", "ராகாப்"]],0],
+ ["How many plagues came on Egypt?","எகிப்தில் எத்தனை வாதைகள் வந்தன?",[["10", "10"],["7", "7"],["12", "12"]],0],
+ ["Who was in prison with Paul when they sang at midnight?","நள்ளிரவில் பாடியபோது பவுலுடன் சிறையில் இருந்தவர் யார்?",[["Silas", "சீலா"],["Timothy", "தீமோத்தேயு"],["Luke", "லூக்கா"]],0],
+ ["Who built the first temple in Jerusalem?","எருசலேமில் முதல் தேவாலயத்தைக் கட்டியவர் யார்?",[["Solomon", "சாலொமோன்"],["David", "தாவீது"],["Hezekiah", "எசேக்கியா"]],0]
+]; }
 const PRISTINE = clone(CHURCH);
 const applyChurch = () => { for(const k in PRISTINE) CHURCH[k]=clone(PRISTINE[k]); Object.assign(CHURCH, clone(U.church||{})); if(U.services) CHURCH.services=clone(U.services); for(const [p,v] of Object.entries(U.over||{})) setP(CHURCH,p,clone(v)); if(LIVE && !admin && !SHOW_SAMPLES) hideSamples(); };
 const LIVE = !!API;
@@ -1580,7 +1662,7 @@ function chatFacts(){
   'Upcoming events:', ...(ev.length?ev:['- none listed']), 'This week\'s notices:', ...(notices.length?notices:['- none']), 'Sunday readings:', ...reads,
   'Highlights:', ...(hl.length?hl:['- none']), V.start&&(U.over||{}).vbs?`VBS (Vacation Bible School): ${V.start} to ${V.end}, ${V.from}-${V.to}, theme "${V.theme?V.theme.en:''}". Register in the app on the VBS page (All tab, then VBS).`:'',
   'Our church history (only these facts are confirmed; anything marked unconfirmed is not known yet):', ...(C.ourtime||[]).map(h=>`- ${h.year}: ${h.en}. ${h.den||''}${h.ok==='y'?'':' [unconfirmed]'}`),
-  'Bottom menu for church members: Home, Events (service times, events, bulletin), Photos (church photos, likes, comments, members can share a photo or thought), Prayer (send a prayer request), All (every other page, with a search box: sermons, choir, VBS, contact, notifications). Kids have their own menu (stories, quiz, songs, stars, colouring): tap the button at the top left and choose Kids.'].join('\n');
+  'Bottom menu for church members: Home, Events (service times, events, bulletin), Photos (church photos, likes, comments, members can share a photo or thought), Prayer (send a prayer request), All (every other page, with a search box: sermons, choir, VBS, contact, notifications). Kids have their own menu (stories, quiz, songs, stars, colouring): tap the button at the top left and choose Kids. Youth have their own menu too: Today (daily reading with a streak of lights), Challenge (45-second Bible quiz), Create (verse pictures to share), Events and Photos.'].join('\n');
 }
 function chatLocal(q){
  q=(q||'').toLowerCase(); const out=[];
@@ -2126,7 +2208,7 @@ function certSVG(name){
 
 function render(){
  const root=document.documentElement;
- root.dataset.mode = modeNow(); drawMode();
+ root.dataset.mode = modeNow(); themeNow(); drawMode();
  root.lang = L?'ta':'en'; root.classList.toggle('big',BIG); $('bBig').setAttribute('aria-pressed',BIG);
  $('bEn').setAttribute('aria-pressed',!L); $('bTa').setAttribute('aria-pressed',!!L);
  $('hName').firstChild.nodeValue = `${pick(CHURCH.name)}, ${pick(CHURCH.place)}`;
@@ -2169,6 +2251,7 @@ function render(){
  const up2=EVS.filter(e=>localDate(e.date)>=today&&!e.sample).slice(0,2);
  $('upNext').hidden=!up2.length;
  $('upNext').innerHTML = up2.length ? `<h3>${t('upNext')}</h3>`+up2.map(e=>{ const d=localDate(e.date); return `<a class="upEv" href="#events"><span class="cal"><b>${d.getDate()}</b><span>${T.mon[L][d.getMonth()]}</span></span><span><b>${esc(pick(e))}</b><small>${[T.days[L][d.getDay()],fmtTime(e.time)].filter(Boolean).join(', ')}</small></span></a>`; }).join('')+`<a class="upAll" href="#events">${t('allEv')}</a>` : '';
+ if((ALIAS[crPage]||crPage)==='youth') drawYouth();
  // prayer
  $('tPrayer').textContent = t('prh'); $('tPrForm').textContent = t('prf'); $('lPrName').textContent = t('prName'); $('lPrText').textContent = t('prText'); $('prSend').textContent = t('prSend');
  $('prList').innerHTML = [...U.prayers.filter(p=>!CHURCH.prayers.some(x=>x.en===p.en)&&Date.now()-(+String(p.id).slice(1)||0)<30*864e5).reverse().map(p=>({...p,pending:true})),...CHURCH.prayers].map(p=>{ const on=!!U.praying[p.id], c=LIVE?cntOf('pr.'+p.id):(p.n||0)+(on?1:0);
@@ -2279,7 +2362,7 @@ const F = (k,ty,en,ta,o) => ({k,ty,l:[en,ta],o});
 const P = (k1,k2,en,ta,ty='text') => [F(k1,ty,en+' (English)',ta+' (ஆங்கிலம்)'), Object.assign(F(k2,ty,en+' (Tamil)',ta+' (தமிழ்)'),{fb:k1})];
 const DATE=F('date','date','Date','தேதி'), TIME=F('time','time','Time','நேரம்');
 const SEC = [
- {id:'events',path:'events',l:['Events','நிகழ்வுகள்'],f:[DATE,TIME,...P('en','ta','Title','தலைப்பு'),...P('den','dta','Details','விவரம்'),F('src','img','Poster or photo (optional)','போஸ்டர் / படம் (விருப்பம்)')]},
+ {id:'events',path:'events',l:['Events','நிகழ்வுகள்'],f:[DATE,TIME,...P('en','ta','Title','தலைப்பு'),...P('den','dta','Details','விவரம்'),F('grp','sel','For','யாருக்கு',()=>[['',t('evAll')],['youth',t('youth')]]),F('src','img','Poster or photo (optional)','போஸ்டர் / படம் (விருப்பம்)')]},
  {id:'notices',path:'bulletin.notices',l:['Notices','அறிவிப்புகள்'],f:P(0,1,'Notice','அறிவிப்பு')},
  {id:'order',path:'bulletin.order',l:['Order of worship','ஆராதனை முறை'],f:[...P(0,1,'Item','பகுதி'),F(2,'text','Hymn / psalm no.','பாடல் / சங்கீத எண்')]},
  {id:'readings',path:'bulletin.readings',l:['Bible readings','வேத வாசிப்புகள்'],f:[...P(0,1,'Reading','வாசிப்பு'),F(2,'text','Bible reference','வேத பகுதி')]},
@@ -2293,6 +2376,8 @@ const SEC = [
  {id:'songs',path:'songs',l:['Kids songs','சிறுவர் பாடல்கள்'],f:[...P(0,1,'Song','பாடல்'),...P(2,3,'Words, if you like','பாடல் வரிகள் (விருப்பம்)','area')]},
  {id:'memory',path:'memory',single:true,l:['Memory verse','மனப்பாட வசனம்'],f:[...P('ref','refta','Reference','வசனக் குறிப்பு'),...P('en','ta','Verse','வசனம்','area')]},
  {id:'quiz',path:'quiz',l:['Kids quiz','சிறுவர் வினாடி வினா'],f:[...P(0,1,'Question','கேள்வி'),...P('2.0.0','2.0.1','Answer A','விடை A'),...P('2.1.0','2.1.1','Answer B','விடை B'),...P('2.2.0','2.2.1','Answer C','விடை C'),F(3,'seln','Correct answer','சரியான விடை',()=>[[0,'A'],[1,'B'],[2,'C']])]},
+ {id:'youthread',path:'youthread',l:['Youth daily readings','வாலிபர் தினசரி வாசிப்பு'],f:[...P('ref','refta','Reference','வசனக் குறிப்பு'),...P('en','ta','Verse','வசனம்','area'),...P('b','bta','Short reading','சிறு வாசிப்பு','area'),...P('q','qta','Question to think about','யோசிக்க ஒரு கேள்வி'),...P('a','ata','One thing to do','செய்ய ஒரு காரியம்')]},
+ {id:'youthquiz',path:'youthquiz',l:['Youth challenge questions','வாலிபர் சவால் கேள்விகள்'],f:[...P(0,1,'Question','கேள்வி'),...P('2.0.0','2.0.1','Answer A','விடை A'),...P('2.1.0','2.1.1','Answer B','விடை B'),...P('2.2.0','2.2.1','Answer C','விடை C'),F(3,'seln','Correct answer','சரியான விடை',()=>[[0,'A'],[1,'B'],[2,'C']])]},
  {id:'leaderboard',path:'leaderboard',l:['Quiz leaderboard','மதிப்பெண் பட்டியல்'],f:[F(0,'text','Name or team','பெயர் / அணி'),F(1,'num','Score (out of 5)','மதிப்பெண் (5-க்கு)')]},
  {id:'vbs',path:'vbs',single:true,l:['VBS dates and theme','VBS தேதி, கருப்பொருள்'],f:[F('start','date','Start date','தொடக்கத் தேதி'),F('end','date','End date','இறுதித் தேதி'),F('from','time','Daily start','தினசரி தொடக்கம்'),F('to','time','Daily end','தினசரி முடிவு'),...P('theme.en','theme.ta','Theme','கருப்பொருள்'),...P('song.en','song.ta','Theme song','கருப்பொருள் பாடல்','area')]},
  {id:'vbsgroups',path:'vbs.groups',l:['VBS age groups','VBS வயதுப் பிரிவுகள்'],f:[...P(0,1,'Group','பிரிவு'),F(2,'text','Ages, e.g. 4-6','வயது, எ.கா. 4-6')]},
@@ -2348,12 +2433,12 @@ function initSteps(form){
 let toastT=null;
 function toast(msg,kind){ const el=$('toast'); el.className='toast '+(kind||'ok'); el.textContent=(kind==='err'?'⚠ ':kind==='info'?'':'✓ ')+msg; void el.offsetWidth; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),kind==='info'?6000:3000); }
 const amsg = (msg,kind) => { $('aMsg').textContent=msg; toast(msg,kind); };
-const AGROUPS = [['g_cover',['cover'],'home'],['g_high',['highlights','quizweek'],'star'],['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['photos','albums','stories'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['tales','songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_ourh',['ourabout','ourtime'],'ourhist'],['g_more',['verses','festival','footer'],'verse']];
+const AGROUPS = [['g_cover',['cover'],'home'],['g_high',['highlights','quizweek'],'star'],['g_news',['notices','order','readings'],'bulletin'],['g_events',['events'],'events'],['g_media',['photos','albums','stories'],'gallery'],['g_people',['wishes','prayers'],'home'],['g_kidsA',['tales','songs','memory','quiz','leaderboard','vbs','vbsgroups','vbssched'],'kids'],['g_youthA',['youthread','youthquiz'],'youth'],['g_choir',['practice','videos','sermons'],'choir'],['g_womenA',['women','wmeet','wroles'],'prayer'],['g_dramaA',['drama'],'gallery'],['g_ourh',['ourabout','ourtime'],'ourhist'],['g_more',['verses','festival','footer'],'verse']];
 let admPane='menu';
 const TOOLS = [['tg1','#a52437',[['g:g_news','g_news','bulletin'],['g:g_events','g_events','events'],['g:g_choir','g_choir','choir'],['g:g_more','g_more','verse']]],
  ['tg2','#1c7a4a',[['g:g_people','g_people','people'],['g:g_womenA','g_womenA','women'],['g:g_dramaA','g_dramaA','drama'],['regs','a_regs','vbs']]],
  ['tg3','#8a5a00',[['g:g_media','g_media','gallery'],['g:g_cover','g_cover','home'],['g:g_high','g_high','star']]],
- ['tg4','#14699f',[['g:g_kidsA','g_kidsA','kids']]],['tg5','#6d3aa8',[['church','a_church','contact'],['g:g_ourh','g_ourh','ourhist']]]];
+ ['tg4','#14699f',[['g:g_kidsA','g_kidsA','kids'],['g:g_youthA','g_youthA','youth']]],['tg5','#6d3aa8',[['church','a_church','contact'],['g:g_ourh','g_ourh','ourhist']]]];
 /* Today: what waits for the admin, the Sunday list, and details members still cannot see. */
 const sunKey = () => { const d=midnight(); d.setDate(d.getDate()+(7-d.getDay())%7); return ymd(d); };
 const sunTicks = () => { const x=load('sunTick',{}); return x.k===sunKey() ? x.v||[] : []; };
@@ -2721,7 +2806,7 @@ function lbShut(){ $('lbox').hidden=true; LB=null; document.body.style.overflow=
 addEventListener('resize',()=>{ if(LB) lbUpd(); });
 /* ==== v60: who is using the phone, bottom menus, new Home ==== */
 const KSCENE = SK.scene(['field',['rainbow',150,196,.9],['sun',340,48,.75],['ark',150,198,.8],['tree',338,216,.9],['sheep',262,236,1],['flowers',14,244,.7]]);
-const MODES = {member:['people','#a52437'],kids:['star','#14699f'],admin:['admin','#3a4391']};
+const MODES = {youth:['ychal','#ffb03a'],member:['people','#a52437'],kids:['star','#14699f'],admin:['admin','#3a4391']};
 let admBack=''; // 'desk' while a form was opened from Today, so Back returns there
 /* After the password: land on Today, unless a form was asked for. */
 function deskGo(){ if(location.hash!=='#admin'||admGo||admPane!=='menu') return; history.replaceState(history.state,'','#desk'); crPage=null; admPane='desk'; }
@@ -2738,11 +2823,11 @@ function drawMode(){
  const m=modeNow();
  $('mChipI').innerHTML=icon(MODES[m][0]); $('mChipT').textContent=t('m_'+m); $('mChip').setAttribute('aria-label',`${t('m_'+m)}. ${t('mdT')}`);
  $('hStars').hidden=m!=='kids'; $('hStars').innerHTML=`<span aria-hidden="true">★</span> ${U.stars||0}`; $('hStars').setAttribute('aria-label',`${t('myStars')}: ${U.stars||0}`);
- $('bBig').parentNode.hidden = m==='kids';
- const mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.content={member:'#8a1c2b',kids:'#14699f',admin:'#262c60'}[m];
+ $('bBig').parentNode.hidden = m==='kids' || (m==='youth' && !BIG);
+ const mt=document.querySelector('meta[name=theme-color]'); if(mt) mt.content={youth:'#17131f',member:'#8a1c2b',kids:'#14699f',admin:'#262c60'}[m];
  if(!$('who').hidden) drawWho();
 }
-const tabT = p => t(({admin:'toolsT',kids:'playT',quiz:'quizT',songs:'songsT',tales:'talesT',approve:'apprT',send:'sendTb',add:'addTb',stars:'starsT'})[p]||p);
+const tabT = p => t(({youth:'desk',admin:'toolsT',kids:'playT',quiz:'quizT',songs:'songsT',tales:'talesT',approve:'apprT',send:'sendTb',add:'addTb',stars:'starsT'})[p]||p);
 function drawTabs(){
  const n = admin ? (LIVE?((ADMIN&&ADMIN.pending)||[]).length:U.prayers.length)+pendAll() : 0;
  $('tabs').setAttribute('aria-label',t('menuL'));
@@ -2751,12 +2836,12 @@ function drawTabs(){
 function drawWho(){
  const cv=(CHURCH.cover||{}).src; $('whoPic').style.backgroundImage = cv?`url("${String(cv).replace(/["\\\n]/g,'')}")`:'';
  $('whoL').innerHTML = ['English','தமிழ்'].map((x,i)=>`<button type="button" data-wl="${i}" aria-pressed="${L===i}"${i?' lang="ta"':''}>${x}</button>`).join('');
- $('whoT').textContent=t('whoT'); $('whoP').textContent=t('whoP'); $('whoB').innerHTML=['member','kids','admin'].map(m=>modeBtn(m,'whoBtn')).join('');
+ $('whoT').textContent=t('whoT'); $('whoP').textContent=t('whoP'); $('whoB').innerHTML=['member','youth','kids','admin'].map(m=>modeBtn(m,'whoBtn')).join('');
 }
 /* Asked once, on Home only, so shared links and notifications open their page straight away. */
 function whoFirst(){ if(MODE || MODE_ONCE || (location.hash.length>1&&location.hash!=='#home')) return; $('who').hidden=false; document.body.classList.add('chatOpen'); drawWho(); $('whoB').querySelector('button').focus({preventScroll:true}); }
 function mdShow(title,html){ $('mdT').textContent=title; $('mdBody').innerHTML=html; $('mdX').setAttribute('aria-label',t('closeB')); if(shOn!=='mdBox') shOpen('mdBox'); }
-const modeOpen = () => mdShow(t('mdT'),['member','kids','admin'].map(m=>modeBtn(m,'mdB')).join(''));
+const modeOpen = () => mdShow(t('mdT'),['member','youth','kids','admin'].map(m=>modeBtn(m,'mdB')).join(''));
 let gate=null;
 /* Leaving the kids side needs a small sum, so little ones stay with the stories. */
 function gateOpen(to){ const a=3+Math.floor(Math.random()*6), b=4+Math.floor(Math.random()*5), s=a+b, k=Math.floor(Math.random()*3); gate={s,to:to||''};
@@ -2801,12 +2886,90 @@ function drawSeg(){
  $('svcCard').hidden=cur!=='svc'; $('evList').hidden=$('evNote').hidden=cur!=='ev';
 }
 /* All: every page in groups, with a search box (English or Tamil) */
-const ALLG = [['ag1','#a52437',['bulletin','verse','sermons','facts']],['ag2','#1c7a4a',['women','choir','drama','vbs']],['ag3','#2556b8',['contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
+const ALLG = [['ag1','#a52437',['bulletin','verse','sermons','facts']],['ag2','#1c7a4a',['youth','women','choir','drama','vbs']],['ag3','#2556b8',['contact','ourhist','history']],['ag4','#14699f',['kids','tales']],['ag5','#6d3aa8',['alerts','tour','privacy','admin']]];
 function drawAll(){
  const q=$('allQ').value.trim().toLowerCase(), words=p=>[...(T[p]||[]),...(T['d_'+p]||[]),...(T['k_'+p]||[])].join(' ').toLowerCase();
  const pages=BIG?[['ag0','#a52437',['gallery']],...ALLG]:ALLG;
  $('allList').innerHTML = pages.map(g=>[g[0],g[1],g[2].filter(p=>!q||words(p).includes(q))]).filter(g=>g[2].length).map(g=>`<h3 class="agH">${t(g[0])}</h3><div class="agL">${g[2].map(p=>`<a href="#${p}"><i style="background:${g[1]}">${icon(p)}</i><span><b>${t(p)}</b><small>${t('d_'+p)}</small></span></a>`).join('')}</div>`).join('') || `<p class="emptyS">${t('allNo')}</p>`;
 }
+/* ---- Youth side (v63) ---- */
+const YN=6, YT=45, YBG=[['','#fff',['Our church','நம் ஆலயம்']],['#ff7a4d','#2a0d00',['Coral','பவளம்']],['#ffcf5c','#2b1a00',['Yellow','மஞ்சள்']],['#3fbf83','#04240f',['Green','பச்சை']],['#2b3fbf','#fff',['Blue','நீலம்']],['#17131f','#ffcf5c',['Night','இரவு']]];
+let yG=null, yTm=0, yM={bg:0,v:0,top:false,img:null};
+const yDay = () => { const A=(CHURCH.youthread||[]).length?CHURCH.youthread:PRISTINE.youthread; return A[dayIndex()%A.length]; };
+const yLen = x => x.length>150?' sm':x.length>85?' md':'';
+/* The streak: days in a row, kept on this phone. It starts again after a missed day. */
+const yStreak = () => { const x=U.ys||{}, y=midnight(); y.setDate(y.getDate()-1); return x.d===ymd(midnight())||x.d===ymd(y) ? x.n||0 : 0; };
+const yStop = () => { clearInterval(yTm); if(yG&&!yG.end) yG=null; };
+const coverBg = () => { const c=(CHURCH.cover||{}).src||'church.jpg'; return `url("${String(c).replace(/["\\\n]/g,'')}")`; };
+function drawYouth(p){
+ p=p||crPage; const el=$('yBox');
+ if(p==='ychal'){ if(yG&&!yG.end&&el.querySelector('.yBar')) return; el.innerHTML=yChal(); return; }
+ if(p==='ymake'){ if(el.querySelector('canvas')&&el.dataset.l===String(L)) return; el.dataset.l=L; el.innerHTML=yMake(); yPaint(); return; }
+ const keep=el.querySelector('.yRow')?.scrollLeft||0;
+ el.innerHTML = p==='yev' ? yEvents() : yToday(); const row=el.querySelector('.yRow'); if(row&&keep) row.scrollLeft=keep;
+}
+function yToday(){
+ const r=yDay(), n=yStreak(), did=(U.ys||{}).d===ymd(midnight()), on=n?((n-1)%7)+1:0, x=(a,b)=>L?(r[b]||r[a]||''):(r[a]||''), v=x('en','ta');
+ const bulbs=[0,1,2,3,4,5,6].map(i=>{ const k=(i+.5)/7, c=['#ff5a5f','#ffcf5c','#3fd07f','#6aa8ff'][i%4], cx=Math.round(4+342*k), cy=Math.round(15+112*k*(1-k)), l=i<on; return (l?`<circle cx="${cx}" cy="${cy}" r="17" fill="${c}" opacity=".28"/>`:'')+`<circle cx="${cx}" cy="${cy}" r="9" fill="${l?c:'#17131f'}" stroke="${l?c:'#6b5d7d'}" stroke-width="2"/>`; }).join('');
+ return `<h2>${n?(n===1?t('yS1'):fill(t('ySn'),{d:n})):t('yS0')}</h2><svg class="yStr" viewBox="0 0 350 62" aria-hidden="true"><path d="M4 6Q175 62 346 6" fill="none" stroke="#6b5d7d" stroke-width="2.5"/>${bulbs}</svg><p class="d" style="margin:0">${t('ySd')}</p>
+ <div class="yRow" tabindex="0" role="group" aria-label="${esc(t('yR'))}"><div class="yc y0" style="background-image:${esc(coverBg())}"><p class="yt${yLen(v)}">${esc(v)}</p><b style="color:#ffd98a">${esc(x('ref','refta'))}</b><button type="button" class="yB ln" data-y="pic">${t('yPic')}</button></div>
+ <div class="yc y1"><b>${t('yR')}</b><p class="yt md">${esc(x('b','bta'))}</p><span></span></div><div class="yc y2"><b>${t('yQh')}</b><p class="yt">${esc(x('q','qta'))}</p><span></span></div>
+ <div class="yc y3"><b>${t('yAh')}</b><p class="yt">${esc(x('a','ata'))}</p><button type="button" class="yB" data-y="done" aria-pressed="${did}">${t(did?'yDid':'yDone')}</button></div></div>`;
+}
+/* Challenge: six questions from the list, 45 seconds. Scores stay on this phone until the church script keeps a shared board (SRV.youth). */
+const yShared = () => !!(LIVE&&SRV&&Array.isArray(SRV.youth));
+function yBoard(){ const wk=weekStart(0).getTime(), sh=yShared(), A=(sh?SRV.youth.filter(x=>x.t>=wk):(U.yb||[])).slice().sort((a,b)=>b.s-a.s).slice(0,sh?10:5);
+ return `<h3>${t(sh?'yBoard':'yBest')}</h3>${A.length?`<ol class="yBrd">${A.map((x,i)=>`<li><span>${i+1}</span><span>${sh?esc(x.n):fmtDate(new Date(x.t))}</span><b>${x.s}</b></li>`).join('')}</ol>`:`<p class="d">${t('yNoB')}</p>`}`; }
+function yChal(){
+ const Q=(CHURCH.youthquiz||[]).filter(q=>q&&q[2]&&q[2].length>1);
+ if(!Q.length) return `<h2>${t('ychal')}</h2><p class="d">${t('yNoQ')}</p>`;
+ if(!yG) return `<div class="yHero"><p class="yt">${fill(t('yCh'),{n:Math.min(YN,Q.length)})}</p><p>${t('yCd')}</p><button type="button" class="yB" data-y="go">${t('yGo')}</button></div>${yBoard()}`;
+ if(yG.end) return `<div class="yEnd"><span class="n">${yG.s}</span><b role="status">${yG.ok===yG.q.length?t('yAll'):fill(t('yTry'),{d:yG.ok,n:yG.q.length})}</b><p class="d">${fill(t('yLeft'),{d:yG.left})}</p>${yShared()&&!yG.sent&&yG.s?`<form id="yF"><input id="yNm" maxlength="40" required placeholder="${esc(t('qName'))}" aria-label="${esc(t('qName'))}" autocomplete="name"><button class="btn fill">${t('ySaveN')}</button></form>`:''}<button type="button" class="yB" style="background:#ffb03a;color:#241600" data-y="go">${t('qAgain')}</button><a class="yB ln" target="_blank" rel="noopener" href="${wa(withLink(fill(t('yDareTx'),{d:yG.s}),'ychal'))}">${t('yDare')}</a></div>${yBoard()}`;
+ const q=yG.q[yG.i], left=Math.max(0,Math.ceil((yG.till-Date.now())/1000));
+ return `<div class="yTop"><b>${fill(t('qOf'),{d:yG.i+1,n:yG.q.length})}</b><b id="ySec" role="timer">${left}</b></div><div class="yBar"><i style="animation-delay:-${((YT*1000-(yG.till-Date.now()))/1000).toFixed(2)}s"></i></div><p class="yQ">${esc(q[L]||q[0])}</p>${q[4].map(j=>`<button type="button" class="yO${yG.pick===undefined?'':j===q[3]?' ok':j===yG.pick?' no':''}" data-y="o${j}">${esc(q[2][j][L]||q[2][j][0])}</button>`).join('')}`;
+}
+const yMix = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function yFin(){ clearInterval(yTm); if(!yG||yG.end) return; yG.end=true; const all=yG.i>=yG.q.length; yG.left=all?Math.max(0,Math.floor((yG.till-Date.now())/1000)):0; yG.s=yG.ok*10+(yG.ok?yG.left:0);
+ if(yG.s){ U.yb=[...(U.yb||[]),{s:yG.s,t:Date.now()}].sort((a,b)=>b.s-a.s).slice(0,20); persist(); } drawYouth('ychal'); scrollTo(0,0); if(yG.ok===yG.q.length) confetti(); }
+/* Verse picture: what you see is the picture that is shared (1080 x 1350). */
+const yVerses = () => { const r=yDay(); return [[r.ref,r.refta,r.en,r.ta],...((CHURCH.verses||[]).length?CHURCH.verses:PRISTINE.verses).filter(v=>v[0]!==r.ref)]; };
+function yMake(){
+ return `<h2>${t('yMk')}</h2><canvas class="yCv" id="yCv" width="1080" height="1350" role="img"></canvas><div class="ySw" role="group" aria-label="${esc(t('yBg'))}"><label>${icon('cam')}<input type="file" accept="image/*" id="yFile" aria-label="${esc(t('yOwn'))}"></label>${YBG.map((b,i)=>`<button type="button" data-y="b${i}" aria-pressed="${yM.bg===i}" aria-label="${esc(b[2][L])}" style="background-color:${b[0]||'#17131f'}${i?'':';background-image:url(church.jpg)'}"></button>`).join('')}</div>
+ <div class="yAct"><button type="button" class="yB ln" data-y="next">${t('yNext')}</button><button type="button" class="yB ln" data-y="move">${t('yMove')}</button><button type="button" class="yB go" data-y="share">${t('yShare')}</button></div>`; }
+const yChurch = new Image(); yChurch.onload=()=>{ if($('yCv')) yPaint(); };
+function yPaint(){
+ const c=$('yCv'); if(!c) return; if(!yChurch.src) yChurch.src='church.jpg';
+ const g=c.getContext('2d'), W=1080, H=1350, V=yVerses(), v=V[yM.v%V.length], own=yM.bg<0&&yM.img, b=YBG[Math.max(0,yM.bg)], pic=own?yM.img:yM.bg===0&&yChurch.naturalWidth?yChurch:null, tx=String(L?(v[3]||v[2]):v[2]), ref=String(L?(v[1]||v[0]):v[0]);
+ g.fillStyle=b[0]||'#17131f'; g.fillRect(0,0,W,H);
+ if(pic){ const pw=pic.naturalWidth||pic.width, ph=pic.naturalHeight||pic.height, k=Math.max(W/pw,H/ph); g.drawImage(pic,(W-pw*k)/2,(H-ph*k)*(own?.5:.12),pw*k,ph*k);
+  const s=g.createLinearGradient(0,yM.top?H:0,0,yM.top?0:H); s.addColorStop(.15,'rgba(12,8,18,.08)'); s.addColorStop(.8,'rgba(12,8,18,.9)'); g.fillStyle=s; g.fillRect(0,0,W,H); }
+ g.fillStyle=pic?'#fff':b[1]; g.textBaseline='alphabetic'; const M=84, lh=L?1.42:1.18; let z=L?84:112, ln=[];
+ for(;z>30;z-=4){ g.font=`800 ${z}px "Baloo Thambi 2","Mukta Malar",sans-serif`; ln=[]; let cur=''; for(const w of tx.split(/\s+/)){ const n=cur?cur+' '+w:w; if(cur&&g.measureText(n).width>W-2*M){ ln.push(cur); cur=w; } else cur=n; } ln.push(cur); if(ln.length*z*lh<=H*.62&&ln.every(x=>g.measureText(x).width<=W-2*M)) break; }
+ const h=ln.length*z*lh+90; let y=(yM.top?M:H-M-70-h)+z; ln.forEach(x=>{ g.fillText(x,M,y); y+=z*lh; });
+ g.font='700 44px "Mukta Malar",sans-serif'; g.fillText(ref,M,y+14); g.globalAlpha=.8; g.font='500 32px "Mukta Malar",sans-serif'; g.fillText(`${pick(CHURCH.name)}, ${pick(CHURCH.place)}`,M,H-58); g.globalAlpha=1;
+ c.setAttribute('aria-label',`${tx} ${ref}`);
+ if(!yPaint.f&&document.fonts){ yPaint.f=1; Promise.all([document.fonts.load('800 80px "Baloo Thambi 2"','அA'),document.fonts.load('700 44px "Mukta Malar"','அA')]).then(yPaint).catch(()=>{}); }
+}
+function yShareNow(){ const c=$('yCv'); try{ c.toBlob(async blob=>{ if(!blob) return; const file=new File([blob],'verse-picture.jpg',{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){ try{ await navigator.share({files:[file]}); return; }catch(err){ if(err&&err.name==='AbortError') return; } }
+  const a=document.createElement('a'); a.download=file.name; a.href=URL.createObjectURL(blob); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast(t('colSaved')); },'image/jpeg',.92); }catch(err){ toast(t('yBadPh'),'err'); } }
+function yEvents(){
+ const now=midnight(), up=allEvents().filter(e=>localDate(e.date)>=now&&(!e.sample||admin||!LIVE)), Y=up.filter(e=>e.grp==='youth'), O=up.filter(e=>e.grp!=='youth').slice(0,6);
+ const card=(e,c)=>{ const d=localDate(e.date), me=!!U.coming[e.id], n=LIVE?cntOf('ev.'+e.id):(me?1:0), x=L?(e.dta||e.den||''):(e.den||''); return `<div class="yEv ${c}"><div class="h"><b>${d.getDate()}<small>${T.mon[L][d.getMonth()]}</small></b><span>${[T.days[L][d.getDay()],e.time?fmtTime(e.time):''].filter(Boolean).join(', ')}<strong>${esc(pick(e))}${tag(e)}</strong></span></div>${x?`<p>${esc(x)}</p>`:''}<div class="f"><span>${n} ${t('going')}</span><button type="button" class="yB" data-coming="${esc(e.id)}" aria-pressed="${me}">${t(me?'yImIn':'coming')}</button></div></div>`; };
+ return `<h2>${t('yEvH')}</h2>${Y.length?Y.map((e,i)=>card(e,'y'+(1+(i+1)%3))).join(''):`<p class="d" style="font-size:17px">${t('yEvN')}</p>`}${O.length?`<h3 style="margin:26px 0 12px">${t('yEvO')}</h3>${O.map(e=>card(e,'yx')).join('')}`:''}`;
+}
+function yTap(k,b){
+ if(k==='done'){ const d=ymd(midnight()); if((U.ys||{}).d===d) return; U.ys={d,n:yStreak()+1}; persist(); drawYouth('youth'); scrollTo({top:0,behavior:'smooth'}); toast(t('yLit')); if(U.ys.n%7===0) confetti(); }
+ else if(k==='pic'){ yM.v=0; location.hash='#ymake'; }
+ else if(k==='go'){ clearInterval(yTm); const Q=(CHURCH.youthquiz||[]).filter(q=>q&&q[2]&&q[2].length>1); yG={q:yMix(Q).slice(0,YN).map(q=>[q[0],q[1],q[2],+q[3]||0,yMix(q[2].map((_,j)=>j).filter(j=>q[2][j]&&q[2][j][0]))]),i:0,ok:0,till:Date.now()+YT*1000}; $('yBox').innerHTML=yChal(); scrollTo(0,0);
+  yTm=setInterval(()=>{ if(!yG||yG.end) return clearInterval(yTm); const s=Math.max(0,Math.ceil((yG.till-Date.now())/1000)); if($('ySec')) $('ySec').textContent=s; if(!s) yFin(); },250); }
+ else if(/^o\d/.test(k)){ if(!yG||yG.end||yG.pick!==undefined) return; const g=yG; g.pick=+k.slice(1); if(g.pick===g.q[g.i][3]) g.ok++; $('yBox').innerHTML=yChal(); setTimeout(()=>{ if(yG!==g||g.end) return; g.pick=undefined; g.i++; if(g.i>=g.q.length) yFin(); else $('yBox').innerHTML=yChal(); },650); }
+ else if(/^b\d/.test(k)){ yM.bg=+k.slice(1); ySw(); yPaint(); }
+ else if(k==='next'){ yM.v++; yPaint(); } else if(k==='move'){ yM.top=!yM.top; yPaint(); } else if(k==='share') yShareNow();
+}
+const ySw = () => document.querySelectorAll('.ySw [data-y]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.y==='b'+yM.bg));
+$('yBox').addEventListener('change',e=>{ if(e.target.id!=='yFile') return; const f=e.target.files[0]; if(!f) return; const u=URL.createObjectURL(f), im=new Image(); im.onload=()=>{ yM.img=im; yM.bg=-1; ySw(); yPaint(); URL.revokeObjectURL(u); }; im.onerror=()=>{ URL.revokeObjectURL(u); toast(t('yBadPh'),'err'); }; im.src=u; });
+$('yBox').addEventListener('submit',async e=>{ if(e.target.id!=='yF') return; e.preventDefault(); const g=yG, nm=$('yNm').value.trim(); if(!nm||!g) return; const go=e.target.querySelector('button'); go.disabled=true; const x=await post({action:'yscore',n:nm,s:g.s}); go.disabled=false; if(!x.ok){ toast(t('scOff'),'info'); return; } g.sent=true; if(SRV&&SRV.youth) SRV.youth.push({n:nm,s:g.s,t:Date.now()}); drawYouth('ychal'); });
 /* Kids' first page: a picture world. Every place opens a part of the kids side. Day or night follows the app's look. */
 const KWORLD = (()=>{ const p=(k,...a)=>`<g class="an an-${k}">${SK.part(k,...a)}</g>`, q=(k,...a)=>SK.part(k,...a);
  return `<svg class="kwS" viewBox="0 0 390 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="kwA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa7e8"/><stop offset="1" stop-color="#c9efff"/></linearGradient><linearGradient id="kwB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12204a"/><stop offset="1" stop-color="#4a5f9e"/></linearGradient><linearGradient id="kwC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc3f2"/><stop offset="1" stop-color="#2f86c9"/></linearGradient></defs>
@@ -2880,6 +3043,7 @@ function show(){
  if(p!=='admin') admBack='';
  crPage=p; const tab = TB.includes(p) ? p : crFrom;
  PAGES.forEach(x=>$(x).hidden = x!==pg);
+ if(p!=='ychal') yStop(); if(pg==='youth') drawYouth(p); else $('yBox').innerHTML='';
  if(pg==='kids') kidsView(p);
  $('fest').hidden = p!=='home' || !festNow() || !!(CHURCH.cover||{}).src; // v58: the greeting is on Home only, so other pages start with their own content
  drawCrumb();
@@ -2992,6 +3156,7 @@ $('ntSpeak').onclick = e=>speak(e.currentTarget,[...document.querySelectorAll('#
 document.addEventListener('click', async e=>{
  const b = e.target.closest('button'); if(!b) return;
  const d = b.dataset;
+ if(d.y){ yTap(d.y,b); return; }
  if(d.tick){ const v=sunTicks(), i=+d.tick; save('sunTick',{k:sunKey(),v:v.includes(i)?v.filter(x=>x!==i):[...v,i]}); drawAdmin(); $('admDesk').querySelector(`[data-tick="${i}"]`).focus({preventScroll:true}); return; }
  if(d.dgo){ admGo={pane:d.dgo,sec:d.dsec||sec,ed:d.ded?+d.ded:null}; rmAsk=null; admBack='desk'; location.hash='#admin'; return; }
  if(d.aud){ $('sendA').value=d.aud; drawSnd(); $('sendAs').querySelector(`[data-aud="${d.aud}"]`).focus({preventScroll:true}); return; }
