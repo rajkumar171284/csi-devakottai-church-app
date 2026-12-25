@@ -66,6 +66,7 @@ From now on, stay signed in to **this** church account for every step below.
 | **vbs_registrations** tab (children's names, parents' phone numbers) | **Admins only. Never sent to members.** |
 | **pending_comments**, **pending_posts** tabs and the "CSI Church App Waiting Photos" Drive folder | Admins only, until an admin approves them. Photos that are not approved go to the Drive bin |
 | **comments**, **posts** tabs | Everyone, after an admin approves |
+| **history** tab (what admins added, changed or deleted, and when) | Admins only |
 | **quiz_scores** tab | Top 10 names and scores appear on the leaderboard |
 
 Photos go into a Drive folder called "CSI Church App Photos". Each photo can be seen by anyone with its link, which the app needs in order to show it.
@@ -90,6 +91,17 @@ Set Version to **New version**, then click **Deploy**. The app link stays the sa
 Members can post a thought with up to 3 photos, and comment on photos. Nothing is shown to others until an admin approves it in
 **More → Admin → Approve posts and comments**. An admin can also remove a post or comment later. What an admin posts shows at once.
 To stop misuse, one phone can send 5 posts and 30 comments a day, and the whole church 40 posts and 300 comments a day.
+
+## History of changes
+
+**Admin → Tools → History of changes** shows what was added, changed or deleted in the app, and when. A deleted item has a
+**Put it back** button. It starts from the day this Code.gs is published; earlier changes are not in it.
+
+- All admins use one password, so it can't show who made a change.
+- Changes are kept for one year. Members' prayer requests, comments and posts can be put back for 30 days, then their words are erased.
+- Changes typed straight into the Google Sheet are not recorded.
+
+The photo list can now hold about 1,000 photos (it was about 200).
 
 ---
 
