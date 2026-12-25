@@ -994,6 +994,27 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 @media(max-width:700px){:root[data-theme=dark] .tabs a:not([aria-current]) i,:root[data-theme=dark] #nvBtn:not([aria-current]) i{color:var(--red2)}
 :root[data-theme=dark]:is([data-mode=member],[data-mode=kids]) .tabs [aria-current=page] i{background:var(--gold);color:#2b1a00}
 :root[data-theme=dark][data-mode=admin] .tabs [aria-current=page] i{color:var(--gold)}}
+/* v78: church memories by year */
+#memories{max-width:1000px;margin-inline:auto}#memories>p.d{margin-top:0}
+.meGo{display:flex;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;padding:8px 16px;margin:0 0 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.25}
+.meGo[hidden]{display:none}.meGo svg{width:26px;height:26px;flex:none;color:var(--red2)}.meGo span{flex:1}.meGo small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.meGo:focus-visible,.meA:focus-visible,.meT:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.meY{margin-top:28px;scroll-margin-top:150px}.meY>h3{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;font-size:38px;line-height:1.1;color:var(--red2)}
+.meY>h3 small{font-size:15px;font-weight:400;color:var(--mute)}.meY>h3::after{content:'';flex:1;height:1px;background:var(--line);align-self:center}
+.meG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px}.meG>div{max-width:560px}
+.meA{all:unset;cursor:pointer;display:block;width:100%}
+.meP{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:var(--line)}
+.meP>*{position:relative;min-width:0;min-height:0;overflow:hidden}.meP>:first-child{grid-row:1/-1}.meP.n1>:first-child{grid-column:1/-1}.meP.n2>:last-child{grid-row:1/-1}
+.meP img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.meP em{position:absolute;inset:0;display:grid;place-items:center;background:#0009;color:#fff;font-style:normal;font-weight:700;font-size:22px}
+.meA b{display:block;margin-top:8px;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.meA small{color:var(--mute);font-size:15px}
+.meE{margin-top:8px}.whF{display:grid;gap:10px;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.whB{display:grid;gap:10px}
+.meD{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,360px);gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:3px}.meD::-webkit-scrollbar{display:none}.meD.one{grid-auto-columns:100%}
+.meT{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:3/2;max-height:380px;width:100%;border-radius:16px;overflow:hidden;background:var(--line);scroll-snap-align:start}
+.meT img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.meT span{position:absolute;inset:auto 0 0;padding:44px 16px 14px;background:linear-gradient(#0000,#000d);color:#fff;line-height:1.3}.meT b{display:block;font-size:22px}.meT small{font-size:15px}
+#memDay{margin-top:20px}#memDay h2,#meDay h3{margin:0 0 10px}#meDay{margin-bottom:8px}#meDay h3{font-size:22px}
+.meYs{margin:14px 0 0}.galYr .btn{flex:none}.galYr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700}.galYr[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1056,6 +1077,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
   <div class="card upNext" id="upNext" hidden></div>
   <div class="hSec" id="weekBox"><div class="hHead"><h2 id="tWeek"></h2><a href="#events" data-seg="svc" id="weekAll"></a></div><ul class="week" id="week"></ul></div>
   <p class="instRow"><button class="btn fill install" id="inst"></button></p>
+  <div id="memDay" hidden></div>
   <div class="xm" id="xmCard" hidden></div>
   <div class="highs" id="highs" hidden></div>
   <h3 class="stHead" id="stHead" hidden></h3>
@@ -1130,7 +1152,8 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 
  <section id="drama" hidden><h2 id="tDrama"></h2><p id="dIntro" style="margin-top:-4px"></p><div id="dList"></div><div class="card"><h3 id="tDPh"></h3><div class="gal" id="dGal"></div></div></section>
 
- <section id="gallery" hidden><div class="galTop"><h2 id="tGal"></h2><div class="galV" id="galV" role="group"></div></div><div class="galAdm" id="galAdm"></div><div class="stories" id="galF"></div><button type="button" class="galNew" id="galNew" hidden></button><div id="gal"></div></section>
+ <section id="memories" hidden><h2 id="tMem"></h2><p class="d" id="dMem"></p><div id="meDay" hidden></div><div id="meBox"></div></section>
+ <section id="gallery" hidden><div class="galTop"><h2 id="tGal"></h2><div class="galV" id="galV" role="group"></div></div><div class="galAdm" id="galAdm"></div><a class="meGo" id="galMem" href="#memories" hidden></a><div class="stories" id="galF"></div><div class="galYr" id="galYr" hidden></div><button type="button" class="galNew" id="galNew" hidden></button><div id="gal"></div></section>
 
 
  <section id="bulletin" hidden>
@@ -1716,8 +1739,8 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.more='M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z';ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
 const APPVER = 79;
-const PAGES = ['home','events','gallery','kids','youth','prayer','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns','guide'];
-const PARENT = {guide:'home',promise:'home',bible:'home',notes:'home',hymns:'home',youth:'home',ychal:'youth',ymake:'youth',yev:'youth',kids:'home',gallery:'home',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'home',alerts:'home',ourhist:'home',privacy:'home',facts:'home',tales:'kids',history:'kids',women:'home',drama:'home',bulletin:'events',verse:'home',sermons:'home',contact:'home',admin:'home',helper:'home',choir:'kids',vbs:'kids'};
+const PAGES = ['home','events','gallery','kids','youth','prayer','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns','guide','memories'];
+const PARENT = {memories:'gallery',guide:'home',promise:'home',bible:'home',notes:'home',hymns:'home',youth:'home',ychal:'youth',ymake:'youth',yev:'youth',kids:'home',gallery:'home',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'home',alerts:'home',ourhist:'home',privacy:'home',facts:'home',tales:'kids',history:'kids',women:'home',drama:'home',bulletin:'events',verse:'home',sermons:'home',contact:'home',admin:'home',helper:'home',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
@@ -1961,7 +1984,7 @@ let shOn = null, shPushed = false;
 let phView = load('phView','feed'), capKey = null, cmKey = null, POSTS = [];
 const phTs = p => +((/^[a-z]+(\d{13})/.exec(p.id||'')||[])[1]||0);
 const phDay = ts => { const d=new Date(ts); return ts ? `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}` : ''; };
-const phSmall = src => String(src).replace(/(drive\.google\.com\/thumbnail\?.*&sz=)w\d+$/,'$1w400');
+const phSize = (src,w) => String(src).replace(/(drive\.google\.com\/thumbnail\?.*&sz=)w\d+$/,'$1w'+w), phSmall = src => phSize(src,400);
 /* The drawn sample tiles are only shown until the first real photo is added. */
 const feedPhotos = () => { const all=[...memPhotos(),...allPhotos()], real=all.filter(p=>!p.sample); return real.length?real:all; };
 /* Posts shared by members and approved by an admin: {id,n,x,t,ph:[photo links]}. A post with no photo has one entry with no src. */
@@ -1970,7 +1993,7 @@ const mpAll = () => LIVE ? (SRV&&SRV.posts)||[] : U.mpOk||[];
 const mpPend = () => LIVE ? (ADMIN&&ADMIN.pendingPosts)||[] : U.mps||[];
 const mpMine = () => { const ok=new Set(mpAll().map(c=>c.id)); return (U.mps||[]).filter(c=>!ok.has(c.id)&&Date.now()-c.t<7*864e5); };
 const memPhotos = () => mpAll().flatMap(m=>((m.ph||[]).length?m.ph:['']).map((src,i)=>({id:m.id+'_'+i,src,en:m.x||'',ta:m.x||'',alb:'mem',mp:m.id,who:m.n||''})));
-function makePosts(list){ const m=new Map(); list.forEach(p=>{ const k=p.mp?'m'+p.mp:p.sample?'s'+pid(p):[p.alb,p.xm||'',MOMENTS[p.m]?p.m:'',p.en,phDay(phTs(p))].join('|'); if(!m.has(k)) m.set(k,[]); m.get(k).push(p); });
+function makePosts(list){ const m=new Map(); list.forEach(p=>{ const k=p.mp?'m'+p.mp:p.sample?'s'+pid(p):[p.alb,p.xm||'',MOMENTS[p.m]?p.m:'',p.en,phDay(phTs(p)),p.d||''].join('|'); if(!m.has(k)) m.set(k,[]); m.get(k).push(p); });
  return [...m.values()].map(ps=>({key:pid(ps[0]),ps,ts:Math.max(...ps.map(phTs))})); }
 const postOf = k => POSTS.find(x=>x.key===k);
 const likeKey = p => 'rx.'+pid(p)+'.h';
@@ -2010,7 +2033,7 @@ const lbStat = x => likeTx(likeN(x))+(cmOn()&&cmFor(x).length?' · '+cmTx(cmFor(
 const slidePic = p => p.src ? `<img src="${esc(p.src)}" alt="" loading="lazy">` : art(p.art||0);
 function postHTML(x,at,AL,id){
  const p=x.ps[0], n=x.ps.length, mem=!!p.mp, pics=!mem||!!p.src, cap=pick(p), alb=(AL[p.alb]||[])[L]||'', mom=MOMENTS[p.m]?MOMENTS[p.m][L]:'', k=esc(x.key);
- const sub=[mom||alb, x.ts?ago(x.ts):''].filter((s,i)=>s&&!(i===0&&s===cap)).join(' · ');
+ const sub=[mom||alb, memTaken(p)||(x.ts?ago(x.ts):'')].filter((s,i)=>s&&!(i===0&&s===cap)).join(' · ');
  return `<article class="fpost"${id?` id="${id}"`:''} aria-label="${esc(mem?p.who||t('member'):cap)}">
  <header>${mem?`<span class="pAv cmAv" aria-hidden="true">${initial(p.who)}</span>`:'<img src="icon.svg" alt="" class="pAv">'}<div><b>${mem?esc(p.who||t('member')):`${esc(pick(CHURCH.name))}, ${esc(pick(CHURCH.place))}`}</b><small>${esc(sub)}${tag(p)}</small></div>${admin&&mem?`<button type="button" class="btn sm" data-mpdel="${esc(p.mp)}">${t('svcDel')}</button>`:admin&&!p.sample?`<button type="button" class="pEdit" data-pcap="${k}" aria-label="${esc(t('capEd'))}">✎</button>`:''}</header>
  ${pics?`<div class="pMedia"><div class="pTrack" data-ptrack="${k}">${x.ps.map((q,i)=>`<button type="button" class="pSl" data-pslide="${at+i}" data-pk="${k}" aria-label="${esc(cap)}${n>1?` ${i+1} / ${n}`:''}">${slidePic(q)}</button>`).join('')}</div>${n>1?`<span class="pCt">1 / ${n}</span><button type="button" class="pAr l" data-pgo="-1" aria-label="${t('prev')}" hidden>‹</button><button type="button" class="pAr r" data-pgo="1" aria-label="${t('nxt')}">›</button>`:''}</div>`:`<p class="pThought${cap.length<=140?' short':''}">${esc(cap)}</p>`}
@@ -2022,9 +2045,9 @@ function postHTML(x,at,AL,id){
 let galHTML='';
 function drawGallery(force){
  $('tGal').textContent = t('gallery');
- const all=feedPhotos(), AL=albList(), xa=xmasAlbum(); if(xa&&!AL[xa.id]) AL[xa.id]=[xa.en,xa.ta];
+ const yr=l=>galY?l.filter(p=>memWhen(p).y===galY):l, all=yr(feedPhotos()), AL=albList(), xa=xmasAlbum(); if(xa&&!AL[xa.id]) AL[xa.id]=[xa.en,xa.ta];
  AL.mem=[t2('memAlb',0),t2('memAlb',1)];
- const inAlb = k => k==='all' ? all : xa&&xa.id===k ? xmPhotos(xa) : isXmasAlb(k) ? xmPhotos(CHURCH.albums.find(a=>a.id===k)) : all.filter(p=>p.alb===k);
+ const inAlb = k => k==='all' ? all : xa&&xa.id===k ? yr(xmPhotos(xa)) : isXmasAlb(k) ? yr(xmPhotos(CHURCH.albums.find(a=>a.id===k))) : all.filter(p=>p.alb===k);
  let ks=Object.keys(AL).filter(k=>k==='all'||inAlb(k).length); if(xa&&ks.includes(xa.id)) ks=['all',xa.id,...ks.filter(k=>k!=='all'&&k!==xa.id)];
  if(!ks.includes(alb)) alb='all';
  const cover = k => { const p=inAlb(k).find(q=>q.src)||inAlb(k)[0]; return p&&p.src?`<img src="${esc(phSmall(p.src))}" alt="">`:art(p?p.art||0:0); };
@@ -2035,6 +2058,8 @@ function drawGallery(force){
  LISTS.gal = flat.map(({p,x})=>({media:p.src?`<img src="${esc(p.src)}" alt="">`:art(p.art||0),title:p.mp?p.who||t('member'):pick(p),text:p.mp?pick(p):'',post:x.key,share:pid(p),wa:wa(shText(p))}));
  $('galV').innerHTML = `${['feed','grid'].map(v=>`<button type="button" data-phv="${v}" aria-pressed="${v===phView}" aria-label="${esc(t('phv_'+v))}">${v==='feed'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M4 20.5h16"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg>'}<span>${t('phv_'+v)}</span></button>`).join('')}`;
  $('galAdm').innerHTML = admin ? `<button type="button" class="btn sm fill" data-xadd="1">${t('bulkB')}</button>${pendAll()?`<button type="button" class="btn sm" data-gopend="1">${t('a_cm')} (${pendAll()})</button>`:''}${cmOn()?'':`<p class="d">${t('cmOld')}</p>`}` : '';
+ $('galMem').hidden=!memPics().length; $('galMem').innerHTML=`${icon('memories')}<span>${t('memories')}<small>${t('d_memories')}</small></span><i class="arr" aria-hidden="true">›</i>`;
+ $('galYr').hidden=!galY; $('galYr').innerHTML=galY?`<span>${fill(t('meFrom'),{d:galY})}</span><button type="button" class="btn sm" data-galall="1">${t('meAllY')}</button>`:'';
  $('galNew').hidden=!mpOn(); $('galNew').textContent=t('mpNew');
  let html='';
  if(!POSTS.length||(phView==='grid'&&!flat.length)) html=`<p class="emptyS">${t('noGal')}</p>`;
@@ -2074,7 +2099,7 @@ document.addEventListener('click',async e=>{ const a=e.target.closest('a[data-sh
  if(!window.open(wa(text),'_blank')) location.href=wa(text); });
 /* A shared link (#photo-<id>) opens the Photos page with that photo. */
 let phGo='';
-function phLink(){ const m=/^#photo-([\w-]+)$/.exec(location.hash); if(!m) return false; phGo=m[1]; alb='all'; history.replaceState(history.state,'','#gallery'); return true; }
+function phLink(){ const m=/^#photo-([\w-]+)$/.exec(location.hash); if(!m) return false; phGo=m[1]; alb='all'; galY=0; history.replaceState(history.state,'','#gallery'); return true; }
 function phOpen(){ if(!phGo||crPage!=='gallery') return; const i=(LISTS.gal||[]).findIndex(s=>s.share===phGo);
  if(i>=0){ phGo=''; openLB('gal',i); return; }
  const e=[...document.querySelectorAll('[data-pstats]')].find(x=>x.dataset.pstats===phGo); if(e){ phGo=''; e.closest('.fpost').scrollIntoView({block:'center'}); } }
@@ -2604,6 +2629,8 @@ function drawSvc(){
 }
 const F = (k,ty,en,ta,o) => ({k,ty,l:[en,ta],o});
 const P = (k1,k2,en,ta,ty='text') => [F(k1,ty,en+' (English)',ta+' (ஆங்கிலம்)'), Object.assign(F(k2,ty,en+' (Tamil)',ta+' (தமிழ்)'),{fb:k1})];
+/* When a photo or album is from: a year (1987) or a full date. Read by whenOf. */
+const WHEN=F('d','when','Year (1987) or date (25/12/1987), if it is an old photo','பழைய படமானால் ஆண்டு (1987) அல்லது தேதி (25/12/1987)');
 const DATE=F('date','date','Date','தேதி'), TIME=F('time','time','Time','நேரம்');
 const SEC = [
  {id:'events',path:'events',l:['Events','நிகழ்வுகள்'],f:[DATE,TIME,...P('en','ta','Title','தலைப்பு'),...P('den','dta','Details','விவரம்'),F('grp','sel','For','யாருக்கு',()=>[['',t('evAll')],['youth',t('youth')]]),F('src','img','Poster or photo (optional)','போஸ்டர் / படம் (விருப்பம்)')]},
@@ -2612,8 +2639,8 @@ const SEC = [
  {id:'readings',path:'bulletin.readings',l:['Bible readings','வேத வாசிப்புகள்'],f:[...P(0,1,'Reading','வாசிப்பு'),F(2,'text','Bible reference','வேத பகுதி')]},
  {id:'wishes',path:'wishes',l:['Birthdays and anniversaries','பிறந்தநாள், திருமணநாள்'],f:[F('name','text','Name','பெயர்'),F('type','sel','Type','வகை',()=>[['b',t('bday')],['a',t('anniv')]]),F('md','md','Date','தேதி')]},
  {id:'prayers',path:'prayers',l:['Prayer requests','ஜெப விண்ணப்பங்கள்'],f:[...P('en','ta','Prayer request','ஜெப விண்ணப்பம்','area'),F('name','text','Name (optional)','பெயர் (விருப்பம்)')]},
- {id:'photos',path:'photos',l:['Photos','புகைப்படங்கள்'],f:[F('src','img','Photo','படம்'),...P('en','ta','Caption','தலைப்பு'),F('alb','sel','Album','ஆல்பம்',()=>{ const AL=albList(); return Object.keys(AL).filter(k=>k!=='all').map(k=>[k,AL[k][L]]); }),F('m','sel','Part of Christmas (Christmas albums only)','கிறிஸ்துமஸ் நிகழ்ச்சி (கிறிஸ்துமஸ் ஆல்பத்துக்கு மட்டும்)',()=>[['','–'],...Object.keys(MOMENTS).map(k=>[k,MOMENTS[k][L]])])]},
- {id:'albums',path:'albums',l:['Photo albums (names)','புகைப்பட ஆல்பங்கள்'],f:P('en','ta','Album name','ஆல்பம் பெயர்')},
+ {id:'photos',path:'photos',l:['Photos','புகைப்படங்கள்'],f:[F('src','img','Photo','படம்'),...P('en','ta','Caption','தலைப்பு'),F('alb','sel','Album','ஆல்பம்',()=>{ const AL=albList(); return Object.keys(AL).filter(k=>k!=='all').map(k=>[k,AL[k][L]]); }),F('m','sel','Part of Christmas (Christmas albums only)','கிறிஸ்துமஸ் நிகழ்ச்சி (கிறிஸ்துமஸ் ஆல்பத்துக்கு மட்டும்)',()=>[['','–'],...Object.keys(MOMENTS).map(k=>[k,MOMENTS[k][L]])]),WHEN]},
+ {id:'albums',path:'albums',l:['Photo albums (names)','புகைப்பட ஆல்பங்கள்'],f:[...P('en','ta','Album name','ஆல்பம் பெயர்'),WHEN]},
  {id:'practice',path:'choir.practice',l:['Choir practice','பாடகர் பயிற்சி'],f:[F('d','day','Day','நாள்'),F('t','time','Time','நேரம்'),...P('en','ta','Practice','பயிற்சி')]},
  {id:'videos',path:'choir.videos',l:['Choir videos','பாடகர் வீடியோக்கள்'],f:[...P('en','ta','Video title','வீடியோ தலைப்பு'),F('url','url','YouTube link','YouTube இணைப்பு')]},
  {id:'sermons',path:'sermons',l:['Sermons','பிரசங்கங்கள்'],f:[DATE,...P('en','ta','Sermon title','பிரசங்கத் தலைப்பு'),F('by','text','Speaker','பிரசங்கியார்'),F('url','url','Audio or YouTube link','ஒலி / YouTube இணைப்பு')]},
@@ -2651,7 +2678,7 @@ function fieldHTML(f,j,v,need){
   : f.ty==='day' ? `<select ${n}>${T.days[L].map((d,k)=>`<option value="${k}"${+v===k?' selected':''}>${d}</option>`).join('')}</select>`
   : (f.ty==='sel'||f.ty==='seln') ? `<select ${n}>${f.o().map(o=>`<option value="${esc(o[0])}"${String(o[0])===String(v)?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`
    : f.ty==='md' ? `<input type="date" ${n} value="${v?new Date().getFullYear()+'-'+val:''}">`
-  : `<input type="${f.ty==='num'?'number':f.ty==='url'?'url':['date','time'].includes(f.ty)?f.ty:'text'}" ${n} value="${val}">`;
+  : `<input type="${f.ty==='num'?'number':f.ty==='url'?'url':['date','time'].includes(f.ty)?f.ty:'text'}"${f.ty==='when'?` pattern="${WHEN_PAT}" title="1987, 25/12/1987"`:''} ${n} value="${val}">`;
  if(f.ty==='img') return `<div class="imgf">${esc(f.l[L])}<img class="pv" src="${val}" alt=""${v?'':' hidden'}><label class="btn pick"><input type="file" accept="image/*" ${n} data-pv="1"${sec==='photos'?' data-hd="1"':''}>${t('pickPh')}</label><button type="button" class="btn sm" data-pedit="1" hidden style="width:max-content">✎ ${t('peT')}</button>${v?`<label class="rm"><input type="checkbox" name="rm${j}"><span>🗑 ${t('rmPh')}</span></label>`:''}</div>`;
  return `<label${f.ty==='area'?' style="grid-column:1/-1"':''}>${esc(f.l[L])}${inp}</label>`;
 }
@@ -2762,7 +2789,7 @@ function drawSec(){
  if(S.single){ $('secBody').innerHTML = formHTML(S,getP(CHURCH,S.path),'s'); $('secBody').querySelectorAll('form.steps').forEach(initSteps); return; }
  const arr = getP(CHURCH,S.path)||[];
  const sum = it => { const img=S.f.find(f=>f.ty==='img'); return (img&&getP(it,img.k)?`<img src="${esc(getP(it,img.k))}" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-inline-end:8px">`:'') + (S.f.filter(f=>!['img','area'].includes(f.ty)).slice(0,3).map(f=>fmtVal(f,getP(it,f.k))).filter(Boolean).join(' · ') || (x=>x.length>90?x.slice(0,90)+'…':x)(String(getP(it,(S.f.find(f=>f.ty==='area')||{}).k)||''))); };
- const bulk = S.id==='photos' ? (()=>{ const AL=albList(), xy=xmasYear(), xa=xmasSaved(), dflt=xa?xa.id:xy?'__xmas':'__new'; return `<form id="bulkF" class="card" ${editIdx==='bulk'?'':'hidden'} style="margin:0 0 12px"><div class="imgf">${t('bulkF')}<label class="btn pick"><input type="file" accept="image/*" multiple id="bulkFiles">${t('pickPh')}</label><span class="d" id="bulkCount"></span><div class="peG" id="bulkPv"></div><button type="button" class="btn sm" id="bulkLit" aria-pressed="false" hidden style="width:max-content;max-width:100%">${t('peAll')}</button></div><label>${t('alb')}<select id="bulkAlb">${Object.keys(AL).filter(k=>k!=='all').map(k=>`<option value="${esc(k)}"${k===dflt?' selected':''}>${esc(AL[k][L])}</option>`).join('')}${xy&&!xa?`<option value="__xmas" selected>${t('fm_christmas')} ${xy}</option>`:''}<option value="__new"${dflt==='__new'?' selected':''}>${t('newAlb')}</option></select></label><label id="bulkMomL"${dflt==='__new'?' hidden':''}>${t('xmMom')}<select id="bulkMom"><option value="">${t('xmPickM')}</option>${Object.keys(MOMENTS).map(k=>`<option value="${k}">${esc(MOMENTS[k][L])}</option>`).join('')}</select></label><div class="f2" id="bulkNew"${dflt==='__new'?'':' hidden'}><label>${t('newAlbN')}<input id="bulkNEn"></label><label>${t('newAlbN').split(',')[0]} (தமிழ்)<input id="bulkNTa"></label></div><label>${t('cap')}<input id="bulkCap"></label><div class="stepnav"><button class="btn fill" id="bulkGo">${t('saveB')}</button><button type="button" class="btn" data-ed="-2">${t('cancel')}</button></div></form>`; })() : '';
+ const bulk = S.id==='photos' ? (()=>{ const AL=albList(), xy=xmasYear(), xa=xmasSaved(), dflt=xa?xa.id:xy?'__xmas':'__new'; return `<form id="bulkF" class="card" ${editIdx==='bulk'?'':'hidden'} style="margin:0 0 12px"><div class="imgf">${t('bulkF')}<label class="btn pick"><input type="file" accept="image/*" multiple id="bulkFiles">${t('pickPh')}</label><span class="d" id="bulkCount"></span><div class="peG" id="bulkPv"></div><button type="button" class="btn sm" id="bulkLit" aria-pressed="false" hidden style="width:max-content;max-width:100%">${t('peAll')}</button></div><label>${t('alb')}<select id="bulkAlb">${Object.keys(AL).filter(k=>k!=='all').map(k=>`<option value="${esc(k)}"${k===dflt?' selected':''}>${esc(AL[k][L])}</option>`).join('')}${xy&&!xa?`<option value="__xmas" selected>${t('fm_christmas')} ${xy}</option>`:''}<option value="__new"${dflt==='__new'?' selected':''}>${t('newAlb')}</option></select></label><label id="bulkMomL"${dflt==='__new'?' hidden':''}>${t('xmMom')}<select id="bulkMom"><option value="">${t('xmPickM')}</option>${Object.keys(MOMENTS).map(k=>`<option value="${k}">${esc(MOMENTS[k][L])}</option>`).join('')}</select></label><div class="f2" id="bulkNew"${dflt==='__new'?'':' hidden'}><label>${t('newAlbN')}<input id="bulkNEn"></label><label>${t('newAlbN').split(',')[0]} (தமிழ்)<input id="bulkNTa"></label></div><label>${t('cap')}<input id="bulkCap"></label><div id="bulkWh">${whenHTML('',meAuto(dflt))}</div><div class="stepnav"><button class="btn fill" id="bulkGo">${t('saveB')}</button><button type="button" class="btn" data-ed="-2">${t('cancel')}</button></div></form>`; })() : '';
  $('secBody').innerHTML = `<div class="acts" style="margin:0 0 6px"><button class="btn sm fill" data-ed="-1">${t('addNew')}</button>${S.id==='photos'?`<button class="btn sm fill" data-bulk="1">${t('bulkB')}</button>`:''}</div>` + bulk + (editIdx===-1?formHTML(S,S.id==='hymns'?hyPre:null,-1):'') +
   (arr.length ? arr.map((it,i)=>`<div class="wish"><div>${sum(it)||esc(String(it[0]||''))}${tag(it)}</div><div class="acts" style="margin:0;flex:none"><button class="btn sm" data-ed="${i}">${t('edit')}</button><button class="btn sm" data-rm="${i}">${t('svcDel')}</button></div></div>${rmAsk===i?`<div class="rmAsk" role="alertdialog"><span>${t('delAsk')}</span><button class="btn sm fill" data-rmyes="${i}">${t('delYes')}</button><button class="btn sm" data-rmno="1">${t('cancelB')}</button></div>`:''}${editIdx===i?formHTML(S,it,i):''}`).join('') : `<p class="d">${t('empty')}</p>`);
  $('secBody').querySelectorAll('form.steps').forEach(initSteps);
@@ -2785,7 +2812,7 @@ document.addEventListener('change',e=>{ const el=e.target; if(!el.dataset||!el.d
 document.addEventListener('change',e=>{ const el=e.target;
  if(el.id==='bulkFiles'){ const fs=[...el.files]; $('bulkCount').textContent=fs.length?fill(t('bulkN'),{d:fs.length})+'. '+t('peTipAll'):''; $('bulkPv').querySelectorAll('img').forEach(x=>URL.revokeObjectURL(x.src));
   $('bulkPv').innerHTML=fs.map((f,i)=>`<button type="button" class="peT" data-petile="${i}" aria-label="${t('peT')} ${i+1}"><img src="${URL.createObjectURL(f)}" alt="" loading="lazy" decoding="async"><span>✎</span></button>`).join(''); [...$('bulkPv').children].forEach((b,i)=>{ b._f=fs[i]; }); $('bulkLit').hidden=!fs.length; $('bulkLit').setAttribute('aria-pressed','false'); }
- if(el.id==='bulkAlb'){ $('bulkNew').hidden = el.value!=='__new'; bulkMomSync(); }
+ if(el.id==='bulkAlb'){ $('bulkNew').hidden = el.value!=='__new'; bulkMomSync(); $('bulkWh').querySelector('option').textContent=meAuto(el.value); }
 });
 /* Is the album chosen in the bulk form a Christmas album (existing, this year's, or a new one named so)? */
 const bulkIsXmas = () => { const v=$('bulkAlb').value; return v==='__xmas' || (v==='__new' ? isXmasName($('bulkNEn').value)||isXmasName($('bulkNTa').value) : isXmasAlb(v)); };
@@ -2798,16 +2825,18 @@ document.addEventListener('submit', async e=>{
  const fs=[...$('bulkFiles').files]; if(!fs.length){ amsg(t('bulkNone'),'err'); return; }
  let alb=$('bulkAlb').value; const cap=$('bulkCap').value.trim(), mom=bulkIsXmas()?$('bulkMom').value:'';
  if(bulkIsXmas()&&!mom){ amsg(t('xmNeedM'),'err'); $('bulkMom').focus(); return; }
- // the photo list has a limit in the Google Sheet (49,000 characters in the first script, 5 times that in the newer one; about 230 per photo): stop before uploading more than fits
- if(LIVE){ const room=Math.max(0,Math.floor((((ADMIN&&ADMIN.room)||49000)-500-JSON.stringify(CHURCH.photos||[]).length)/(230+cap.length*2))); if(fs.length>room){ amsg(fill(t('bulkRoom'),{d:room}),'err'); return; } }
+ // the photo list has a limit in the Google Sheet (49,000 characters in the first script, 5 times that in the newer one; about 245 per photo): stop before uploading more than fits
+ if(LIVE){ const room=Math.max(0,Math.floor((((ADMIN&&ADMIN.room)||49000)-500-JSON.stringify(CHURCH.photos||[]).length)/(245+cap.length*2))); if(fs.length>room){ amsg(fill(t('bulkRoom'),{d:room}),'err'); return; } }
+ const wh=whenRead($('bulkWh')); if(!wh.ok){ amsg(t('whBad'),'err'); wh.el.focus(); return; }
+ const whAlb=alb==='__new'; // a new album keeps the year itself, so photos added to it later have it too
  if(alb==='__xmas') alb=xmEnsure();
  if(alb==='__new'){ const en=$('bulkNEn').value.trim(); if(!en){ amsg(t('newAlbN'),'err'); $('bulkNEn').focus(); return; }
-  alb='al'+Date.now(); CHURCH.albums=[...(CHURCH.albums||[]),{id:alb,en,ta:$('bulkNTa').value.trim()||en}]; commit('albums'); }
+  alb='al'+Date.now(); CHURCH.albums=[...(CHURCH.albums||[]),{id:alb,en,ta:$('bulkNTa').value.trim()||en,...(wh.v?{d:wh.v}:{})}]; commit('albums'); }
  const AL=albList(), nm=mom?MOMENTS[mom]:AL[alb]||['',''], go=$('bulkGo'); go.disabled=true;
  const items=[]; let failed='';
  for(let i=0;i<fs.length;i++){ toast(fill(t('upN'),{d:i+1,n:fs.length}),'info'); let v=await readImg(fs[i]); if(!v) continue;
   if(LIVE){ const up=()=>post({action:'upload',key:ADMINKEY,data:v,name:fs[i].name}); let r=await up(); if(!r.ok&&r.error==='offline'){ await new Promise(z=>setTimeout(z,1500)); r=await up(); } if(!r.ok){ failed=r.error||'error'; break; } v=r.url; }
-  items.push({id:'p'+Date.now()+'_'+i,src:v,en:cap||nm[0],ta:cap||nm[1],alb,...(mom?{m:mom}:{})}); }
+  items.push({id:'p'+Date.now()+'_'+i,src:v,en:cap||nm[0],ta:cap||nm[1],alb,...(mom?{m:mom}:{}),...(wh.v&&!whAlb?{d:wh.v}:{})}); }
  go.disabled=false; if(failed&&!items.length) amsg(t('saveErr')+' '+failed,'err'); if(!items.length) return;
  CHURCH.photos=[...items,...(CHURCH.photos||[])]; const ok=commit('photos',items.length,failed?fill(t('bulkPart'),{d:items.length,n:fs.length}):''); editIdx=null; render();
  if(!LIVE) toast(ok?fill(t('bulkOk'),{d:items.length}):t('full'),ok?'ok':'err');
@@ -2942,7 +2971,7 @@ function renderExtras(){
   ${x.src?`<button class="evph" data-open="dramas" data-i="${i}" aria-label="${esc(pick(x))}"><img src="${esc(x.src)}" alt="" loading="lazy"></button>`:''}<p>${esc(L?(x.dta||x.den||''):(x.den||''))}</p><div class="grid2" style="gap:12px"><div><b>${t('cast')}</b><p style="white-space:pre-line;margin:4px 0 0">${esc(x.cast||'')}</p></div><div><b>${t('practice')}</b><p style="margin:4px 0 0">${esc(x.practice||'')}</p></div></div>
   <div class="acts">${x.script?`<a class="btn sm fill" href="${esc(x.script)}" target="_blank" rel="noopener">${t('script')}</a>`:''}${x.video?`<a class="btn sm" href="${esc(x.video)}" target="_blank" rel="noopener">${t('watch')}</a>`:''}<span class="rx">${rxHTML('dr-'+x.id)}</span>${d>=today&&x.date?`<a class="btn sm" download="${esc(icsName(x.date,pick(x)))}" href="${icsHref(x.date,x.time,pick(x),L?(x.dta||x.den||''):(x.den||''))}">${t('remind')}</a>`:''}<a class="btn sm" target="_blank" rel="noopener" href="${wa(withLink(`🎭 *${pick(x)}*\n${fmtDate(d)}, ${d.getFullYear()}, ${fmtTime(x.time)} · ${t('g_'+(x.group||'adults'))}${(L?(x.dta||x.den||''):(x.den||''))?'\n'+(L?(x.dta||x.den||''):(x.den||'')):''}\n(${pick(CHURCH.name)}, ${pick(CHURCH.place)})`,'drama'))}">${t('shareWa')}</a></div></div>`; }).join('') || `<p class="emptyS">${t('noDrama')}</p>`;
  $('dGal').innerHTML = photoHTML(allPhotos().filter(p=>p.alb==='drama'),'drama');
- drawXmas(); drawPromise(); hyIdx=null; if(!$('hymns').hidden) drawHymns(); $('bulHy').innerHTML=`<span class="fi" aria-hidden="true">🎵</span><span><b>${t('hymns')}</b><small>${t('d_hymns')}</small></span><span class="arr" aria-hidden="true">›</span>`;
+ drawXmas(); drawMem(); drawPromise(); hyIdx=null; if(!$('hymns').hidden) drawHymns(); $('bulHy').innerHTML=`<span class="fi" aria-hidden="true">🎵</span><span><b>${t('hymns')}</b><small>${t('d_hymns')}</small></span><span class="arr" aria-hidden="true">›</span>`;
  // festival
  const fe=festNow(), FM=(CHURCH.festival||{}).msg||{};
  document.documentElement.classList.remove('th-christmas','th-easter','th-harvest'); if(fe) document.documentElement.classList.add('th-'+fe);
@@ -3034,6 +3063,73 @@ $('prShare').onclick = async ()=>{ const m=prMine(); if(!m||!prBlob) return;
  const [tx,ref]=prTx(m), text=withLink(`*${fill(t('prH'),{d:prYr()})}*\n“${tx}” – ${ref}`,'promise'), file=new File([prBlob],`CSI-promise-${prYr()}.jpg`,{type:'image/jpeg'});
  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],text}); return; }catch(err){ if(err && err.name==='AbortError') return; } }
  prSavePic(); window.open(wa(text),'_blank','noopener'); };
+/* ---- v78: Church memories: photos by year, and "On this day" ----
+   Where the year comes from, first match wins: the photo's own d, its album's d, a year in the album's name (or the
+   Christmas it was sorted into), and last the day it was added. d is a year ("1987") or a date ("1987-12-25"). */
+Object.assign(T,{memories:['Church memories','சபை நினைவுகள்'],d_memories:['Photos of our church, year by year','நம் சபையின் படங்கள், ஆண்டு வாரியாக'],k_memories:['old photos history year album on this day past','பழைய படங்கள் வரலாறு ஆண்டு'],
+ meNone:['No photos yet. When photos are added, each year will show here.','இன்னும் படங்கள் இல்லை. படங்கள் சேர்த்ததும் ஒவ்வொரு ஆண்டும் இங்கே தெரியும்.'],meDay:['On this day','இதே நாளில்'],meNear:['Around this day','ஏறக்குறைய இதே நாட்களில்'],
+ meAgo1:['1 year ago','1 ஆண்டுக்கு முன்'],meAgo:['%d years ago','%d ஆண்டுகளுக்கு முன்'],meNoY:['Year not known','ஆண்டு தெரியாதவை'],meBack:['Photos come back here, and on Home, on the same day in later years.','இனி வரும் ஆண்டுகளில், அதே நாளில் படங்கள் இங்கும் முகப்பிலும் மீண்டும் தெரியும்.'],
+ meFrom:['Photos from %d','%d ஆம் ஆண்டுப் படங்கள்'],meAllY:['Show all years','எல்லா ஆண்டுகளும்'],meJump:['Go to a year','ஆண்டுக்குச் செல்ல'],meOld:['📷 Add old church photos','📷 பழைய சபைப் படங்களைச் சேர்'],meEdB:['✎ Change the year or date','✎ ஆண்டு / தேதியை மாற்று'],
+ whL:['When were these taken?','இவை எப்போது எடுக்கப்பட்டவை?'],whY:['I know only the year','ஆண்டு மட்டும் தெரியும்'],whD:['I know the date','தேதி தெரியும்'],whYr:['Year, e.g. 1987','ஆண்டு, எ.கா. 1987'],whBad:['Enter a year or date that is not in the future.','சரியான ஆண்டை அல்லது தேதியை உள்ளிடவும். எதிர்கால தேதி கூடாது.'],
+ whNow:['Now, or in the last few days','இப்போது, அல்லது கடந்த சில நாட்களில்'],whSame:['Same as the album (%d)','ஆல்பத்தின் ஆண்டே (%d)'],whAuto:['Let the app choose','செயலியே தேர்வு செய்யட்டும்']});
+ICON.memories='M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4M3.5 3.5v4.9h4.9M12 7.5V12l3.2 2';
+const WHEN_PAT='(18|19|20)\\d\\d|(18|19|20)\\d\\d-\\d\\d?-\\d\\d?|\\d\\d?[\\/.\\-]\\d\\d?[\\/.\\-](18|19|20)\\d\\d';
+/* '1987', '1987-12-25' or '25/12/1987' to {y,m,d}; m = 0 when only the year is known. Anything else, or a day that does not exist, is null. */
+function whenOf(v){ const s=String(v||'').trim(); let x=/^(\d{4})$/.exec(s); if(x) return {y:+x[1],m:0,d:0};
+ x=/^(\d{4})-(\d\d?)-(\d\d?)$/.exec(s); if(!x){ const z=/^(\d\d?)[/.-](\d\d?)[/.-](\d{4})$/.exec(s); if(!z) return null; x=[0,z[3],z[2],z[1]]; }
+ const [y,m,d]=[+x[1],+x[2],+x[3]], k=new Date(y,m-1,d); return k.getMonth()===m-1&&k.getDate()===d ? {y,m,d} : null; }
+const albOf = id => (CHURCH.albums||[]).find(a=>a&&a.id===id);
+/* The one year in an album's name. A name with two years ("1957-2007") does not say which. */
+const nameYear = a => { const ys=[...new Set((`${a.en||''} ${a.ta||''}`.match(/(?<!\d)(?:18|19|20)\d\d(?!\d)/g)||[]))]; return ys.length===1 ? +ys[0] : 0; };
+function memWhen(p){ const a=p.mp?null:albOf(p.alb), w=whenOf(p.d)||(a&&whenOf(a.d)); if(w) return w;
+ const ts=phTs(p), up=ts?new Date(ts):null, y=+p.xm||(a&&nameYear(a))||(up?up.getFullYear():0);
+ if(y&&(p.m==='day'||p.m==='night')) return {y,m:12,d:25};
+ return up&&up.getFullYear()===y ? {y,m:up.getMonth()+1,d:up.getDate()} : {y,m:0,d:0}; }
+/* For the feed: when an old photo was taken, instead of when it was added. */
+const memTaken = p => { if(p.mp) return ''; const a=albOf(p.alb), w=whenOf(p.d)||(a&&whenOf(a.d)); return w ? (w.m?`${w.d} ${T.mon[L][w.m-1]} `:'')+w.y : ''; };
+const memPics = () => [...memPhotos(),...allPhotos()].filter(p=>p.src&&!p.sample);
+/* A photo sorted into a Christmas is shown in that Christmas's album. */
+const memAlb = p => { if(p.mp) return 'mem'; if(p.xm&&!isXmasAlb(p.alb)){ const a=(CHURCH.albums||[]).find(x=>x&&isXmasAlb(x.id)&&nameYear(x)===+p.xm); if(a) return a.id; } return p.alb||''; };
+const memName = k => k==='mem' ? t('memAlb') : (albList()[k]||T.gallery)[L];
+/* [{y, n, gs:[{k: album, y, ps}]}], newest year first, photos with no year last */
+function memYears(){ const Y=new Map(); memPics().forEach(p=>{ const y=memWhen(p).y, k=memAlb(p); if(!Y.has(y)) Y.set(y,new Map()); const g=Y.get(y); if(!g.has(k)) g.set(k,[]); g.get(k).push(p); });
+ const last = ps => Math.max(...ps.map(p=>{ const w=memWhen(p); return w.m*100+w.d; }));
+ return [...Y].sort((a,b)=>b[0]-a[0]).map(([y,g])=>({y,n:[...g.values()].reduce((n,x)=>n+x.length,0),gs:[...g].map(([k,ps])=>({k,y,ps})).sort((a,b)=>last(b.ps)-last(a.ps))})); }
+/* Photos from this day in earlier years. With none on the day itself, those within 3 days: people often add photos a day or two later. */
+function memToday(){ const now=midnight(), hit=[]; memPics().forEach(p=>{ const w=memWhen(p); if(!w.m) return;
+  for(const y of [now.getFullYear()-1,now.getFullYear(),now.getFullYear()+1]){ const off=Math.round((new Date(y,w.m-1,w.d)-now)/864e5); if(Math.abs(off)<=3&&y>w.y){ hit.push({p,ago:y-w.y,on:!off,k:memAlb(p),y:w.y}); break; } } });
+ const on=hit.some(h=>h.on), g=new Map(); hit.filter(h=>!on||h.on).forEach(h=>{ const k=h.y+'|'+h.k; if(!g.has(k)) g.set(k,{...h,n:0}); g.get(k).n++; });
+ return {on,list:[...g.values()].sort((a,b)=>a.ago-b.ago)}; }
+const memDayHTML = (d,h) => `<${h}>${t(d.on?'meDay':'meNear')}</${h}><div class="meD${d.list.length===1?' one':''}">${d.list.map(x=>`<button type="button" class="meT" data-mealb="${esc(x.k)}" data-mey="${x.y}"><img src="${esc(phSize(x.p.src,800))}" alt="" loading="lazy"><span><b>${x.ago===1?t('meAgo1'):fill(t('meAgo'),{d:x.ago})}</b><small>${esc([memName(x.k),nameYear(albOf(x.k)||{})===x.y?'':x.y,xmCount(x.n)].filter(Boolean).join(' · '))}</small></span></button>`).join('')}</div>`;
+/* "When were these taken?": auto = the words of the first choice */
+const whenHTML = (v,auto) => { const w=whenOf(v), k=w?(w.m?'d':'y'):''; return `<div class="whB"><label>${t('whL')}<select class="whK">${[['',auto],['y',t('whY')],['d',t('whD')]].map(o=>`<option value="${o[0]}"${o[0]===k?' selected':''}>${esc(o[1])}</option>`).join('')}</select></label><label class="whYL"${k==='y'?'':' hidden'}>${t('whYr')}<input class="whY" type="number" inputmode="numeric" min="1800" max="${new Date().getFullYear()}" value="${k==='y'?w.y:''}"></label><label class="whDL"${k==='d'?'':' hidden'}>${t('date')}<input class="whD" type="date" min="1800-01-01" max="${ymd(midnight())}" value="${k==='d'?`${w.y}-${pad(w.m)}-${pad(w.d)}`:''}"></label></div>`; };
+document.addEventListener('change',e=>{ if(!e.target.classList.contains('whK')) return; const b=e.target.closest('.whB'); b.querySelector('.whYL').hidden=e.target.value!=='y'; b.querySelector('.whDL').hidden=e.target.value!=='d'; });
+function whenRead(box){ const k=box.querySelector('.whK').value; if(!k) return {ok:true,v:''}; const el=box.querySelector(k==='y'?'.whY':'.whD'), v=el.value.trim(), w=whenOf(v); return {ok:!!w&&w.y>=1800&&(k==='y'?w.y<=new Date().getFullYear():v<=ymd(midnight())),v,el}; }
+/* First choice in the upload form: an album with its own year passes it on, otherwise the photos are new. */
+const meAuto = id => { const a=albOf(id), w=a&&whenOf(a.d), y=w?w.y:a?nameYear(a):0; return y ? fill(t('whSame'),{d:y}) : t('whNow'); };
+let galY=0, meEd=null, meSig='';
+function drawMem(force){
+ const d=memToday(), day=JSON.stringify([L,d]);
+ if($('memDay').dataset.s!==day){ $('memDay').dataset.s=day; $('memDay').hidden=!d.list.length; $('memDay').innerHTML=d.list.length?memDayHTML(d,'h2'):''; }
+ if(crPage!=='memories'){ meSig=''; return; }
+ $('tMem').textContent=t('memories'); $('dMem').textContent=t('d_memories');
+ const Y=memYears(), sig=JSON.stringify([L,admin,meEd,day,Y]); if(!force&&(sig===meSig||(meEd!==null&&$('meF')))) return; meSig=sig; // an open form is left alone when the app refreshes
+ $('meDay').hidden=!d.list.length; $('meDay').innerHTML=d.list.length?memDayHTML(d,'h3'):'';
+ const card = g => { const n=g.ps.length, ws=g.ps.map(memWhen), one=ws[0].m&&ws.every(w=>w.m===ws[0].m&&w.d===ws[0].d), key=g.y+'|'+g.k, show=g.ps.slice(0,n>2?3:n);
+  return `<div><button type="button" class="meA" data-mealb="${esc(g.k)}" data-mey="${g.y}"><span class="meP n${show.length}">${show.map((p,i)=>`<span><img src="${esc(i?phSmall(p.src):phSize(p.src,800))}" alt="" loading="lazy">${i===2&&n>3?`<em>+${n-3}</em>`:''}</span>`).join('')}</span><b>${esc(memName(g.k))}</b><small>${one?`${ws[0].d} ${T.mon[L][ws[0].m-1]} · `:''}${xmCount(n)}</small></button>${admin&&g.k!=='mem'?(meEd===key?`<form class="whF" id="meF">${whenHTML(g.ps[0].d||(albOf(g.k)||{}).d,t('whAuto'))}<div class="acts" style="margin:0"><button class="btn sm fill">${t('saveB')}</button><button type="button" class="btn sm" data-mex="1">${t('cancel')}</button></div></form>`:`<button type="button" class="btn sm meE" data-meed="${esc(key)}">${t('meEdB')}</button>`):''}</div>`; };
+ $('meBox').innerHTML = (Y.length>2?`<div class="chips meYs" role="group" aria-label="${t('meJump')}">${Y.filter(x=>x.y).map(x=>`<button type="button" class="chip" data-meyr="${x.y}">${x.y}</button>`).join('')}</div>`:'')
+  + (Y.length?Y.map(x=>`<div class="meY" id="meY${x.y}"><h3>${x.y||t('meNoY')} <small>${xmCount(x.n)}</small></h3><div class="meG">${x.gs.map(card).join('')}</div></div>`).join('')+`<p class="d" style="margin-top:24px">${t('meBack')}</p>`:`<p class="emptyS">${t('meNone')}</p>`)
+  + (admin?`<button type="button" class="btn fill" data-xadd="1">${t('meOld')}</button>`:'');
+}
+/* Opens an album in Photos. Only an album that also has photos from other years is narrowed to this one. */
+function meOpen(k,y){ const ys=memYears().filter(x=>x.gs.some(g=>g.k===k)); alb=k==='mem'||albList()[k]?k:'all'; galY=y&&(alb==='all'||ys.length>1)?y:0; capKey=null; drawGallery(true); location.hash='#gallery'; scrollTo(0,0); }
+document.addEventListener('submit',e=>{ if(e.target.id!=='meF') return; e.preventDefault(); const w=whenRead(e.target); if(!w.ok){ toast(t('whBad'),'err'); w.el.focus(); return; }
+ const i=meEd.indexOf('|'), y=+meEd.slice(0,i), k=meEd.slice(i+1), Y=memYears(), g=(Y.find(x=>x.y===y)||{gs:[]}).gs.find(x=>x.k===k); if(!g){ meEd=null; drawMem(true); return; }
+ // an album whose photos are all from this year keeps the year itself; otherwise only these photos get it
+ const own=!!albOf(k)&&Y.filter(x=>x.gs.some(q=>q.k===k)).length===1, ids=new Set(g.ps.map(pid)), put=(o,v)=>{ const c={...o}; delete c.d; return v?{...c,d:v}:c; }; let ok=true;
+ if(own){ CHURCH.albums=CHURCH.albums.map(a=>a&&a.id===k?put(a,w.v):a); ok=commit('albums'); }
+ if(!own||g.ps.some(p=>p.d)){ CHURCH.photos=(CHURCH.photos||[]).map(p=>ids.has(pid(p))?put(p,own?'':w.v):p); ok=commit('photos')&&ok; }
+ meEd=null; render(); done(ok); });
 /* v57: Christmas photo card on Home. Members see it once it has photos; admins also see it empty, with the add button. */
 const xmCount = n => n===1 ? t('xmCount1') : fill(t('xmCount'),{d:n});
 let xmList=[], xmI=0, xmSig='', xmPaused=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3346,7 +3442,7 @@ function drawSeg(){
  $('svcCard').hidden=cur!=='svc'; $('evList').hidden=$('evNote').hidden=cur!=='ev';
 }
 /* Menu: every page in groups, in a large panel, with a search box (English or Tamil) */
-const ALLG = [['ag1',['bible','hymns','notes','bulletin','verse','promise','sermons','facts']],['ag2',['youth','women','choir','drama','vbs']],['ag3',['events','prayer','gallery','contact','ourhist','history']],['ag4',['kids','tales']],['ag5',['alerts','guide','tour','privacy','admin']]];
+const ALLG = [['ag1',['bible','hymns','notes','bulletin','verse','promise','sermons','facts']],['ag2',['youth','women','choir','drama','vbs']],['ag3',['events','prayer','gallery','memories','contact','ourhist','history']],['ag4',['kids','tales']],['ag5',['alerts','guide','tour','privacy','admin']]];
 const nvTops = () => modeNow()==='youth' ? ['yev','gallery','hymns'] : BIG ? ['events','prayer','gallery'] : ['events','prayer'];
 function drawAll(){
  const q=$('allQ').value.trim().toLowerCase(), words=p=>[...(T[p]||[]),...(T['d_'+p]||[]),...(T['k_'+p]||[])].join(' ').toLowerCase(), top=nvTops(), y=modeNow()==='youth';
@@ -3987,6 +4083,8 @@ function show(){
  if(pg==='kids') kidsView(p);
  if(p==='promise') drawPromise();
  if(p==='guide') drawGuide();
+ if(p==='memories') drawMem(); else meEd=null;
+ if(p!=='gallery'&&galY){ galY=0; drawGallery(true); } // a year chosen on the memories page lasts for one visit
  if(p==='hymns') drawHymns(); else hyLeave();
  if(p==='bible') drawBible(); else if(bbRoute){ bbRoute=bbSig=''; bbTok++; } // coming back draws the page again
  gvFab(); if(p==='notes') drawNotes(); else snSig='';
@@ -4150,6 +4248,11 @@ document.addEventListener('click', async e=>{
  else if(d.del!==undefined){ readSvc(); svcDraft.splice(+d.del,1); drawSvc(); }
  else if(d.topic){ topic=d.topic; render(); }
  else if(d.alb){ alb=d.alb; render(); }
+ else if(d.mealb!==undefined){ meOpen(d.mealb,+d.mey); }
+ else if(d.meyr){ $('meY'+d.meyr).scrollIntoView({block:'start'}); }
+ else if(d.meed!==undefined){ meEd=d.meed; drawMem(true); const x=document.querySelector('#meF .whK'); if(x) x.focus(); }
+ else if(d.mex){ meEd=null; drawMem(true); }
+ else if(d.galall){ galY=0; drawGallery(true); }
  else if(d.prompt!==undefined){ try{ await navigator.clipboard.writeText(PROMPTS[+d.prompt][2]); b.textContent=t('copied'); setTimeout(()=>b.textContent=t('copy'),1500);}catch(err){} }
 });
 $('prForm').onsubmit = e=>{ e.preventDefault(); const txt=$('prText').value.trim(); if(!txt) return; const nm=$('prName').value.trim(), item={id:'u'+Date.now(),name:nm,en:txt,ta:txt,n:0}; U.prayers.push(item); persist(); $('prText').value=''; render();
