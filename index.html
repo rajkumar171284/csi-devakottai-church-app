@@ -984,6 +984,12 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 .nvHelp{display:flex;align-items:center;gap:12px;min-height:56px;margin-top:12px;padding:6px 16px;border:2px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:1.25}.nvHelp svg{width:28px;height:28px;flex:none;color:var(--red2)}
 .simple a.gdHome,.big .simple a.gdHome{grid-column:1/-1;min-height:60px;flex-direction:row;justify-content:flex-start;text-align:start;gap:12px;padding:10px 16px;font-size:18px;background:var(--card);border:2px solid var(--line);color:var(--ink)}.simple a.gdHome svg{width:30px;height:30px;flex:none;color:var(--red2)}
 .inMore{all:unset;cursor:pointer;box-sizing:border-box;min-height:48px;padding:10px 14px;font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:4px}.inMore:focus-visible{outline:3px solid var(--gold)}
+/* v77: in the dark look the Menu, the bottom bar and the Home buttons use the church gold */
+:root[data-theme=dark]:not([data-mode=youth]) :is(.nvBox,.hQ,.tabs){--red2:var(--gold)}
+:root[data-theme=dark]:not([data-mode=youth]) .nvTop svg{color:var(--gold)}
+@media(max-width:700px){:root[data-theme=dark] .tabs a:not([aria-current]) i,:root[data-theme=dark] #nvBtn:not([aria-current]) i{color:var(--red2)}
+:root[data-theme=dark]:is([data-mode=member],[data-mode=kids]) .tabs [aria-current=page] i{background:var(--gold);color:#2b1a00}
+:root[data-theme=dark][data-mode=admin] .tabs [aria-current=page] i{color:var(--gold)}}
 </style>
 </head>
 <body>
@@ -1699,7 +1705,7 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.more='M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z';ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 76;
+const APPVER = 77;
 const PAGES = ['home','events','gallery','kids','youth','prayer','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns','guide'];
 const PARENT = {guide:'home',promise:'home',bible:'home',notes:'home',hymns:'home',youth:'home',ychal:'youth',ymake:'youth',yev:'youth',kids:'home',gallery:'home',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'home',alerts:'home',ourhist:'home',privacy:'home',facts:'home',tales:'kids',history:'kids',women:'home',drama:'home',bulletin:'events',verse:'home',sermons:'home',contact:'home',admin:'home',helper:'home',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
