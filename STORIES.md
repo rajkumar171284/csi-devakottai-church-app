@@ -49,5 +49,7 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 - ✅ As a parent, I want a kids side with its own menu, which only a grown-up can leave.
 - ✅ As an admin, I want a bottom menu for church work: Approve (with a count), Add, Send, Tools.
 - ✅ As a member, I want Home to start with the next service, today's verse and what is coming this week.
-- ☐ As a child, I want a picture world for stories, quiz, songs, stars and colouring (step 2).
+- ✅ As a child, I want a picture world that opens stories, my verse, colouring and the quiz, and follows day and night.
+- ✅ As a child, I want one big quiz question at a time, song words, and a shelf that shows how near my next badge is.
+- ✅ As an admin, I want to add the words of any Sunday School song.
 - ☐ As an admin, I want a Today page that shows what needs me (step 3).
