@@ -70,3 +70,4 @@ Status: ✅ done · 🚧 in progress · ⏳ later
 - ☐ As a youth member, I want to ask the presbyter a question in private.
 - ✅ As a member, I want the Keerthanai and Pamalai song books in the app, found by number or first words, in big letters and without internet.
 - ✅ As an admin, I want to correct a song or add the words of a song the church has permission for.
+- ✅ As a member, I want Bible and Songs on the bottom menu, and one Menu button that opens every other page in a large panel.
