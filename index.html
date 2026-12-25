@@ -769,6 +769,39 @@ html[lang=ta] #admTiles>*{font-size:14px;padding-inline:11px}
 .gSum{font:800 44px/1.2 'Baloo Thambi 2',sans-serif!important;text-align:center}.gBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gBtns .btn{font-size:22px;min-height:60px}
 .addG{display:grid;grid-template-columns:1fr 1fr;gap:10px}.addG button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:96px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
 .addG svg{width:28px;height:28px;color:var(--red2)}.addG b{line-height:1.3}
+/* v61: the kids' side: picture world, one question at a time, song words, star shelf, big colours */
+.kWorld{position:relative;max-width:480px;margin:0 auto 22px;border-radius:26px;overflow:hidden;aspect-ratio:390/640;background:#5fa63f}
+.kWorld svg.kwS{width:100%;height:100%;display:block}
+.kwN{display:none}:root[data-theme=dark] .kwN{display:inline}:root[data-theme=dark] .kwD{display:none}:root[data-theme=dark] .kwL{filter:brightness(.72)}
+.kHot{position:absolute;display:grid;place-items:center;min-width:52px;min-height:52px;transform:translate(-50%,-50%);text-decoration:none}
+.kHot b{display:flex;align-items:center;gap:8px;background:#fff;color:#17364a;border-radius:99px;padding:9px 16px;font:800 18px/1.15 'Baloo Thambi 2',sans-serif;box-shadow:0 4px 0 #14405f55;white-space:nowrap}
+.kHot svg{width:20px;height:20px;color:#14699f;flex:none}
+.kHot:focus-visible b,.kLamb:focus-visible{outline:4px solid var(--gold);outline-offset:3px}.kHot:active b{transform:translateY(3px);box-shadow:0 1px 0 #14405f55}
+.kLamb{position:absolute;right:3%;bottom:7%;width:38%;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;border-radius:18px}
+.kLamb span{background:#fff;color:#17364a;border-radius:16px;padding:6px 12px;font:700 15px/1.25 "Mukta Malar",sans-serif;text-align:center}.kLamb svg{width:66%}
+:root[data-mode=kids] .kTop{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:no-preference){.kHot b{animation:kBob 3.4s ease-in-out infinite}.kHot:nth-of-type(2n) b{animation-delay:1.7s}@keyframes kBob{50%{transform:translateY(-4px)}}}
+@media(max-width:345px){.kHot b{font-size:16px;padding:8px 12px}}.big .kHot b{font-size:14.5px;padding:7px 10px}.big .kLamb span{font-size:13px}
+@media(max-width:700px){.kWorld{max-width:none;border-radius:0;margin:-24px calc(-1*max(3vw,16px)) 20px}}
+.kBig{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:64px;padding:10px 18px;margin-top:12px;border-radius:20px;background:var(--bg);border:2px solid var(--line);font:700 21px/1.25 'Baloo Thambi 2',sans-serif;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.kBig:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.kBig:disabled{cursor:default;box-shadow:none}
+.kBig.ok{background:#1f7a3a;border-color:#1f7a3a;color:#fff}.kBig.no{background:#a52437;border-color:#a52437;color:#fff}
+.qDots{display:flex;gap:10px;margin:4px 0 16px}.qDots i{width:16px;height:16px;border-radius:50%;background:var(--line)}.qDots i.ok{background:#2fa35a}.qDots i.no{background:#e0566a}.qDots i.now{box-shadow:0 0 0 3px var(--red2)}
+.qBig{font:800 clamp(23px,6vw,30px)/1.25 'Baloo Thambi 2',sans-serif;margin:4px 0 6px}
+.qSay{min-height:28px;font-weight:700;font-size:18px;margin:14px 0 0}
+.qEnd{text-align:center}.qEnd svg{width:150px}.qEnd b{display:block;font:800 26px/1.25 'Baloo Thambi 2',sans-serif}
+.song{border-top:1px solid var(--line)}.song:first-child{border-top:0}
+.song>[data-song],.song>div.sgH{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;min-height:64px;font:700 20px/1.25 'Baloo Thambi 2',sans-serif}.song>[data-song]{cursor:pointer}.song>[data-song]:focus-visible{outline:3px solid var(--gold)}
+.song i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}.song i svg{width:24px;height:24px}.song u{margin-inline-start:auto;text-decoration:none;color:var(--red2)}
+.song [aria-expanded=true] u{transform:rotate(180deg)}
+.song p{white-space:pre-line;font-size:19px;line-height:1.6;margin:0 0 12px}.song .btn{margin-bottom:14px}
+.shelf{display:flex;flex-direction:column;gap:16px;margin-top:20px}.shelf>div{display:flex;align-items:center;gap:14px;font-weight:700;font-size:17px}
+.shelf i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none;font:800 19px 'Baloo Thambi 2',sans-serif;font-style:normal;color:#fff;background:var(--c);opacity:.8}.shelf .got i{opacity:1;box-shadow:0 0 0 4px #ffd166}
+.shelf span{flex:1}.shelf small{font-weight:500;font-size:14px;color:var(--mute);float:inline-end;line-height:1.9}.shelf em{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.shelf em::before{content:'';display:block;height:100%;width:var(--w);background:var(--c);border-radius:9px}
+:root[data-mode=kids] .stars{font-size:44px}
+:root[data-mode=kids] .talegrid{grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr))}:root[data-mode=kids] .talegrid .tale:first-child{grid-column:1/-1}
+:root[data-mode=kids] .talegrid .tale:first-child .tpic{max-height:340px;width:100%}:root[data-mode=kids] .talegrid .tale:first-child .tname{font-size:23px}
+#kCol .pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#kCol .pal button{width:auto;height:48px;border-radius:14px}
 </style>
 </head>
 <body>
@@ -850,13 +883,14 @@ html[lang=ta] #admTiles>*{font-size:14px;padding-inline:11px}
 
  <section id="kids" hidden>
   <h2 id="tKids"></h2>
+  <div class="kWorld" id="kWorld" hidden></div>
   <div class="card" id="kidStars" style="margin:0 0 20px"></div>
   <div class="vbs" id="vbsMini"></div>
   <div class="grid2" style="margin-top:20px">
    <div class="card" id="kMem"><h3 id="tMem"></h3><p id="memV" style="margin:0"></p><div class="row"><button class="btn sm" id="memSpeak"></button><button class="btn sm fill" id="memGot"></button></div></div>
-   <div class="card" id="kSongs"><h3 id="tSongs"></h3><ul id="songs" style="margin:0;padding-inline-start:20px"></ul></div>
+   <div class="card" id="kSongs"><h3 id="tSongs"></h3><div id="songBox"></div></div>
   </div>
-  <div class="card" id="kQuiz"><h3 id="tQuiz"></h3><div id="quiz"></div><form id="qForm" class="row" style="display:flex"><input id="qName" style="flex:1 1 180px;width:auto"><button class="btn fill" id="qSave"></button></form><p class="note" id="qMsg"></p></div>
+  <div class="card" id="kQuiz"><h3 id="tQuiz"></h3><div id="quizBox"></div><form id="qForm" class="row" style="display:flex"><input id="qName" style="flex:1 1 180px;width:auto"><button class="btn fill" id="qSave"></button></form><p class="note" id="qMsg"></p></div>
   <div class="card" id="kLb"><h3 id="tLb"></h3><ul class="lb" id="lb"></ul></div>
   <div class="card" id="kCol"><h3 id="tCol"></h3><div class="chips" id="colPick"></div><div class="colwrap" id="colArt"></div><div class="pal" id="pal"></div><div class="acts"><button class="btn sm" id="colClear"></button><button class="btn sm fill" id="colShare"></button></div></div>
   <a class="card factLink" id="kRec" href="#choir"></a>
@@ -1391,10 +1425,12 @@ const ICON = {facts:'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM
 ICON.women='M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-7 7-7s7 3 7 7';ICON.drama='M3 4h8v6a4 4 0 0 1-8 0zM13 8h8v6a4 4 0 0 1-8 0zM6 11.5a2 2 0 0 0 2 0M16 15.5a2 2 0 0 1 2 0';ICON.call='M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z';
 /* v60: one app, a bottom menu for each kind of user. No login for members: the phone remembers who uses it ('mode'). */
 const MTABS = {member:['home','events','gallery','prayer','more'],kids:['kids','tales','quiz','songs','stars'],admin:['home','approve','add','send','admin']};
-const ALIAS = {quiz:'kids',songs:'kids',stars:'kids',approve:'admin',send:'admin'}; // addresses that show part of a page
-const KIDS_OK = ['kids','tales','quiz','songs','stars','history','facts','vbs','choir','drama']; // pages open in the kids side
-const KVIEW = {kids:['kidStars','kidTiles','vbsMini','kMem','kCol'],quiz:['kQuiz','kLb'],songs:['kSongs','kRec'],stars:['kidStars','kMem']};
-Object.assign(T,{nextSvc:['Next service','அடுத்த ஆராதனை'],wayTo:['Show the way','வழி காட்டு'],kDoor:["Open kids' world",'சிறுவர் உலகம்'],weekT:['Coming up this week','இந்த வாரம்'],seeAll:['See all','எல்லாம் காண்க'],allQ:['Search: sermon, choir, contact…','தேடுக: பிரசங்கம், பாடகர், தொடர்பு…'],allNo:['Nothing found. Try another word.','எதுவும் கிடைக்கவில்லை. வேறு சொல்லை முயலவும்.'],
+const ALIAS = {quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin'}; // addresses that show part of a page
+const KIDS_OK = ['kids','tales','quiz','songs','stars','colour','myverse','history','facts','vbs','choir','drama']; // pages open in the kids side
+const KVIEW = {kids:['kWorld','kidTiles','vbsMini'],colour:['kCol'],myverse:['kMem'],quiz:['kQuiz','kLb'],songs:['kSongs','kRec'],stars:['kidStars','kMem']};
+Object.assign(T,{colour:['Colouring','வண்ணம் தீட்டு'],myverse:['My verse','என் வசனம்'],kLamb:['Hi! Where shall we go?','ஹாய்! எங்கே போகலாம்?'],kCl:['Colouring','வண்ணம்'],kQz:['Bible quiz','வேத வினா'],qOf:['Question %d of %n','கேள்வி %d / %n'],qYes:['Yes! That is right.','சரி! அருமை.'],qNope:['Good try. The green one is right.','நல்ல முயற்சி. பச்சை நிறம் சரியான விடை.'],qNext:['Next question','அடுத்த கேள்வி'],qSee:['See my score','என் மதிப்பெண்'],
+ qNm:['Type your name to save your score and get your stars.','மதிப்பெண்ணைச் சேமித்து நட்சத்திரங்களைப் பெற உன் பெயரை எழுது.'],qGot:['Saved! Stars you got: %d','சேமிக்கப்பட்டது! கிடைத்த நட்சத்திரங்கள்: %d'],qAgain:['Play again','மீண்டும் விளையாடு'],quizNo:['A new quiz is coming soon.','புதிய வினாடி வினா விரைவில் வரும்.'],
+ nextSvc:['Next service','அடுத்த ஆராதனை'],wayTo:['Show the way','வழி காட்டு'],kDoor:["Open kids' world",'சிறுவர் உலகம்'],weekT:['Coming up this week','இந்த வாரம்'],seeAll:['See all','எல்லாம் காண்க'],allQ:['Search: sermon, choir, contact…','தேடுக: பிரசங்கம், பாடகர், தொடர்பு…'],allNo:['Nothing found. Try another word.','எதுவும் கிடைக்கவில்லை. வேறு சொல்லை முயலவும்.'],
  segS:['Services','ஆராதனை'],menuL:['Menu','மெனு'],closeB:['Close','மூடு'],playT:['Play','விளையாடு'],talesT:['Stories','கதைகள்'],quizT:['Quiz','வினா'],songsT:['Songs','பாடல்கள்'],starsT:['Stars','பரிசுகள்'],stars:['My stars','என் நட்சத்திரங்கள்'],toolsT:['Tools','கருவிகள்'],apprT:['Approve','அனுமதி'],sendTb:['Send','அனுப்பு'],addTb:['Add','சேர்'],
  approve:['Approve','அனுமதி'],send:['Send a notification','அறிவிப்பு அனுப்பு'],
  whoT:['Who is using this phone?','இந்த ஃபோனைப் பயன்படுத்துவது யார்?'],whoP:['The menu at the bottom changes to suit you. You can switch any time at the top left.','கீழே உள்ள மெனு உங்களுக்கு ஏற்ப மாறும். மேலே இடது பக்கத்தில் எப்போதும் மாற்றலாம்.'],mdT:['Who is using the app?','செயலியைப் பயன்படுத்துவது யார்?'],
@@ -1404,9 +1440,9 @@ Object.assign(T,{nextSvc:['Next service','அடுத்த ஆராதனை'
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 60;
+const APPVER = 61;
 const PAGES = ['home','events','gallery','kids','prayer','more','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts'];
-const PARENT = {kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',approve:'admin',send:'admin',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
+const PARENT = {kids:'more',gallery:'more',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',alerts:'more',ourhist:'more',privacy:'more',facts:'more',tales:'kids',history:'kids',women:'more',drama:'more',bulletin:'events',verse:'more',sermons:'more',contact:'more',admin:'more',helper:'more',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 const load = (k,d) => { try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } };
@@ -2122,10 +2158,9 @@ function render(){
  $('vbsMini').innerHTML = `<div class="row" style="margin:0;justify-content:space-between"><div><h2>${t('vbsh')}${vYr}${vSmp}</h2><p style="margin:0;font-weight:600">${esc(pick(V.theme))}</p><p class="d" style="margin:2px 0 0">${vWhen}</p></div><div style="text-align:center">${vOn&&today>=vs&&today<=ve?`<b>${t('vbsNow')}</b>`:dd>0?`<div class="cd">${dd}</div><span class="d">${t('vbsIn')}</span>`:''}</div></div><div class="row"><a class="btn" href="#vbs">${t('vbsSee')}</a></div>`;
  const mv = memV();
  $('tMem').textContent = t('mem'); $('memV').innerHTML = `“${esc(L?mv[3]:mv[2])}” <b>${esc(L?mv[1]:mv[0])}</b>`; $('memSpeak').textContent = t('listen');
- $('tSongs').textContent = t('songs'); $('songs').innerHTML = CHURCH.songs.map(s=>`<li>${esc(s[L])}</li>`).join('');
+ $('tSongs').textContent = t('songs'); drawKSongs();
  $('tQuiz').textContent = t('quiz'); $('qName').placeholder = t('qName'); $('qSave').textContent = t('qSave');
- $('quiz').innerHTML = CHURCH.quiz.map((q,i)=>`<div class="q"><b>${i+1}. ${esc(q[L])}</b><div class="chips">${q[2].map((o,j)=>{ const a=quizAns[i]; const cls = a===undefined?'':(j===q[3]?' ok':(a===j?' no':''));
-  return `<button class="chip${cls}" data-q="${i}" data-o="${j}" ${a!==undefined?'disabled':''}>${esc(o[L])}</button>`}).join('')}</div></div>`).join('');
+ drawQuiz(); drawWorld();
  const QW=CHURCH.quizWeek||{}, wk=QW.reset==='on', wks=weekStart(0).getTime();
  $('tLb').textContent = t(wk?'lbWeek':'lb');
  $('lb').innerHTML = [...CHURCH.leaderboard.map(x=>({n:x[0],s:+x[1],sample:!(U.over&&U.over.leaderboard)})),...memberScores().filter(x=>!wk||!x.t||x.t>=wks)].sort((a,b)=>b.s-a.s).slice(0,10).map(x=>`<li><span>${esc(x.n)}${tag(x)}</span><b>${x.s}/5</b></li>`).join('');
@@ -2234,7 +2269,7 @@ const SEC = [
  {id:'practice',path:'choir.practice',l:['Choir practice','பாடகர் பயிற்சி'],f:[F('d','day','Day','நாள்'),F('t','time','Time','நேரம்'),...P('en','ta','Practice','பயிற்சி')]},
  {id:'videos',path:'choir.videos',l:['Choir videos','பாடகர் வீடியோக்கள்'],f:[...P('en','ta','Video title','வீடியோ தலைப்பு'),F('url','url','YouTube link','YouTube இணைப்பு')]},
  {id:'sermons',path:'sermons',l:['Sermons','பிரசங்கங்கள்'],f:[DATE,...P('en','ta','Sermon title','பிரசங்கத் தலைப்பு'),F('by','text','Speaker','பிரசங்கியார்'),F('url','url','Audio or YouTube link','ஒலி / YouTube இணைப்பு')]},
- {id:'songs',path:'songs',l:['Kids songs','சிறுவர் பாடல்கள்'],f:P(0,1,'Song','பாடல்')},
+ {id:'songs',path:'songs',l:['Kids songs','சிறுவர் பாடல்கள்'],f:[...P(0,1,'Song','பாடல்'),...P(2,3,'Words, if you like','பாடல் வரிகள் (விருப்பம்)','area')]},
  {id:'memory',path:'memory',single:true,l:['Memory verse','மனப்பாட வசனம்'],f:[...P('ref','refta','Reference','வசனக் குறிப்பு'),...P('en','ta','Verse','வசனம்','area')]},
  {id:'quiz',path:'quiz',l:['Kids quiz','சிறுவர் வினாடி வினா'],f:[...P(0,1,'Question','கேள்வி'),...P('2.0.0','2.0.1','Answer A','விடை A'),...P('2.1.0','2.1.1','Answer B','விடை B'),...P('2.2.0','2.2.1','Answer C','விடை C'),F(3,'seln','Correct answer','சரியான விடை',()=>[[0,'A'],[1,'B'],[2,'C']])]},
  {id:'leaderboard',path:'leaderboard',l:['Quiz leaderboard','மதிப்பெண் பட்டியல்'],f:[F(0,'text','Name or team','பெயர் / அணி'),F(1,'num','Score (out of 5)','மதிப்பெண் (5-க்கு)')]},
@@ -2409,7 +2444,7 @@ function renderExtras(){
  // kids stars
  const n=U.stars||0, nb=BADGES.find(b=>n<b[0]);
  const say = n===0 ? t('lamb0') : nb ? fill(t('lambN'),{d:nb[0]-n,n:nb[L+1]}) : t('lambAll');
- $('kidStars').innerHTML = `<div class="mascot">${LAMB}<div style="flex:1"><div class="bubble">${esc(say)}</div><p style="margin:10px 0 0"><span class="d">${t('myStars')}</span><br><span class="stars">★ ${n}</span></p></div></div><div class="badges">${BADGES.map(b=>`<div class="badge${n>=b[0]?' got':''}"><i style="background:${b[3]}">${b[0]}</i>${esc(b[L+1])}</div>`).join('')}</div>`;
+ $('kidStars').innerHTML = `<div class="mascot">${LAMB}<div style="flex:1"><div class="bubble">${esc(say)}</div><p style="margin:10px 0 0"><span class="d">${t('myStars')}</span><br><span class="stars">★ ${n}</span></p></div></div><div class="shelf">${BADGES.map(b=>`<div${n>=b[0]?' class="got"':''} style="--c:${b[3]};--w:${Math.min(100,n/b[0]*100)}%"><i>${n>=b[0]?'★':b[0]}</i><span>${esc(b[L+1])}<small>${Math.min(n,b[0])} / ${b[0]}</small><em></em></span></div>`).join('')}</div>`;
  const got = U.memWeek===weekKey(); $('memGot').textContent = got ? '✓ '+t('memDone') : t('memGot'); $('memGot').disabled = got;
  // women
  const W=CHURCH.women||{};
@@ -2419,7 +2454,7 @@ function renderExtras(){
  $('wRoles').innerHTML = (W.roles||[]).map(r=>`<dt>${esc(r[L]||r[0])}</dt><dd>${esc(r[2])}</dd>`).join('');
  $('wMeet').parentNode.hidden=!(W.meetings||[]).length; $('wRoles').parentNode.hidden=!(W.roles||[]).length;
  $('wGal').parentNode.hidden=!allPhotos().some(p=>p.alb==='women'); $('dGal').parentNode.hidden=!allPhotos().some(p=>p.alb==='drama'); $('vGal').parentNode.hidden=!allPhotos().some(p=>p.alb==='vbs');
- $('pract').parentNode.hidden=!CHURCH.choir.practice.length; $('perf').parentNode.hidden=!$('perf').innerHTML; $('lb').parentNode.hidden=!$('lb').innerHTML; $('songs').parentNode.hidden=!CHURCH.songs.length;
+ $('pract').parentNode.hidden=!CHURCH.choir.practice.length; $('perf').parentNode.hidden=!$('perf').innerHTML; $('lb').parentNode.hidden=!$('lb').innerHTML; $('songBox').parentNode.hidden=!CHURCH.songs.length;
  $('wGal').innerHTML = photoHTML(allPhotos().filter(p=>p.alb==='women'),'women');
  // drama
  const DR=(CHURCH.drama||[]).filter(x=>okDate(x.date)).sort((a,b)=>a.date<b.date?1:-1), today=midnight();
@@ -2720,12 +2755,48 @@ function drawAll(){
  const pages=BIG?[['ag0','#a52437',['gallery']],...ALLG]:ALLG;
  $('allList').innerHTML = pages.map(g=>[g[0],g[1],g[2].filter(p=>!q||words(p).includes(q))]).filter(g=>g[2].length).map(g=>`<h3 class="agH">${t(g[0])}</h3><div class="agL">${g[2].map(p=>`<a href="#${p}"><i style="background:${g[1]}">${icon(p)}</i><span><b>${t(p)}</b><small>${t('d_'+p)}</small></span></a>`).join('')}</div>`).join('') || `<p class="emptyS">${t('allNo')}</p>`;
 }
+/* Kids' first page: a picture world. Every place opens a part of the kids side. Day or night follows the app's look. */
+const KWORLD = (()=>{ const p=(k,...a)=>`<g class="an an-${k}">${SK.part(k,...a)}</g>`, q=(k,...a)=>SK.part(k,...a);
+ return `<svg class="kwS" viewBox="0 0 390 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="kwA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3aa7e8"/><stop offset="1" stop-color="#c9efff"/></linearGradient><linearGradient id="kwB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12204a"/><stop offset="1" stop-color="#4a5f9e"/></linearGradient><linearGradient id="kwC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc3f2"/><stop offset="1" stop-color="#2f86c9"/></linearGradient></defs>
+ <g class="kwD"><rect width="390" height="640" fill="url(#kwA)"/>${p('sun',335,62,1)}${p('cloud',70,60,.9)}${p('cloud',225,38,.6)}<g opacity=".9">${q('rainbow',120,200,.86)}</g></g>
+ <g class="kwN"><rect width="390" height="640" fill="url(#kwB)"/>${q('moon',335,62,1)}${p('stars',30,34,.9)}${p('stars',60,92,.8)}</g>
+ <g class="kwL"><path d="M0 185Q90 130 200 172T390 150V640H0z" fill="#a9d977"/><path d="M0 250Q130 190 250 235T390 215V640H0z" fill="#8bc85e"/>${q('tree',352,235,.9)}${q('palm',28,262,.8)}${p('ark',128,206,.82)}
+ <path d="M-10 372Q100 318 210 356T400 330V640H-10z" fill="#74b84c"/>${q('stable',292,356,.62)}</g>${p('bigstar',292,226,.62)}<g class="kwL">${q('manger',292,352,.8)}${p('sheep',340,366,.6)}
+ <path d="M-10 468Q120 418 230 452T400 440V640H-10z" fill="#5fa63f"/>${q('tree',30,452,.85)}${q('flowers',150,456,.7)}
+ <path d="M-10 560Q120 520 400 556V640H-10z" fill="url(#kwC)"/><path d="M-10 572Q120 534 400 570" stroke="#d6f1ff" stroke-width="4" fill="none" opacity=".7"/>${p('fish',64,592,1)}${p('fish',340,606,.8,{c:'#ffd166',flip:1})}${q('reeds',300,560,.55)}
+ <path d="M206 236Q250 290 190 330Q120 372 150 420Q190 470 260 480" stroke="#ffe9b8" stroke-width="15" fill="none" stroke-linecap="round" stroke-dasharray="2 24"/></g></svg>`; })();
+let kwL=-1;
+function drawWorld(){ if(kwL===L) return; kwL=L;
+ $('kWorld').innerHTML = KWORLD+[['tales','tales',33,34,'tales'],['myverse','myverse',74,57,'verse'],['colour','kCl',27,72,'star'],['quiz','kQz',29,92,'quiz']].map(([h,k,x,y,i])=>`<a class="kHot" href="#${h}" style="left:${x}%;top:${y}%"><b>${icon(i)}${t(k)}</b></a>`).join('')+`<a class="kLamb" href="#stars" aria-label="${esc(t('myStars'))}"><span>${t('kLamb')}</span>${LAMB}</a>`; }
+/* Quiz: one big question at a time. The first answer counts, then the right one turns green. */
+let qAt=0, qRes=null, songOn=0;
+const hopIn = id => { const m=$(id).querySelector('svg'); if(m){ m.classList.remove('hop'); void m.getBoundingClientRect(); m.classList.add('hop'); } };
+function drawQuiz(){
+ const Q=CHURCH.quiz, N=Q.length, all=N&&Q.every((q,i)=>quizAns[i]!==undefined); if(qAt>=N && !all && !qRes) qAt=0;
+ const end = !!N && (qRes||qAt>=N), i=qAt, q=Q[i], a=quizAns[i]; $('qForm').hidden = !end || !!qRes;
+ if(!N){ $('quizBox').innerHTML=`<p class="emptyS">${t('quizNo')}</p>`; return; }
+ if(end){ const s=qRes||{s:Q.filter((q,i)=>quizAns[i]===q[3]).length,n:N};
+  $('quizBox').innerHTML=`<div class="qEnd">${LAMB}<b role="status">${fill(t('qScore'),{d:s.s,n:s.n})}</b>${qRes?`<button type="button" class="kBig" data-qagain="1">${t('qAgain')}</button>`:`<p>${t('qNm')}</p>`}</div>`; return; }
+ $('quizBox').innerHTML=`<div class="qDots" aria-hidden="true">${Q.map((q,j)=>`<i class="${quizAns[j]===undefined?'':quizAns[j]===q[3]?'ok':'no'}${j===i?' now':''}"></i>`).join('')}</div><p class="d" style="margin:0">${fill(t('qOf'),{d:i+1,n:N})}</p><p class="qBig">${esc(q[L])}</p>`
+  + q[2].map((o,j)=>`<button type="button" class="kBig${a===undefined?'':j===q[3]?' ok':a===j?' no':''}" data-q="${i}" data-o="${j}"${a!==undefined?' disabled':''}>${a!==undefined&&j===q[3]?'✓ ':''}${esc(o[L])}</button>`).join('')
+  + `<p class="qSay" role="status">${a===undefined?'':t(a===q[3]?'qYes':'qNope')}</p>${a===undefined?'':`<button type="button" class="btn fill" id="qGo" data-qnext="1">${t(i+1<N?'qNext':'qSee')}</button>`}`;
+}
+/* Words of old songs that are free to use. An admin can add words to any song in Admin > Kids songs. */
+const SONGW = {'jesus loves me':'Jesus loves me, this I know,\nFor the Bible tells me so.\nLittle ones to Him belong,\nThey are weak, but He is strong.\n\nYes, Jesus loves me!\nYes, Jesus loves me!\nYes, Jesus loves me!\nThe Bible tells me so.',
+ 'this little light of mine':"This little light of mine,\nI'm gonna let it shine.\nThis little light of mine,\nI'm gonna let it shine,\nLet it shine, let it shine, let it shine.",
+ 'father abraham':"Father Abraham had many sons,\nMany sons had Father Abraham.\nI am one of them, and so are you,\nSo let's all praise the Lord."};
+function drawKSongs(){
+ $('songBox').innerHTML = CHURCH.songs.map((s,i)=>{ const own=s[2+L]||s[2], w=own||SONGW[String(s[0]||'').trim().toLowerCase()], en=!(L&&s[3]), on=w&&songOn===i, h=`<i style="background:${['#a52437','#b26a00','#1c7a4a','#2556b8','#6d3aa8'][i%5]}">${icon('choir')}</i>${esc(s[L]||s[0])}`;
+  return `<div class="song">${w?`<button type="button" data-song="${i}" aria-expanded="${!!on}">${h}<u aria-hidden="true">▾</u></button>`:`<div class="sgH">${h}</div>`}${on?`<p${en?' lang="en"':''}>${esc(w)}</p>${en&&L?'':`<button type="button" class="btn sm" data-songsay="1">${t('listen')}</button>`}`:''}</div>`; }).join('');
+}
 /* Kids: each button at the bottom shows its own part of the page; members opening Kids from All see the whole page */
 function kidsView(p){
  const all=modeNow()!=='kids'&&p==='kids', on=KVIEW[p]||KVIEW.kids;
+ $('kWorld').hidden=all||p!=='kids'; $('tKids').classList.toggle('kTop',!all&&p==='kids');
  ['kidStars','kidTiles','vbsMini','kMem','kSongs','kQuiz','kLb','kCol','kRec'].forEach(id=>$(id).hidden=!all&&!on.includes(id));
  $('kMem').parentNode.hidden=!all&&!on.includes('kMem')&&!on.includes('kSongs');
- $('tKids').textContent=t(all||p==='kids'?'kh':p==='quiz'?'quizT':p==='songs'?'songsT':'myStars');
+ $('tKids').textContent=t(all||p==='kids'?'kh':({quiz:'kQz',songs:'songsT',stars:'myStars'})[p]||p);
+ if(!$('lb').innerHTML) $('kLb').hidden=true; if(!CHURCH.songs.length) $('kSongs').hidden=true; $('tCol').hidden=p==='colour'; $('tQuiz').hidden=p==='quiz';
 }
 { const cs=['#ff5a5f','#ffd166','#4ade80','#6aa8ff'], q=(a,b,c,t)=>(1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c; let o='',n=0;
  for(const [x0,y0,cx,x1,y1] of [[0,0,97,195,5],[195,5,293,390,0]]) for(const k of [.14,.32,.5,.68,.86]) o+=`<circle cx="${q(x0,cx,x1,k).toFixed(0)}" cy="${(q(y0,62,y1,k)+5).toFixed(0)}" r="6" fill="${cs[n++%4]}"/>`;
@@ -2899,7 +2970,11 @@ document.addEventListener('click', async e=>{
  if(d.rej!==undefined){ U.prayers.splice(+d.rej,1); persist(); render(); return; }
  if(d.coming) tapCount(U.coming,'ev.',d.coming);
  else if(d.pray) tapCount(U.praying,'pr.',d.pray);
- else if(d.q!==undefined && d.o!==undefined){ quizAns[+d.q]=+d.o; render(); }
+ else if(d.q!==undefined && d.o!==undefined){ quizAns[+d.q]=+d.o; drawQuiz(); $('qGo').focus({preventScroll:true}); if(+d.o===CHURCH.quiz[+d.q][3]) hopIn('quizBox'); }
+ else if(d.qnext){ qAt++; drawQuiz(); $('quizBox').querySelector('button,h4')?.focus({preventScroll:true}); if(qAt>=CHURCH.quiz.length) confetti(); }
+ else if(d.qagain){ qRes=null; qAt=0; quizAns={}; $('qMsg').textContent=''; drawQuiz(); }
+ else if(d.song){ songOn = songOn===+d.song ? -1 : +d.song; drawKSongs(); $('songBox').querySelector(`[data-song="${d.song}"]`).focus({preventScroll:true}); }
+ else if(d.songsay) speak(b,b.previousElementSibling.textContent);
  else if(d.del!==undefined){ readSvc(); svcDraft.splice(+d.del,1); drawSvc(); }
  else if(d.topic){ topic=d.topic; render(); }
  else if(d.alb){ alb=d.alb; render(); }
@@ -2915,7 +2990,7 @@ $('prForm').onsubmit = e=>{ e.preventDefault(); const txt=$('prText').value.trim
   const off = (r && r.error==='offline') || navigator.onLine===false; toast(t(off?'prOffline':'prFail'),'err');
  }); };
 $('qForm').onsubmit = e=>{ e.preventDefault(); if(Object.keys(quizAns).length<CHURCH.quiz.length){ $('qMsg').textContent=t('qFirst'); return; }
- const s=CHURCH.quiz.filter((q,i)=>quizAns[i]===q[3]).length, N=CHURCH.quiz.length, s5=Math.round(s/Math.max(1,N)*5), nm=$('qName').value.trim()||t('anon'), row={n:nm,s:s5,t:Date.now()}; if(LIVE){ if(SRV){ SRV.scores=[...(SRV.scores||[]),row]; if(SRV.recent) SRV.recent.push(row); } post({action:'score',n:nm,s:s5}).then(r=>{ if(r.ok) return; if(SRV) ['scores','recent'].forEach(k=>{ if(SRV[k]) SRV[k]=SRV[k].filter(x=>x!==row); }); render(); toast(t('scOff'),'info'); }); } else U.scores.push(row); persist(); U.stars=(U.stars||0)+s; persist(); quizAns={}; render(); $('qMsg').textContent=fill(t('qScore'),{d:s,n:N}); if(s5>=4) confetti(); hop(); };
+ const s=CHURCH.quiz.filter((q,i)=>quizAns[i]===q[3]).length, N=CHURCH.quiz.length, s5=Math.round(s/Math.max(1,N)*5), nm=$('qName').value.trim()||t('anon'), row={n:nm,s:s5,t:Date.now()}; if(LIVE){ if(SRV){ SRV.scores=[...(SRV.scores||[]),row]; if(SRV.recent) SRV.recent.push(row); } post({action:'score',n:nm,s:s5}).then(r=>{ if(r.ok) return; if(SRV) ['scores','recent'].forEach(k=>{ if(SRV[k]) SRV[k]=SRV[k].filter(x=>x!==row); }); render(); toast(t('scOff'),'info'); }); } else U.scores.push(row); persist(); U.stars=(U.stars||0)+s; persist(); quizAns={}; qRes={s,n:N}; render(); $('qMsg').textContent=fill(t('qGot'),{d:s}); if(s5>=4) confetti(); hop(); };
 $('vForm').onsubmit = async e=>{ e.preventDefault(); const f=e.target, r={n:$('vChild').value.trim(),a:$('vAge').value,p:pfxGet('vPhone')}; if(!r.n) return;
  if(LIVE){ const go=$('vSend'); go.disabled=true; $('vMsg').textContent=t('saving'); const x=await post({action:'vbs',...r}); go.disabled=false; if(!x.ok){ const m=t(x.error==='offline'?'vOff':'vFail'); $('vMsg').textContent=m; toast(m,'err'); return; } } else U.regs.push(r);
  persist(); certName=r.n; $('cName').value=r.n; f.reset(); render(); const m=fill(t('vDone'),{n:r.n}); $('vMsg').textContent=m; toast(m); };
@@ -2962,6 +3037,8 @@ function navScroll(){
   scrollTo(0,0);
  }
 }
+// opening the app straight on a page: the browser jumps to the section and hides its heading under the bar, so go back to the top
+if(location.hash) addEventListener('load',()=>setTimeout(()=>{ if(scrollY<160) scrollTo(0,0); },0),{once:true});
 let deferred=null;
 /* ---- Notifications: turn on/off, per-phone choices (v48) ---- */
 const AL_GROUPS = [['alG_mem',['sunday','events','rsvp','news','prayer','bday','media']],['alG_kids',['kids','vbs']],['alG_adm',['admin']]];
