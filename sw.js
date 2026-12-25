@@ -1,12 +1,14 @@
 // Keeps the app working offline. Change the version when you update the app.
-const CACHE = 'csi-devakottai-v68';
+const CACHE = 'csi-devakottai-v71';
 const FILES = ['./', './index.html', './songs.json', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './church.jpg'];
 // Church photos and fonts have their own store, so they stay on the phone when the app is updated.
 const MEDIA = 'csi-devakottai-media', MEDIA_MAX = 150;
+// The Bible books a person opens are kept by the page itself (see BIBC in index.html), so they also stay when the app is updated.
+const BIBLE = 'csi-bible-';
 const SLOW = 4000; // on a very slow network, open the saved copy after 4 seconds
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'no-cache' }))))); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== MEDIA).map(k => caches.delete(k))))); self.clients.claim(); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== MEDIA && !k.startsWith(BIBLE)).map(k => caches.delete(k))))); self.clients.claim(); });
 
 // The app's own files: newest from the server; the saved copy if there is no internet or it is too slow.
 async function own(e) {
@@ -41,6 +43,7 @@ async function media(e) {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
+  if (u.origin === location.origin && u.pathname.includes('/bible/')) return;
   if (u.origin === location.origin) e.respondWith(own(e));
   else if (e.request.destination === 'image' || /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(media(e));
   // Everything else (the church sheet, with the admin password and prayer requests) goes straight to the internet and is never stored here.
