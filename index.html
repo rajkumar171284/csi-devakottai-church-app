@@ -42,6 +42,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Mukta Malar","Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 .big main{zoom:1.25}
 h1,h2,h3{font-family:'Baloo Thambi 2',"Mukta Malar",system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+/* Long words (Tamil, A+ big text) wrap instead of pushing the page wider than the screen. Only a word that cannot fit on its own line is broken. */
+h1,h2,h3,h4,blockquote,cite,p,li,dd,dt,small,.card,.verse,.fxHero span,.ageRow .nm,.fruit span{overflow-wrap:anywhere}
+.fxHero>span{min-width:0}
 h2{font-size:clamp(26px,5vw,34px);font-weight:800;margin-bottom:14px}
 h3{font-size:19px;font-weight:600}
 a{color:var(--red2)}
@@ -1113,7 +1116,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
   <div class="card" id="kidStars" style="margin:0 0 20px"></div>
   <div class="vbs" id="vbsMini"></div>
   <div class="grid2" style="margin-top:20px">
-   <div class="card" id="kMem"><h3 id="tMem"></h3><p id="memV" style="margin:0"></p><div class="row"><button class="btn sm" id="memSpeak"></button><button class="btn sm fill" id="memGot"></button></div></div>
+   <div class="card" id="kMem"><h3 id="tKMem"></h3><p id="memV" style="margin:0"></p><div class="row"><button class="btn sm" id="memSpeak"></button><button class="btn sm fill" id="memGot"></button></div></div>
    <div class="card" id="kSongs"><h3 id="tSongs"></h3><div id="songBox"></div></div>
   </div>
   <div class="card" id="kQuiz"><h3 id="tQuiz"></h3><div id="quizBox"></div><form id="qForm" class="row" style="display:flex"><input id="qName" style="flex:1 1 180px;width:auto"><button class="btn fill" id="qSave"></button></form><p class="note" id="qMsg"></p></div>
@@ -1257,7 +1260,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
    <div class="card" data-pane="content" style="margin-top:0"><h3 id="tMan"></h3><p class="d" id="manN" style="margin:0 0 10px"></p><div class="chips" id="secChips"></div><div id="secBody" style="margin-top:14px"></div></div>
    <div class="card" data-pane="regs" style="margin-top:0"><h3 id="tAReg"></h3><div id="aReg"></div><div class="row"><button class="btn sm" id="aReset"></button></div></div>
    <div data-pane="mem" id="admMem"></div>
-  <div class="card" data-pane="hist" style="margin-top:0"><h3 id="tHist"></h3><p class="d" id="hiN"></p><div class="chips" id="hiF" role="group"></div><div id="hiL" aria-live="polite"></div></div>
+  <div class="card" data-pane="hist" style="margin-top:0"><h3 id="tAdmHist"></h3><p class="d" id="hiN"></p><div class="chips" id="hiF" role="group"></div><div id="hiL" aria-live="polite"></div></div>
    <p class="note" id="aMsg" hidden></p>
   </div>
  </section>
@@ -1746,7 +1749,7 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.more='M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z';ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 81;
+const APPVER = 82;
 const PAGES = ['home','events','gallery','kids','youth','prayer','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns','guide','memories'];
 const PARENT = {memories:'gallery',guide:'home',promise:'home',bible:'home',notes:'home',hymns:'home',youth:'home',ychal:'youth',ymake:'youth',yev:'youth',kids:'home',gallery:'home',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'home',alerts:'home',ourhist:'home',privacy:'home',facts:'home',tales:'kids',history:'kids',women:'home',drama:'home',bulletin:'events',verse:'home',sermons:'home',contact:'home',admin:'home',helper:'home',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2471,7 +2474,7 @@ function drawPrivacy(){
  const FT={...(CHURCH.footer||{}),...MAKER}, c=`${pick(CHURCH.name)}, ${pick(CHURCH.place)}`;
  $('tPriv').textContent=t('privacy'); $('privUpd').textContent=PRIV.upd[L];
  const ct = [FT.mail?`✉ <a href="mailto:${esc(FT.mail)}">${esc(FT.mail)}</a>`:'', FT.phone?`☎ <a href="tel:${esc(FT.phone.replace(/[^+\d]/g,''))}">${esc(FT.phone)}</a>`:''].filter(Boolean).join('<br>');
- $('privBody').innerHTML = PRIV.s.map(([h,b])=>`<h3>${h[L]}</h3>${/^<ul/.test(b[L])?b[L]:`<p>${b[L].replace('{c}',esc(c))}</p>`}`).join('') + `<h3>${t('support')}</h3><p><b>${L?'சபை விஷயங்கள்':'Church matters'}</b><br>${L?'ஜெப விண்ணப்பம், VBS, படம் நீக்குதல் போன்றவற்றுக்கு போதகரிடமோ சபை அலுவலகத்திடமோ பேசுங்கள்:':'For prayer requests, VBS, or removing a photo or entry, speak to the presbyter or church office:'}${CHURCH.phone&&CHURCH.phone.v?`<br>☎ <a href="tel:${esc(CHURCH.phone.v.replace(/[^+\d]/g,''))}">${esc(CHURCH.phone.v)}</a>`:''} · <a href="#contact">${t('chOffice')}</a></p><p><b>${L?'செயலி சிக்கல்கள்':'App problems'}</b><br>${L?'செயலி வேலை செய்யவில்லை என்றால்:':'If the app is not working:'}${ct?'<br>'+ct:''}${FT.by?`<br><span class="d">${t('madeBy')} ❤ ${esc(FT.by)}</span>`:''}</p>`;
+ $('privBody').innerHTML = PRIV.s.map(([h,b])=>`<h3>${h[L]}</h3>${/^<ul/.test(b[L])?b[L]:`<p>${b[L].replace('{c}',esc(c))}</p>`}`).join('') + `<h3>${t('support')}</h3><p><b>${L?'சபை விஷயங்கள்':'Church matters'}</b><br>${L?'ஜெப விண்ணப்பம், VBS, படம் நீக்குதல் போன்றவற்றுக்கு போதகரிடமோ சபை அலுவலகத்திடமோ பேசுங்கள்:':'For prayer requests, VBS, or removing a photo or entry, speak to the presbyter or church office:'}${realPhone()?`<br>☎ <a href="tel:${esc(realPhone().replace(/[^+\d]/g,''))}">${esc(realPhone())}</a>`:`<br><span class="d">${t('notYet')}</span>`} · <a href="#contact">${t('chOffice')}</a></p><p><b>${L?'செயலி சிக்கல்கள்':'App problems'}</b><br>${L?'செயலி வேலை செய்யவில்லை என்றால்:':'If the app is not working:'}${ct?'<br>'+ct:''}${FT.by?`<br><span class="d">${t('madeBy')} ❤ ${esc(FT.by)}</span>`:''}</p>`;
 }
 function drawOurHist(){
  $('tOurH').textContent=t('ourhist'); const A=CHURCH.ourabout||{}; $('ohAbout').innerHTML=esc(pick(A))+tag(A);
@@ -2579,7 +2582,7 @@ function render(){
  const V=CHURCH.vbs, vOn=vbsDated(), vs=localDate(V.start), ve=localDate(V.end), dd=vOn?Math.round((vs-today)/864e5):0, vYr=vOn?' '+vs.getFullYear():'', vSmp=vOn?tag(V):'', vWhen=vOn?`${fmtDate(vs)} – ${fmtDate(ve)}`:t('vbsSoon');
  $('vbsMini').innerHTML = `<div class="row" style="margin:0;justify-content:space-between"><div><h2>${t('vbsh')}${vYr}${vSmp}</h2><p style="margin:0;font-weight:600">${esc(pick(V.theme))}</p><p class="d" style="margin:2px 0 0">${vWhen}</p></div><div style="text-align:center">${vOn&&today>=vs&&today<=ve?`<b>${t('vbsNow')}</b>`:dd>0?`<div class="cd">${dd}</div><span class="d">${t('vbsIn')}</span>`:''}</div></div><div class="row"><a class="btn" href="#vbs">${t('vbsSee')}</a></div>`;
  const mv = memV();
- $('tMem').textContent = t('mem'); $('memV').innerHTML = `“${esc(L?mv[3]:mv[2])}” <b>${esc(L?mv[1]:mv[0])}</b>`; $('memSpeak').textContent = t('listen');
+ $('tKMem').textContent = t('mem'); $('memV').innerHTML = `“${esc(L?mv[3]:mv[2])}” <b>${esc(L?mv[1]:mv[0])}</b>`; $('memSpeak').textContent = t('listen');
  $('tSongs').textContent = t('songs'); drawKSongs();
  $('tQuiz').textContent = t('quiz'); $('qName').placeholder = t('qName'); $('qSave').textContent = t('qSave');
  drawQuiz(); drawWorld();
@@ -2850,7 +2853,7 @@ function hiDiff(h){ if(h.w!=='change'||h.n>1||!h.a) return ''; const o=h.o||{}, 
  else out=hiFields(h.p).filter(f=>JSON.stringify(getP(o,f.k)??'')!==JSON.stringify(getP(a,f.k)??'')).map(f=>{ const x=getP(o,f.k), y=getP(a,f.k), v=z=>f.ty==='img'?'':(f.ty==='sel'||f.ty==='seln')?esc(fmtVal(f,z)):typeof z==='string'&&!['time','day'].includes(f.ty)?esc(hiCut(z)):fmtVal(f,z);
   return f.ty==='img' ? `<li>${y?`${t('hiNew')} <img src="${esc(phSmall(y))}" alt="" loading="lazy">`:t('hiNoPic')}</li>` : row(f.l[L],v(x),v(y)); });
  return out.length?`<ul>${out.join('')}</ul>`:''; }
-function drawHist(){ $('tHist').textContent=t('a_hist'); $('hiN').textContent=t('hiN');
+function drawHist(){ $('tAdmHist').textContent=t('a_hist'); $('hiN').textContent=t('hiN');
  $('hiF').setAttribute('aria-label',t('a_hist')); $('hiF').innerHTML=[['all','hiAll'],['del','hiDel']].map(([k,l])=>`<button type="button" class="chip" data-hif="${k}" aria-pressed="${(HI.only||'all')===k}">${t(l)}</button>`).join('');
  if(!HI.rows&&!HI.busy&&!HI.err&&histOn()){ histLoad(); return; }
  const day=d=>{ const n=midnight(), x=new Date(d); x.setHours(0,0,0,0); const k=Math.round((n-x)/864e5); return k===0?t('hiToday'):k===1?t('hiYest'):fmtDate(x)+(x.getFullYear()===n.getFullYear()?'':' '+x.getFullYear()); }; let was='';
@@ -3070,7 +3073,7 @@ Object.assign(T,{promise:['New Year promise','புத்தாண்டு வ
  prPick:['Pray together, then tap one card. It will be your family\'s promise for the whole year.','சேர்ந்து ஜெபித்து, ஒரு அட்டையைத் தொடுங்கள். அது ஆண்டு முழுவதும் உங்கள் குடும்பத்தின் வாக்குத்தத்தம்.'],prGot:['Keep this promise through the year. You can come back to it any time.','இந்த வாக்குத்தத்தத்தை ஆண்டு முழுவதும் நினைத்துக்கொள்ளுங்கள். எப்போது வேண்டுமானாலும் இங்கே பார்க்கலாம்.'],
  prWait:['The promise cards open on 31 December. Please come back then with your family.','வாக்குத்தத்த அட்டைகள் டிசம்பர் 31 அன்று திறக்கும். அன்று குடும்பமாக வாருங்கள்.'],prAdmN:['Members can open their cards from 31 December. You are an admin, so you can try it now. This try is not kept.','உறுப்பினர்கள் டிசம்பர் 31 முதல் திறக்கலாம். நீங்கள் நிர்வாகி என்பதால் இப்போதே முயற்சிக்கலாம். இந்த முயற்சி சேமிக்கப்படாது.'],prAdmH:['Only admins see this now. Members see it from 31 December.','இப்போது நிர்வாகிகளுக்கு மட்டுமே தெரியும். உறுப்பினர்களுக்கு டிசம்பர் 31 முதல் தெரியும்.'],
  prCardN:['Card %d','அட்டை %d'],prFamL:['Your family name, to print on the card (optional)','அட்டையில் அச்சிட உங்கள் குடும்பப் பெயர் (விருப்பம்)'],prFamP:['For example: Arul family','எ.கா. அருள் குடும்பத்தார்'],prShareB:['Share our card','அட்டையைப் பகிர்'],prSaveB:['Save the picture','படத்தைச் சேமி'],prAgainB:['Try another card','வேறு அட்டையை முயற்சி'],
- prWish:['Happy New Year','புத்தாண்டு வாழ்த்துகள்'],prSrc:['Tamil Bible text: Bible Society of India (O.V.). English: King James Version.','தமிழ் வேத வசனம்: இந்திய வேதாகம சங்கம் (பழைய பதிப்பு). ஆங்கிலம்: கிங் ஜேம்ஸ் பதிப்பு.'],prFail:['The picture could not be made on this phone. Please try again.','இந்த ஃபோனில் படத்தை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.']});
+ prWish:['Happy New Year','புத்தாண்டு வாழ்த்துகள்'],prSrc:['Tamil Bible text: Bible Society of India (O.V.). English: King James Version.','தமிழ் வேத வசனம்: இந்திய வேதாகம சங்கம் (பழைய பதிப்பு). ஆங்கிலம்: கிங் ஜேம்ஸ் பதிப்பு.'],prPicFail:['The picture could not be made on this phone. Please try again.','இந்த ஃபோனில் படத்தை உருவாக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.']});
 ICON.promise='M7 3h13v15H7zM7 6H4v15h13v-3M13.5 7v7M11 9.5h5';
 let prTry=null, prBlob=null, prSig='', prBusy=false, prFlip=false, prT=null;
 const prYear = () => { const n=new Date(), y=n.getFullYear(); return n.getMonth()===11&&n.getDate()===31 ? y+1 : y; };
@@ -3126,7 +3129,7 @@ async function prPaint(v){
   const old=$('prPic').src; $('prPic').src=URL.createObjectURL(blob); if(old.startsWith('blob:')) URL.revokeObjectURL(old);
   if(prFlip){ prFlip=false; const im=$('prPic'); await im.decode().catch(()=>{}); im.classList.remove('turn'); void im.offsetWidth; im.classList.add('turn'); } // the card turns over once its picture is ready
   prBlob=blob; $('prShare').disabled=$('prSave').disabled=false;
- }catch(err){ if(sig===prSig){ prSig=''; toast(t('prFail'),'err'); } }
+ }catch(err){ if(sig===prSig){ prSig=''; toast(t('prPicFail'),'err'); } }
 }
 function prSavePic(){ const a=document.createElement('a'); a.download=`CSI-promise-${prYr()}.jpg`; a.href=URL.createObjectURL(prBlob); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); toast(t('colSaved')); }
 $('prDeck').addEventListener('click',e=>{ const b=e.target.closest('[data-prom]'), A=prList(); if(!b||prBusy||!A.length||prMine()) return;
@@ -3947,7 +3950,7 @@ function drawNotes(){
   box.innerHTML=`<h2>${t('notes')}</h2><a class="btn fill snNew" href="#notes/${today}">${t(A[today]?'snOpen':'snNew')}</a>`+(ds.length?ds.map(k=>{ const n=A[k]; return `<a class="snRow" href="#notes/${k}"><small>${esc(snFmt(k))}</small><b>${esc(n.t||t('notes'))}</b>${n.x?`<span>${esc(n.x.slice(0,90))}</span>`:''}${n.v.length?`<i>${n.v.map(v=>esc(snRef(v.r))).join(' · ')}</i>`:''}</a>`; }).join(''):`<p class="emptyS">${t('snNone')}</p>`)+`<p class="note">${t('snPhone')}</p>`; return;
  }
  const n=A[d]||{t:'',x:'',v:[]};
- box.innerHTML=`<h2>${esc(snFmt(d))}</h2><div class="snF"><label for="snD">${t('snDate')}</label><input type="date" id="snD" value="${d}"><label for="snT">${t('snT')}</label><input id="snT" value="${esc(n.t)}" autocomplete="off"><label for="snX">${t('snX')}</label><textarea id="snX" rows="6">${esc(n.x)}</textarea></div>
+ box.innerHTML=`<h2>${esc(snFmt(d))}</h2><div class="snF"><label for="snD">${t('snDate')}</label><input type="date" id="snD" value="${d}"><label for="snTitle">${t('snT')}</label><input id="snTitle" value="${esc(n.t)}" autocomplete="off"><label for="snX">${t('snX')}</label><textarea id="snX" rows="6">${esc(n.x)}</textarea></div>
  <h3 style="margin-top:18px">${t('snVs')}</h3><div id="snV"></div><form class="bbGo" id="snAddF"><input id="snQ" class="allQ" autocomplete="off" placeholder="${esc(t('snAdd'))}" aria-label="${esc(t('snAdd'))}"><button class="btn">${t('snAddB')}</button></form>
  <div class="row"><button type="button" class="btn fill" data-sn="share">${t('shareB')}</button><button type="button" class="btn" data-sn="del">${t('snDel')}</button></div><p class="note">${t('snPhone')}</p>`;
  snVerses(d);
@@ -3957,7 +3960,7 @@ function snVerses(d){
  $('snV').innerHTML=V.map((v,i)=>`<div class="snVs"><div><a href="${snHash(v.r)}">${esc(snRef(v.r))}</a><button type="button" class="x" data-sn="rm" data-i="${i}" aria-label="${esc(t('snRm').replace('%t',snRef(v.r)))}">✕</button></div><p data-sntx="${esc(v.r)}"></p><textarea rows="2" data-snr="${esc(v.r)}" aria-label="${esc(t('snVx'))}" placeholder="${esc(t('snVx'))}">${esc(v.x)}</textarea></div>`).join('');
  V.forEach(v=>snText(v.r).then(x=>{ const p=$('snV')&&$('snV').querySelector(`[data-sntx="${v.r}"]`); if(p) p.textContent=x; }).catch(()=>{}));
 }
-const snPut = e => { const d=snDay(), el=e.target; if(!d) return; if(el.id==='snT'||el.id==='snX') snEdit(d,n=>{ n[el.id==='snT'?'t':'x']=el.value; }); else if(el.dataset.snr) snEdit(d,n=>{ const v=n.v.find(x=>x.r===el.dataset.snr); if(v) v.x=el.value; }); };
+const snPut = e => { const d=snDay(), el=e.target; if(!d) return; if(el.id==='snTitle'||el.id==='snX') snEdit(d,n=>{ n[el.id==='snTitle'?'t':'x']=el.value; }); else if(el.dataset.snr) snEdit(d,n=>{ const v=n.v.find(x=>x.r===el.dataset.snr); if(v) v.x=el.value; }); };
 $('snBox').addEventListener('input',snPut); $('snBox').addEventListener('focusout',snPut);
 $('snBox').addEventListener('change',e=>{ if(e.target.id!=='snD') return; const d=snDay(), to=e.target.value, A=snAll(); if(!to||to===d) return; if(snHas(A[to])){ toast(t('snHas'),'info'); e.target.value=d; return; } if(A[d]){ A[to]=A[d]; delete A[d]; snSave(A); } location.replace('#notes/'+to); });
 $('snBox').addEventListener('submit',e=>{ e.preventDefault(); const p=bParse($('snQ').value).find(x=>x.c&&x.a&&x.c<=BOOKS[x.i][3]); if(!p){ toast(t('snBadV'),'info'); return; }
