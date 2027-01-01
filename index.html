@@ -678,6 +678,11 @@ body:has(.cmBox:not([hidden])) .toast{top:calc(16px + env(safe-area-inset-top));
 .peCrop i{position:absolute;width:26px;height:26px;border:5px solid var(--gold)}
 .peCrop i:nth-child(1){left:-4px;top:-4px;border-right:0;border-bottom:0}.peCrop i:nth-child(2){right:-4px;top:-4px;border-left:0;border-bottom:0}.peCrop i:nth-child(3){left:-4px;bottom:-4px;border-right:0;border-top:0}.peCrop i:nth-child(4){right:-4px;bottom:-4px;border-left:0;border-top:0}
 .peNote{margin:0;padding:8px 16px 0;text-align:center;font-size:15px;line-height:1.35;min-height:49px;color:#f3e6e9}
+.peAsp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 8px 0}.pe .peAsp button{flex:none;min-height:44px;min-width:48px;padding:0 11px;border-radius:999px;background:#ffffff1f;color:#fff;font-size:15px}.pe .peAsp button[aria-pressed=true]{background:var(--gold);color:#2b1700}
+.peZoom{display:flex;gap:12px;align-items:center;justify-content:center;padding:8px 12px 0}.pe .peZoom button{min-width:56px;min-height:44px;background:#ffffff1f;color:#fff;font-size:24px;border-radius:12px}.peZoom span{min-width:52px;text-align:center;font-weight:700;color:#f3e6e9}
+.peSize{margin:0;padding:2px 16px 0;text-align:center;font-size:15px;line-height:1.35;min-height:22px;color:#ffd98a;font-weight:700}
+.peSz{display:block;font-weight:600;font-size:14px;color:var(--mute)}
+.peNote{min-height:0!important}
 .peBar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:8px 12px 12px;width:min(560px,100%);margin:0 auto}
 .pe .peBar button{flex-direction:column;gap:2px;min-height:64px;padding:6px 4px;background:#ffffff1f;font-size:14px;line-height:1.2}.peBar b{font-size:20px;line-height:1.2}
 .pe .peBar button[aria-pressed=true]{background:var(--gold);color:#2b1700}
@@ -1274,7 +1279,7 @@ html[lang=ta] .yQ{font-size:clamp(20px,6vw,28px);line-height:1.35;overflow-wrap:
 <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdT"><div class="rdTop"><button class="rdBk" id="rdBk" aria-label="Back">←</button><b><small class="rdCr" id="rdCr"></small><span id="rdT"></span></b><span id="rdN"></span><button class="lbBtn" id="rdX" aria-label="Close">✕</button></div><div class="rdPic" id="rdPic"></div><p class="rdTx" id="rdTx" aria-live="polite"></p><div class="rdDots" id="rdDots" aria-hidden="true"></div><div class="rdNav"><button id="rdPrev" aria-label="Previous page">◀</button><button id="rdRead" class="big" aria-label="Read aloud">🔊</button><button id="rdAuto"></button><button id="rdVoice" aria-label="Change voice">🗣</button><button id="rdNext" class="big" aria-label="Next page">▶</button><button id="rdAgain" hidden></button><button id="rdMore" hidden></button></div></div>
 <div class="cmBox" id="cmBox" hidden role="dialog" aria-modal="true" aria-labelledby="cmT"><div class="cmCard"><div class="cmHd"><h3 id="cmT"></h3><button type="button" id="cmX">✕</button></div><div id="cmList" aria-live="polite"></div><form id="cmF"><label><span id="lCmN"></span><input id="cmN" maxlength="40" autocomplete="name"></label><label><span id="lCmX"></span><textarea id="cmTx" maxlength="300" required></textarea></label><div class="cmSend"><p class="d" id="cmNote"></p><button class="btn fill" id="cmGo"></button></div></form></div></div>
 <div class="cmBox" id="mpBox" hidden role="dialog" aria-modal="true" aria-labelledby="mpT"><div class="cmCard"><div class="cmHd"><h3 id="mpT"></h3><button type="button" id="mpX">✕</button></div><form class="mpForm" id="mpF"><label><span id="lMpN"></span><input id="mpN" maxlength="40" autocomplete="name"></label><label><span id="lMpX"></span><textarea id="mpTx" maxlength="800"></textarea></label><div class="mpPv" id="mpPv"></div><div class="imgf" id="mpPickB"><label class="btn pick"><input type="file" accept="image/*" multiple id="mpFile"><span id="mpPickL"></span></label></div><label class="chk" id="mpOkBox" hidden><input type="checkbox" id="mpOk"><span id="lMpOk"></span></label><p class="d" id="mpNote" style="margin:0"></p><button class="btn fill" id="mpGo"></button></form></div></div>
-<div class="pe" id="peBox" hidden role="dialog" aria-modal="true" aria-labelledby="peT"><div class="peHd"><button type="button" id="peX"></button><h3 id="peT"></h3><button type="button" id="peOk"></button></div><div class="peSt" id="peSt"><canvas id="peCv"></canvas><div class="peCrop" id="peCrop" tabindex="0" role="group"><i></i><i></i><i></i><i></i></div></div><p class="peNote" id="peNote" aria-live="polite"></p><div class="peBar"><button type="button" id="peTurn"></button><button type="button" id="peLit"></button><button type="button" id="peHD"></button><button type="button" id="peUndo"></button></div></div>
+<div class="pe" id="peBox" hidden role="dialog" aria-modal="true" aria-labelledby="peT"><div class="peHd"><button type="button" id="peX"></button><h3 id="peT"></h3><button type="button" id="peOk"></button></div><div class="peSt" id="peSt"><canvas id="peCv"></canvas><div class="peCrop" id="peCrop" tabindex="0" role="group"><i></i><i></i><i></i><i></i></div></div><div class="peAsp" id="peAsp" role="group"></div><div class="peZoom"><button type="button" id="peZmOut">−</button><span id="peZmV" aria-hidden="true"></span><button type="button" id="peZmIn">+</button></div><p class="peNote" id="peNote" aria-live="polite"></p><p class="peSize" id="peSize" aria-live="polite"></p><div class="peBar"><button type="button" id="peTurn"></button><button type="button" id="peLit"></button><button type="button" id="peHD"></button><button type="button" id="peUndo"></button></div></div>
 <div class="cmBox nvBox" id="nvBox" hidden role="dialog" aria-modal="true" aria-labelledby="tMore"><div class="cmCard"><div class="cmHd"><h3 id="tMore"></h3><button type="button" id="nvX">✕</button></div><div class="nvB" id="nvB"><input id="allQ" class="allQ" type="search" autocomplete="off"><div id="allList"></div><div class="thm" id="thm" role="group"></div><button type="button" class="btn nvW" id="nvWho"></button><p class="note" id="moreNote"></p></div></div></div>
 <div class="cmBox mSheet" id="mdBox" hidden role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="cmCard"><div class="cmHd"><h3 id="mdT"></h3><button type="button" id="mdX">✕</button></div><div class="mdBody" id="mdBody"></div></div></div>
 <div class="who" id="who" hidden role="dialog" aria-modal="true" aria-labelledby="whoT"><div class="whoIn"><div class="whoPic" id="whoPic"></div><div class="whoL" id="whoL"></div><h2 id="whoT"></h2><p id="whoP"></p><div id="whoB"></div></div></div>
@@ -1698,15 +1703,25 @@ Object.assign(T,{zIn:['Zoom in','பெரிதாக்கு'],zOut:['Zoom ou
  agoM:["%d min ago", "%d நிமிடம் முன்"],
  agoH:["%d h ago", "%d மணி நேரம் முன்"],
  agoD:["%d d ago", "%d நாள் முன்"],
- peT:["Edit photo", "படத்தைத் திருத்து"],
- peOk:["Done", "முடிந்தது"],
+ peT:["Crop photo", "படத்தை வெட்டு"],
+ peOk:["Use photo", "படத்தைப் பயன்படுத்து"],
  peTurn:["Turn", "திருப்பு"],
  peLit:["Brighten", "வெளிச்சம்"],
  peHD:["Save in HD", "HD தரம்"],
  peUndo:["Start again", "மீட்டமை"],
  peWait:["Opening the photo…", "படம் திறக்கிறது…"],
  peCropL:["Crop area. Arrow keys move it, Shift and arrow keys change its size.", "வெட்டும் பகுதி. அம்புக்குறி விசைகள் நகர்த்தும், Shift உடன் அளவை மாற்றும்."],
- peTip:["Drag the yellow corners to crop.", "வெட்ட, மஞ்சள் மூலைகளை இழுக்கவும்."],
+ peTip:["Drag to move the photo, pinch or use + and − to zoom. Drag the yellow corners to crop.", "படத்தை நகர்த்த இழுக்கவும், பெரிதாக்க இரு விரலால் விரிக்கவும் அல்லது + − ஐத் தட்டவும். வெட்ட, மஞ்சள் மூலைகளை இழுக்கவும்."],
+ peFree:["Free", "சுதந்திரம்"],
+ peAspL:["Crop shape", "வெட்டும் வடிவம்"],
+ peZmIn:["Zoom in", "பெரிதாக்கு"],
+ peZmOut:["Zoom out", "சிறிதாக்கு"],
+ peSize:["Will be sent: %w × %h pixels, about %s", "அனுப்பப்படும் அளவு: %w × %h பிக்சல், சுமார் %s"],
+ peOf:["(%d of %n)", "(%n-இல் %d)"],
+ phBad:["This photo could not be opened. If it is a HEIC photo from an iPhone, save it as JPG and try again.", "இந்தப் படத்தைத் திறக்க முடியவில்லை. இது iPhone-இன் HEIC படமாக இருந்தால், JPG ஆகச் சேமித்து மீண்டும் முயற்சிக்கவும்."],
+ phBig:["This photo is too large to open (over 60 MB). Please choose a smaller photo.", "இந்தப் படம் திறக்க முடியாத அளவு பெரியது (60 MB-க்கு மேல்). சிறிய படத்தைத் தேர்வு செய்யவும்."],
+ phTooBig:["This photo is too large to send.", "இந்தப் படம் அனுப்ப முடியாத அளவு பெரியது."],
+ peTipAll:["Each photo opens the crop screen. Tap a photo to crop it again.", "ஒவ்வொரு படமும் வெட்டும் திரையில் திறக்கும். மீண்டும் வெட்ட படத்தைத் தட்டவும்."],
  peTipHD:["HD stays clearer when people zoom in. It takes longer to upload.", "பெரிதாக்கும்போது HD தெளிவாக இருக்கும். பதிவேற்ற அதிக நேரம் ஆகும்."],
  peTipAll:["Tap a photo to crop, turn, brighten or save in HD. You can also skip this.", "வெட்ட, திருப்ப, வெளிச்சமாக்க, HD-இல் சேமிக்க படத்தைத் தட்டவும். விருப்பம் மட்டுமே."],
  peAll:["☀ Brighten all", "☀ எல்லாவற்றையும் வெளிச்சமாக்கு"]});
@@ -1749,7 +1764,7 @@ Object.assign(T,{youth:['Youth','வாலிபர்'],d_youth:['Daily verse, 
  ag0:['Pictures','படங்கள்'],ag1:['Worship','ஆராதனை'],ag2:['Our people','நம் மக்கள்'],ag3:['Our church','நம் ஆலயம்'],ag4:['Kids','சிறுவர்'],ag5:['This app','இந்தச் செயலி'],kRec:['Record my song','என் பாடலைப் பதிவு செய்'],kRecD:['Sing it and keep it on this phone','பாடி இந்த ஃபோனில் வைத்துக்கொள்'],
  k_contact:['address phone email map presbyter pastor church location','போதகர் ஆயர் குரு'],k_bulletin:['order of worship service readings notices hymn','பாடல் அறிவிப்பு'],k_alerts:['alerts reminder bell birthday','பிறந்தநாள்'],k_vbs:['vacation bible school register certificate','விடுமுறை வேதாகமப் பள்ளி'],k_choir:['song singing record','பாடல்'],k_kids:['children quiz colouring stars','குழந்தைகள்'],k_tour:['help','உதவி']});
 ICON.more='M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z';ICON.people='M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 7M18 14c3 1 4 4 4 7';ICON.ychal='M13 2 5 14h6l-1 8 8-12h-6z';ICON.youth='M12 22a7 7 0 0 0 7-7c0-5-4-6-5-11-3 2-4 5-4 7-1-1-2-2-2-3-2 2-3 4-3 7a7 7 0 0 0 7 7z';ICON.ymake='M14 4l6 6-9 9H5v-6zM12 6l6 6';ICON.yev=ICON.events;ICON.cam='M4 8h4l2-3h4l2 3h4v12H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z';ICON.desk='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 3';ICON.plus='M12 5v14M5 12h14';ICON.approve='M4 12l6 6L20 6';ICON.send=ICON.alerts;ICON.quiz='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.3 9.2a2.8 2.8 0 0 1 5.4.8c0 2-2.7 2.3-2.7 4M12 17h.01';ICON.songs=ICON.choir;ICON.stars=ICON.star;ICON.tools='M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4M16 4v4M8 10v4M14 16v4';
-const APPVER = 82;
+const APPVER = 83;
 const PAGES = ['home','events','gallery','kids','youth','prayer','tales','history','women','drama','bulletin','verse','sermons','choir','vbs','contact','admin','helper','privacy','ourhist','alerts','facts','promise','bible','notes','hymns','guide','memories'];
 const PARENT = {memories:'gallery',guide:'home',promise:'home',bible:'home',notes:'home',hymns:'home',youth:'home',ychal:'youth',ymake:'youth',yev:'youth',kids:'home',gallery:'home',quiz:'kids',songs:'kids',stars:'kids',colour:'kids',myverse:'kids',approve:'admin',send:'admin',desk:'home',alerts:'home',ourhist:'home',privacy:'home',facts:'home',tales:'kids',history:'kids',women:'home',drama:'home',bulletin:'events',verse:'home',sermons:'home',contact:'home',admin:'home',helper:'home',choir:'kids',vbs:'kids'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1903,6 +1918,7 @@ if(SRV) useServer(SRV);
 let svcDraft = [];
 const t = k => T[k][L];
 const fill = (s,o) => s.replace('%d',o.d).replace('%n',o.n).replace('%t',o.t);
+const fillW = (s,o) => Object.keys(o).reduce((x,k)=>x.split('%'+k).join(o[k]), s);
 const tag = o => o && o.sample ? `<span class="s">${t('sample')}</span>` : '';
 const pick = o => L ? (o.ta||o.en) : o.en;
 /* v58: the starting phone, email and presbyter are placeholders, so they are never shown or dialled as if they were real */
@@ -2184,7 +2200,7 @@ function drawMp(){ $('mpT').textContent=t('mpNew'); $('mpX').setAttribute('aria-
 function drawMpPv(){ $('mpPv').innerHTML=mpFiles.map((x,i)=>`<div><img src="${esc(x.v)}" alt=""><button type="button" class="mpEd" data-mped="${i}" aria-label="${t('peT')}">✎</button><button type="button" data-mprm="${i}" aria-label="${t('rmPh')}">✕</button></div>`).join(''); $('mpOkBox').hidden=!mpFiles.length; $('mpOk').required=!!mpFiles.length; $('mpPickB').hidden=mpFiles.length>=MP_MAX; }
 $('galNew').onclick=()=>{ drawMp(); if(!$('mpN').value) $('mpN').value=load('cmName',''); shOpen('mpBox'); };
 $('mpFile').onchange=async e=>{ const fs=[...e.target.files], room=MP_MAX-mpFiles.length; e.target.value=''; if(fs.length>room) toast(fill(t('mpMax'),{d:MP_MAX}),'info'); let bad=0;
- for(const f of fs.slice(0,room)){ const v=await readImg(f,MP_CHARS); if(v) mpFiles.push({f,v}); else bad++; } if(bad) toast(t('mpBad'),'err'); drawMpPv(); };
+ for(const f of fs.slice(0,room)){ if(!(await phAsk(f,{fresh:true,asp:'free',limit:MP_CHARS}))) continue; const v=await readImg(f,MP_CHARS); if(v) mpFiles.push({f,v}); else bad++; } if(bad) toast(phErr(),'err'); drawMpPv(); };
 $('mpF').onsubmit=async e=>{ e.preventDefault(); const tx=$('mpTx').value.trim(), n=$('mpN').value.trim(); if(!tx&&!mpFiles.length){ toast(t('mpNone'),'err'); $('mpTx').focus(); return; } save('cmName',n);
  const go=$('mpGo'), k=mpFiles.length; let c={id:'m'+Date.now(),n,x:tx,t:Date.now(),k}; go.disabled=true; if(LIVE) toast(t('mpSending'),'info');
  if(LIVE){ const r=await post({action:'mpost',name:n,text:tx,photos:mpFiles.map(x=>x.v),pid:PID,key:admin?ADMINKEY:''});
@@ -2889,12 +2905,23 @@ function commit(path,news,warn){
   amsg(t('saving'),'info'); Promise.all(keys.map(k=>post({action:'save',key:ADMINKEY,path:k,value:U.over[k],news:k===path?(news||0):0,...(first&&k===path?{was:getP(PRISTINE,path)}:{})}))).then(rs=>{ rs.every(r=>r.ok)?(warn?amsg(warn,'err'):amsg(t('savedAll'))):amsg(t('saveErr')+' '+(rs.find(r=>!r.ok).error||''),'err'); }); }
  return persist();
 }
-document.addEventListener('change',e=>{ const el=e.target; if(!el.dataset||!el.dataset.pv||!el.files[0]) return; const pv=el.closest('.imgf').querySelector('.pv'); pv.src=URL.createObjectURL(el.files[0]); pv.hidden=false; pv.classList.remove('lit'); pv._f=el.files[0]; el.closest('.imgf').querySelector('[data-pedit]').hidden=false; });
+document.addEventListener('change',e=>{ const el=e.target; if(!el.dataset||!el.dataset.pv||!el.files[0]) return; const pv=el.closest('.imgf').querySelector('.pv'); pv.src=URL.createObjectURL(el.files[0]); pv.hidden=false; pv.classList.remove('lit'); const bx=el.closest('.imgf'), eb=bx.querySelector('[data-pedit]'); eb.hidden=false;
+ const f=el.files[0]; el.value=''; pv._f=f; /* clear the picker so the same photo can be chosen again; the file is kept on the preview */
+ phAsk(f,{hd:!!bx.querySelector('[data-hd]'),fresh:true,asp:peDefAsp(sec),from:()=>eb,done:(img,ed)=>{ peThumb(pv,img,ed); peSizeShow(bx,img,ed); },
+  cancel:()=>{ if(pv._f===f){ pv.hidden=true; pv._f=null; eb.hidden=true; const z=bx.querySelector('.peSz'); if(z) z.remove(); } }}); });
+function peSizeShow(bx,img,ed){ let z=bx.querySelector('.peSz'); if(!z){ z=document.createElement('span'); z.className='peSz'; bx.querySelector('.pv').after(z); } try{ z.textContent=peSizeTx(img,ed).tx; }catch(e){ z.textContent=''; } }
 document.addEventListener('change',e=>{ const el=e.target;
- if(el.id==='bulkFiles'){ const fs=[...el.files]; $('bulkCount').textContent=fs.length?fill(t('bulkN'),{d:fs.length})+'. '+t('peTipAll'):''; $('bulkPv').querySelectorAll('img').forEach(x=>URL.revokeObjectURL(x.src));
+ if(el.id==='bulkFiles'){ const fs=[...el.files]; el.value=''; bulkPick(fs); return; }
+ if(false){ const fs=[]; $('bulkCount').textContent=fs.length?fill(t('bulkN'),{d:fs.length})+'. '+t('peTipAll'):''; $('bulkPv').querySelectorAll('img').forEach(x=>URL.revokeObjectURL(x.src));
   $('bulkPv').innerHTML=fs.map((f,i)=>`<button type="button" class="peT" data-petile="${i}" aria-label="${t('peT')} ${i+1}"><img src="${URL.createObjectURL(f)}" alt="" loading="lazy" decoding="async"><span>✎</span></button>`).join(''); [...$('bulkPv').children].forEach((b,i)=>{ b._f=fs[i]; }); $('bulkLit').hidden=!fs.length; $('bulkLit').setAttribute('aria-pressed','false'); }
  if(el.id==='bulkAlb'){ $('bulkNew').hidden = el.value!=='__new'; bulkMomSync(); $('bulkWh').querySelector('option').textContent=meAuto(el.value); }
 });
+/* v83: photos chosen for "Add many photos". Each one goes through the crop screen; Cancel leaves that photo out. */
+let BULK = [];
+function bulkDraw(){ const fs=BULK; $('bulkCount').textContent=fs.length?fill(t('bulkN'),{d:fs.length})+'. '+t('peTipAll'):''; $('bulkPv').querySelectorAll('img').forEach(x=>URL.revokeObjectURL(x.src));
+ $('bulkPv').innerHTML=fs.map((f,i)=>'<button type="button" class="peT" data-petile="'+i+'" aria-label="'+t('peT')+' '+(i+1)+'"><img src="'+URL.createObjectURL(f)+'" alt="" loading="lazy" decoding="async"><span>✎</span></button>').join(''); [...$('bulkPv').children].forEach((b,i)=>{ b._f=fs[i]; peMark(b); }); $('bulkLit').hidden=!fs.length; $('bulkLit').setAttribute('aria-pressed',peAllLit()); }
+async function bulkPick(fs){ const kept=[]; for(let i=0;i<fs.length;i++){ const f=fs[i]; if(await phAsk(f,{hd:true,fresh:true,asp:'free',many:[i+1,fs.length]})) kept.push(f); }
+ BULK=kept; bulkDraw(); }
 /* Is the album chosen in the bulk form a Christmas album (existing, this year's, or a new one named so)? */
 const bulkIsXmas = () => { const v=$('bulkAlb').value; return v==='__xmas' || (v==='__new' ? isXmasName($('bulkNEn').value)||isXmasName($('bulkNTa').value) : isXmasAlb(v)); };
 /* Makes this year's Christmas album if there is none yet; returns its id. */
@@ -2903,7 +2930,7 @@ const bulkMomSync = () => { $('bulkMomL').hidden = !bulkIsXmas(); };
 document.addEventListener('input',e=>{ if(e.target.id==='bulkNEn'||e.target.id==='bulkNTa') bulkMomSync(); });
 document.addEventListener('submit', async e=>{
  if(e.target.id!=='bulkF') return; e.preventDefault();
- const fs=[...$('bulkFiles').files]; if(!fs.length){ amsg(t('bulkNone'),'err'); return; }
+ const fs=BULK.slice(); if(!fs.length){ amsg(t('bulkNone'),'err'); return; }
  let alb=$('bulkAlb').value; const cap=$('bulkCap').value.trim(), mom=bulkIsXmas()?$('bulkMom').value:'';
  if(bulkIsXmas()&&!mom){ amsg(t('xmNeedM'),'err'); $('bulkMom').focus(); return; }
  // the photo list has a limit in the Google Sheet (49,000 characters in the first script, 5 times that in the newer one; about 245 per photo): stop before uploading more than fits
@@ -2923,14 +2950,33 @@ document.addEventListener('submit', async e=>{
  if(!LIVE) toast(ok?fill(t('bulkOk'),{d:items.length}):t('full'),ok?'ok':'err');
 });
 /* v67: photo editing, all on this phone. PED keeps what was chosen for each file: r = quarter turns, c = crop [x,y,w,h] as parts of the turned photo, b = brighten, hd.
-   A file nobody edited is only made smaller, as before. */
+   v83: the crop screen opens by itself after a photo is picked, with zoom, aspect choices and the size of the photo that will be sent. */
+/* Default crop shape when a photo is picked: square where the app shows a square or a round ring, 4:3 where it shows a 4:3 picture, otherwise the whole photo. */
+const PE_DEF = {stories:'1:1', highlights:'4:3', tales:'4:3', cover:'4:3'};
+const peDefAsp = id => PE_DEF[id]||'free';
+const peSizeTx = (img,ed,limit) => { const m=phMake(img,ed,limit); return {tx:fillW(t('peSize'),{w:m.c.width,h:m.c.height,s:fmtKB(m.bytes)}), m}; };
 const PED = new WeakMap(), PE0 = () => ({r:0,c:[0,0,1,1],b:false,hd:false}), pedOf = f => PED.get(f)||PE0();
-const phLoad = f => new Promise(res=>{ const img=new Image(), url=URL.createObjectURL(f); img.onload=()=>{ URL.revokeObjectURL(url); res(img); }; img.onerror=()=>{ URL.revokeObjectURL(url); res(null); }; img.src=url; });
+const PH_MAX = 1600, PH_Q = .85, PH_HD = 3000, PH_FILE_MAX = 60*1024*1024; /* long side and JPEG quality of a saved photo; HD goes up to 3000; files over 60 MB are not opened */
+/* Opens the photo with its EXIF turn applied, so phone photos are never sideways. Gives null if the phone cannot read it (for example HEIC in some browsers). */
+async function phLoad(f){ if(f.size>PH_FILE_MAX){ phLoad.why='big'; return null; } phLoad.why='bad';
+ if(window.createImageBitmap){ try{ return await createImageBitmap(f,{imageOrientation:'from-image'}); }catch(e){} try{ return await createImageBitmap(f); }catch(e){} }
+ return new Promise(res=>{ const img=new Image(), url=URL.createObjectURL(f); img.onload=()=>{ URL.revokeObjectURL(url); res(img); }; img.onerror=()=>{ URL.revokeObjectURL(url); res(null); }; img.src=url; }); }
+const phErr = () => t(phLoad.why==='big'?'phBig':'phBad');
+/* The whole photo, turned, at full size. */
+function phFull(img,r){ const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height, odd=r%2, c=document.createElement('canvas'), g=c.getContext('2d');
+ c.width=odd?ih:iw; c.height=odd?iw:ih; if(r===1) g.translate(ih,0); else if(r===2) g.translate(iw,ih); else if(r===3) g.translate(0,iw);
+ g.rotate(r*Math.PI/2); g.drawImage(img,0,0); return c; }
+/* Makes a canvas half as wide again and again until it is under twice the needed size, then draws it at the needed size: sharper than one big shrink. */
+function phShrink(src,dw,dh){ let c=src; dw=Math.max(1,Math.round(dw)); dh=Math.max(1,Math.round(dh));
+ while(c.width>=dw*2&&c.height>=dh*2){ const n=document.createElement('canvas'), g=n.getContext('2d'); n.width=Math.max(dw,Math.round(c.width/2)); n.height=Math.max(dh,Math.round(c.height/2));
+  g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(c,0,0,n.width,n.height); c=n; }
+ if(c.width===dw&&c.height===dh&&src!==c) return c;
+ const o=document.createElement('canvas'), g=o.getContext('2d'); o.width=dw; o.height=dh; g.fillStyle='#fff'; g.fillRect(0,0,dw,dh); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(c,0,0,dw,dh); return o; }
 /* Draws the photo turned and cropped, with its long side at most max pixels. */
-function phDraw(img,ed,max){ const iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height, odd=ed.r%2, W=odd?ih:iw, H=odd?iw:ih, [x,y,w,h]=ed.c, k=Math.min(1,max/Math.max(w*W,h*H)), c=document.createElement('canvas'), g=c.getContext('2d');
- c.width=Math.max(1,Math.round(w*W*k)); c.height=Math.max(1,Math.round(h*H*k)); g.imageSmoothingQuality='high'; g.scale(k,k); g.translate(-x*W,-y*H);
- if(ed.r===1) g.translate(ih,0); else if(ed.r===2) g.translate(iw,ih); else if(ed.r===3) g.translate(0,iw);
- g.rotate(ed.r*Math.PI/2); g.drawImage(img,0,0); if(ed.b) phLight(c,phCurve(img)); return c; }
+function phDraw(img,ed,max){ const full=phFull(img,ed.r), W=full.width, H=full.height, [x,y,w,h]=ed.c, sw=Math.max(1,w*W), sh=Math.max(1,h*H), k=Math.min(1,max/Math.max(sw,sh));
+ const cut=document.createElement('canvas'); cut.width=Math.max(1,Math.round(sw)); cut.height=Math.max(1,Math.round(sh));
+ cut.getContext('2d').drawImage(full,x*W,y*H,sw,sh,0,0,cut.width,cut.height); full.width=full.height=0;
+ const c=phShrink(cut,sw*k,sh*k); if(ed.b) phLight(c,phCurve(img)); return c; }
 /* How much to brighten: measured on the whole photo, so the editor and the saved photo match. Dark photos get more, bright ones only a little. */
 function phCurve(img){ const c=document.createElement('canvas'), g=c.getContext('2d',{willReadFrequently:true}); c.width=c.height=96; g.drawImage(img,0,0,96,96); const d=g.getImageData(0,0,96,96).data, ys=[];
  for(let i=0;i<d.length;i+=4) ys.push(.299*d[i]+.587*d[i+1]+.114*d[i+2]); ys.sort((a,b)=>a-b);
@@ -2938,42 +2984,111 @@ function phCurve(img){ const c=document.createElement('canvas'), g=c.getContext(
  for(let v=0;v<256;v++) u[v]=255*Math.pow(Math.min(1,v/top),pw); return u; }
 function phLight(c,u){ const g=c.getContext('2d'), m=g.getImageData(0,0,c.width,c.height), d=m.data;
  for(let i=0;i<d.length;i+=4){ const r=u[d[i]], e=u[d[i+1]], b=u[d[i+2]], y=.299*r+.587*e+.114*b; d[i]=y+(r-y)*1.12; d[i+1]=y+(e-y)*1.12; d[i+2]=y+(b-y)*1.12; } g.putImageData(m,0,0); }
+const b64Bytes = v => { const s=v.slice(v.indexOf(',')+1); return Math.round(s.length*3/4)-(s.endsWith('==')?2:s.endsWith('=')?1:0); };
+const fmtKB = n => n>=1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(n/1024))+' KB';
+/* The size a photo will be sent at, and the JPEG text. limit = most characters allowed, if there is a limit. */
+function phMake(img,ed,limit){ let max=ed.hd?(LIVE?PH_HD:PH_MAX):PH_MAX, c=phDraw(img,ed,max), q=ed.hd?.88:PH_Q, v=c.toDataURL('image/jpeg',q);
+ while(limit&&v.length>limit&&q>.5){ q-=.1; v=c.toDataURL('image/jpeg',q); }
+ while(limit&&v.length>limit&&max>640){ max=Math.round(max*.8); c=phDraw(img,ed,max); v=c.toDataURL('image/jpeg',q); }
+ return {c,v,bytes:b64Bytes(v)}; }
 /* Photo file to JPEG text for upload. limit = most characters allowed, if there is a limit. */
-async function readImg(f,limit){ const img=await phLoad(f); if(!img) return ''; const ed=pedOf(f), c=phDraw(img,ed,ed.hd?(LIVE?3000:1600):(LIVE?1600:1200)); let q=ed.hd?.85:.75, v=c.toDataURL('image/jpeg',q);
- while(limit&&v.length>limit&&q>.3){ q-=.15; v=c.toDataURL('image/jpeg',q); } return v; }
-/* The editor. phEdit(file,{hd,from,done}): Done keeps the changes and calls done(img, ed); ✕, Back and Escape leave the photo as it was. */
+async function readImg(f,limit){ const img=await phLoad(f); if(!img) return ''; const m=phMake(img,pedOf(f),limit); if(img.close) img.close(); return limit&&m.v.length>limit?'':m.v; }
+/* The crop screen. phEdit(file,{hd,asp,many,fresh,from,done,cancel}): Use photo keeps the changes and calls done(img, ed); Cancel, Back and Escape leave the photo out (or as it was) and call cancel(). */
 let PE = null, pePushed = false;
-function phEdit(f,o){ if(PE) return; const me=PE={f,o,ed:clone(pedOf(f)),img:null,ok:false}; $('peT').textContent=t('peT'); $('peX').textContent=t('cancel'); $('peOk').textContent=t('peOk'); $('peCrop').setAttribute('aria-label',t('peCropL'));
- [['peTurn','⟳'],['peLit','☀'],['peHD','HD'],['peUndo','↺']].forEach(([id,ic])=>{ $(id).innerHTML=`<b aria-hidden="true">${ic}</b>${t(id)}`; }); $('peHD').hidden=!o.hd; $('peHD').style.display=o.hd?'':'none';
+const PE_PAD = 28; /* room around the photo so the crop corners are easy to hold */
+const PE_ASP = [['free',0],['1:1',1],['4:3',4/3],['16:9',16/9],['4:5',4/5],['9:16',9/16]];
+function phEdit(f,o){ if(PE) return; const me=PE={f,o,ed:clone(pedOf(f)),img:null,ok:false,asp:'free',z:1,px:0,py:0,pts:new Map(),fresh:!!o.fresh&&!PED.has(f)};
+ $('peT').textContent=t('peT')+(o.many&&o.many[1]>1?' '+fillW(t('peOf'),{d:o.many[0],n:o.many[1]}):''); $('peX').textContent=t('cancel'); $('peOk').textContent=t('peOk'); $('peCrop').setAttribute('aria-label',t('peCropL'));
+ [['peTurn','⟳'],['peLit','☀'],['peHD','HD'],['peUndo','↺']].forEach(([id,ic])=>{ $(id).innerHTML='<b aria-hidden="true">'+ic+'</b>'+t(id); }); $('peHD').hidden=!o.hd; $('peHD').style.display=o.hd?'':'none';
+ $('peAsp').setAttribute('aria-label',t('peAspL')); $('peAsp').innerHTML=PE_ASP.map(([k])=>'<button type="button" data-asp="'+k+'" aria-pressed="false">'+(k==='free'?t('peFree'):k)+'</button>').join('');
+ $('peZmOut').setAttribute('aria-label',t('peZmOut')); $('peZmIn').setAttribute('aria-label',t('peZmIn')); $('peSize').textContent='';
  $('peCv').width=$('peCv').height=0; $('peCrop').hidden=true; $('peBox').hidden=false; document.body.style.overflow='hidden'; history.pushState({pe:1},'',location.href); pePushed=true; peUI(); $('peX').focus({preventScroll:true});
- phLoad(f).then(img=>{ if(PE!==me) return; if(!img){ toast(t('mpBad'),'err'); peClose(); return; } me.img=img; pePaint(); }); }
+ phLoad(f).then(img=>{ if(PE!==me){ if(img&&img.close) img.close(); return; } if(!img){ toast(phErr(),'err'); peClose(); return; } me.img=img; pePaint(true);
+  if(me.fresh&&o.asp&&o.asp!=='free') peAspect(o.asp); }); }
 function peClose(){ if(pePushed){ pePushed=false; history.back(); } else peShut(); }
-function peShut(){ const p=PE; PE=null; pePushed=false; if(!p) return; $('peBox').hidden=true; $('peCv').width=$('peCv').height=0; if(!shOn&&!LB) document.body.style.overflow='';
- if(p.ok){ PED.set(p.f,p.ed); p.o.done(p.img,p.ed); } const b=p.o.from&&p.o.from(); if(b) b.focus({preventScroll:true}); }
-/* The whole turned photo is painted; the crop box lies on top of it. */
-function pePaint(){ if(!PE||!PE.img) return; const st=$('peSt'), pad=16, bw=st.clientWidth-pad*2, bh=st.clientHeight-pad*2, {img,ed}=PE, odd=ed.r%2, W=odd?img.naturalHeight:img.naturalWidth, H=odd?img.naturalWidth:img.naturalHeight, k=Math.min(bw/W,bh/H);
- PE.w=W*k; PE.h=H*k; PE.x=pad+(bw-PE.w)/2; PE.y=pad+(bh-PE.h)/2; const c=phDraw(img,{...ed,c:[0,0,1,1]},Math.max(PE.w,PE.h)*Math.min(2,devicePixelRatio||1)), cv=$('peCv');
- cv.width=c.width; cv.height=c.height; cv.getContext('2d').drawImage(c,0,0); cv.style.cssText=`left:${PE.x}px;top:${PE.y}px;width:${PE.w}px;height:${PE.h}px`; $('peCrop').hidden=false; peUI(); }
-function peUI(){ const {ed,img}=PE, [x,y,w,h]=ed.c; if(img) $('peCrop').style.cssText=`left:${PE.x+x*PE.w}px;top:${PE.y+y*PE.h}px;width:${w*PE.w}px;height:${h*PE.h}px`;
- ['peTurn','peLit','peHD','peOk'].forEach(id=>{ $(id).disabled=!img; }); $('peUndo').disabled=!img||JSON.stringify(ed)===JSON.stringify(PE0()); $('peLit').setAttribute('aria-pressed',ed.b); $('peHD').setAttribute('aria-pressed',ed.hd);
- const n=t(!img?'peWait':ed.hd?'peTipHD':'peTip'); if($('peNote').textContent!==n) $('peNote').textContent=n; }
-/* Moves the chosen sides of the crop box (l, r, t, b), or the whole box when none is chosen; never outside the photo, never too small to hold. */
-function peMove(from,side,dx,dy){ let [x,y,w,h]=from, x2=x+w, y2=y+h; const mw=Math.min(1,56/PE.w), mh=Math.min(1,56/PE.h), lim=(v,a,b)=>Math.max(a,Math.min(b,v));
- if(!side){ x=lim(x+dx,0,1-w); y=lim(y+dy,0,1-h); x2=x+w; y2=y+h; }
- else { if(side.includes('l')) x=lim(x+dx,0,x2-mw); if(side.includes('r')) x2=lim(x2+dx,x+mw,1); if(side.includes('t')) y=lim(y+dy,0,y2-mh); if(side.includes('b')) y2=lim(y2+dy,y+mh,1); }
- PE.ed.c=[x,y,x2-x,y2-y]; peUI(); }
-$('peSt').addEventListener('pointerdown',e=>{ if(!PE||!PE.img||PE.g||e.button) return; const b=$('peCrop').getBoundingClientRect(), n=32, X=e.clientX, Y=e.clientY; if(X<b.left-n||X>b.right+n||Y<b.top-n||Y>b.bottom+n) return;
- const dl=Math.abs(X-b.left), dr=Math.abs(X-b.right), dt=Math.abs(Y-b.top), db=Math.abs(Y-b.bottom), side=(Math.min(dl,dr)<n?(dl<dr?'l':'r'):'')+(Math.min(dt,db)<n?(dt<db?'t':'b'):'');
- e.preventDefault(); $('peSt').setPointerCapture(e.pointerId); PE.g={id:e.pointerId,X,Y,side,c:PE.ed.c}; });
-$('peSt').addEventListener('pointermove',e=>{ const g=PE&&PE.g; if(g&&g.id===e.pointerId) peMove(g.c,g.side,(e.clientX-g.X)/PE.w,(e.clientY-g.Y)/PE.h); });
-['pointerup','pointercancel'].forEach(n=>$('peSt').addEventListener(n,e=>{ if(PE&&PE.g&&PE.g.id===e.pointerId) PE.g=null; }));
-$('peCrop').addEventListener('keydown',e=>{ const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!d||!PE||!PE.img) return; e.preventDefault(); peMove(PE.ed.c,e.shiftKey?'rb':'',d[0]*.03,d[1]*.03); });
-$('peTurn').onclick=()=>{ const [x,y,w,h]=PE.ed.c; PE.g=null; PE.ed.c=[1-y-h,x,h,w]; PE.ed.r=(PE.ed.r+1)%4; pePaint(); };
+function peShut(){ const p=PE; PE=null; pePushed=false; if(!p) return; $('peBox').hidden=true; $('peCv').width=$('peCv').height=0; clearTimeout(peSizeTm); if(!shOn&&!LB) document.body.style.overflow='';
+ if(p.ok){ PED.set(p.f,p.ed); if(p.o.done) p.o.done(p.img,p.ed); } else if(p.o.cancel) p.o.cancel();
+ if(p.img&&p.img.close&&!p.ok) p.img.close();
+ const b=p.o.from&&p.o.from(); if(b&&b.focus) b.focus({preventScroll:true}); }
+/* Opens the crop screen and waits: gives true if the photo is used, false if it is left out. */
+const phAsk = (f,o) => new Promise(res=>{ if(PE) return res(false); phEdit(f,{...o,done:(img,ed)=>{ if(o.done) o.done(img,ed); res(true); },cancel:()=>{ if(o.cancel) o.cancel(); res(false); }}); });
+/* Where the turned photo is on the screen: its fitted place (bx,by,bw,bh), then zoom and drag. */
+function peImgRect(){ const dw=PE.bw*PE.z, dh=PE.bh*PE.z; return {ix:PE.bx+(PE.bw-dw)/2+PE.px, iy:PE.by+(PE.bh-dh)/2+PE.py, dw, dh}; }
+function peTurned(){ const {img,ed}=PE, odd=ed.r%2, iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height; return odd?[ih,iw]:[iw,ih]; }
+/* The whole turned photo is painted; the crop box lies on top of it. first = lay out the crop from what was saved before. */
+function pePaint(first){ if(!PE||!PE.img) return; const st=$('peSt'), pad=PE_PAD, aw=st.clientWidth-pad*2, ah=st.clientHeight-pad*2, [W,H]=peTurned(), k=Math.min(aw/W,ah/H);
+ const old=PE.bw?peFrac():null; PE.bw=W*k; PE.bh=H*k; PE.bx=pad+(aw-PE.bw)/2; PE.by=pad+(ah-PE.bh)/2;
+ const c=phDraw(PE.img,{...PE.ed,c:[0,0,1,1],b:PE.ed.b},Math.round(Math.max(PE.bw,PE.bh)*Math.min(2,devicePixelRatio||1))), cv=$('peCv');
+ cv.width=c.width; cv.height=c.height; cv.getContext('2d').drawImage(c,0,0); $('peCrop').hidden=false;
+ if(first||!old){ const [x,y,w,h]=PE.ed.c; PE.z=1; PE.px=PE.py=0; PE.box={x:PE.bx+x*PE.bw,y:PE.by+y*PE.bh,w:w*PE.bw,h:h*PE.bh}; }
+ else { const im=peImgRect(); PE.box={x:im.ix+old[0]*im.dw,y:im.iy+old[1]*im.dh,w:old[2]*im.dw,h:old[3]*im.dh}; }
+ pePlace(); peUI(); }
+/* Keeps the photo covering the crop box, and the crop box inside the stage. */
+function pePlace(){ if(!PE||!PE.img||!PE.box) return; const b=PE.box; let im=peImgRect();
+ if(PE.z<=1.001){ PE.z=1; PE.px=PE.py=0; }
+ im=peImgRect();
+ if(im.dw<b.w-0.5||im.dh<b.h-0.5){ const k=Math.max(b.w/im.dw,b.h/im.dh); peZoomAt(PE.z*k,b.x+b.w/2,b.y+b.h/2); im=peImgRect(); }
+ if(im.ix>b.x) PE.px+=b.x-im.ix; if(im.ix+im.dw<b.x+b.w) PE.px+=b.x+b.w-(im.ix+im.dw);
+ if(im.iy>b.y) PE.py+=b.y-im.iy; if(im.iy+im.dh<b.y+b.h) PE.py+=b.y+b.h-(im.iy+im.dh);
+ im=peImgRect(); const cv=$('peCv'); cv.style.cssText='left:'+im.ix+'px;top:'+im.iy+'px;width:'+im.dw+'px;height:'+im.dh+'px';
+ $('peCrop').style.cssText='left:'+b.x+'px;top:'+b.y+'px;width:'+b.w+'px;height:'+b.h+'px'; }
+/* The crop box as parts of the turned photo. */
+function peFrac(){ const im=peImgRect(), b=PE.box, lim=v=>Math.max(0,Math.min(1,v)); let x=lim((b.x-im.ix)/im.dw), y=lim((b.y-im.iy)/im.dh);
+ return [x,y,Math.min(1-x,b.w/im.dw),Math.min(1-y,b.h/im.dh)]; }
+function peSync(){ if(PE&&PE.img&&PE.box) PE.ed.c=peFrac(); }
+/* Zooms by k around the screen point (cx,cy). */
+function peZoomAt(z,cx,cy){ z=Math.max(1,Math.min(6,z)); const im=peImgRect(), k=z/PE.z; PE.px=cx-(cx-im.ix)*k-PE.bx-(PE.bw-im.dw*k)/2; PE.py=cy-(cy-im.iy)*k-PE.by-(PE.bh-im.dh*k)/2; PE.z=z; }
+function peZoom(k){ if(!PE||!PE.img) return; const b=PE.box; peZoomAt(PE.z*k,b.x+b.w/2,b.y+b.h/2); pePlace(); peUI(); }
+/* Aspect choice: the largest box of that shape inside the photo as it is shown now, in the middle of the crop box. */
+function peAspect(a){ if(!PE||!PE.img) return; PE.asp=a; const r=(PE_ASP.find(x=>x[0]===a)||[])[1], im=peImgRect(), b=PE.box, cx=b.x+b.w/2, cy=b.y+b.h/2;
+ if(!r){ PE.z=1; PE.px=PE.py=0; pePaint(true); PE.asp='free'; const m=peImgRect(); PE.box={x:m.ix,y:m.iy,w:m.dw,h:m.dh}; pePlace(); peUI(); return; }
+ const L=Math.max(im.ix,PE_PAD), T=Math.max(im.iy,PE_PAD), R=Math.min(im.ix+im.dw,$('peSt').clientWidth-PE_PAD), B=Math.min(im.iy+im.dh,$('peSt').clientHeight-PE_PAD);
+ let w=R-L, h=w/r; if(h>B-T){ h=B-T; w=h*r; }
+ let x=Math.max(L,Math.min(cx-w/2,R-w)), y=Math.max(T,Math.min(cy-h/2,B-h)); PE.box={x,y,w,h}; pePlace(); peUI(); }
+let peSizeTm = 0;
+function peUI(){ const {ed,img}=PE;
+ ['peTurn','peLit','peHD','peOk','peZmIn','peZmOut'].forEach(id=>{ $(id).disabled=!img; }); $('peZmOut').disabled=!img||PE.z<=1.001;
+ $('peUndo').disabled=!img||(JSON.stringify(ed)===JSON.stringify(PE0())&&PE.z===1&&PE.asp==='free'); $('peLit').setAttribute('aria-pressed',ed.b); $('peHD').setAttribute('aria-pressed',ed.hd);
+ $('peAsp').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.asp===PE.asp));
+ const zv=img?Math.round(PE.z*100)+'%':''; if($('peZmV').textContent!==zv) $('peZmV').textContent=zv; const n=t(!img?'peWait':ed.hd?'peTipHD':'peTip'); if($('peNote').textContent!==n) $('peNote').textContent=n;
+ if(img){ clearTimeout(peSizeTm); peSizeTm=setTimeout(peSize,250); } }
+/* Shows how big the photo will be when sent. */
+function peSize(){ if(!PE||!PE.img) return; peSync(); try{ const m=phMake(PE.img,PE.ed,PE.o.limit); $('peSize').textContent=fillW(t('peSize'),{w:m.c.width,h:m.c.height,s:fmtKB(m.bytes)})+(PE.o.limit&&m.v.length>PE.o.limit?' ⚠ '+t('phTooBig'):''); }catch(e){} }
+/* Moves the chosen sides of the crop box (l, r, t, b), or the whole box when none is chosen; never outside the photo, never too small to hold. With a fixed shape the sides keep that shape. */
+function peMove(from,side,dx,dy){ let {x,y,w,h}=from; const im=peImgRect(), L=Math.max(im.ix,PE_PAD), T=Math.max(im.iy,PE_PAD), R=Math.min(im.ix+im.dw,$('peSt').clientWidth-PE_PAD), B=Math.min(im.iy+im.dh,$('peSt').clientHeight-PE_PAD);
+ const mw=Math.min(w,56), mh=Math.min(h,56), lim=(v,a,b)=>Math.max(a,Math.min(b,v)), r=(PE_ASP.find(q=>q[0]===PE.asp)||[])[1];
+ if(!side){ x=lim(x+dx,L,R-w); y=lim(y+dy,T,B-h); }
+ else if(!r){ let x2=x+w, y2=y+h; if(side.includes('l')) x=lim(x+dx,L,x2-mw); if(side.includes('r')) x2=lim(x2+dx,x+mw,R); if(side.includes('t')) y=lim(y+dy,T,y2-mh); if(side.includes('b')) y2=lim(y2+dy,y+mh,B); w=x2-x; h=y2-y; }
+ else { const ax=side.includes('l')?x+w:x, ay=side.includes('t')?y+h:y, sx=side.includes('l')?-1:1, sy=side.includes('t')?-1:1;
+  let nw=side.includes('l')||side.includes('r') ? w+dx*sx : (h+dy*sy)*r; const maxW=Math.min(sx>0?R-ax:ax-L,(sy>0?B-ay:ay-T)*r);
+  nw=Math.max(Math.min(mw,maxW),Math.min(nw,maxW)); const nh=nw/r; w=nw; h=nh; x=sx>0?ax:ax-w; y=sy>0?ay:ay-h; }
+ PE.box={x,y,w,h}; pePlace(); }
+$('peSt').addEventListener('pointerdown',e=>{ if(!PE||!PE.img||e.button) return; PE.pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); $('peSt').setPointerCapture(e.pointerId);
+ if(PE.pts.size===2){ const [a,b]=[...PE.pts.values()]; PE.g=null; PE.pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:PE.z}; return; }
+ if(PE.pts.size>2) return;
+ const r=$('peCrop').getBoundingClientRect(), n=32, X=e.clientX, Y=e.clientY;
+ const dl=Math.abs(X-r.left), dr=Math.abs(X-r.right), dt=Math.abs(Y-r.top), db=Math.abs(Y-r.bottom), near=X>=r.left-n&&X<=r.right+n&&Y>=r.top-n&&Y<=r.bottom+n, side=near?(Math.min(dl,dr)<n?(dl<dr?'l':'r'):'')+(Math.min(dt,db)<n?(dt<db?'t':'b'):''):'';
+ /* A corner or side changes the crop. Anywhere else moves the photo (or the crop box, while the photo is not zoomed and the box is smaller than it). */
+ if(side) PE.g={id:e.pointerId,X,Y,side,box:{...PE.box},pan:false};
+ else if(PE.z<=1.001&&near&&(PE.box.w<peImgRect().dw-1||PE.box.h<peImgRect().dh-1)) PE.g={id:e.pointerId,X,Y,side:'',box:{...PE.box},pan:false};
+ else PE.g={id:e.pointerId,X,Y,pan:true}; });
+$('peSt').addEventListener('pointermove',e=>{ if(!PE||!PE.pts.has(e.pointerId)) return; PE.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(PE.pinch&&PE.pts.size>=2){ const [a,b]=[...PE.pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y)||1, sr=$('peSt').getBoundingClientRect(); peZoomAt(PE.pinch.z*d/PE.pinch.d,(a.x+b.x)/2-sr.left,(a.y+b.y)/2-sr.top); pePlace(); peUI(); return; }
+ const g=PE.g; if(!g||g.id!==e.pointerId) return; const dx=e.clientX-g.X, dy=e.clientY-g.Y;
+ if(g.pan){ PE.px+=dx; PE.py+=dy; g.X=e.clientX; g.Y=e.clientY; pePlace(); }
+ else peMove(g.box,g.side,dx,dy); peUI(); });
+['pointerup','pointercancel'].forEach(n=>$('peSt').addEventListener(n,e=>{ if(!PE) return; PE.pts.delete(e.pointerId); if(PE.pts.size<2) PE.pinch=null; if(PE.g&&PE.g.id===e.pointerId) PE.g=null; }));
+$('peSt').addEventListener('wheel',e=>{ if(!PE||!PE.img) return; e.preventDefault(); const sr=$('peSt').getBoundingClientRect(); peZoomAt(PE.z*(e.deltaY<0?1.12:1/1.12),e.clientX-sr.left,e.clientY-sr.top); pePlace(); peUI(); },{passive:false});
+$('peCrop').addEventListener('keydown',e=>{ const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!d||!PE||!PE.img) return; e.preventDefault();
+ peMove(PE.box,e.shiftKey?'rb':'',d[0]*PE.box.w*.05,d[1]*PE.box.h*.05); peUI(); });
+$('peAsp').addEventListener('click',e=>{ const b=e.target.closest('[data-asp]'); if(b&&PE&&PE.img) peAspect(b.dataset.asp); });
+$('peZmIn').onclick=()=>peZoom(1.25); $('peZmOut').onclick=()=>peZoom(1/1.25);
+$('peTurn').onclick=()=>{ if(!PE||!PE.img) return; PE.g=null; PE.pts.clear(); PE.ed.r=(PE.ed.r+1)%4; PE.z=1; PE.px=PE.py=0; PE.ed.c=[0,0,1,1]; const a=PE.asp; pePaint(true); if(a!=='free') peAspect(a); };
 $('peLit').onclick=()=>{ PE.ed.b=!PE.ed.b; pePaint(); };
 $('peHD').onclick=()=>{ PE.ed.hd=!PE.ed.hd; peUI(); };
-$('peUndo').onclick=()=>{ PE.g=null; PE.ed=PE0(); pePaint(); $('peTurn').focus({preventScroll:true}); };
-$('peX').onclick=peClose; $('peOk').onclick=()=>{ if(PE&&PE.img){ PE.ok=true; peClose(); } };
-addEventListener('resize',()=>{ if(PE){ PE.g=null; pePaint(); } });
+$('peUndo').onclick=()=>{ PE.g=null; PE.ed={...PE0(),hd:false}; PE.asp='free'; PE.z=1; PE.px=PE.py=0; pePaint(true); $('peTurn').focus({preventScroll:true}); };
+$('peX').onclick=peClose; $('peOk').onclick=()=>{ if(PE&&PE.img){ peSync(); PE.ok=true; peClose(); } };
+addEventListener('resize',()=>{ if(PE&&PE.img){ PE.g=null; peSync(); PE.ed.c=PE.ed.c; pePaint(true); } });
 /* Small picture for the form. "lit" is only a quick look at brightening; the real one is made in readImg. */
 function peThumb(im,img,ed){ if(im.src.startsWith('blob:')) URL.revokeObjectURL(im.src); im.src=phDraw(img,{...ed,b:false},480).toDataURL('image/jpeg',.8); im.classList.toggle('lit',ed.b); }
 const peMark = b => { const ed=pedOf(b._f); b.querySelector('img').classList.toggle('lit',ed.b); b.querySelector('span').textContent=(ed.b?'☀ ':'')+(ed.hd?'HD ':'')+'✎'; };
@@ -2981,15 +3096,15 @@ const peAllLit = () => { const bs=[...$('bulkPv').children]; return bs.length>0&
 document.addEventListener('click',e=>{ const el=e.target.closest&&e.target.closest('[data-petile],[data-pedit],[data-mped],#bulkLit'); if(!el) return;
  if(el.id==='bulkLit'){ const on=!peAllLit(); [...$('bulkPv').children].forEach(b=>{ PED.set(b._f,{...pedOf(b._f),b:on}); peMark(b); }); el.setAttribute('aria-pressed',on); return; }
  if(el.dataset.petile){ if($('bulkGo').disabled) return; phEdit(el._f,{hd:true,from:()=>el,done:(img,ed)=>{ peThumb(el.querySelector('img'),img,ed); peMark(el); $('bulkLit').setAttribute('aria-pressed',peAllLit()); }}); return; }
- if(el.dataset.pedit){ const bx=el.closest('.imgf'), pv=bx.querySelector('.pv'); if(pv._f) phEdit(pv._f,{hd:!!bx.querySelector('[data-hd]'),from:()=>el,done:(img,ed)=>peThumb(pv,img,ed)}); return; }
- const i=+el.dataset.mped, x=mpFiles[i]; if(x&&!$('mpGo').disabled) phEdit(x.f,{from:()=>$('mpPv').querySelector(`[data-mped="${i}"]`),done:()=>{ const go=$('mpGo'); go.disabled=true; readImg(x.f,MP_CHARS).then(v=>{ go.disabled=false; if(v) x.v=v; drawMpPv(); }); }}); });
+ if(el.dataset.pedit){ const bx=el.closest('.imgf'), pv=bx.querySelector('.pv'); if(pv._f) phEdit(pv._f,{hd:!!bx.querySelector('[data-hd]'),from:()=>el,done:(img,ed)=>{ peThumb(pv,img,ed); peSizeShow(bx,img,ed); }}); return; }
+ const i=+el.dataset.mped, x=mpFiles[i]; if(x&&!$('mpGo').disabled) phEdit(x.f,{limit:MP_CHARS,from:()=>$('mpPv').querySelector('[data-mped="'+i+'"]'),done:()=>{ const go=$('mpGo'); go.disabled=true; readImg(x.f,MP_CHARS).then(v=>{ go.disabled=false; if(v) x.v=v; drawMpPv(); }); }}); });
 document.addEventListener('submit', async e=>{
  const fm=e.target; if(!fm.classList.contains('edf')) return; e.preventDefault();
  const S=SEC.find(x=>x.id===sec), idx=fm.dataset.idx, arr=getP(CHURCH,S.path)||[];
  const old = idx==='s' ? getP(CHURCH,S.path) : +idx>=0 ? arr[+idx] : null;
  const it = old ? clone(old) : (typeof S.f[0].k==='number' ? [] : {id:'a'+Date.now()});
  for(let j=0;j<S.f.length;j++){ const f=S.f[j], el=fm.elements['f'+j]; let v;
-  if(f.ty==='img'){ if(!el.files[0]){ if(fm.elements['rm'+j]&&fm.elements['rm'+j].checked) v=''; else continue; } else { v=await readImg(el.files[0]); if(LIVE){ amsg(t('saving'),'info'); const r=await post({action:'upload',key:ADMINKEY,data:v,name:el.files[0].name}); if(!r.ok){ amsg(t('saveErr')+' '+(r.error||''),'err'); return; } v=r.url; } } }
+  if(f.ty==='img'){ const pf=el.closest('.imgf').querySelector('.pv')._f||el.files[0]; if(!pf){ if(fm.elements['rm'+j]&&fm.elements['rm'+j].checked) v=''; else continue; } else { v=await readImg(pf); if(!v){ amsg(phErr(),'err'); return; } if(LIVE){ amsg(t('saving'),'info'); const r=await post({action:'upload',key:ADMINKEY,data:v,name:pf.name}); if(!r.ok){ amsg(t('saveErr')+' '+(r.error||''),'err'); return; } v=r.url; } } }
   else if(['num','day','seln'].includes(f.ty)) v=Number(el.value);
   else if(f.ty==='md') v=el.value.slice(5);
   else v=el.value.trim();
