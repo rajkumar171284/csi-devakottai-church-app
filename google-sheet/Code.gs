@@ -26,7 +26,8 @@ const SHEETS = {
   pending_comments: ['id', 'time', 'photo', 'name', 'comment', 'phone id'], // waits for admin approval
   comments: ['id', 'time', 'photo', 'name', 'comment', 'admin'],            // approved comments (shown to everyone)
   pending_posts: ['id', 'time', 'name', 'text', 'photo files', 'phone id'], // members' photos and thoughts, waits for admin approval
-  posts: ['id', 'time', 'name', 'text', 'photo files']                      // approved member posts (shown to everyone)
+  posts: ['id', 'time', 'name', 'text', 'photo files'],                     // approved member posts (shown to everyone)
+  members: ['phone key', 'time', 'name', 'status', 'phone id', 'approved on'] // phones that asked to join: "wait" or "yes" (private)
 };
 const TZ = 'Asia/Kolkata';
 const ALERTS = ['sunday', 'events', 'rsvp', 'news', 'prayer', 'bday', 'media', 'kids', 'vbs', 'admin'];
@@ -109,7 +110,7 @@ function hist_(list) {
   } catch (err) { console.log('history: ' + err); }
 }
 function histSave_(path, before, after) {
-  if (/\.sample$/.test(path)) return; // only the "sample" mark
+  if (/\.sample$/.test(path) || /^(lock|lk[ab]\d)$/.test(path)) return; // only the "sample" mark, or the app's older code lock
   try {
     const d = diff_(before, after), out = [], few = l => l.slice(0, 5).map(title_);
     if (d.add.length) out.push(d.add.length === 1 ? { w: 'add', p: path, a: d.add[0] } : { w: 'add', p: path, n: d.add.length, t: title_(d.add[0])[0], a: few(d.add) });
@@ -175,6 +176,79 @@ function histTrim_(now) {
   } finally { lock.releaseLock(); }
 }
 
+/* ---------- Members only (approval by name) ----------
+   When it is on, this script gives church photos, birthdays, prayer requests, names, comments and posts only to phones that an admin
+   approved, and refuses anything sent from other phones. Each phone makes its own secret key; the Sheet keeps only a fingerprint of it.
+   To ask, a phone needs the church code from the WhatsApp group. Settings are in the "gate" row of the data sheet: { on, code }. */
+const MEMBER_LISTS = ['photos', 'albums', 'stories', 'highlights', 'drama', 'wishes'];
+const MEMBER_ACTIONS = ['pray', 'comment', 'mpost', 'vbs', 'score', 'yscore', 'count', 'subscribe'];
+const gate_ = d => (d || getData_()).gate || {};
+const phoneKey_ = tok => /^[\w-]{20,60}$/.test(String(tok || '')) ? 'h' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(tok), Utilities.Charset.UTF_8)) : '';
+/* 1 = approved, 2 = waiting for an admin, 0 = neither */
+function member_(tok) { const k = phoneKey_(tok), f = k ? findRow_('members', k) : null; return !f ? 0 : f.row[3] === 'yes' ? 1 : 2; }
+/* What a person who is not a member gets: the general pages, no photos, no names. */
+function outsider_(over) {
+  const o = {}; Object.keys(over).forEach(k => { if (k !== 'cover' && !/^(lock|lk[ab]\d)$/.test(k)) o[k] = over[k]; });
+  MEMBER_LISTS.concat('prayers', 'leaderboard').forEach(k => { o[k] = []; });
+  if (Array.isArray(o.events)) o.events = o.events.map(e => e && e.src ? Object.assign({}, e, { src: '' }) : e);
+  return o;
+}
+function join_member_(b) {
+  const g = gate_(), k = phoneKey_(b.m), adm = isAdmin_(b.key), name = String(b.name || '').trim().slice(0, 40), pid = String(b.pid || '').slice(0, 40);
+  if (!g.on) return { ok: false, error: 'off' };
+  if (!k) return { ok: false, error: 'bad request' };
+  if (!adm && String(b.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '') !== g.code) return { ok: false, error: 'code' };
+  if (name.length < 2) return { ok: false, error: 'name' };
+  const f = findRow_('members', k), sh = sheet_('members');
+  if (f) { // asked before: an approved member stays approved
+    if (f.row[3] !== 'yes') sh.getRange(f.at, 3).setValue(word_(name));
+    if (adm && f.row[3] !== 'yes') { sh.getRange(f.at, 4).setValue('yes'); sh.getRange(f.at, 6).setValue(new Date()); return { ok: true, mem: 1 }; }
+    return { ok: true, mem: f.row[3] === 'yes' ? 1 : 2 };
+  }
+  if (!adm && (rows_('members').filter(r => r[3] !== 'yes').length >= 300 || !quota_('join', pid, 5, 400))) return { ok: false, error: 'busy' };
+  sh.appendRow([k, new Date(), word_(name), adm ? 'yes' : 'wait', pid, adm ? new Date() : '']);
+  if (!adm) try { queue_('pendjn', 1); } catch (err) { console.log(err); }
+  return { ok: true, mem: adm ? 1 : 2 };
+}
+/* Turns it on. lists: when the app's older code lock was on, the app sends the lists it opened, and the scrambled copies are emptied. */
+function gateOn_(b) {
+  const code = String(b.code || ''); if (!/^[A-Z0-9]{12}$/.test(code)) return { ok: false, error: 'code' };
+  const before = getData_(); if (before['over.lock'] && before['over.lock'].on && !b.lists) return { ok: false, error: 'locked' };
+  setData_('gate', { on: 1, code }); // first, so that nothing is open in between
+  if (b.lists) {
+    MEMBER_LISTS.concat('cover', 'events').forEach(k => { if (b.lists[k] !== undefined) setData_('over.' + k, b.lists[k]); });
+    Object.keys(before).forEach(k => { if (/^over\.lk[ab]\d$/.test(k)) setData_(k, ''); });
+    setData_('over.lock', { on: 0 });
+  }
+  const d = getData_(), ids = {};
+  (JSON.stringify(d).match(/drive\.google\.com\/thumbnail\?id=[\w-]{15,}/g) || []).forEach(x => { ids[x.split('id=')[1]] = 1; });
+  rows_('posts').forEach(r => files_(r[4]).forEach(x => { ids[x] = 1; }));
+  setData_('renew', Object.keys(ids)); setData_('renewbad', 0);
+  return { ok: true };
+}
+/* Photos that were open before get a new file, and so a new link, and the old file becomes private: links saved earlier stop working.
+   A few at a time, because Google stops a script that runs long. The app calls this until nothing is left. */
+function renew_() {
+  const d = getData_(), list = d.renew || [], now = list.slice(0, 3), map = {}; let bad = Number(d.renewbad) || 0;
+  now.forEach(id => { try { const f = DriveApp.getFileById(id), c = f.makeCopy(f.getName(), folder_(PHOTO_FOLDER)); c.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); map[id] = c.getId(); } catch (err) { bad++; console.log('renew: ' + err); } });
+  const swap = x => Object.keys(map).reduce((y, id) => y.split(id).join(map[id]), x);
+  Object.keys(d).forEach(k => {
+    if (k === 'renew') return; const was = JSON.stringify(d[k]); if (swap(was) === was) return;
+    // likes and comments are kept by the photo's id; a photo without one goes by its link, so it gets that as its id before the link changes
+    if (k === 'over.photos') d[k].forEach(p => { if (p && !p.id && p.src) p.id = 'ph-' + String(p.src).slice(-40).replace(/[^A-Za-z0-9]/g, '').slice(-24); });
+    setData_(k, JSON.parse(swap(JSON.stringify(d[k]))));
+  });
+  const sh = sheet_('posts'); rows_('posts').forEach((r, i) => { const v = String(r[4] || ''), n = swap(v); if (n !== v) sh.getRange(i + 2, 5).setValue(n); });
+  Object.keys(map).forEach(id => { if (!close_(id)) bad++; });
+  const left = list.slice(3); setData_('renew', left); setData_('renewbad', bad);
+  return { ok: true, left: left.length, bad };
+}
+function close_(id) {
+  const f = DriveApp.getFileById(id);
+  for (const p of [DriveApp.Permission.VIEW, DriveApp.Permission.EDIT]) { try { f.setSharing(DriveApp.Access.PRIVATE, p); if (f.getSharingAccess() === DriveApp.Access.PRIVATE) return true; } catch (err) { console.log('close: ' + err); } }
+  return false;
+}
+
 /* ---------- Photos tab: comments and member posts ---------- */
 const word_ = s => s ? "'" + s : '';   // the ' keeps the words as plain text, so "=..." never becomes a formula
 const ms_ = d => new Date(d).getTime() || 0;
@@ -237,16 +311,20 @@ function doGet(e) {
   const scores = allScores.slice().sort((a, b) => b.s - a.s).slice(0, 10);
   const cutoff = Date.now() - 15 * 864e5; // last 2 weeks, for the weekly winner and weekly leaderboard
   const recent = allScores.filter(x => x.t >= cutoff).slice(-300);
-  const res = { ok: true, church: d.church || null, services: d.services || null, over, counts, scores, recent,
+  const gate = gate_(d), adm = isAdmin_(p.key), mem = gate.on ? member_(p.m) : 0;
+  if (gate.on && !adm && mem !== 1) return out_({ ok: true, gate: 1, mem, church: d.church || null, services: d.services || null, over: outsider_(over), counts, scores: [], recent: [], youth: [], comments: [], posts: [] });
+  const res = { ok: true, gate: gate.on ? 1 : 0, mem, church: d.church || null, services: d.services || null, over, counts, scores, recent,
     youth: rows_('youth_scores').slice(-300).map(r => ({ n: String(r[1]), s: Number(r[2]) || 0, t: new Date(r[0]).getTime() || 0 })).filter(x => x.t >= cutoff),
     comments: rows_('comments').slice(-600).map(comment_), posts: rows_('posts').slice(-150).reverse().map(post_) };
   if (p.key !== undefined) {
-    res.admin = isAdmin_(p.key);
+    res.admin = adm;
     if (res.admin) {
       res.hist = 1; res.room = CELL * PARTS; // tells the app that this script keeps a history, and how long one list may be
       res.pending = rows_('pending_prayers').map(r => ({ id: String(r[0]), name: String(r[2]), en: String(r[3]), ta: String(r[3]) }));
       res.pendingComments = rows_('pending_comments').map(r => comment_(r.slice(0, 5)));
       res.pendingPosts = rows_('pending_posts').map(r => ({ id: String(r[0]), t: ms_(r[1]), n: String(r[2]), x: String(r[3]), k: files_(r[4]).length }));
+      res.gateA = { code: gate.code || '', left: (d.renew || []).length, bad: Number(d.renewbad) || 0 };
+      res.members = rows_('members').filter(r => r[0]).map(r => ({ id: String(r[0]), t: ms_(r[1]), n: String(r[2]), ok: r[3] === 'yes' ? 1 : 0 }));
       res.regs = rows_('vbs_registrations').map(r => ({ n: String(r[1]), a: String(r[2]), p: String(r[3]) }));
     }
   }
@@ -256,6 +334,7 @@ function doGet(e) {
 function doPost(e) {
   let pre = {};
   try { pre = JSON.parse(e.postData.contents || '{}'); } catch (err) { return out_({ ok: false, error: 'bad request' }); }
+  if (MEMBER_ACTIONS.indexOf(pre.action) >= 0 && !isAdmin_(pre.key) && gate_().on && member_(pre.m) !== 1) return out_({ ok: false, error: 'member' });
   if (pre.action === 'tr') { try { return out_(isAdmin_(pre.key) ? translate_(pre) : { ok: false, error: 'wrong password' }); } catch (err) { return out_({ ok: false, error: String(err) }); } }
   if (pre.action === 'chat') { try { return out_(chat_(pre)); } catch (err) { return out_({ ok: false, error: String(err) }); } } // no lock: AI replies take a few seconds
   if (pre.action === 'mpost') { try { return out_(memberPost_(pre)); } catch (err) { return out_({ ok: false, error: String(err) }); } } // saves photos first, then locks
@@ -267,6 +346,7 @@ function doPost(e) {
     const txt = (s, n) => { const v = clip(s, n); return /^[=+\-@']/.test(v) ? "'" + v : v; }; // keeps a message that starts with = or + as plain text, not a sheet formula
     switch (b.action) {
       // ----- anyone -----
+      case 'join': return out_(join_member_(b));
       case 'pray':
         sheet_('pending_prayers').appendRow(['u' + Date.now(), new Date(), txt(b.name, 60), txt(b.text, 600), txt(b.pid, 40)]);
         try { queue_('pendpr', 1); } catch (err) { console.log('queue: ' + err); } // the request is saved even if the alert fails
@@ -327,6 +407,12 @@ function doPost(e) {
         file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
         return out_({ ok: true, url: 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w1200' });
       }
+      case 'gate_on': return out_(gateOn_(b));
+      case 'gate_code': { const g = gate_(), c = clip(b.code, 20); if (!g.on || !/^[A-Z0-9]{12}$/.test(c)) return out_({ ok: false, error: 'code' }); setData_('gate', { on: 1, code: c }); return out_({ ok: true }); } // members stay approved
+      case 'gate_off': setData_('gate', { on: 0, code: gate_().code || '' }); return out_({ ok: true });
+      case 'renew': return out_(renew_());
+      case 'mem_ok': { const f = findRow_('members', b.id); if (!f) return out_({ ok: false, error: 'not found' }); sheet_('members').getRange(f.at, 4).setValue('yes'); sheet_('members').getRange(f.at, 6).setValue(new Date()); return out_({ ok: true }); }
+      case 'mem_no': { const f = findRow_('members', b.id); if (f) sheet_('members').deleteRow(f.at); return out_({ ok: true }); } // not approved, or removed
       case 'hist_back': return out_(histBack_(b.id));
       case 'notify': return out_(notify_(clip(b.title, 60), clip(b.body, 200), clip(b.link, 100) || './', clip(b.aud, 10)));
       case 'cm_approve': case 'cm_reject': case 'cm_delete': {
@@ -390,7 +476,8 @@ function push_(pick, msg, link, tag) {
   if (!keyText) return { ok: false, error: 'FIREBASE_KEY is missing in Script Properties' };
   const sa = JSON.parse(keyText);
   const sh = sheet_('phones'), rows = sh.getDataRange().getValues(); rows.shift();
-  const targets = rows.filter(r => r[0] && pick(r));
+  const only = gate_().on ? rows_('members').filter(r => r[3] === 'yes').map(r => String(r[4])) : null; // members only: other phones get no messages, because they can hold names
+  const targets = rows.filter(r => r[0] && pick(r) && (!only || r[3] === 'yes' || only.indexOf(String(r[4])) >= 0));
   if (!targets.length) return { ok: true, sent: 0 };
   const url = 'https://fcm.googleapis.com/v1/projects/' + sa.project_id + '/messages:send';
   const auth = 'Bearer ' + fcmToken_(sa);
@@ -461,13 +548,14 @@ const AUTO = {
     const d = s => s ? Utilities.formatDate(new Date(s + 'T12:00:00+05:30'), TZ, 'd MMM') : '';
     return { en: ['🎉 VBS registration is open!', 'VBS ' + d(it.start) + (it.end ? ' to ' + d(it.end) : '') + '. Register your children in the app.'], ta: ['🎉 VBS பதிவு தொடங்கியது!', 'VBS ' + d(it.start) + (it.end ? ' முதல் ' + d(it.end) : '') + '. உங்கள் பிள்ளைகளை செயலியில் பதிவு செய்யுங்கள்.'] }; } },
   'pendcm': { pref: 'admin', link: '#admin', msg: (it, n) => ({ en: ['💬 ' + (n > 1 ? n + ' new posts or comments' : 'A new post or comment') + ' to approve', 'Open Admin > Approve posts and comments.'], ta: ['💬 அனுமதிக்க ' + n + ' புதிய பதிவு அல்லது கருத்து', 'நிர்வாகம் > பதிவுகள், கருத்துகளை அனுமதி என்பதைத் திறக்கவும்.'] }) },
+  'pendjn': { pref: 'admin', link: '#approve', msg: (it, n) => ({ en: ['🔑 ' + (n > 1 ? n + ' people ask' : 'Someone asks') + ' to join the church app', 'Check the name, then approve it in Admin > Approve.'], ta: ['🔑 சபைச் செயலியில் சேர ' + n + ' பேர் கேட்கிறார்கள்', 'பெயரைச் சரிபார்த்து, நிர்வாகம் > அனுமதி பகுதியில் அனுமதிக்கவும்.'] }) },
   'pendpr': { pref: 'admin', link: '#admin', msg: (it, n) => ({ en: ['🙏 ' + (n > 1 ? n + ' new prayer requests' : 'A new prayer request') + ' to approve', 'Open Admin > Approve prayer requests.'], ta: ['🙏 அனுமதிக்க ' + n + ' புதிய ஜெப விண்ணப்பம்', 'நிர்வாகம் > ஜெப விண்ணப்பங்களை அனுமதி என்பதைத் திறக்கவும்.'] }) }
 };
 
 /* Called after an admin saves a section. news = how many items the admin just added (the app sends it),
    so edits, deletes and sample items never send anything. Single sections (memory verse, VBS) send when they change. */
 function autoNews_(path, before, after, news) {
-  const A = AUTO[path]; if (!A || path === 'pendpr' || path === 'pendcm') return;
+  const A = AUTO[path]; if (!A || path === 'pendpr' || path === 'pendcm' || path === 'pendjn') return;
   if (A.single) { const k = A.single(after); if (k && k !== A.single(before)) queue_(path, 1, after); return; }
   const n = Math.min(Number(news) || 0, 200); if (!n) return;
   const idOf = x => Array.isArray(x) ? String(x[0]) : String(x.id || x.src || x.en || '');
