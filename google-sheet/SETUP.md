@@ -60,12 +60,13 @@ From now on, stay signed in to **this** church account for every step below.
 
 | Saved in | Who can see it |
 |---|---|
-| **data** tab (events, notices, photos list, verses…) | Everyone who uses the app |
+| **data** tab (events, notices, photos list, verses…) | Everyone who uses the app. With Members only on, the photos and names go to approved members only |
 | **counts** tab ("I'm coming", "Praying" numbers) | Everyone, as numbers only |
 | **pending_prayers** tab | Admins only, until an admin approves a request |
 | **vbs_registrations** tab (children's names, parents' phone numbers) | **Admins only. Never sent to members.** |
 | **pending_comments**, **pending_posts** tabs and the "CSI Church App Waiting Photos" Drive folder | Admins only, until an admin approves them. Photos that are not approved go to the Drive bin |
-| **comments**, **posts** tabs | Everyone, after an admin approves |
+| **comments**, **posts** tabs | Everyone, after an admin approves. With Members only on: approved members |
+| **members** tab (names of people who asked to join) | Admins only |
 | **history** tab (what admins added, changed or deleted, and when) | Admins only |
 | **quiz_scores** tab | Top 10 names and scores appear on the leaderboard |
 
@@ -91,6 +92,13 @@ Set Version to **New version**, then click **Deploy**. The app link stays the sa
 Members can post a thought with up to 3 photos, and comment on photos. Nothing is shown to others until an admin approves it in
 **More → Admin → Approve posts and comments**. An admin can also remove a post or comment later. What an admin posts shows at once.
 To stop misuse, one phone can send 5 posts and 30 comments a day, and the whole church 40 posts and 300 comments a day.
+
+## Members only: approval by name
+
+**Admin → Tools → Members only** closes the church photos, birthdays, prayer requests and names to outsiders. People tap the church
+link from the WhatsApp group, type their name, and an admin approves them once per phone in **Admin → Approve**. The Sheet itself
+refuses other phones. When you turn it on, older photos get new links, a few at a time: keep the app open until it says none are left.
+The old files stay in the Drive folder "CSI Church App Photos", but private. Do not delete the newer copies with the same name.
 
 ## History of changes
 
